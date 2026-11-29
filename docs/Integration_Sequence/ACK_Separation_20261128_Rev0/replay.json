@@ -1,0 +1,203 @@
+{
+  "status": "FOUR_REPLAY_CASES_PASSED",
+  "observed_timeline": [
+    {
+      "direction": "TX",
+      "relative_ms": 0,
+      "hex": "0253504646464646464646463332464646464646464646464646464646464646464646303030303030303030303030303030303030033031"
+    },
+    {
+      "direction": "RX",
+      "relative_ms": 20,
+      "hex": "06"
+    },
+    {
+      "direction": "TX",
+      "relative_ms": 123,
+      "hex": "0253504646464646464646463332464646464646464646464646464646464646464646303030303030303030303030303030303030033031"
+    },
+    {
+      "direction": "RX",
+      "relative_ms": 150,
+      "hex": "025350033030"
+    }
+  ],
+  "observed_frame_valid": true,
+  "observed_trace": [
+    "PREPARE",
+    "TX_COMMAND",
+    "WAIT_ACK",
+    "WAIT_RESPONSE",
+    "COMMAND_RETRY",
+    "TX_COMMAND",
+    "WAIT_ACK",
+    "FAILED",
+    "IDLE"
+  ],
+  "fixture_config_differences": {
+    "CALIBRATION_SAMPLE_ENABLED": {
+      "repo": false,
+      "device": true
+    },
+    "EXTERNAL_INSTRUMENT_ENABLED": {
+      "repo": false,
+      "device": true
+    },
+    "QR_HOST_ENABLED": {
+      "repo": false,
+      "device": true
+    },
+    "QR_HOST_ARM_ENABLED": {
+      "repo": false,
+      "device": true
+    },
+    "EXTERNAL_HOST_CHIPID": {
+      "repo": "BFCF2EDB84B0B37F",
+      "device": "73AD3A60D10514E9"
+    }
+  },
+  "cases": [
+    {
+      "name": "normal_response_within_T2",
+      "ok": true,
+      "error": null,
+      "elapsed_ms": 80,
+      "command_retry": 0,
+      "response_retry": 0,
+      "states": [
+        "PREPARE",
+        "TX_COMMAND",
+        "WAIT_ACK",
+        "WAIT_RESPONSE",
+        "RECEIVE_RESPONSE",
+        "VALIDATE_RESPONSE",
+        "TX_RESPONSE_ACK",
+        "SUCCESS",
+        "IDLE",
+        "IDLE"
+      ],
+      "wire": [
+        {
+          "at_ms": 0,
+          "direction": "TX",
+          "hex": "0253504646464646464646463332464646464646464646464646464646464646464646303030303030303030303030303030303030033031"
+        },
+        {
+          "at_ms": 20,
+          "direction": "RX",
+          "hex": "06"
+        },
+        {
+          "at_ms": 80,
+          "direction": "RX",
+          "hex": "025350033030"
+        },
+        {
+          "at_ms": 80,
+          "direction": "TX",
+          "hex": "06"
+        }
+      ]
+    },
+    {
+      "name": "late_response_arrives_during_retry_ACK_wait",
+      "ok": false,
+      "error": "ACK_TIMEOUT",
+      "elapsed_ms": 150,
+      "command_retry": 1,
+      "response_retry": 0,
+      "states": [
+        "PREPARE",
+        "TX_COMMAND",
+        "WAIT_ACK",
+        "WAIT_RESPONSE",
+        "COMMAND_RETRY",
+        "TX_COMMAND",
+        "WAIT_ACK",
+        "FAILED",
+        "IDLE"
+      ],
+      "wire": [
+        {
+          "at_ms": 0,
+          "direction": "TX",
+          "hex": "0253504646464646464646463332464646464646464646464646464646464646464646303030303030303030303030303030303030033031"
+        },
+        {
+          "at_ms": 20,
+          "direction": "RX",
+          "hex": "06"
+        },
+        {
+          "at_ms": 121,
+          "direction": "TX",
+          "hex": "0253504646464646464646463332464646464646464646464646464646464646464646303030303030303030303030303030303030033031"
+        },
+        {
+          "at_ms": 150,
+          "direction": "RX",
+          "hex": "025350033030"
+        }
+      ]
+    },
+    {
+      "name": "same_late_response_without_retry",
+      "ok": false,
+      "error": "RESP_TIMEOUT",
+      "elapsed_ms": 121,
+      "command_retry": 0,
+      "response_retry": 0,
+      "states": [
+        "PREPARE",
+        "TX_COMMAND",
+        "WAIT_ACK",
+        "WAIT_RESPONSE",
+        "FAILED",
+        "IDLE"
+      ],
+      "wire": [
+        {
+          "at_ms": 0,
+          "direction": "TX",
+          "hex": "0253504646464646464646463332464646464646464646464646464646464646464646303030303030303030303030303030303030033031"
+        },
+        {
+          "at_ms": 20,
+          "direction": "RX",
+          "hex": "06"
+        }
+      ]
+    },
+    {
+      "name": "no_ACK_on_both_attempts",
+      "ok": false,
+      "error": "ACK_TIMEOUT",
+      "elapsed_ms": 402,
+      "command_retry": 1,
+      "response_retry": 0,
+      "states": [
+        "PREPARE",
+        "TX_COMMAND",
+        "WAIT_ACK",
+        "COMMAND_RETRY",
+        "TX_COMMAND",
+        "WAIT_ACK",
+        "FAILED",
+        "IDLE"
+      ],
+      "wire": [
+        {
+          "at_ms": 0,
+          "direction": "TX",
+          "hex": "0253504646464646464646463332464646464646464646464646464646464646464646303030303030303030303030303030303030033031"
+        },
+        {
+          "at_ms": 201,
+          "direction": "TX",
+          "hex": "0253504646464646464646463332464646464646464646464646464646464646464646303030303030303030303030303030303030033031"
+        }
+      ]
+    }
+  ],
+  "limitation": "Software-consumption timestamps; no independent electrical timing capture. Replay proves a compatible path, not the cause of late reception."
+}

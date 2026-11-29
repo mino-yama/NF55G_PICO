@@ -1,0 +1,90 @@
+{
+  "status": "SEQUENCE_COMPLETE",
+  "planned_sets": 10,
+  "completed_sets": 10,
+  "interval_seconds": 60,
+  "clear_command": "CLEAR_ALL",
+  "d2_d3_queries": "UNDEFINED_NOT_SENT",
+  "dmm_role": "REFERENCE_VOLTAGE_ONLY",
+  "started": "2026-11-28T22:51:12.592545+09:00",
+  "measurements": [
+    {
+      "set": 1,
+      "raw": "+039.2047E-03",
+      "volts": "0.0392047",
+      "millivolts": "39.2047000",
+      "range": "R3"
+    },
+    {
+      "set": 2,
+      "raw": "+039.2055E-03",
+      "volts": "0.0392055",
+      "millivolts": "39.2055000",
+      "range": "R3"
+    },
+    {
+      "set": 3,
+      "raw": "+039.2024E-03",
+      "volts": "0.0392024",
+      "millivolts": "39.2024000",
+      "range": "R3"
+    },
+    {
+      "set": 4,
+      "raw": "+039.2040E-03",
+      "volts": "0.0392040",
+      "millivolts": "39.2040000",
+      "range": "R3"
+    },
+    {
+      "set": 5,
+      "raw": "+039.2042E-03",
+      "volts": "0.0392042",
+      "millivolts": "39.2042000",
+      "range": "R3"
+    },
+    {
+      "set": 6,
+      "raw": "+039.2035E-03",
+      "volts": "0.0392035",
+      "millivolts": "39.2035000",
+      "range": "R3"
+    },
+    {
+      "set": 7,
+      "raw": "+039.2039E-03",
+      "volts": "0.0392039",
+      "millivolts": "39.2039000",
+      "range": "R3"
+    },
+    {
+      "set": 8,
+      "raw": "+039.2037E-03",
+      "volts": "0.0392037",
+      "millivolts": "39.2037000",
+      "range": "R3"
+    },
+    {
+      "set": 9,
+      "raw": "+039.2038E-03",
+      "volts": "0.0392038",
+      "millivolts": "39.2038000",
+      "range": "R3"
+    },
+    {
+      "set": 10,
+      "raw": "+039.2045E-03",
+      "volts": "0.0392045",
+      "millivolts": "39.2045000",
+      "range": "R3"
+    }
+  ],
+  "last_original_erp": "1_0",
+  "erp_restored": true,
+  "test_may_be_active": false,
+  "ended": "2026-11-28T23:02:08.126897+09:00",
+  "ate_port": "COM7",
+  "baud": 57600,
+  "response_terminator": "CR",
+  "hardware_validation": "NOT_ESTABLISHED_BY_SCRIPT_CREATION"
+}

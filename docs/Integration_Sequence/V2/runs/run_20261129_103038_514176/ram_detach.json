@@ -1,0 +1,7 @@
+{
+  "action": "detach",
+  "stdout": "{\"discarded_real_bytes\": 308, \"scans\": 0, \"detached\": false, \"writes\": 0, \"restore_verified\": false, \"trial_id\": null, \"restores\": 0, \"baseline_hex\": null}\r\n{\"discarded_real_bytes\": 308, \"scans\": 0, \"detached\": true, \"writes\": 0, \"restore_verified\": false, \"trial_id\": null, \"restores\": 0, \"baseline_hex\": null}\r\n",
+  "stderr": "",
+  "status": "OK",
+  "app_resume_submitted": true
+}

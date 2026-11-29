@@ -1,5 +1,22 @@
 # CHANGELOG
 
+## 2026-11-28 統合試験Rev.1：制御とQuery拡張
+
+- ユーザー指示とバッテリ未接続確認に基づき、PC側runnerを別ファイル追加。全制御後のD0/D1、通常10項目同値SPとD5照合、CF禁止/解除、PS_ON_BACKUP=0でBE/BFと設定復元、条件付きOR、CD全入口、CL前後の全EL/OLを実施する。
+- CN/BCは未接続のため除外。校正・QR・FU・D4・SL・RPは送信しない。元値・非対象欄確認とRev.0の停止方針を継承。FW変更なし。
+- 新規6件＋既存runner12件成功、現行parserで3258要求受付確認。[手順Rev.1](Integration_Endurance_20261128_Rev1/Plan.md)。実機結果はrunsへ新規保存する。
+
+
+
+## 2026-11-28 校正・QRを除く統合反復試験の草案
+
+- PC側ATEスクリプト `scripts/run_integration_endurance_20261128.py` を追加。既定10セット・セット間60秒。SC、Self Check、D0/D1/D2/D3/D5、正式Query、DMM参考電圧、ERP4組合せと元値復元、指定CD系消去とCL、TEST_ENDを実施する手順を作成。
+- D2/D3専用Queryは未定義のまま送信しない。「データ消去」は消去範囲未確定のため実行時明示指定を必須とし、CLEAR_ALLへ自動置換しない。既定は手順表示だけで無送信。
+- 既定リトライで回復すれば継続。終端エラー・timeout・診断NG等で中断し、受信同期がある場合だけ終了処理を一度要求。PC受信timeout後の追送・盲目的な再送・復元はしない。
+- 新規Host/Mock12件と既存597件成功、全106 Queryの契約一致および117コマンドのparser受付を確認。FW変更・配置・実機送信は未実施。
+- 手順・制約・検証: [統合反復試験Rev.0](Integration_Endurance_20261128_Rev0/Plan.md)、[検証記録](Integration_Endurance_20261128_Rev0/Validation.md)。
+
+
 ## 2026-11-28 REPL量産設定Trueの確定・説明訂正
 
 - ユーザー指示により`REPL_LOG_ENABLED=True`を既定値・量産運用設定として明記。Logger仕様・Thonny確認手順・モジュール説明に残っていた既定False／通常運用でFalseへ戻す記述と、configのデバッグ限定コメントを訂正した。
@@ -1502,3 +1519,78 @@ qr-fixed-20261114.1／A06FEA01012EC137。電源ONからRSTなしのQR自動認�
 - Fixture_Impactの確認事項を段階1/4/5/6へ配置。日程は工程順で管理し、製品FW設計回答と治具検証を分担。計画文書のみのためテスト再実行なし。
 
 2026-11-23 開発用測定器HOST管理/通常RSTを実装。ATE `HOST_INFO? METER`/`HOST_RESET METER`、X1 I/i/S/K、ID/boot nonce/challenge/request連番照合、BUSY/期限/重複拒否、ACK UART送出完了後の通常再起動、親側の新nonce確認/ACK欠落時RESULT_UNKNOWN保持を追加。Host/Mock全472件・native C Host/親管理縦通し48件成功。SDK 2.2.0 ARM build成功、UF2 100,864 byte、SHA-256 `9C32948FA4DF986AC53E377925535608B60F5D2B870FFB7EAF31C0A2C53C6427`。実機未配置・未確認。NF55G/7355送信なし。詳細は[仕様Rev.0](USB_Host_Reset_Study_20261121/Host_Reset_Management_Spec_20261123_Rev0.md)。
+
+## 2026-11-28 SD_USAGE受信形式の修正
+
+初回run_20261128_230957_666072はSD_USAGE応答を数値と誤認したPC側検証で停止。実機は仕様どおりused_bytes/capacity_bytes/used_percent%を返し、TEST_END正常、追加制御前に終了した。現行Dispatcherの3桁小数形式へ合わせ、実応答例と不正容量のMockを追加。拡張7件とRev.0の12件、計19件成功。FW変更なし。修正後に10セットを最初から再実行する。
+
+
+## 2026-11-28 統合制御・Query拡張：4セット完了後、5セット目で停止
+
+- ユーザー指示により制御とQueryを拡張。バッテリ未接続を確認しCN／BCを除外。CF禁止/解除、PS_ON_BACKUP=0でBF/BEと元値復元、OR、ERP全4組合せ、通常10項目同値SP、CD全3種類、CL前後全EL/OLを追加した。
+- 初回はPC側SD_USAGE形式の誤認で製品制御前に停止。修正・Mock19件成功後、10セット計画で再実施。要求14257件、Query13702回、D0/D1各117回、D5 76回。4セット正常完了後、5セット目PARAM_BATT_LOW_THD_50でACK_TIMEOUTとなり停止。10セット完了ではない。
+- 規定Command Retryは1回、Response Retry0。直後TEST_ENDはBUSY、その後待機確認を経たローカル終了はOK。追加の製品制御・試験再開・リセットなし。5本の実SD CSVを回収し、SHA-256と全ATE記録・終了マーカー一致。回収後の自己診断・SD正常、drop0、HOST READY、DMM F01、常駐再開・ポート解放を確認。
+- 同値SPの実行成否・読戻しは未確認。失敗CSVには受信RAWのACKとSP応答も残るため、無応答や製品原因とは断定しない。INT-SP-ACK-01として原因調査待ち。FWは変更していない。
+- [実機結果・回収ログ](Integration_Endurance_20261128_Rev1/runs/run_20261128_231052_479258/Report.md)。
+
+
+## 2026-11-28 統合動作テストの固定1セットと回数指定入口
+
+- `scripts/run_integration_sequence.py`を追加。呼出し名は「統合動作テスト」、識別子NF55G_INTEGRATION_NO_BATTERY_V1。実機実行時は--count必須、セット間60秒。D0/D1/D5全Queryを全制御後に取得し、セット別回数とPCソースSHAを保存する。
+- 既存拡張runnerを再利用し、バッテリ未接続・DMM参考値・校正/QR除外・CLEAR_ALL/LOG・エラー停止を継承。過去のスクリプト・実機結果を変更しない。INT-SP-ACK-01は未解決のまま。
+- Host/Mock24件成功（固定入口5＋拡張7＋旧12）。今回は実機送信なし。[固定1セット仕様](Integration_Sequence/Sequence_V1.md)。
+
+
+## 2026-11-28 INT-SP-ACK-01切分け進捗・QR_WRITE許可
+
+- 実機RAMに初回WAIT_ACK→WAIT_RESPONSE→再送→WAIT_ACK→失敗の状態列とSP/ACK_TIMEOUT/153ms/retry1が残っていた。最初のACKは受理済み、初回の応答待ちから再送したことを確認。
+- 同一ProtocolハッシュのMock4ケースで、遅いSP応答が再送後のACK待ちへ入ると同じ状態列と最終ACK_TIMEOUTになることを再現。実機のT1=200/T2_SP=100はrepoと一致。RAWにはACKと正常SPフレームがあるが、独立した線上時刻がないため製品送信遅延か治具読取り遅延かは未確定。FW・設定・再送条件は変更せず、製品コマンド追加なし。Open継続。
+- ユーザーがQR_WRITE実施を許可。SSによる製品書込みとD5読戻しを次のQR試験の対象にできる。今回QR_WRITE未送信、疑似注入入口と固定V1へのQR組込みは未実装。
+- [切分け結果・実機状態・Mock証跡](Integration_Sequence/ACK_Separation_20261128_Rev0/Report.md)。常駐再開、ATE IDLE／SD OK／drop0を確認。
+
+
+## 統合動作テストV2：20セット・全ATE 0.1秒・セット間10秒
+
+- 最終ユーザー指定に合わせた別入口scripts/run_integration_sequence_v2.pyを追加。D0/D5全Query、全制御と履歴を継承し、RAM限定疑似QR→通常QR_WRITE→D5照合→元UNIT3欄SS復元→D5生100バイト一致を追加。保存済みFW・設定・通信deadlineは変更しない。
+- 全ATE送信開始を最低0.1秒間隔とし、長い応答は完了を待つ。セット間10秒、指定20セット。試験異常で停止し、Issueを自動Closeしない。
+- 新規V2 5件＋先行24件、Host/Mock29件成功。実施結果は[シーケンスV2](Integration_Sequence/V2/Sequence_V2.md)配下runsへ別保存。
+
+## RAM入力の実機互換修正と再開始
+
+初回run_20261128_235337_056399はTEST_START前のIDN待ちで停止。追加RAM入力のbytearrayスライス削除がMicroPython非対応だったため修正。製品指令・QR_WRITEは0件、RAM入力解除済み。実機の限定service_once、疑似ARM/GET/DATA、識別応答を無送信で確認し、V2 Mock5件を再実行して成功。修正版で全ATE 0.1秒・20セット・セット間10秒を最初から実行する。FW保存ファイル変更なし。
+
+
+## 2026-11-29 — V2追加試験の停止記録
+
+- PC再起動中断分を15正常セットとして保全し、追加5セットを実施。追加2正常後にローカルRETRY_COUNT?無応答で停止、通算17正常／20未達。
+- SD復旧検証、QR復元D5読戻し、未終了ログ閉鎖、実SD原文回収・照合を記録。製品FW・治具FW・通信タイムアウト仕様は変更なし。
+- 新規未解決事項 INT-ATE-QUERY-TIMEOUT-20261129 を追加。[詳細](Integration_Sequence/V2/runs/run_20261129_103458_754546/Report.md)。
+
+
+## 2026-11-29 統合試験V3（タイムアウト計数・再送・継続性）
+
+統合試験V3を新規追加。タイムアウト後の同一ATE指令1回再送・発生/回復/停止集計、PC原文fsyncと送信前進捗保存、二重START/QR書込み防止を実装。通常INFO Queryを1,248→46件、D5を48→17回へ削減（既知条件Mock）。V2履歴とFWは保持。
+
+[手順・実行条件・検証](Integration_Sequence/V3/Sequence_V3.md)。
+
+
+## 2026-11-29 PC進捗保存の一時アクセス拒否への対応
+
+V3初回実機開始run_20261129_113158_576587は正常0セット、timeout0、QR書込み0でPC進捗JSON保存のPermissionErrorにより停止。ロック元は未確定。元ログ・修正前ソースを保全し、COM7でTEST_ENDと自己診断正常を確認した。JSON書込み・置換のPermissionErrorだけ最大2秒再試行し、永続エラーは停止。COM6初期設定完了後の解放メッセージを追加。Host/Mock48件成功。試験は別runで開始する。
+
+[初回停止記録](Integration_Sequence/V3/runs/run_20261129_113158_576587/Report.md)。
+
+
+## 2026-11-29 V3再開始・DMM復旧要求停止
+
+PC保存修正版で50セットを開始。QR_WRITE・元情報SS復元と生100バイト一致まで成功し、DMM F?のEXT_RECOVERY_REQUIREDで停止。正常0、timeout0。COM7でTEST_END・自己診断・SD/drop0正常を確認。COM6監視接続によりRAM解除未完了で、強制解除や自動リセットなし。[原記録](Integration_Sequence/V3/runs/run_20261129_113418_956421/Report.md)。
+
+
+## 2026-11-29 V3復旧後50セット再開始
+
+ユーザー承認後、HOST/親Picoを各1回再起動し、HOST新nonce/READY・実DMM識別/F01・自己診断/SD/drop0正常を確認。親COM6占有0.094秒。run_20261129_114028_768361で0.1秒/セット間60秒/目標50を開始、COM6を解放してユーザー監視へ。1セット目600指令時timeout0、DMM/QR復元通過。完了結果は後刻のresult.jsonを正とする。[開始記録](Integration_Sequence/V3/runs/run_20261129_114028_768361/Start.md)。
+
+
+## 2026-11-29 V3可視ターミナル・Pacing修正
+
+V3は正常1セット後、2セット目送信前に負sleep例外で停止、ATE timeout0。時刻読取りの境界競合をV3で修正し52件Host/Mock成功。ログ終了・SD/drop0正常。ユーザーのターミナル実行指示により正常1＋残49＝通算50の専用入口を追加。[記録](Integration_Sequence/V3/runs/run_20261129_114028_768361/Report_PC_Pacing_Stop.md)。

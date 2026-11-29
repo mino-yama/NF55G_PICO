@@ -1,0 +1,6 @@
+{
+  "stdout": "{\"host_info\": [\"73AD3A60D10514E9\", \"meter-host-relay-20261125.2\", \"FAULT\"], \"parent_nonce\": \"8506573ec5e9c8b3\", \"drop\": 0, \"external_fault\": true, \"external_busy\": false, \"reset_boot_nonce\": null, \"trial\": \"T001437\", \"qr_before\": {\"restores\": 1, \"scans\": 1, \"detached\": false, \"discarded_real_bytes\": 29722, \"baseline_hex\": \"53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030\", \"writes\": 1, \"restore_verified\": true, \"trial_id\": \"T001437\", \"retry_redeliveries\": 0}, \"sd\": \"OK\"}\r\n{\"qr_after\": {\"restores\": 1, \"scans\": 1, \"detached\": true, \"discarded_real_bytes\": 29722, \"baseline_hex\": \"53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030\", \"writes\": 1, \"restore_verified\": true, \"trial_id\": \"T001437\", \"retry_redeliveries\": 0}}\r\n",
+  "stderr": "",
+  "status": "RAM_DETACHED_STATE_READ_ONLY",
+  "com6_elapsed_seconds": 0.1569999999992433
+}

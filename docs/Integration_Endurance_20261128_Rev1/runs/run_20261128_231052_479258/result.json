@@ -1,0 +1,102 @@
+{
+  "status": "STOPPED",
+  "planned_sets": 10,
+  "completed_sets": 4,
+  "interval_seconds": 60,
+  "clear_command": "CLEAR_ALL",
+  "d2_d3_queries": "UNDEFINED_NOT_SENT",
+  "dmm_role": "REFERENCE_VOLTAGE_ONLY",
+  "started": "2026-11-28T23:10:52.777005+09:00",
+  "measurements": [
+    {
+      "set": 1,
+      "raw": "+039.2038E-03",
+      "volts": "0.0392038",
+      "millivolts": "39.2038000",
+      "range": "R3"
+    },
+    {
+      "set": 2,
+      "raw": "+039.2045E-03",
+      "volts": "0.0392045",
+      "millivolts": "39.2045000",
+      "range": "R3"
+    },
+    {
+      "set": 3,
+      "raw": "+039.2037E-03",
+      "volts": "0.0392037",
+      "millivolts": "39.2037000",
+      "range": "R3"
+    },
+    {
+      "set": 4,
+      "raw": "+039.2029E-03",
+      "volts": "0.0392029",
+      "millivolts": "39.2029000",
+      "range": "R3"
+    },
+    {
+      "set": 5,
+      "raw": "+039.2019E-03",
+      "volts": "0.0392019",
+      "millivolts": "39.2019000",
+      "range": "R3"
+    }
+  ],
+  "profile": "EXPANDED_REV1_NO_BATTERY",
+  "excluded": [
+    "QR/SS",
+    "AD/AR/CAL",
+    "FU",
+    "D4",
+    "LIFE_SET",
+    "PARAM_RESET",
+    "BATT_CHECK_START/STOP",
+    "CHARGE_ON/CHARGE_ON_STOP"
+  ],
+  "skipped": [],
+  "parameter_restore_complete": false,
+  "charge_restore_complete": true,
+  "backup_restore_complete": true,
+  "last_original_info": {
+    "FW_REV": "S1.14B",
+    "UNIT_REV": "0001",
+    "UNIT_LOT": "0001",
+    "UNIT_SERIAL": "000001",
+    "ADU_REV": "0000",
+    "ADU_LOT": "0000",
+    "ADU_SERIAL": "000000",
+    "BBU_REV": "0000",
+    "BBU_LOT": "0000",
+    "BBU_SERIAL": "000000",
+    "PS_ON_BACKUP": "1",
+    "AC_LINK": "0",
+    "AUTO_CHARGE": "2",
+    "EVENT_ENABLE": "0",
+    "MAX_BACKUP_TIME": "0",
+    "MIN_BACKUP_TIME": "15",
+    "RESTART_TIME": "15",
+    "BATT_LOW_THD": "50",
+    "BATT_CAP_MAH": "4900",
+    "BATT_CAP_WH": "36",
+    "CHG_IR_THD": "0",
+    "BATT_WNG_THD": "65",
+    "BATT_ALM_THD": "80",
+    "ADU_TEMP_THD": "85",
+    "BBU_TEMP_THD": "85",
+    "FAN_WNG_THD": "615"
+  },
+  "last_original_erp": "1_0",
+  "erp_restored": true,
+  "error": "TrialError('PARAM_BATT_LOW_THD_50: ERR:ACK_TIMEOUT')",
+  "stopped_set": 5,
+  "failed_command": "PARAM_BATT_LOW_THD_50",
+  "cleanup": "TrialError('TEST_END: ERR:BUSY')",
+  "test_may_be_active": true,
+  "ended": "2026-11-28T23:23:08.244381+09:00",
+  "ate_port": "COM7",
+  "baud": 57600,
+  "response_terminator": "CR",
+  "hardware_validation": "NOT_ESTABLISHED_BY_SCRIPT_CREATION"
+}

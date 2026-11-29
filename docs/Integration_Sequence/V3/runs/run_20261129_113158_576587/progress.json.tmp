@@ -1,0 +1,9 @@
+{
+  "phase": "SENDING",
+  "set": 1,
+  "sequence": 41,
+  "command": "CHARGE_END?",
+  "attempt": 1,
+  "role": "COMMAND",
+  "at": "2026-11-29T11:32:08.156155+09:00"
+}

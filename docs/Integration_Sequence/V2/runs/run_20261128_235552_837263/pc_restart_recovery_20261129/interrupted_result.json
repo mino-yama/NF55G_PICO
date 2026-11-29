@@ -1,0 +1,47 @@
+{
+  "status": "PC_RESTART_INTERRUPTED",
+  "planned_sets": 20,
+  "completed_sets": 15,
+  "interrupted_set_not_counted": 16,
+  "pc_last_boot_time_jst": "2026-11-29T02:06:30+09:00",
+  "last_valid_ate_at": "2026-11-29T02:05:55.763453+09:00",
+  "valid_ate_records": 65000,
+  "original_ate_bytes": 16981766,
+  "original_ate_sha256": "5e036723ff28a36bd0a63ea4830be3cc9ee8a1dff067280fc3c2c127f91066c5",
+  "original_null_bytes": 2641,
+  "valid_record_errors": 0,
+  "first_trial_number": 1415,
+  "last_interrupted_trial_number": 1430,
+  "parent_snapshot_after_restart": {
+    "last_test_id": "T001429",
+    "logger_status": "OK",
+    "drop": 0,
+    "comm_busy": false,
+    "protocol_state": "IDLE",
+    "trial_id": "T001430",
+    "qr_simulation": {
+      "discarded_real_bytes": 5843684,
+      "scans": 16,
+      "detached": false,
+      "writes": 16,
+      "restore_verified": true,
+      "trial_id": "T001430",
+      "restores": 16,
+      "baseline_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030"
+    },
+    "test_running": true,
+    "last_transaction": {
+      "ambiguous": false,
+      "ok": true,
+      "error": null,
+      "cmd": "D1"
+    },
+    "uid": "69f7d45962cfdfad",
+    "logger_active": true,
+    "current_filename": "20261129_020231_T001430.csv"
+  },
+  "continuation_decision": "User chose five additional complete sets, cumulative twenty; not uninterrupted twenty",
+  "command_interval_seconds": 0.1,
+  "inter_set_seconds": 10,
+  "remaining_sets": 5
+}

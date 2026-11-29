@@ -1,0 +1,15 @@
+{
+  "phase": "ATTEMPT_FINISHED",
+  "set": 1,
+  "sequence": 40,
+  "command": "CHARGE_DATA?",
+  "attempt": 1,
+  "role": "COMMAND",
+  "at": "2026-11-29T11:32:08.045171+09:00",
+  "send_gap_ms": 110.00000000058208,
+  "sent_at": "2026-11-29T11:32:08.123492+09:00",
+  "tx_hex": "4348415247455f444154413f0d",
+  "raw_hex": "300d",
+  "elapsed_ms": 0.0,
+  "reply": "0"
+}

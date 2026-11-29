@@ -781,3 +781,57 @@ USB-SUB-03は1基板・2 Hostという旧構成の課題としてOpenのまま�
 上記は静的解析の確認事項。製品不良や実機改善を断定せず、設計回答を推測してCloseしない。治具側での吸収・仕様変更は行っていない。
 
 2026-11-23 USB-HOST-RESET-01進捗（Open継続）: 開発用測定器HOSTの`HOST_INFO? METER`/`HOST_RESET METER`と独立X1管理kind I/i/S/Kを実装。対象ID/boot nonce/fresh challenge/要求IDを照合し、BUSY/重複/期限を拒否、ACK送出完了後のみ通常RSTする。Host/Mock全472件とnative縦通し48件成功、ACK欠落時RESULT_UNKNOWNも確認。SDK 2.2.0 ARM build成功: HOST relay UF2 100,864 byte、SHA-256 `9C32948FA4DF986AC53E377925535608B60F5D2B870FFB7EAF31C0A2C53C6427`、版`meter-host-relay-20261123.1`。配置・実機の通常再起動/新nonce確認は未実施。配線/電源/対象個体も未確認で、今日の固定配線作業完了とは扱わない。HOST rebootだけでUSB READY/旧7355応答境界/Cacheを成立させず、既存fault/ambiguous保持。BOOTSEL・WDT・量産自動復旧・QR HOSTは対象外。[仕様Rev.0](USB_Host_Reset_Study_20261121/Host_Reset_Management_Spec_20261123_Rev0.md)。
+
+
+## INT-SP-ACK-01（Open、2026-11-28）
+
+統合拡張試験の5セット目、PARAM_BATT_LOW_THD_50（現値50の同値SP）がERR:ACK_TIMEOUTとなった。Command Retry1／Response Retry0、ambiguous=True。直後TEST_ENDはBUSY、後刻のローカル終了は成功。実SDには送信SP→受信RAW 06→再送SP→受信RAW SP応答→ACK_TIMEOUTの順で記録されている。製品無応答・配線・期限判定・ログ処理等のいずれかを原因と断定しない。停止後の製品設定読戻しは未実施。制御・Query 14257要求中、4セット完了・5セット目途中で停止。FW変更や自動補正は行わずOpenとする。閉鎖には受信処理と期限の実行中状態・配置版の照合、および再現条件と修正検証が必要。
+
+証跡: [実機結果](Integration_Endurance_20261128_Rev1/runs/run_20261128_231052_479258/Report.md)、同フォルダATE原文、sd_export_20261128_232527_570165のCSV／manifest。過去の別案件・別試験結果を上書きせず、既存OIをCloseしない。
+
+
+## 2026-11-28 INT-SP-ACK-01切分け進捗・QR_WRITE許可
+
+- 実機RAMに初回WAIT_ACK→WAIT_RESPONSE→再送→WAIT_ACK→失敗の状態列とSP/ACK_TIMEOUT/153ms/retry1が残っていた。最初のACKは受理済み、初回の応答待ちから再送したことを確認。
+- 同一ProtocolハッシュのMock4ケースで、遅いSP応答が再送後のACK待ちへ入ると同じ状態列と最終ACK_TIMEOUTになることを再現。実機のT1=200/T2_SP=100はrepoと一致。RAWにはACKと正常SPフレームがあるが、独立した線上時刻がないため製品送信遅延か治具読取り遅延かは未確定。FW・設定・再送条件は変更せず、製品コマンド追加なし。Open継続。
+- ユーザーがQR_WRITE実施を許可。SSによる製品書込みとD5読戻しを次のQR試験の対象にできる。今回QR_WRITE未送信、疑似注入入口と固定V1へのQR組込みは未実装。
+- [切分け結果・実機状態・Mock証跡](Integration_Sequence/ACK_Separation_20261128_Rev0/Report.md)。常駐再開、ATE IDLE／SD OK／drop0を確認。
+
+
+### INT-ATE-QUERY-TIMEOUT-20261129 — V2追加3セット目のローカルQuery無応答（OPEN）
+
+- 2026-11-29、追加5セットを実施中、正常2セット後のT001435で停止。前半15と合わせ正常17セット、20セット未達。残り3セットは未実施。
+- IT_QR_RESTOREは94msでOK。続くRETRY_COUNT?はPC受信0バイト、12.031秒でATE応答タイムアウト。製品ACK_TIMEOUTではない。PC側再送・試験自動再開なし。
+- 停止後RAMで直前製品SSは成功・非ambiguous、IDLE、SD OK。新しいATE識別応答後、D5全26項目を元情報と照合して一致。製品への追加制御・SSなし。TEST_ENDを明示しログ終了、終了自己診断正常。
+- 原因は未確定。治具が生成した応答とATE送信・PC受信経路の切分けを要する。以前のINT-SP-ACK-01とは別課題とし、どちらも独断Closeしない。
+- 停止試行SDに無応答RETRY_COUNT?の論理結果があり、物理UART送信完了は未証明。またBATT_LOW_THD?=50の同一14欄RESULTが2行連続で存在し、PC記録は1件。厳密接頭照合の停止記録と原文を保全し、重複を明示した別Manifestを作成。正常17セットは全件一致。重複発生経路とタイムアウトとの因果関係は未確定。
+- 付随して、追加初回attemptでLOGGER=MOUNT_ERR。SD再認識・製品指令なしのログ開閉で正常復帰。累積drop9を保全し、今回追加試験・停止後には増加なし。MOUNT_ERRおよび累積9件の由来は未確認。
+- [実機結果と原記録](Integration_Sequence/V2/runs/run_20261129_103458_754546/Report.md)
+
+
+## 2026-11-29 統合試験V3（タイムアウト計数・再送・継続性）
+
+INT-SP-ACK-01／INT-ATE-QUERY-TIMEOUT-20261129はOpen継続。ユーザーの試験方針変更で、V3はtimeoutを失敗即終了にせず記録して同一指令を1回再送し、回復すれば継続する。応答欠落した成功済みSTART/END/QR_SCAN/QR_WRITE/IT_QR_RESTOREの再受付はRAMの結果再配信として別計上し、製品処理の再実行と区別する。再送による継続を原因解決・Issue Closeとしない。実機V3、遅着応答／部分書込み／freeze・SD回収は未検証。
+
+[手順・実行条件・検証](Integration_Sequence/V3/Sequence_V3.md)。
+
+
+## INT-PC-LOG-LOCK-20261129（Open）
+
+V3開始時に進捗保存のPermissionErrorで停止。保存先一時ロックは推測で、発生元・正確なパスは未確認。最大2秒の保存再試行と例外パス記録を追加しHost/Mock48件成功。実環境の再発有無を確認する。ATE timeoutとは分離。[停止と終了確認](Integration_Sequence/V3/runs/run_20261129_113158_576587/Report.md)。
+
+
+## INT-DMM-RECOVERY-20261129（Open）
+
+V3再開始1セット目、HOST READYの後にEXT_QUERY 2500 F?がEXT_RECOVERY_REQUIRED:AMBIGUOUS=0で拒否。timeout0、QR復元照合済み。COM7で試験終了済みだが、COM6監視接続中でRAM解除未完了。原因・復旧手順確認が必要。製品故障やDMM物理故障とは断定しない。[記録](Integration_Sequence/V3/runs/run_20261129_113418_956421/Report.md)。
+
+
+2026-11-29 INT-DMM-RECOVERY-20261129進捗: COM6を0.157秒占有してRAM設定解除完了、常駐再開・解放。親external_fault=True、現在のHOST管理応答もFAULT。SD/drop正常、製品QR元情報復元確認済み。リセットと試験再開は未実施。HOST/親1回再起動の実施確認待ち。[記録](Integration_Sequence/V3/runs/run_20261129_113418_956421/Report.md)。
+
+
+2026-11-29 INT-DMM-RECOVERY-20261129進捗: ユーザー承認によるHOST/親各1回再起動後、実DMM識別/F01まで復帰。V3新runは600指令でtimeout0、DMM参考取得を通過。再起動で復帰した事実を記録するが、FAULT発生原因未特定のためOpen継続。[開始と復旧証拠](Integration_Sequence/V3/runs/run_20261129_114028_768361/Start.md)。
+
+
+## INT-PC-PACING-20261129（Host/Mock修正済・実機継続確認待ち）
+
+V3で時刻を2回読む間に期限を跨ぎ負sleepとなる競合を確認。1回の残り時間算出へ変更し境界再現含む52件成功。V2の実装は過去用に保持。実機の継続確認前にCloseしない。[記録](Integration_Sequence/V3/runs/run_20261129_114028_768361/Report_PC_Pacing_Stop.md)。

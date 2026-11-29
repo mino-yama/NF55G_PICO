@@ -1,0 +1,4 @@
+{
+  "stdout": "{\"active\": false, \"logger_status\": \"OK\", \"last_test_id\": \"T001431\", \"recovery_pending\": false, \"sink\": {\"namespace_ready\": \"True\", \"trial_high_watermark\": \"1430\", \"last_error\": \"None\", \"status\": \"OK\", \"open_filename\": \"/sd/BANK_A/000002_20261129_020231_T001430.csv\", \"log_high_watermark\": \"1430\", \"root\": \"/sd\", \"mount_stage\": \"READY\", \"mounted\": \"True\"}, \"last_test_sd_status\": \"MOUNT_ERR\", \"test_running\": false}\r\n",
+  "stderr": ""
+}

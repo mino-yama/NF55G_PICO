@@ -1,0 +1,121 @@
+{
+  "status": "HOST_AND_PARENT_RESTARTED_DMM_VERIFIED",
+  "host_reset_requests": 1,
+  "parent_reset_requests": 1,
+  "events": [
+    {
+      "command": "COMM_STATUS?",
+      "send_gap_ms": null,
+      "sent_at": "2026-11-29T11:40:00.901135+09:00",
+      "tx_hex": "434f4d4d5f5354415455533f0d",
+      "raw_hex": "4f4b3a73746174653d49444c450d",
+      "elapsed_ms": 0.0,
+      "reply": "OK:state=IDLE"
+    },
+    {
+      "command": "HOST_INFO? METER",
+      "send_gap_ms": 110.00000000058208,
+      "sent_at": "2026-11-29T11:40:01.006906+09:00",
+      "tx_hex": "484f53545f494e464f3f204d455445520d",
+      "raw_hex": "4f4b3a484f53545f494e464f3a373341443341363044313035313445393a6d657465722d686f73742d72656c61792d32303236313132352e323a303944414538333242464631423334423a52454144590d",
+      "elapsed_ms": 265.0,
+      "reply": "OK:HOST_INFO:73AD3A60D10514E9:meter-host-relay-20261125.2:09DAE832BFF1B34B:READY"
+    },
+    {
+      "command": "HOST_RESET METER",
+      "send_gap_ms": 281.00000000267755,
+      "sent_at": "2026-11-29T11:40:01.287185+09:00",
+      "tx_hex": "484f53545f5245534554204d455445520d",
+      "raw_hex": "4f4b3a484f53545f52455345545f41434345505445443a373341443341363044313035313445393a303944414538333242464631423334420d",
+      "elapsed_ms": 437.0,
+      "reply": "OK:HOST_RESET_ACCEPTED:73AD3A60D10514E9:09DAE832BFF1B34B"
+    },
+    {
+      "command": "HOST_INFO? METER",
+      "send_gap_ms": 1952.9999999940628,
+      "sent_at": "2026-11-29T11:40:03.235642+09:00",
+      "tx_hex": "484f53545f494e464f3f204d455445520d",
+      "raw_hex": "4f4b3a484f53545f52455345545f444f4e453a373341443341363044313035313445393a303944414538333242464631423334423a344233383838364342394445453845313a52454144590d",
+      "elapsed_ms": 156.0,
+      "reply": "OK:HOST_RESET_DONE:73AD3A60D10514E9:09DAE832BFF1B34B:4B38886CB9DEE8E1:READY"
+    },
+    {
+      "command": "*IDN?",
+      "send_gap_ms": null,
+      "sent_at": "2026-11-29T11:40:07.865170+09:00",
+      "tx_hex": "2a49444e3f0d",
+      "raw_hex": "4e463535475f5049434f5f464958545552452c5265762e300d",
+      "elapsed_ms": 5125.0,
+      "reply": "NF55G_PICO_FIXTURE,Rev.0"
+    },
+    {
+      "command": "COMM_STATUS?",
+      "send_gap_ms": 5125.0,
+      "sent_at": "2026-11-29T11:40:12.990507+09:00",
+      "tx_hex": "434f4d4d5f5354415455533f0d",
+      "raw_hex": "4f4b3a73746174653d49444c450d",
+      "elapsed_ms": 0.0,
+      "reply": "OK:state=IDLE"
+    },
+    {
+      "command": "PICO_SELF_CHECK?",
+      "send_gap_ms": 109.00000000401633,
+      "sent_at": "2026-11-29T11:40:13.096461+09:00",
+      "tx_hex": "5049434f5f53454c465f434845434b3f0d",
+      "raw_hex": "4f4b3a4154455f554152543d4f4b3b4e4635355f554152543d4f4b3b5254433d4f4b3b4c4f474745523d4f4b0d",
+      "elapsed_ms": 47.0,
+      "reply": "OK:ATE_UART=OK;NF55_UART=OK;RTC=OK;LOGGER=OK"
+    },
+    {
+      "command": "SD_STATUS?",
+      "send_gap_ms": 110.00000000058208,
+      "sent_at": "2026-11-29T11:40:13.205266+09:00",
+      "tx_hex": "53445f5354415455533f0d",
+      "raw_hex": "4f4b0d",
+      "elapsed_ms": 0.0,
+      "reply": "OK"
+    },
+    {
+      "command": "LOG_DROP_COUNT?",
+      "send_gap_ms": 108.99999999674037,
+      "sent_at": "2026-11-29T11:40:13.324131+09:00",
+      "tx_hex": "4c4f475f44524f505f434f554e543f0d",
+      "raw_hex": "300d",
+      "elapsed_ms": 16.0,
+      "reply": "0"
+    },
+    {
+      "command": "HOST_INFO? METER",
+      "send_gap_ms": 109.00000000401633,
+      "sent_at": "2026-11-29T11:40:13.421474+09:00",
+      "tx_hex": "484f53545f494e464f3f204d455445520d",
+      "raw_hex": "4f4b3a484f53545f494e464f3a373341443341363044313035313445393a6d657465722d686f73742d72656c61792d32303236313132352e323a344233383838364342394445453845313a52454144590d",
+      "elapsed_ms": 157.0,
+      "reply": "OK:HOST_INFO:73AD3A60D10514E9:meter-host-relay-20261125.2:4B38886CB9DEE8E1:READY"
+    },
+    {
+      "command": "EXT_QUERY 2500 *IDN?",
+      "send_gap_ms": 171.99999999866122,
+      "sent_at": "2026-11-29T11:40:13.594435+09:00",
+      "tx_hex": "4558545f51554552592032353030202a49444e3f0d",
+      "raw_hex": "4f4b3a4558545f52583a33323a343134343433323034333646373237303245324333373333333533353243333233343336333433313330333033393339324332303230343133303332304430410d",
+      "elapsed_ms": 250.0,
+      "reply": "OK:EXT_RX:32:41444320436F72702E2C373335352C3234363431303039392C20204130320D0A"
+    },
+    {
+      "command": "EXT_QUERY 2500 F?",
+      "send_gap_ms": 265.99999999598367,
+      "sent_at": "2026-11-29T11:40:13.863697+09:00",
+      "tx_hex": "4558545f5155455259203235303020463f0d",
+      "raw_hex": "4f4b3a4558545f52583a353a343633303331304430410d",
+      "elapsed_ms": 141.0,
+      "reply": "OK:EXT_RX:5:4630310D0A"
+    }
+  ],
+  "before_host": "OK:HOST_INFO:73AD3A60D10514E9:meter-host-relay-20261125.2:09DAE832BFF1B34B:READY",
+  "new_host_nonce": "4B38886CB9DEE8E1",
+  "parent_precheck_stdout": "RESET_READY\r\n",
+  "parent_precheck_stderr": "",
+  "com6_elapsed_seconds": 0.09399999999732245,
+  "dmm_identity": "ADC Corp.,7355,246410099,  A02"
+}

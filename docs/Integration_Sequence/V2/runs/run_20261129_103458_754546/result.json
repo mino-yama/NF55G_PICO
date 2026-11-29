@@ -1,0 +1,158 @@
+{
+  "status": "STOPPED",
+  "planned_sets": 5,
+  "completed_sets": 2,
+  "interval_seconds": 10.0,
+  "clear_command": "CLEAR_ALL",
+  "d2_d3_queries": "UNDEFINED_NOT_SENT",
+  "dmm_role": "REFERENCE_VOLTAGE_ONLY",
+  "started": "2026-11-29T10:35:00.070676+09:00",
+  "measurements": [
+    {
+      "set": 1,
+      "raw": "+039.1892E-03",
+      "volts": "0.0391892",
+      "millivolts": "39.1892000",
+      "range": "R3"
+    },
+    {
+      "set": 2,
+      "raw": "+039.1903E-03",
+      "volts": "0.0391903",
+      "millivolts": "39.1903000",
+      "range": "R3"
+    }
+  ],
+  "profile": "NF55G_INTEGRATION_QR_SIM_WRITE_V2",
+  "excluded": [
+    "AD/AR/CAL",
+    "FU",
+    "D4",
+    "LIFE_SET",
+    "PARAM_RESET",
+    "BATT_CHECK_START/STOP",
+    "CHARGE_ON/CHARGE_ON_STOP"
+  ],
+  "skipped": [],
+  "parameter_restore_complete": true,
+  "charge_restore_complete": true,
+  "backup_restore_complete": true,
+  "sequence_id": "NF55G_INTEGRATION_QR_SIM_WRITE_V2",
+  "required_read": {
+    "DATA": 43,
+    "STATUS": 37,
+    "INFO": 26
+  },
+  "per_set": [
+    {
+      "set": 1,
+      "completed": true,
+      "requests": 4217,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 48,
+      "data_queries": 1204,
+      "status_queries": 1036,
+      "info_queries": 1248
+    },
+    {
+      "set": 2,
+      "completed": true,
+      "requests": 4217,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 48,
+      "data_queries": 1204,
+      "status_queries": 1036,
+      "info_queries": 1248
+    },
+    {
+      "set": 3,
+      "completed": false,
+      "requests": 330,
+      "data_refresh": 2,
+      "status_refresh": 2,
+      "info_refresh": 5,
+      "data_queries": 86,
+      "status_queries": 74,
+      "info_queries": 130
+    }
+  ],
+  "source_sha256": {
+    "run_integration_sequence.py": "8e5a2287f98a973a099a3409293a269a20e642e8e29e313a790dac596a159c01",
+    "run_integration_expanded_20261128.py": "36490b6aadc0b4762e4d9aa2e3bd211419ea76b2a4989c75fd831bd1b665909d",
+    "run_integration_endurance_20261128.py": "a71bc8eab543c3083d9bafcfc00f4f743062b92eb7ae3aa971000f0f44fd1ac3",
+    "run_integration_sequence_v2.py": "bf81082f3cab7fb4f213c0a3686b42b9c892fea06a1a4a525c2f18158d7db571",
+    "integration_qr_sim_ram.py": "fb8c8aa2add26eae7b92f70791939612f634cf92a9c4037a0de1200e2d8b5a29"
+  },
+  "command_interval_seconds": 0.1,
+  "qr_mode": "RAM_SYNTHETIC_HOST_RECORDS_WITH_REAL_QR_WRITE_AND_SS_RESTORE",
+  "qr_trials": [
+    {
+      "set": 1,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q65bd11f702e72b23-00000023-00000011",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 2,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q65bd11f702e72b23-00000024-00000012",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 3,
+      "restore_verified": false,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q65bd11f702e72b23-00000025-00000013",
+      "write_completed": true,
+      "write_readback_verified": true
+    }
+  ],
+  "last_original_info": {
+    "FW_REV": "S1.14B",
+    "UNIT_REV": "0001",
+    "UNIT_LOT": "0001",
+    "UNIT_SERIAL": "000001",
+    "ADU_REV": "0000",
+    "ADU_LOT": "0000",
+    "ADU_SERIAL": "000000",
+    "BBU_REV": "0000",
+    "BBU_LOT": "0000",
+    "BBU_SERIAL": "000000",
+    "PS_ON_BACKUP": "1",
+    "AC_LINK": "0",
+    "AUTO_CHARGE": "2",
+    "EVENT_ENABLE": "0",
+    "MAX_BACKUP_TIME": "0",
+    "MIN_BACKUP_TIME": "15",
+    "RESTART_TIME": "15",
+    "BATT_LOW_THD": "50",
+    "BATT_CAP_MAH": "4900",
+    "BATT_CAP_WH": "36",
+    "CHG_IR_THD": "0",
+    "BATT_WNG_THD": "65",
+    "BATT_ALM_THD": "80",
+    "ADU_TEMP_THD": "85",
+    "BBU_TEMP_THD": "85",
+    "FAN_WNG_THD": "615"
+  },
+  "last_original_erp": "1_0",
+  "erp_restored": true,
+  "error": "TimeoutError('ATE response timeout; no further commands sent')",
+  "stopped_set": 3,
+  "failed_command": "RETRY_COUNT?",
+  "test_may_be_active": true,
+  "ended": "2026-11-29T10:52:45.600767+09:00",
+  "ate_port": "COM7",
+  "parent_port": "COM6",
+  "ram_token": "7be65684d1e6491618e70b77",
+  "inter_set_seconds": 10.0
+}

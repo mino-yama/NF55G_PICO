@@ -1,0 +1,24 @@
+{
+  "stdout": "{\"logger_active\": true, \"comm_busy\": false, \"last_transaction\": {\"ambiguous\": false, \"ok\": true, \"error\": null, \"cmd\": \"SS\"}, \"free_memory\": 196528, \"current_filename\": \"20261129_105150_T001435.csv\", \"drop\": 9, \"last_test_id\": \"T001434\", \"uid\": \"69f7d45962cfdfad\", \"protocol_state\": \"IDLE\", \"test_running\": true, \"queue_length\": 0, \"trial_id\": \"T001435\", \"logger_status\": \"OK\"}\r\n",
+  "stderr": "",
+  "snapshot": {
+    "logger_active": true,
+    "comm_busy": false,
+    "last_transaction": {
+      "ambiguous": false,
+      "ok": true,
+      "error": null,
+      "cmd": "SS"
+    },
+    "free_memory": 196528,
+    "current_filename": "20261129_105150_T001435.csv",
+    "drop": 9,
+    "last_test_id": "T001434",
+    "uid": "69f7d45962cfdfad",
+    "protocol_state": "IDLE",
+    "test_running": true,
+    "queue_length": 0,
+    "trial_id": "T001435",
+    "logger_status": "OK"
+  }
+}

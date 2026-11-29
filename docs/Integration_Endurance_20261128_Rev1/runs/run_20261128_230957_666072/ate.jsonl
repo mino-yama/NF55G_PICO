@@ -1,0 +1,15 @@
+{"set": 0, "at": "2026-11-28T23:09:57.970525+09:00", "command": "*IDN?", "tx_hex": "2a49444e3f0d", "raw_hex": "4e463535475f5049434f5f464958545552452c5265762e300d", "elapsed_ms": 16.0, "reply": "NF55G_PICO_FIXTURE,Rev.0"}
+{"set": 0, "at": "2026-11-28T23:09:57.981684+09:00", "command": "COMM_STATUS?", "tx_hex": "434f4d4d5f5354415455533f0d", "raw_hex": "4f4b3a73746174653d49444c450d", "elapsed_ms": 0.0, "reply": "OK:state=IDLE"}
+{"set": 0, "at": "2026-11-28T23:09:57.992653+09:00", "command": "LOG_DROP_COUNT?", "tx_hex": "4c4f475f44524f505f434f554e543f0d", "raw_hex": "300d", "elapsed_ms": 16.0, "reply": "0"}
+{"set": 1, "at": "2026-11-28T23:09:58.004455+09:00", "command": "TEST_START", "tx_hex": "544553545f53544152540d", "raw_hex": "4f4b0d", "elapsed_ms": 3468.0, "reply": "OK"}
+{"set": 1, "at": "2026-11-28T23:10:01.471847+09:00", "command": "PICO_SELF_CHECK?", "tx_hex": "5049434f5f53454c465f434845434b3f0d", "raw_hex": "4f4b3a4154455f554152543d4f4b3b4e4635355f554152543d4f4b3b5254433d4f4b3b4c4f474745523d4f4b3b544553545f4c4f474745523d4f4b3b544553545f4c4f475f44524f503d4f4b0d", "elapsed_ms": 94.0, "reply": "OK:ATE_UART=OK;NF55_UART=OK;RTC=OK;LOGGER=OK;TEST_LOGGER=OK;TEST_LOG_DROP=OK"}
+{"set": 1, "at": "2026-11-28T23:10:01.567134+09:00", "command": "SD_STATUS?", "tx_hex": "53445f5354415455533f0d", "raw_hex": "4f4b0d", "elapsed_ms": 16.0, "reply": "OK"}
+{"set": 1, "at": "2026-11-28T23:10:01.583138+09:00", "command": "LOG_DROP_COUNT?", "tx_hex": "4c4f475f44524f505f434f554e543f0d", "raw_hex": "300d", "elapsed_ms": 0.0, "reply": "0"}
+{"set": 1, "at": "2026-11-28T23:10:01.588486+09:00", "command": "CLOCK_SYNC 261128231001", "tx_hex": "434c4f434b5f53594e43203236313132383233313030310d", "raw_hex": "4f4b0d", "elapsed_ms": 47.0, "reply": "OK"}
+{"set": 1, "at": "2026-11-28T23:10:01.631091+09:00", "command": "RETRY_COUNT?", "tx_hex": "52455452595f434f554e543f0d", "raw_hex": "4f4b3a636d643d302c7273703d300d", "elapsed_ms": 0.0, "reply": "OK:cmd=0,rsp=0"}
+{"set": 1, "at": "2026-11-28T23:10:01.631091+09:00", "command": "RTC_CHECK?", "tx_hex": "5254435f434845434b3f0d", "raw_hex": "4f4b0d", "elapsed_ms": 31.0, "reply": "OK"}
+{"set": 1, "at": "2026-11-28T23:10:01.662904+09:00", "command": "RTC_DATE?", "tx_hex": "5254435f444154453f0d", "raw_hex": "32303236313132380d", "elapsed_ms": 31.0, "reply": "20261128"}
+{"set": 1, "at": "2026-11-28T23:10:01.682889+09:00", "command": "RTC_TIME?", "tx_hex": "5254435f54494d453f0d", "raw_hex": "3233313030310d", "elapsed_ms": 0.0, "reply": "231001"}
+{"set": 1, "at": "2026-11-28T23:10:01.694526+09:00", "command": "RTC_DATETIME?", "tx_hex": "5254435f4441544554494d453f0d", "raw_hex": "32303236313132385f3233313030310d", "elapsed_ms": 31.0, "reply": "20261128_231001"}
+{"set": 1, "at": "2026-11-28T23:10:01.715010+09:00", "command": "SD_USAGE?", "tx_hex": "53445f55534147453f0d", "raw_hex": "3130343932333133362f31353931303034333634382f302e363539250d", "elapsed_ms": 0.0, "reply": "104923136/15910043648/0.659%"}
+{"set": 1, "at": "2026-11-28T23:10:01.726723+09:00", "command": "TEST_END", "tx_hex": "544553545f454e440d", "raw_hex": "4f4b0d", "elapsed_ms": 360.0, "reply": "OK"}

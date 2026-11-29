@@ -1,0 +1,343 @@
+{
+  "status": "FAILED_TRIAL_CLOSED_WITHOUT_RESUMING_TEST",
+  "test_resumed": false,
+  "product_control_sent": false,
+  "events": [
+    {
+      "command": "*IDN?",
+      "send_gap_ms": null,
+      "sent_at": "2026-11-29T10:53:40.583728+09:00",
+      "tx_hex": "2a49444e3f0d",
+      "raw_hex": "4e463535475f5049434f5f464958545552452c5265762e300d",
+      "elapsed_ms": 0.0,
+      "reply": "NF55G_PICO_FIXTURE,Rev.0"
+    },
+    {
+      "command": "COMM_STATUS?",
+      "send_gap_ms": 110.00000000058208,
+      "sent_at": "2026-11-29T10:53:40.694860+09:00",
+      "tx_hex": "434f4d4d5f5354415455533f0d",
+      "raw_hex": "4f4b3a73746174653d49444c450d",
+      "elapsed_ms": 15.0,
+      "reply": "OK:state=IDLE"
+    },
+    {
+      "command": "RETRY_COUNT?",
+      "send_gap_ms": 109.00000000037835,
+      "sent_at": "2026-11-29T10:53:40.792874+09:00",
+      "tx_hex": "52455452595f434f554e543f0d",
+      "raw_hex": "4f4b3a636d643d302c7273703d300d",
+      "elapsed_ms": 0.0,
+      "reply": "OK:cmd=0,rsp=0"
+    },
+    {
+      "command": "SD_STATUS?",
+      "send_gap_ms": 108.99999999674037,
+      "sent_at": "2026-11-29T10:53:40.905086+09:00",
+      "tx_hex": "53445f5354415455533f0d",
+      "raw_hex": "4f4b0d",
+      "elapsed_ms": 0.0,
+      "reply": "OK"
+    },
+    {
+      "command": "LOG_DROP_COUNT?",
+      "send_gap_ms": 110.00000000058208,
+      "sent_at": "2026-11-29T10:53:41.014858+09:00",
+      "tx_hex": "4c4f475f44524f505f434f554e543f0d",
+      "raw_hex": "390d",
+      "elapsed_ms": 0.0,
+      "reply": "9"
+    },
+    {
+      "command": "INFO_REFRESH",
+      "send_gap_ms": 109.00000000037835,
+      "sent_at": "2026-11-29T10:53:41.124548+09:00",
+      "tx_hex": "494e464f5f524546524553480d",
+      "raw_hex": "4f4b0d",
+      "elapsed_ms": 94.0,
+      "reply": "OK"
+    },
+    {
+      "command": "FW_REV?",
+      "send_gap_ms": 110.00000000058208,
+      "sent_at": "2026-11-29T10:53:41.232196+09:00",
+      "tx_hex": "46575f5245563f0d",
+      "raw_hex": "53312e3134420d",
+      "elapsed_ms": 0.0,
+      "reply": "S1.14B"
+    },
+    {
+      "command": "UNIT_REV?",
+      "send_gap_ms": 109.00000000037835,
+      "sent_at": "2026-11-29T10:53:41.343298+09:00",
+      "tx_hex": "554e49545f5245563f0d",
+      "raw_hex": "303030310d",
+      "elapsed_ms": 16.0,
+      "reply": "0001"
+    },
+    {
+      "command": "UNIT_LOT?",
+      "send_gap_ms": 109.00000000037835,
+      "sent_at": "2026-11-29T10:53:41.451163+09:00",
+      "tx_hex": "554e49545f4c4f543f0d",
+      "raw_hex": "303030310d",
+      "elapsed_ms": 0.0,
+      "reply": "0001"
+    },
+    {
+      "command": "UNIT_SERIAL?",
+      "send_gap_ms": 110.00000000058208,
+      "sent_at": "2026-11-29T10:53:41.560780+09:00",
+      "tx_hex": "554e49545f53455249414c3f0d",
+      "raw_hex": "3030303030310d",
+      "elapsed_ms": 0.0,
+      "reply": "000001"
+    },
+    {
+      "command": "ADU_REV?",
+      "send_gap_ms": 109.00000000037835,
+      "sent_at": "2026-11-29T10:53:41.672394+09:00",
+      "tx_hex": "4144555f5245563f0d",
+      "raw_hex": "303030300d",
+      "elapsed_ms": 156.0,
+      "reply": "0000"
+    },
+    {
+      "command": "ADU_LOT?",
+      "send_gap_ms": 155.99999999903957,
+      "sent_at": "2026-11-29T10:53:41.825974+09:00",
+      "tx_hex": "4144555f4c4f543f0d",
+      "raw_hex": "303030300d",
+      "elapsed_ms": 0.0,
+      "reply": "0000"
+    },
+    {
+      "command": "ADU_SERIAL?",
+      "send_gap_ms": 110.00000000058208,
+      "sent_at": "2026-11-29T10:53:41.937268+09:00",
+      "tx_hex": "4144555f53455249414c3f0d",
+      "raw_hex": "3030303030300d",
+      "elapsed_ms": 15.0,
+      "reply": "000000"
+    },
+    {
+      "command": "BBU_REV?",
+      "send_gap_ms": 109.00000000037835,
+      "sent_at": "2026-11-29T10:53:42.042561+09:00",
+      "tx_hex": "4242555f5245563f0d",
+      "raw_hex": "303030300d",
+      "elapsed_ms": 0.0,
+      "reply": "0000"
+    },
+    {
+      "command": "BBU_LOT?",
+      "send_gap_ms": 108.99999999674037,
+      "sent_at": "2026-11-29T10:53:42.155770+09:00",
+      "tx_hex": "4242555f4c4f543f0d",
+      "raw_hex": "303030300d",
+      "elapsed_ms": 0.0,
+      "reply": "0000"
+    },
+    {
+      "command": "BBU_SERIAL?",
+      "send_gap_ms": 110.00000000058208,
+      "sent_at": "2026-11-29T10:53:42.267170+09:00",
+      "tx_hex": "4242555f53455249414c3f0d",
+      "raw_hex": "3030303030300d",
+      "elapsed_ms": 0.0,
+      "reply": "000000"
+    },
+    {
+      "command": "PS_ON_BACKUP?",
+      "send_gap_ms": 109.00000000037835,
+      "sent_at": "2026-11-29T10:53:42.377389+09:00",
+      "tx_hex": "50535f4f4e5f4241434b55503f0d",
+      "raw_hex": "310d",
+      "elapsed_ms": 16.0,
+      "reply": "1"
+    },
+    {
+      "command": "AC_LINK?",
+      "send_gap_ms": 110.00000000058208,
+      "sent_at": "2026-11-29T10:53:42.479947+09:00",
+      "tx_hex": "41435f4c494e4b3f0d",
+      "raw_hex": "300d",
+      "elapsed_ms": 0.0,
+      "reply": "0"
+    },
+    {
+      "command": "AUTO_CHARGE?",
+      "send_gap_ms": 109.00000000037835,
+      "sent_at": "2026-11-29T10:53:42.591672+09:00",
+      "tx_hex": "4155544f5f4348415247453f0d",
+      "raw_hex": "320d",
+      "elapsed_ms": 0.0,
+      "reply": "2"
+    },
+    {
+      "command": "EVENT_ENABLE?",
+      "send_gap_ms": 109.00000000037835,
+      "sent_at": "2026-11-29T10:53:42.701582+09:00",
+      "tx_hex": "4556454e545f454e41424c453f0d",
+      "raw_hex": "300d",
+      "elapsed_ms": 0.0,
+      "reply": "0"
+    },
+    {
+      "command": "MAX_BACKUP_TIME?",
+      "send_gap_ms": 110.00000000058208,
+      "sent_at": "2026-11-29T10:53:42.811025+09:00",
+      "tx_hex": "4d41585f4241434b55505f54494d453f0d",
+      "raw_hex": "300d",
+      "elapsed_ms": 0.0,
+      "reply": "0"
+    },
+    {
+      "command": "MIN_BACKUP_TIME?",
+      "send_gap_ms": 109.00000000037835,
+      "sent_at": "2026-11-29T10:53:42.921027+09:00",
+      "tx_hex": "4d494e5f4241434b55505f54494d453f0d",
+      "raw_hex": "31350d",
+      "elapsed_ms": 94.0,
+      "reply": "15"
+    },
+    {
+      "command": "RESTART_TIME?",
+      "send_gap_ms": 108.99999999674037,
+      "sent_at": "2026-11-29T10:53:43.030599+09:00",
+      "tx_hex": "524553544152545f54494d453f0d",
+      "raw_hex": "31350d",
+      "elapsed_ms": 0.0,
+      "reply": "15"
+    },
+    {
+      "command": "BATT_LOW_THD?",
+      "send_gap_ms": 110.00000000058208,
+      "sent_at": "2026-11-29T10:53:43.139774+09:00",
+      "tx_hex": "424154545f4c4f575f5448443f0d",
+      "raw_hex": "35300d",
+      "elapsed_ms": 0.0,
+      "reply": "50"
+    },
+    {
+      "command": "BATT_CAP_MAH?",
+      "send_gap_ms": 109.00000000037835,
+      "sent_at": "2026-11-29T10:53:43.249133+09:00",
+      "tx_hex": "424154545f4341505f4d41483f0d",
+      "raw_hex": "343930300d",
+      "elapsed_ms": 0.0,
+      "reply": "4900"
+    },
+    {
+      "command": "BATT_CAP_WH?",
+      "send_gap_ms": 110.00000000058208,
+      "sent_at": "2026-11-29T10:53:43.360066+09:00",
+      "tx_hex": "424154545f4341505f57483f0d",
+      "raw_hex": "33360d",
+      "elapsed_ms": 0.0,
+      "reply": "36"
+    },
+    {
+      "command": "CHG_IR_THD?",
+      "send_gap_ms": 109.00000000037835,
+      "sent_at": "2026-11-29T10:53:43.470367+09:00",
+      "tx_hex": "4348475f49525f5448443f0d",
+      "raw_hex": "300d",
+      "elapsed_ms": 0.0,
+      "reply": "0"
+    },
+    {
+      "command": "BATT_WNG_THD?",
+      "send_gap_ms": 109.00000000037835,
+      "sent_at": "2026-11-29T10:53:43.579910+09:00",
+      "tx_hex": "424154545f574e475f5448443f0d",
+      "raw_hex": "36350d",
+      "elapsed_ms": 0.0,
+      "reply": "65"
+    },
+    {
+      "command": "BATT_ALM_THD?",
+      "send_gap_ms": 110.00000000058208,
+      "sent_at": "2026-11-29T10:53:43.689545+09:00",
+      "tx_hex": "424154545f414c4d5f5448443f0d",
+      "raw_hex": "38300d",
+      "elapsed_ms": 15.0,
+      "reply": "80"
+    },
+    {
+      "command": "ADU_TEMP_THD?",
+      "send_gap_ms": 109.00000000037835,
+      "sent_at": "2026-11-29T10:53:43.791991+09:00",
+      "tx_hex": "4144555f54454d505f5448443f0d",
+      "raw_hex": "38350d",
+      "elapsed_ms": 0.0,
+      "reply": "85"
+    },
+    {
+      "command": "BBU_TEMP_THD?",
+      "send_gap_ms": 108.99999999674037,
+      "sent_at": "2026-11-29T10:53:43.901289+09:00",
+      "tx_hex": "4242555f54454d505f5448443f0d",
+      "raw_hex": "38350d",
+      "elapsed_ms": 0.0,
+      "reply": "85"
+    },
+    {
+      "command": "FAN_WNG_THD?",
+      "send_gap_ms": 110.00000000058208,
+      "sent_at": "2026-11-29T10:53:44.011700+09:00",
+      "tx_hex": "46414e5f574e475f5448443f0d",
+      "raw_hex": "3631350d",
+      "elapsed_ms": 140.0,
+      "reply": "615"
+    },
+    {
+      "command": "TEST_END",
+      "send_gap_ms": 139.99999999941792,
+      "sent_at": "2026-11-29T10:53:44.166130+09:00",
+      "tx_hex": "544553545f454e440d",
+      "raw_hex": "4f4b0d",
+      "elapsed_ms": 7391.0,
+      "reply": "OK"
+    },
+    {
+      "command": "PICO_SELF_CHECK?",
+      "send_gap_ms": 7391.00000000326,
+      "sent_at": "2026-11-29T10:53:51.547534+09:00",
+      "tx_hex": "5049434f5f53454c465f434845434b3f0d",
+      "raw_hex": "4f4b3a4154455f554152543d4f4b3b4e4635355f554152543d4f4b3b5254433d4f4b3b4c4f474745523d4f4b3b544553545f4c4f474745523d4f4b3b544553545f4c4f475f44524f503d4f4b0d",
+      "elapsed_ms": 94.0,
+      "reply": "OK:ATE_UART=OK;NF55_UART=OK;RTC=OK;LOGGER=OK;TEST_LOGGER=OK;TEST_LOG_DROP=OK"
+    },
+    {
+      "command": "SD_STATUS?",
+      "send_gap_ms": 108.99999999674037,
+      "sent_at": "2026-11-29T10:53:51.653797+09:00",
+      "tx_hex": "53445f5354415455533f0d",
+      "raw_hex": "4f4b0d",
+      "elapsed_ms": 16.0,
+      "reply": "OK"
+    },
+    {
+      "command": "LOG_DROP_COUNT?",
+      "send_gap_ms": 110.00000000058208,
+      "sent_at": "2026-11-29T10:53:51.765560+09:00",
+      "tx_hex": "4c4f475f44524f505f434f554e543f0d",
+      "raw_hex": "390d",
+      "elapsed_ms": 0.0,
+      "reply": "9"
+    },
+    {
+      "command": "COMM_STATUS?",
+      "send_gap_ms": 109.00000000037835,
+      "sent_at": "2026-11-29T10:53:51.877255+09:00",
+      "tx_hex": "434f4d4d5f5354415455533f0d",
+      "raw_hex": "4f4b3a73746174653d49444c450d",
+      "elapsed_ms": 0.0,
+      "reply": "OK:state=IDLE"
+    }
+  ],
+  "preexisting_rx_hex": "",
+  "original_all_info_readback_verified": true,
+  "test_closed": true
+}

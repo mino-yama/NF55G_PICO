@@ -1,0 +1,23 @@
+{
+  "status": "STOPPED",
+  "planned_sets": 10,
+  "completed_sets": 0,
+  "interval_seconds": 60,
+  "clear_command": "CLEAR_ALL",
+  "d2_d3_queries": "UNDEFINED_NOT_SENT",
+  "dmm_role": "REFERENCE_VOLTAGE_ONLY",
+  "started": "2026-11-28T22:46:05.437467+09:00",
+  "measurements": [],
+  "last_original_erp": "1_0",
+  "erp_restored": true,
+  "error": "TrialError('EXT_QUERY 2500 F?: ERR:EXT_RECOVERY_REQUIRED:AMBIGUOUS=0')",
+  "stopped_set": 1,
+  "failed_command": "EXT_QUERY 2500 F?",
+  "cleanup": "TEST_END_OK",
+  "test_may_be_active": false,
+  "ended": "2026-11-28T22:46:13.697152+09:00",
+  "ate_port": "COM7",
+  "baud": 57600,
+  "response_terminator": "CR",
+  "hardware_validation": "NOT_ESTABLISHED_BY_SCRIPT_CREATION"
+}

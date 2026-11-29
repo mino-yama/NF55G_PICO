@@ -1,0 +1,366 @@
+{
+  "status": "STOPPED",
+  "completed_sets": 17,
+  "files": [
+    {
+      "path": "/sd/BANK_A/000002_20261128_235553_T001415.csv",
+      "bytes": 562917,
+      "number": 1415,
+      "sha256": "d4c59edb0121d0786733fec945a5d0b4478d6ae42f00b0b8f6957ef5fadcf03b",
+      "role": "COMPLETED_INTEGRATION_SET",
+      "ate_results_verified": 4212,
+      "data_rows": 9226
+    },
+    {
+      "path": "/sd/BANK_A/000002_20261129_000419_T001416.csv",
+      "bytes": 562922,
+      "number": 1416,
+      "sha256": "d05db148f43593d900088add1c95cb88036a378427cfad630eb9a2b839877faa",
+      "role": "COMPLETED_INTEGRATION_SET",
+      "ate_results_verified": 4212,
+      "data_rows": 9226
+    },
+    {
+      "path": "/sd/BANK_A/000002_20261129_001246_T001417.csv",
+      "bytes": 562919,
+      "number": 1417,
+      "sha256": "46e33ade657ba0026b4e1e039e8e6386402fd8b73b568d2f778e9ea9ce533316",
+      "role": "COMPLETED_INTEGRATION_SET",
+      "ate_results_verified": 4212,
+      "data_rows": 9226
+    },
+    {
+      "path": "/sd/BANK_A/000002_20261129_002113_T001418.csv",
+      "bytes": 562919,
+      "number": 1418,
+      "sha256": "3f52852a3ae3e73fefbbf98cf5e8ad1bbde80390b5172c100bab6ad878171ddd",
+      "role": "COMPLETED_INTEGRATION_SET",
+      "ate_results_verified": 4212,
+      "data_rows": 9226
+    },
+    {
+      "path": "/sd/BANK_A/000002_20261129_002939_T001419.csv",
+      "bytes": 562921,
+      "number": 1419,
+      "sha256": "5bdc692d0b8421d124a3d1a6f2442f0b462635aba7ec3b1d9695d905efbc3b32",
+      "role": "COMPLETED_INTEGRATION_SET",
+      "ate_results_verified": 4212,
+      "data_rows": 9226
+    },
+    {
+      "path": "/sd/BANK_A/000002_20261129_003806_T001420.csv",
+      "bytes": 562918,
+      "number": 1420,
+      "sha256": "882a45ede64b394727d57414e6686e6529c0e94762b4578542d11d0454ad24a9",
+      "role": "COMPLETED_INTEGRATION_SET",
+      "ate_results_verified": 4212,
+      "data_rows": 9226
+    },
+    {
+      "path": "/sd/BANK_A/000002_20261129_004635_T001421.csv",
+      "bytes": 562918,
+      "number": 1421,
+      "sha256": "be2743d8e77a4ad52d1bee6ce1b51ab4e8545e3ac218c4d7fb39ccf80d071d41",
+      "role": "COMPLETED_INTEGRATION_SET",
+      "ate_results_verified": 4212,
+      "data_rows": 9226
+    },
+    {
+      "path": "/sd/BANK_A/000002_20261129_005503_T001422.csv",
+      "bytes": 562920,
+      "number": 1422,
+      "sha256": "7abd7ceb76693846f48b74a11587bc248f46cc2acfc47f5837cb33ea64bdfe83",
+      "role": "COMPLETED_INTEGRATION_SET",
+      "ate_results_verified": 4212,
+      "data_rows": 9226
+    },
+    {
+      "path": "/sd/BANK_A/000002_20261129_010329_T001423.csv",
+      "bytes": 562919,
+      "number": 1423,
+      "sha256": "e2b82b2731a24a811f24a8bd6b460f3d2a25730f38bcdf7f52d9bb52932571ab",
+      "role": "COMPLETED_INTEGRATION_SET",
+      "ate_results_verified": 4212,
+      "data_rows": 9226
+    },
+    {
+      "path": "/sd/BANK_A/000002_20261129_011154_T001424.csv",
+      "bytes": 562922,
+      "number": 1424,
+      "sha256": "87e3a652c547d3a77e794880ccc730af47a91ae9228a2494bc7a4e9f1a740def",
+      "role": "COMPLETED_INTEGRATION_SET",
+      "ate_results_verified": 4212,
+      "data_rows": 9226
+    },
+    {
+      "path": "/sd/BANK_A/000002_20261129_012019_T001425.csv",
+      "bytes": 562920,
+      "number": 1425,
+      "sha256": "87c195cd1b5ae2dc01293a9f537b44b9a5fa205cde8f7869dea350db4fe4952f",
+      "role": "COMPLETED_INTEGRATION_SET",
+      "ate_results_verified": 4212,
+      "data_rows": 9226
+    },
+    {
+      "path": "/sd/BANK_A/000002_20261129_012845_T001426.csv",
+      "bytes": 562915,
+      "number": 1426,
+      "sha256": "40e64b40bf21b676fd70b8a9a400e9bf939be8e64809787d505473bbb591db50",
+      "role": "COMPLETED_INTEGRATION_SET",
+      "ate_results_verified": 4212,
+      "data_rows": 9226
+    },
+    {
+      "path": "/sd/BANK_A/000002_20261129_013711_T001427.csv",
+      "bytes": 563527,
+      "number": 1427,
+      "sha256": "b53f27d8548b063fdae2675a6a5e4815650bd80f5a7710aab1d29cb6ff4d2f07",
+      "role": "COMPLETED_INTEGRATION_SET",
+      "ate_results_verified": 4212,
+      "data_rows": 9226
+    },
+    {
+      "path": "/sd/BANK_A/000002_20261129_014538_T001428.csv",
+      "bytes": 563552,
+      "number": 1428,
+      "sha256": "33c879501514f56b1c5a844d0d53467c0e1887964208be4c7293367e02f981cb",
+      "role": "COMPLETED_INTEGRATION_SET",
+      "ate_results_verified": 4212,
+      "data_rows": 9226
+    },
+    {
+      "path": "/sd/BANK_A/000002_20261129_015404_T001429.csv",
+      "bytes": 563557,
+      "number": 1429,
+      "sha256": "e80fb9a72ddf958056cfa4ba40c4423867ec0e9e272ba4c1288ec2d0310a699d",
+      "role": "COMPLETED_INTEGRATION_SET",
+      "ate_results_verified": 4212,
+      "data_rows": 9226
+    },
+    {
+      "path": "/sd/BANK_A/000002_20261129_020231_T001430.csv",
+      "bytes": 240355,
+      "number": 1430,
+      "sha256": "9906304a5f83342842567e30b3f4429c1ebf7a2d99b2eb49610d8cd18fa37017",
+      "role": "PC_RESTART_INTERRUPTED_NOT_COUNTED",
+      "pc_prefix_verified": 1742,
+      "extra_sd_ate_results": 30,
+      "data_rows": 3896
+    },
+    {
+      "path": "/sd/BANK_A/20261129_103405_T001432.csv",
+      "bytes": 1266,
+      "number": 1432,
+      "sha256": "e30b242b026496edc8974fc1c7ea36490be846d52cfaabeddfa0cd44e86ff091",
+      "role": "LOCAL_LOGGER_VERIFICATION_OR_FAILED_START_NOT_COUNTED",
+      "data_rows": 17
+    },
+    {
+      "path": "/sd/BANK_A/000002_20261129_103459_T001433.csv",
+      "bytes": 563635,
+      "number": 1433,
+      "sha256": "e7d2ed6d6abb09610a50615ca609a0b13f2ad890e6a4cdbdcdcbe32f45cd9250",
+      "role": "COMPLETED_INTEGRATION_SET",
+      "ate_results_verified": 4212,
+      "data_rows": 9226
+    },
+    {
+      "path": "/sd/BANK_A/000002_20261129_104326_T001434.csv",
+      "bytes": 563558,
+      "number": 1434,
+      "sha256": "e248181ef3459a043f0c73a32eaeb6163a968f9393b30ca92ea0b87cc8454a3a",
+      "role": "COMPLETED_INTEGRATION_SET",
+      "ate_results_verified": 4212,
+      "data_rows": 9226
+    }
+  ],
+  "original_run": "C:\\Users\\m_yamada\\OneDrive\\My Document\\NF55G\\NF55G_Pico\\docs\\Integration_Sequence\\V2\\runs\\run_20261128_235552_837263",
+  "additional_run": "C:\\Users\\m_yamada\\OneDrive\\My Document\\NF55G\\NF55G_Pico\\docs\\Integration_Sequence\\V2\\runs\\run_20261129_103458_754546",
+  "inventory": {
+    "files": [
+      {
+        "path": "/sd/BANK_A/20261129_103405_T001432.csv",
+        "bytes": 1266,
+        "number": 1432,
+        "sha256": "e30b242b026496edc8974fc1c7ea36490be846d52cfaabeddfa0cd44e86ff091",
+        "role": "LOCAL_LOGGER_VERIFICATION_OR_FAILED_START_NOT_COUNTED",
+        "data_rows": 17
+      },
+      {
+        "path": "/sd/BANK_A/000002_20261128_235553_T001415.csv",
+        "bytes": 562917,
+        "number": 1415,
+        "sha256": "d4c59edb0121d0786733fec945a5d0b4478d6ae42f00b0b8f6957ef5fadcf03b",
+        "role": "COMPLETED_INTEGRATION_SET",
+        "ate_results_verified": 4212,
+        "data_rows": 9226
+      },
+      {
+        "path": "/sd/BANK_A/000002_20261129_000419_T001416.csv",
+        "bytes": 562922,
+        "number": 1416,
+        "sha256": "d05db148f43593d900088add1c95cb88036a378427cfad630eb9a2b839877faa",
+        "role": "COMPLETED_INTEGRATION_SET",
+        "ate_results_verified": 4212,
+        "data_rows": 9226
+      },
+      {
+        "path": "/sd/BANK_A/000002_20261129_001246_T001417.csv",
+        "bytes": 562919,
+        "number": 1417,
+        "sha256": "46e33ade657ba0026b4e1e039e8e6386402fd8b73b568d2f778e9ea9ce533316",
+        "role": "COMPLETED_INTEGRATION_SET",
+        "ate_results_verified": 4212,
+        "data_rows": 9226
+      },
+      {
+        "path": "/sd/BANK_A/000002_20261129_002113_T001418.csv",
+        "bytes": 562919,
+        "number": 1418,
+        "sha256": "3f52852a3ae3e73fefbbf98cf5e8ad1bbde80390b5172c100bab6ad878171ddd",
+        "role": "COMPLETED_INTEGRATION_SET",
+        "ate_results_verified": 4212,
+        "data_rows": 9226
+      },
+      {
+        "path": "/sd/BANK_A/000002_20261129_002939_T001419.csv",
+        "bytes": 562921,
+        "number": 1419,
+        "sha256": "5bdc692d0b8421d124a3d1a6f2442f0b462635aba7ec3b1d9695d905efbc3b32",
+        "role": "COMPLETED_INTEGRATION_SET",
+        "ate_results_verified": 4212,
+        "data_rows": 9226
+      },
+      {
+        "path": "/sd/BANK_A/000002_20261129_003806_T001420.csv",
+        "bytes": 562918,
+        "number": 1420,
+        "sha256": "882a45ede64b394727d57414e6686e6529c0e94762b4578542d11d0454ad24a9",
+        "role": "COMPLETED_INTEGRATION_SET",
+        "ate_results_verified": 4212,
+        "data_rows": 9226
+      },
+      {
+        "path": "/sd/BANK_A/000002_20261129_004635_T001421.csv",
+        "bytes": 562918,
+        "number": 1421,
+        "sha256": "be2743d8e77a4ad52d1bee6ce1b51ab4e8545e3ac218c4d7fb39ccf80d071d41",
+        "role": "COMPLETED_INTEGRATION_SET",
+        "ate_results_verified": 4212,
+        "data_rows": 9226
+      },
+      {
+        "path": "/sd/BANK_A/000002_20261129_005503_T001422.csv",
+        "bytes": 562920,
+        "number": 1422,
+        "sha256": "7abd7ceb76693846f48b74a11587bc248f46cc2acfc47f5837cb33ea64bdfe83",
+        "role": "COMPLETED_INTEGRATION_SET",
+        "ate_results_verified": 4212,
+        "data_rows": 9226
+      },
+      {
+        "path": "/sd/BANK_A/000002_20261129_010329_T001423.csv",
+        "bytes": 562919,
+        "number": 1423,
+        "sha256": "e2b82b2731a24a811f24a8bd6b460f3d2a25730f38bcdf7f52d9bb52932571ab",
+        "role": "COMPLETED_INTEGRATION_SET",
+        "ate_results_verified": 4212,
+        "data_rows": 9226
+      },
+      {
+        "path": "/sd/BANK_A/000002_20261129_011154_T001424.csv",
+        "bytes": 562922,
+        "number": 1424,
+        "sha256": "87e3a652c547d3a77e794880ccc730af47a91ae9228a2494bc7a4e9f1a740def",
+        "role": "COMPLETED_INTEGRATION_SET",
+        "ate_results_verified": 4212,
+        "data_rows": 9226
+      },
+      {
+        "path": "/sd/BANK_A/000002_20261129_012019_T001425.csv",
+        "bytes": 562920,
+        "number": 1425,
+        "sha256": "87c195cd1b5ae2dc01293a9f537b44b9a5fa205cde8f7869dea350db4fe4952f",
+        "role": "COMPLETED_INTEGRATION_SET",
+        "ate_results_verified": 4212,
+        "data_rows": 9226
+      },
+      {
+        "path": "/sd/BANK_A/000002_20261129_012845_T001426.csv",
+        "bytes": 562915,
+        "number": 1426,
+        "sha256": "40e64b40bf21b676fd70b8a9a400e9bf939be8e64809787d505473bbb591db50",
+        "role": "COMPLETED_INTEGRATION_SET",
+        "ate_results_verified": 4212,
+        "data_rows": 9226
+      },
+      {
+        "path": "/sd/BANK_A/000002_20261129_013711_T001427.csv",
+        "bytes": 563527,
+        "number": 1427,
+        "sha256": "b53f27d8548b063fdae2675a6a5e4815650bd80f5a7710aab1d29cb6ff4d2f07",
+        "role": "COMPLETED_INTEGRATION_SET",
+        "ate_results_verified": 4212,
+        "data_rows": 9226
+      },
+      {
+        "path": "/sd/BANK_A/000002_20261129_014538_T001428.csv",
+        "bytes": 563552,
+        "number": 1428,
+        "sha256": "33c879501514f56b1c5a844d0d53467c0e1887964208be4c7293367e02f981cb",
+        "role": "COMPLETED_INTEGRATION_SET",
+        "ate_results_verified": 4212,
+        "data_rows": 9226
+      },
+      {
+        "path": "/sd/BANK_A/000002_20261129_015404_T001429.csv",
+        "bytes": 563557,
+        "number": 1429,
+        "sha256": "e80fb9a72ddf958056cfa4ba40c4423867ec0e9e272ba4c1288ec2d0310a699d",
+        "role": "COMPLETED_INTEGRATION_SET",
+        "ate_results_verified": 4212,
+        "data_rows": 9226
+      },
+      {
+        "path": "/sd/BANK_A/000002_20261129_020231_T001430.csv",
+        "bytes": 240355,
+        "number": 1430,
+        "sha256": "9906304a5f83342842567e30b3f4429c1ebf7a2d99b2eb49610d8cd18fa37017",
+        "role": "PC_RESTART_INTERRUPTED_NOT_COUNTED",
+        "pc_prefix_verified": 1742,
+        "extra_sd_ate_results": 30,
+        "data_rows": 3896
+      },
+      {
+        "path": "/sd/BANK_A/000002_20261129_103459_T001433.csv",
+        "bytes": 563635,
+        "number": 1433,
+        "sha256": "e7d2ed6d6abb09610a50615ca609a0b13f2ad890e6a4cdbdcdcbe32f45cd9250",
+        "role": "COMPLETED_INTEGRATION_SET",
+        "ate_results_verified": 4212,
+        "data_rows": 9226
+      },
+      {
+        "path": "/sd/BANK_A/000002_20261129_104326_T001434.csv",
+        "bytes": 563558,
+        "number": 1434,
+        "sha256": "e248181ef3459a043f0c73a32eaeb6163a968f9393b30ca92ea0b87cc8454a3a",
+        "role": "COMPLETED_INTEGRATION_SET",
+        "ate_results_verified": 4212,
+        "data_rows": 9226
+      },
+      {
+        "path": "/sd/BANK_A/000002_20261129_105150_T001435.csv",
+        "bytes": 50509,
+        "number": 1435,
+        "sha256": "39789407289177ec78c6de9b7a506680edf21e3b34f789cd3afab778f574e5f3"
+      }
+    ],
+    "drop_count": 9,
+    "last": 1435,
+    "last_test_sd": "OK",
+    "last_test_drop": 0
+  },
+  "error": "AssertionError('Interrupted trial PC prefix differs')",
+  "app_resume_submitted": true
+}

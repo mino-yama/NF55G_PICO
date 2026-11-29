@@ -1,0 +1,51 @@
+{
+  "tests_run": 48,
+  "failures": 0,
+  "errors": 0,
+  "hardware_sent": false,
+  "normal_set": {
+    "set": 1,
+    "completed": true,
+    "requests": 2953,
+    "data_refresh": 28,
+    "status_refresh": 28,
+    "info_refresh": 17,
+    "info_queries": 46
+  },
+  "defaults": {
+    "sequence_id": "NF55G_CONTINUITY_RETRY_V3",
+    "count": 50,
+    "command_interval_seconds": 0.1,
+    "interval_seconds": 60,
+    "retry_limit": 1,
+    "info_fields": [
+      "FW_REV",
+      "UNIT_REV",
+      "UNIT_LOT",
+      "UNIT_SERIAL",
+      "PS_ON_BACKUP",
+      "AC_LINK",
+      "AUTO_CHARGE",
+      "EVENT_ENABLE",
+      "MAX_BACKUP_TIME",
+      "MIN_BACKUP_TIME",
+      "RESTART_TIME",
+      "BATT_LOW_THD",
+      "BATT_CAP_MAH",
+      "BATT_CAP_WH"
+    ],
+    "steps": [
+      "TEST_START、自己診断・SD・ログ欠落確認",
+      "SC時刻同期、RTC・SD使用量、D0全43/D1全37 Query、D5選択14 Query",
+      "D2・D3、D0/D1全Query",
+      "疑似QR→実QR_WRITE、D5とUNIT3 Query・生100byte照合→元情報復元・同照合",
+      "DMM設定照会と参考値取得、全EL32/OL64の日時・ID",
+      "通常10項目の同値SP：D5対象1 Query、D0/D1全Query",
+      "ERP4通り＋元値、CF禁止/解除、BE/BFと元状態復元、条件付きOR：D0/D1全Query",
+      "CLEAR_POWER/BATT/ALLとD0/D1全Query、CLEAR_LOGと全EL/OL読出し",
+      "D5選択14項目元値照合、TEST_END、自己診断・SD・欠落・IDLE確認",
+      "次セットがあるときのみ60秒待機。目標50正常完了セット"
+    ],
+    "hardware_sent": false
+  }
+}

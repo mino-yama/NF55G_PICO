@@ -1,0 +1,10 @@
+{
+  "phase": "ATTEMPT_FINISHED",
+  "set": 2,
+  "sequence": 3227,
+  "command": "BURST?",
+  "attempt": 1,
+  "role": "COMMAND",
+  "at": "2026-11-29T11:48:19.009864+09:00",
+  "error": "ValueError('sleep length must be non-negative')"
+}

@@ -1,0 +1,11 @@
+{
+  "status": "STOPPED",
+  "uid": "73AD3A60D10514E9",
+  "reset_requested": true,
+  "monitor_port": "COM23",
+  "before": "OK:HOST_INFO:73AD3A60D10514E9:meter-host-relay-20261125.2:9290DB097E8BB8BA:FAULT",
+  "reset_done": "OK:HOST_RESET_DONE:73AD3A60D10514E9:9290DB097E8BB8BA:85573CA5C4A0E970:READY",
+  "new_nonce": "85573CA5C4A0E970",
+  "host_info": "OK:HOST_INFO:73AD3A60D10514E9:meter-host-relay-20261125.2:85573CA5C4A0E970:READY",
+  "error": "AssertionError('ERR:EXT_RECOVERY_REQUIRED:AMBIGUOUS=0')"
+}

@@ -1,0 +1,1 @@
+{"set": 0, "at": "2026-11-28T23:53:38.020211+09:00", "command": "*IDN?", "send_gap_ms": null, "sent_at": "2026-11-28T23:53:38.020211+09:00", "tx_hex": "2a49444e3f0d", "raw_hex": "", "elapsed_ms": 12046.0, "error": "TimeoutError('ATE response timeout; no further commands sent')"}

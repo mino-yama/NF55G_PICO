@@ -1,0 +1,90 @@
+{
+  "status": "5_SD_CSV_SHA_AND_ATE_MATCHED",
+  "count": 5,
+  "files": [
+    {
+      "path": "/sd/BANK_A/20261128_231052_T001410.csv",
+      "bytes": 435641,
+      "number": 1410,
+      "sha256": "2c392aed47aed6b29d7b6a6bb2f3d00ff1ec0cd7df3d1b529065a57e288edcb6",
+      "set": 1,
+      "data_rows": 7125,
+      "ate_results_verified": 3250
+    },
+    {
+      "path": "/sd/BANK_A/20261128_231344_T001411.csv",
+      "bytes": 435643,
+      "number": 1411,
+      "sha256": "95e415f96c6a2fa9fba4e7031fd346d0d95ec295b093d4dac8621a337aed7405",
+      "set": 2,
+      "data_rows": 7125,
+      "ate_results_verified": 3250
+    },
+    {
+      "path": "/sd/BANK_A/20261128_231636_T001412.csv",
+      "bytes": 435643,
+      "number": 1412,
+      "sha256": "5d681ed3ef1da746a2d6ce3a56c1e7d3bae3fc4758592d6f80707c394cd2d043",
+      "set": 3,
+      "data_rows": 7125,
+      "ate_results_verified": 3250
+    },
+    {
+      "path": "/sd/BANK_A/20261128_231930_T001413.csv",
+      "bytes": 435644,
+      "number": 1413,
+      "sha256": "15149e5be4a6b2020c08fcf96f5d3a5fd29ad235e129bd937dec4cc8fc2bd46f",
+      "set": 4,
+      "data_rows": 7125,
+      "ate_results_verified": 3250
+    },
+    {
+      "path": "/sd/BANK_A/20261128_232222_T001414.csv",
+      "bytes": 169294,
+      "number": 1414,
+      "sha256": "9e7b9f0a1194a764462d8ccab930247ef3c66912e6a1866665dc5845f877563e",
+      "set": 5,
+      "data_rows": 2740,
+      "ate_results_verified": 1240
+    }
+  ],
+  "inventory": {
+    "last": 1414,
+    "files": [
+      {
+        "path": "/sd/BANK_A/20261128_231052_T001410.csv",
+        "bytes": 435641,
+        "number": 1410,
+        "sha256": "2c392aed47aed6b29d7b6a6bb2f3d00ff1ec0cd7df3d1b529065a57e288edcb6"
+      },
+      {
+        "path": "/sd/BANK_A/20261128_231344_T001411.csv",
+        "bytes": 435643,
+        "number": 1411,
+        "sha256": "95e415f96c6a2fa9fba4e7031fd346d0d95ec295b093d4dac8621a337aed7405"
+      },
+      {
+        "path": "/sd/BANK_A/20261128_231636_T001412.csv",
+        "bytes": 435643,
+        "number": 1412,
+        "sha256": "5d681ed3ef1da746a2d6ce3a56c1e7d3bae3fc4758592d6f80707c394cd2d043"
+      },
+      {
+        "path": "/sd/BANK_A/20261128_231930_T001413.csv",
+        "bytes": 435644,
+        "number": 1413,
+        "sha256": "15149e5be4a6b2020c08fcf96f5d3a5fd29ad235e129bd937dec4cc8fc2bd46f"
+      },
+      {
+        "path": "/sd/BANK_A/20261128_232222_T001414.csv",
+        "bytes": 169294,
+        "number": 1414,
+        "sha256": "9e7b9f0a1194a764462d8ccab930247ef3c66912e6a1866665dc5845f877563e"
+      }
+    ],
+    "parent_fault": false,
+    "first": 1410
+  },
+  "app_resume_submitted": true,
+  "post_export_check": "OK"
+}

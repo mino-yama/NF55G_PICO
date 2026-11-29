@@ -706,3 +706,50 @@ C FIFOの10000件周回順序、満杯時非上書き・drop・再利用、空�
 ## 2026-11-14 QR／7355の2基板・独立2経路構成（試験計画）
 
 ユーザー指示の新構成ではHost単体試験を基板別に行う。親リンクは各々の分割／連結・破損・旧起動・旧要求・取消・timeoutを確認し、同時入力と片側切断／再起動／受信あふれ時に他方の応答が混入しないことを検証する。ATE／NF55G Timing優先・Logger非blocking・取得だけでは補正書込みしない境界を維持。親GPIO／PIO資源・正式APIは未確定で、今回は試験計画のみ。既存354件やQR単体実績を新構成の試験成功と扱わない。[新構成・段階試験](USB_SubMCU_Host_Preparation_20261111/DMM_CDC_Preparation_20261114/Split_Host_Architecture_Rev0.md)。
+
+
+## 2026-11-28 統合・反復試験草案（校正・QR除外）
+
+`scripts/run_integration_endurance_20261128.py` を追加。10セット、正常完了セット間60秒。SC・Self Check・D0/D1/D2/D3/D5・全正式DATA/STATUS/INFO Query・DMM参考電圧・ERP4組合せと元値復元・CD系1種／CL・TEST_ENDを対象とする。D2/D3専用Queryは未定義のため送信しない。CD系は消去範囲を選択するまで実機実行不可。既定はポートを開かない手順表示。
+
+timeout・確定ERR・応答形式不正・ERP不一致・装置診断／保存異常で停止。PC timeout後はTEST_ENDも追送せず、同期を維持した確定応答の場合だけ一度終了処理する。製品PASSや負荷電流試験として扱わない。
+
+新規Mock12件、既存Host/Mock597件成功。実機試験未実施。[手順と未確定事項](Integration_Endurance_20261128_Rev0/Plan.md)、[検証結果](Integration_Endurance_20261128_Rev0/Validation.md)。
+
+
+## 2026-11-28 制御・Query拡張 Rev.1
+
+ユーザーが「できるだけ多く」の制御・Queryを指示し、バッテリ未接続を確認。`scripts/run_integration_expanded_20261128.py`で10セット／60秒待機、全制御後のD0/D1・通常10項目同値SP・CF・BE/BF・条件付きOR・全CD・CL前後全履歴を対象とする。元値復元と非対象INFO照合を行い、全ERR・timeout・NG・不一致で停止。CN/BC・校正・QRは除外。新規6件＋既存runner12件成功、現行parser3258要求受付確認。[手順と制約](Integration_Endurance_20261128_Rev1/Plan.md)。実機結果は別記録。
+
+
+## 2026-11-28 統合動作テストの固定1セットと回数指定入口
+
+- `scripts/run_integration_sequence.py`を追加。呼出し名は「統合動作テスト」、識別子NF55G_INTEGRATION_NO_BATTERY_V1。実機実行時は--count必須、セット間60秒。D0/D1/D5全Queryを全制御後に取得し、セット別回数とPCソースSHAを保存する。
+- 既存拡張runnerを再利用し、バッテリ未接続・DMM参考値・校正/QR除外・CLEAR_ALL/LOG・エラー停止を継承。過去のスクリプト・実機結果を変更しない。INT-SP-ACK-01は未解決のまま。
+- Host/Mock24件成功（固定入口5＋拡張7＋旧12）。今回は実機送信なし。[固定1セット仕様](Integration_Sequence/Sequence_V1.md)。
+
+
+## 統合動作テストV2：20セット・全ATE 0.1秒・セット間10秒
+
+- 最終ユーザー指定に合わせた別入口scripts/run_integration_sequence_v2.pyを追加。D0/D5全Query、全制御と履歴を継承し、RAM限定疑似QR→通常QR_WRITE→D5照合→元UNIT3欄SS復元→D5生100バイト一致を追加。保存済みFW・設定・通信deadlineは変更しない。
+- 全ATE送信開始を最低0.1秒間隔とし、長い応答は完了を待つ。セット間10秒、指定20セット。試験異常で停止し、Issueを自動Closeしない。
+- 新規V2 5件＋先行24件、Host/Mock29件成功。実施結果は[シーケンスV2](Integration_Sequence/V2/Sequence_V2.md)配下runsへ別保存。
+
+
+## 2026-11-29 統合試験V3（タイムアウト計数・再送・継続性）
+
+継続性試験V3を追加。全ATE0.1秒以上・セット間60秒・既定50セット。タイムアウト回数と指令を記録し、受信境界・識別・IDLEを確認して同一指令を1回再送。応答・読戻し正常なら継続、再送拒否／無応答／回復確認失敗なら保存して停止。開始/終了INFO14項目、SP対象1項目、QRのUNIT3 Query・生100バイト照合へ削減。D0/D1全Queryは維持。
+
+[手順・実行条件・検証](Integration_Sequence/V3/Sequence_V3.md)。
+
+
+## 2026-11-29 PC進捗保存の一時アクセス拒否への対応
+
+V3初回実機開始run_20261129_113158_576587は正常0セット、timeout0、QR書込み0でPC進捗JSON保存のPermissionErrorにより停止。ロック元は未確定。元ログ・修正前ソースを保全し、COM7でTEST_ENDと自己診断正常を確認した。JSON書込み・置換のPermissionErrorだけ最大2秒再試行し、永続エラーは停止。COM6初期設定完了後の解放メッセージを追加。Host/Mock48件成功。試験は別runで開始する。
+
+[初回停止記録](Integration_Sequence/V3/runs/run_20261129_113158_576587/Report.md)。
+
+
+## 2026-11-29 V3可視ターミナル・Pacing修正
+
+V3は正常1セット後、2セット目送信前に負sleep例外で停止、ATE timeout0。時刻読取りの境界競合をV3で修正し52件Host/Mock成功。ログ終了・SD/drop0正常。ユーザーのターミナル実行指示により正常1＋残49＝通算50の専用入口を追加。[記録](Integration_Sequence/V3/runs/run_20261129_114028_768361/Report_PC_Pacing_Stop.md)。

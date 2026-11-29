@@ -1,5 +1,10 @@
 # NF55G Pico 2 試験治具
 
+## 統合動作テスト（回数指定で実行）
+
+今後「統合動作テストをN回」と指定した場合は[固定1セットV1](docs/Integration_Sequence/Sequence_V1.md)を使用する。入口は`scripts/run_integration_sequence.py --execute --count N`。D0・D5と全Queryは必須、DMMは参考値、バッテリ未接続、校正・QR除外、セット間60秒。既知のINT-SP-ACK-01は未解決で、異常時は停止する。
+
+
 2026-11-28：[RTC異常時の仮IDログ保存](docs/RTC_Fallback_Log_Implementation_20261128_Rev0/Result.md)をソース実装。Host/Mock全596件成功、配置候補を保存。[親Picoへ配置済み](docs/RTC_Fallback_Log_Deployment_20261128_Rev0/Result.md)。変更4件読戻し・アプリ37件ハッシュ一致、実SD保存・S/N付加・ハードリセット後の採番継続を確認。[追加試験](docs/RTC_Fallback_Log_Extended_Test_20261128_Rev0/Result.md)で通常UARTサーバー30試行と保存後の実電源OFF／ON、旧仮IDログ保全・採番継続を確認。書込み途中の電源断は未実施。
 
 ## ATEプログラム作成者向けコマンド一覧
@@ -117,3 +122,7 @@ First complete Host Unit Tests and Mock NF55G tests.
 ## 最新の治具接続・改造図（2026-11-11）
 
 [治具図Rev.4：接続・GPIO・Type_C2改造箇所と手順、A4横5枚](docs/drawings/NF55G_Fixture_20261111_Rev4/README.md)。改造は実機確認の直前に案内し、現在は未施工。旧Rev.3以前とメーカー原典は保持。
+
+## 統合動作テスト最新実行条件（V2）
+
+最新のユーザー指定は全ATE指令0.1秒、20セット、セット間10秒。疑似QRのQR_WRITE・D5読戻し・元情報SS復元を含む。[V2手順](docs/Integration_Sequence/V2/Sequence_V2.md)、入口scripts/run_integration_sequence_v2.pyを使用する。V1と旧結果は履歴として保持する。

@@ -1,0 +1,51 @@
+{
+  "status": "STOPPED",
+  "planned_sets": 20,
+  "completed_sets": 0,
+  "interval_seconds": 10.0,
+  "clear_command": "CLEAR_ALL",
+  "d2_d3_queries": "UNDEFINED_NOT_SENT",
+  "dmm_role": "REFERENCE_VOLTAGE_ONLY",
+  "started": "2026-11-28T23:53:38.020211+09:00",
+  "measurements": [],
+  "profile": "NF55G_INTEGRATION_QR_SIM_WRITE_V2",
+  "excluded": [
+    "AD/AR/CAL",
+    "FU",
+    "D4",
+    "LIFE_SET",
+    "PARAM_RESET",
+    "BATT_CHECK_START/STOP",
+    "CHARGE_ON/CHARGE_ON_STOP"
+  ],
+  "skipped": [],
+  "parameter_restore_complete": true,
+  "charge_restore_complete": true,
+  "backup_restore_complete": true,
+  "sequence_id": "NF55G_INTEGRATION_QR_SIM_WRITE_V2",
+  "required_read": {
+    "DATA": 43,
+    "STATUS": 37,
+    "INFO": 26
+  },
+  "per_set": [],
+  "source_sha256": {
+    "run_integration_sequence.py": "8e5a2287f98a973a099a3409293a269a20e642e8e29e313a790dac596a159c01",
+    "run_integration_expanded_20261128.py": "36490b6aadc0b4762e4d9aa2e3bd211419ea76b2a4989c75fd831bd1b665909d",
+    "run_integration_endurance_20261128.py": "a71bc8eab543c3083d9bafcfc00f4f743062b92eb7ae3aa971000f0f44fd1ac3",
+    "run_integration_sequence_v2.py": "bf81082f3cab7fb4f213c0a3686b42b9c892fea06a1a4a525c2f18158d7db571",
+    "integration_qr_sim_ram.py": "9d1ea8a9dfa2c16e886ac7354eceef5e93206efea3db749646e86b588428920e"
+  },
+  "command_interval_seconds": 0.1,
+  "qr_mode": "RAM_SYNTHETIC_HOST_RECORDS_WITH_REAL_QR_WRITE_AND_SS_RESTORE",
+  "qr_trials": [],
+  "error": "TimeoutError('ATE response timeout; no further commands sent')",
+  "stopped_set": 0,
+  "failed_command": "*IDN?",
+  "test_may_be_active": false,
+  "ended": "2026-11-28T23:53:50.066390+09:00",
+  "ate_port": "COM7",
+  "parent_port": "COM6",
+  "ram_token": "e776e5bc8e77a955aac091f9",
+  "inter_set_seconds": 10.0
+}

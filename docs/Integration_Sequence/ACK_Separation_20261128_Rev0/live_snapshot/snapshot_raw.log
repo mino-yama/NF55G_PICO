@@ -1,0 +1,3 @@
+{"MAX_COMMAND_RETRY": 1, "T1_ACK_TIMEOUT_MS": 200, "REPL_LOG_ENABLED": true, "state": "IDLE", "T2_DEFAULT_MS": 100, "state_trace": ["PREPARE", "TX_COMMAND", "WAIT_ACK", "WAIT_RESPONSE", "COMMAND_RETRY", "TX_COMMAND", "WAIT_ACK", "FAILED", "IDLE"], "logger_status": "OK", "config_module": "src.config", "busy": false, "protocol_module": "src.nf55_protocol", "T2_D0_MS": 300, "last_transaction": {"cmd": "SP", "raw_response": "", "response_retry_count": 0, "command_retry_count": 1, "ambiguous": true, "response_data": "", "ok": false, "elapsed_ms": 153, "error": "ACK_TIMEOUT"}, "last_test_id": "T001414", "logger_drop": 0, "module_file": "src/nf55_protocol.py"}
+
+STDERR

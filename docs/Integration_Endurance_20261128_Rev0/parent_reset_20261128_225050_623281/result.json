@@ -1,0 +1,15 @@
+{
+  "status": "RESET_AND_DMM_COMMUNICATION_OK",
+  "reset_submitted": true,
+  "firmware_changed": false,
+  "before": {
+    "logger_active": false,
+    "busy": false,
+    "external_fault": true,
+    "trial": false,
+    "uid": "69f7d45962cfdfad"
+  },
+  "host_info": "OK:HOST_INFO:73AD3A60D10514E9:meter-host-relay-20261125.2:85573CA5C4A0E970:READY",
+  "meter_identity": "ADC Corp.,7355,246410099,  A02",
+  "meter_function": "F01"
+}

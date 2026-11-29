@@ -1,0 +1,64 @@
+{
+  "status": "STOPPED",
+  "planned_sets": 5,
+  "completed_sets": 0,
+  "interval_seconds": 10.0,
+  "clear_command": "CLEAR_ALL",
+  "d2_d3_queries": "UNDEFINED_NOT_SENT",
+  "dmm_role": "REFERENCE_VOLTAGE_ONLY",
+  "started": "2026-11-29T10:30:41.720653+09:00",
+  "measurements": [],
+  "profile": "NF55G_INTEGRATION_QR_SIM_WRITE_V2",
+  "excluded": [
+    "AD/AR/CAL",
+    "FU",
+    "D4",
+    "LIFE_SET",
+    "PARAM_RESET",
+    "BATT_CHECK_START/STOP",
+    "CHARGE_ON/CHARGE_ON_STOP"
+  ],
+  "skipped": [],
+  "parameter_restore_complete": true,
+  "charge_restore_complete": true,
+  "backup_restore_complete": true,
+  "sequence_id": "NF55G_INTEGRATION_QR_SIM_WRITE_V2",
+  "required_read": {
+    "DATA": 43,
+    "STATUS": 37,
+    "INFO": 26
+  },
+  "per_set": [
+    {
+      "set": 1,
+      "completed": false,
+      "requests": 1,
+      "data_refresh": 0,
+      "status_refresh": 0,
+      "info_refresh": 0,
+      "data_queries": 0,
+      "status_queries": 0,
+      "info_queries": 0
+    }
+  ],
+  "source_sha256": {
+    "run_integration_sequence.py": "8e5a2287f98a973a099a3409293a269a20e642e8e29e313a790dac596a159c01",
+    "run_integration_expanded_20261128.py": "36490b6aadc0b4762e4d9aa2e3bd211419ea76b2a4989c75fd831bd1b665909d",
+    "run_integration_endurance_20261128.py": "a71bc8eab543c3083d9bafcfc00f4f743062b92eb7ae3aa971000f0f44fd1ac3",
+    "run_integration_sequence_v2.py": "bf81082f3cab7fb4f213c0a3686b42b9c892fea06a1a4a525c2f18158d7db571",
+    "integration_qr_sim_ram.py": "fb8c8aa2add26eae7b92f70791939612f634cf92a9c4037a0de1200e2d8b5a29"
+  },
+  "command_interval_seconds": 0.1,
+  "qr_mode": "RAM_SYNTHETIC_HOST_RECORDS_WITH_REAL_QR_WRITE_AND_SS_RESTORE",
+  "qr_trials": [],
+  "error": "TrialError('PICO_SELF_CHECK?: NG:ATE_UART=OK;NF55_UART=OK;RTC=OK;LOGGER=MOUNT_ERR;TEST_LOGGER=OK;TEST_LOG_DROP=OK')",
+  "stopped_set": 1,
+  "failed_command": "PICO_SELF_CHECK?",
+  "cleanup": "TEST_END_OK",
+  "test_may_be_active": false,
+  "ended": "2026-11-29T10:30:42.426575+09:00",
+  "ate_port": "COM7",
+  "parent_port": "COM6",
+  "ram_token": "e3255fc4a43f19d580fd0fe6",
+  "inter_set_seconds": 10.0
+}

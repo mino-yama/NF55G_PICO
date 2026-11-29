@@ -437,3 +437,10 @@ D4は副作用のため量産では使用しない。D4-TIM-01は未解決のま
 - r1 p.41の積算BATT_DEGを明示DATA_REFRESH→BATT_DEG_TOTAL?で確認。表示はRAW整数÷10、FFFは409.5。受理・PMEのどちらでも新規D0を読戻しに使う。設定値の根拠はD0積算欄で、LIFE_BATT_DEG?とは区別する。
 - r1 p.23／32／39のOFF期間クリア条件を実機手順へ記載。元寿命値を戻してもOFF期間データは復元されない。試験準備でSC／D2／D3／D4を自動送信しない。
 - OI-08継続、量産使用未確定。今回Pico追加配置・実製品送信なし。[実機試験手順](Life_Set_Hardware_Test_Procedure_20261109.md)を参照。
+
+
+## 統合動作テストV2：20セット・全ATE 0.1秒・セット間10秒
+
+- 最終ユーザー指定に合わせた別入口scripts/run_integration_sequence_v2.pyを追加。D0/D5全Query、全制御と履歴を継承し、RAM限定疑似QR→通常QR_WRITE→D5照合→元UNIT3欄SS復元→D5生100バイト一致を追加。保存済みFW・設定・通信deadlineは変更しない。
+- 全ATE送信開始を最低0.1秒間隔とし、長い応答は完了を待つ。セット間10秒、指定20セット。試験異常で停止し、Issueを自動Closeしない。
+- 新規V2 5件＋先行24件、Host/Mock29件成功。実施結果は[シーケンスV2](Integration_Sequence/V2/Sequence_V2.md)配下runsへ別保存。

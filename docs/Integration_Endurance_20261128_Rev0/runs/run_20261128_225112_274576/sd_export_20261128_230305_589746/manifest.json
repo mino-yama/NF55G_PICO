@@ -1,0 +1,165 @@
+{
+  "status": "TEN_SD_CSV_SHA_AND_ATE_MATCHED",
+  "count": 10,
+  "files": [
+    {
+      "path": "/sd/BANK_A/20261128_225112_T001399.csv",
+      "bytes": 26834,
+      "number": 1399,
+      "sha256": "28d246d6a89e0c7bedff624f79e694b5e375943a2d9b40d42d824afb859f7715",
+      "set": 1,
+      "data_rows": 423,
+      "ate_results_verified": 164
+    },
+    {
+      "path": "/sd/BANK_A/20261128_225224_T001400.csv",
+      "bytes": 26910,
+      "number": 1400,
+      "sha256": "f3164d66488d857abb97377f0e85bce89baa617faba4ef23aaa7c62a1b9887c3",
+      "set": 2,
+      "data_rows": 423,
+      "ate_results_verified": 164
+    },
+    {
+      "path": "/sd/BANK_A/20261128_225335_T001401.csv",
+      "bytes": 26956,
+      "number": 1401,
+      "sha256": "0051f1dd2515b0cd9609cc535798251f417b220eb63e439fac511f3e84c01982",
+      "set": 3,
+      "data_rows": 423,
+      "ate_results_verified": 164
+    },
+    {
+      "path": "/sd/BANK_A/20261128_225447_T001402.csv",
+      "bytes": 26956,
+      "number": 1402,
+      "sha256": "32f25bd35eeac59614711555a05df4f83b61710ed0c0cf67342a1d1c7ab9acde",
+      "set": 4,
+      "data_rows": 423,
+      "ate_results_verified": 164
+    },
+    {
+      "path": "/sd/BANK_A/20261128_225558_T001403.csv",
+      "bytes": 26956,
+      "number": 1403,
+      "sha256": "1cda99eb0cdfc73625b49ff5a68de9e71ce7c19125be15dfa166ee071f976578",
+      "set": 5,
+      "data_rows": 423,
+      "ate_results_verified": 164
+    },
+    {
+      "path": "/sd/BANK_A/20261128_225710_T001404.csv",
+      "bytes": 26956,
+      "number": 1404,
+      "sha256": "e1d17eb80a5eba6c8514a0c759920176fbc3e7ccb61d6bd07534ecbbe6aa921b",
+      "set": 6,
+      "data_rows": 423,
+      "ate_results_verified": 164
+    },
+    {
+      "path": "/sd/BANK_A/20261128_225821_T001405.csv",
+      "bytes": 26955,
+      "number": 1405,
+      "sha256": "6d83ec60d3dabe67f9cb0d89e152eaa0d3f3d7db12e98be080e95eca4a34c7c8",
+      "set": 7,
+      "data_rows": 423,
+      "ate_results_verified": 164
+    },
+    {
+      "path": "/sd/BANK_A/20261128_225932_T001406.csv",
+      "bytes": 26956,
+      "number": 1406,
+      "sha256": "2ae10d8c308a3ab1c2717ba2db089a40ee9bace4c424d31c2bc62a1f3378f51c",
+      "set": 8,
+      "data_rows": 423,
+      "ate_results_verified": 164
+    },
+    {
+      "path": "/sd/BANK_A/20261128_230044_T001407.csv",
+      "bytes": 26956,
+      "number": 1407,
+      "sha256": "d7c5a0b365200c4e1fbf1d1bac98157cbab4aae4f3ff18d6bfc3dcd899245159",
+      "set": 9,
+      "data_rows": 423,
+      "ate_results_verified": 164
+    },
+    {
+      "path": "/sd/BANK_A/20261128_230156_T001408.csv",
+      "bytes": 26956,
+      "number": 1408,
+      "sha256": "c382d36cdf37b24c378b82ee4b2e2adf474949e02a3b137ba258db20d74a1dba",
+      "set": 10,
+      "data_rows": 423,
+      "ate_results_verified": 164
+    }
+  ],
+  "inventory": {
+    "last": 1408,
+    "files": [
+      {
+        "path": "/sd/BANK_A/20261128_225112_T001399.csv",
+        "bytes": 26834,
+        "number": 1399,
+        "sha256": "28d246d6a89e0c7bedff624f79e694b5e375943a2d9b40d42d824afb859f7715"
+      },
+      {
+        "path": "/sd/BANK_A/20261128_225224_T001400.csv",
+        "bytes": 26910,
+        "number": 1400,
+        "sha256": "f3164d66488d857abb97377f0e85bce89baa617faba4ef23aaa7c62a1b9887c3"
+      },
+      {
+        "path": "/sd/BANK_A/20261128_225335_T001401.csv",
+        "bytes": 26956,
+        "number": 1401,
+        "sha256": "0051f1dd2515b0cd9609cc535798251f417b220eb63e439fac511f3e84c01982"
+      },
+      {
+        "path": "/sd/BANK_A/20261128_225447_T001402.csv",
+        "bytes": 26956,
+        "number": 1402,
+        "sha256": "32f25bd35eeac59614711555a05df4f83b61710ed0c0cf67342a1d1c7ab9acde"
+      },
+      {
+        "path": "/sd/BANK_A/20261128_225558_T001403.csv",
+        "bytes": 26956,
+        "number": 1403,
+        "sha256": "1cda99eb0cdfc73625b49ff5a68de9e71ce7c19125be15dfa166ee071f976578"
+      },
+      {
+        "path": "/sd/BANK_A/20261128_225710_T001404.csv",
+        "bytes": 26956,
+        "number": 1404,
+        "sha256": "e1d17eb80a5eba6c8514a0c759920176fbc3e7ccb61d6bd07534ecbbe6aa921b"
+      },
+      {
+        "path": "/sd/BANK_A/20261128_225821_T001405.csv",
+        "bytes": 26955,
+        "number": 1405,
+        "sha256": "6d83ec60d3dabe67f9cb0d89e152eaa0d3f3d7db12e98be080e95eca4a34c7c8"
+      },
+      {
+        "path": "/sd/BANK_A/20261128_225932_T001406.csv",
+        "bytes": 26956,
+        "number": 1406,
+        "sha256": "2ae10d8c308a3ab1c2717ba2db089a40ee9bace4c424d31c2bc62a1f3378f51c"
+      },
+      {
+        "path": "/sd/BANK_A/20261128_230044_T001407.csv",
+        "bytes": 26956,
+        "number": 1407,
+        "sha256": "d7c5a0b365200c4e1fbf1d1bac98157cbab4aae4f3ff18d6bfc3dcd899245159"
+      },
+      {
+        "path": "/sd/BANK_A/20261128_230156_T001408.csv",
+        "bytes": 26956,
+        "number": 1408,
+        "sha256": "c382d36cdf37b24c378b82ee4b2e2adf474949e02a3b137ba258db20d74a1dba"
+      }
+    ],
+    "parent_fault": false,
+    "first": 1399
+  },
+  "app_resume_submitted": true,
+  "post_export_check": "OK"
+}

@@ -371,3 +371,58 @@ qr-fixed-20261114.1、RSTなしでHID mount3606ms、QR A35文字一致。main/fr
 ## 2026-11-14 固定接続の限定動作確認完了
 
 qr-fixed-20261114.1／A06FEA01012EC137。電源ONからRSTなしのQR自動認識3試行中3成功、各HID mount3606ms。第1回A/B交互20読取は全件35文字一致、drop0、decodeエラー・途中再起動なし。先頭NULは継続。10分以上はエージェント追加の試験であり待ち時間への指摘を受け今回は省略、長時間成功とは扱わない。今回の固定接続の基本動作確認であり、正式ATE連携・7355／2 Host・量産保護等の受入／Open Issue Closeとは区別。
+
+
+## 2026-11-28 統合制御・Query拡張：4セット完了後、5セット目で停止
+
+- ユーザー指示により制御とQueryを拡張。バッテリ未接続を確認しCN／BCを除外。CF禁止/解除、PS_ON_BACKUP=0でBF/BEと元値復元、OR、ERP全4組合せ、通常10項目同値SP、CD全3種類、CL前後全EL/OLを追加した。
+- 初回はPC側SD_USAGE形式の誤認で製品制御前に停止。修正・Mock19件成功後、10セット計画で再実施。要求14257件、Query13702回、D0/D1各117回、D5 76回。4セット正常完了後、5セット目PARAM_BATT_LOW_THD_50でACK_TIMEOUTとなり停止。10セット完了ではない。
+- 規定Command Retryは1回、Response Retry0。直後TEST_ENDはBUSY、その後待機確認を経たローカル終了はOK。追加の製品制御・試験再開・リセットなし。5本の実SD CSVを回収し、SHA-256と全ATE記録・終了マーカー一致。回収後の自己診断・SD正常、drop0、HOST READY、DMM F01、常駐再開・ポート解放を確認。
+- 同値SPの実行成否・読戻しは未確認。失敗CSVには受信RAWのACKとSP応答も残るため、無応答や製品原因とは断定しない。INT-SP-ACK-01として原因調査待ち。FWは変更していない。
+- [実機結果・回収ログ](Integration_Endurance_20261128_Rev1/runs/run_20261128_231052_479258/Report.md)。
+
+
+## 2026-11-28 INT-SP-ACK-01切分け進捗・QR_WRITE許可
+
+- 実機RAMに初回WAIT_ACK→WAIT_RESPONSE→再送→WAIT_ACK→失敗の状態列とSP/ACK_TIMEOUT/153ms/retry1が残っていた。最初のACKは受理済み、初回の応答待ちから再送したことを確認。
+- 同一ProtocolハッシュのMock4ケースで、遅いSP応答が再送後のACK待ちへ入ると同じ状態列と最終ACK_TIMEOUTになることを再現。実機のT1=200/T2_SP=100はrepoと一致。RAWにはACKと正常SPフレームがあるが、独立した線上時刻がないため製品送信遅延か治具読取り遅延かは未確定。FW・設定・再送条件は変更せず、製品コマンド追加なし。Open継続。
+- ユーザーがQR_WRITE実施を許可。SSによる製品書込みとD5読戻しを次のQR試験の対象にできる。今回QR_WRITE未送信、疑似注入入口と固定V1へのQR組込みは未実装。
+- [切分け結果・実機状態・Mock証跡](Integration_Sequence/ACK_Separation_20261128_Rev0/Report.md)。常駐再開、ATE IDLE／SD OK／drop0を確認。
+
+
+## 2026-11-29 V2 中断後の追加5セットと異常停止
+
+- PC再起動で中断した前半15セットは原本保全し、ユーザー指定「残り5セットで通算20」を実施。
+- SD MOUNT_ERRからのログ開閉検証後、全ATE0.1秒以上・セット間10秒で追加開始。2セット正常完了、3セット目のRETRY_COUNT?無応答12.031秒で停止。正常通算17、残り3は未実施。
+- D0/D5全読出し、SC、疑似QR実書込み・元情報復元を含むV2。DMMは参考値、バッテリ未接続、CN/BC・校正は除外。
+- 停止後にD5全26項目で元情報一致、TEST_END・終了自己診断正常。RAM疑似経路解除、SD原文回収と正常17セットPC記録の全件照合を実施。製品／治具／PC経路の原因切分けは未完了。
+- [結果・SD照合・停止後確認](Integration_Sequence/V2/runs/run_20261129_103458_754546/Report.md)。関連課題: INT-ATE-QUERY-TIMEOUT-20261129、既存INT-SP-ACK-01はOPENを維持。
+
+
+## 2026-11-29 統合試験V3（タイムアウト計数・再送・継続性）
+
+今回は実機試験なし。V3試験プログラムのHost/Mockのみを実施し46件成功（新規17＋先行29）。Mock50セット・60秒待機49回、timeout回復と再送失敗停止、二重START/SS防止、D0/D1維持・INFO削減を確認。実機50セットの完了実績はなく、直近の実績はV2通算17正常セットのまま。
+
+[手順・実行条件・検証](Integration_Sequence/V3/Sequence_V3.md)。
+
+
+## 2026-11-29 PC進捗保存の一時アクセス拒否への対応
+
+V3初回実機開始run_20261129_113158_576587は正常0セット、timeout0、QR書込み0でPC進捗JSON保存のPermissionErrorにより停止。ロック元は未確定。元ログ・修正前ソースを保全し、COM7でTEST_ENDと自己診断正常を確認した。JSON書込み・置換のPermissionErrorだけ最大2秒再試行し、永続エラーは停止。COM6初期設定完了後の解放メッセージを追加。Host/Mock48件成功。試験は別runで開始する。
+
+[初回停止記録](Integration_Sequence/V3/runs/run_20261129_113158_576587/Report.md)。
+
+
+## 2026-11-29 V3再開始・DMM復旧要求停止
+
+PC保存修正版で50セットを開始。QR_WRITE・元情報SS復元と生100バイト一致まで成功し、DMM F?のEXT_RECOVERY_REQUIREDで停止。正常0、timeout0。COM7でTEST_END・自己診断・SD/drop0正常を確認。COM6監視接続によりRAM解除未完了で、強制解除や自動リセットなし。[原記録](Integration_Sequence/V3/runs/run_20261129_113418_956421/Report.md)。
+
+
+## 2026-11-29 V3復旧後50セット再開始
+
+ユーザー承認後、HOST/親Picoを各1回再起動し、HOST新nonce/READY・実DMM識別/F01・自己診断/SD/drop0正常を確認。親COM6占有0.094秒。run_20261129_114028_768361で0.1秒/セット間60秒/目標50を開始、COM6を解放してユーザー監視へ。1セット目600指令時timeout0、DMM/QR復元通過。完了結果は後刻のresult.jsonを正とする。[開始記録](Integration_Sequence/V3/runs/run_20261129_114028_768361/Start.md)。
+
+
+## 2026-11-29 V3可視ターミナル・Pacing修正
+
+V3は正常1セット後、2セット目送信前に負sleep例外で停止、ATE timeout0。時刻読取りの境界競合をV3で修正し52件Host/Mock成功。ログ終了・SD/drop0正常。ユーザーのターミナル実行指示により正常1＋残49＝通算50の専用入口を追加。[記録](Integration_Sequence/V3/runs/run_20261129_114028_768361/Report_PC_Pacing_Stop.md)。

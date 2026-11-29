@@ -1,0 +1,71 @@
+{
+  "MAX_COMMAND_RETRY": 1,
+  "T1_ACK_TIMEOUT_MS": 200,
+  "REPL_LOG_ENABLED": true,
+  "state": "IDLE",
+  "T2_DEFAULT_MS": 100,
+  "state_trace": [
+    "PREPARE",
+    "TX_COMMAND",
+    "WAIT_ACK",
+    "WAIT_RESPONSE",
+    "COMMAND_RETRY",
+    "TX_COMMAND",
+    "WAIT_ACK",
+    "FAILED",
+    "IDLE"
+  ],
+  "logger_status": "OK",
+  "config_module": "src.config",
+  "busy": false,
+  "protocol_module": "src.nf55_protocol",
+  "T2_D0_MS": 300,
+  "last_transaction": {
+    "cmd": "SP",
+    "raw_response": "",
+    "response_retry_count": 0,
+    "command_retry_count": 1,
+    "ambiguous": true,
+    "response_data": "",
+    "ok": false,
+    "elapsed_ms": 153,
+    "error": "ACK_TIMEOUT"
+  },
+  "last_test_id": "T001414",
+  "logger_drop": 0,
+  "module_file": "src/nf55_protocol.py",
+  "files": {
+    "src/nf55_protocol.py": {
+      "device_sha256": "92f025976a0edbd6046f37be658c7fa24060b564a6cf4f18f6deac4332b7de1b",
+      "repo_sha256": "92f025976a0edbd6046f37be658c7fa24060b564a6cf4f18f6deac4332b7de1b",
+      "equal": true
+    },
+    "src/config.py": {
+      "device_sha256": "2f130267ace958100ca5b3acbb4d10048b4ff858093ae8e78bb6ce379745c663",
+      "repo_sha256": "783e405e8d74889a176acd62ede29051396ba694ecb866e372a60bae73e0b3b6",
+      "equal": false
+    },
+    "src/nf55_uart.py": {
+      "device_sha256": "1aa7ece4beef1dae726b31ff000d0ad05680a6857732ebd9f0eee024b86f0b6b",
+      "repo_sha256": "1aa7ece4beef1dae726b31ff000d0ad05680a6857732ebd9f0eee024b86f0b6b",
+      "equal": true
+    },
+    "src/main.py": {
+      "device_sha256": "fe3f2c9bc44b321e3531a7df40cc63d6160b02b592182283e97dccb9b4ebea7f",
+      "repo_sha256": "fe3f2c9bc44b321e3531a7df40cc63d6160b02b592182283e97dccb9b4ebea7f",
+      "equal": true
+    },
+    "src/ate_uart.py": {
+      "device_sha256": "06ff03efce6b4414b062390a05d890d1f9830e1fb72d5d0c623b58456bc970d9",
+      "repo_sha256": "06ff03efce6b4414b062390a05d890d1f9830e1fb72d5d0c623b58456bc970d9",
+      "equal": true
+    },
+    "src/logger.py": {
+      "device_sha256": "3573a82ddf4ad19938f0d41c60ab7e4f26e3d0be56b508547d0ae68cfc541569",
+      "repo_sha256": "3573a82ddf4ad19938f0d41c60ab7e4f26e3d0be56b508547d0ae68cfc541569",
+      "equal": true
+    }
+  },
+  "status": "READ_ONLY_SNAPSHOT_COMPLETE",
+  "app_resume_submitted": true
+}

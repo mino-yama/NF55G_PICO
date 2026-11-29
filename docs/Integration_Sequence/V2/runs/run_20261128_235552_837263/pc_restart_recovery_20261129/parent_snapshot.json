@@ -1,0 +1,32 @@
+{
+  "stdout": "{\"last_test_id\": \"T001429\", \"logger_status\": \"OK\", \"drop\": 0, \"comm_busy\": false, \"protocol_state\": \"IDLE\", \"trial_id\": \"T001430\", \"qr_simulation\": {\"discarded_real_bytes\": 5843684, \"scans\": 16, \"detached\": false, \"writes\": 16, \"restore_verified\": true, \"trial_id\": \"T001430\", \"restores\": 16, \"baseline_hex\": \"53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030\"}, \"test_running\": true, \"last_transaction\": {\"ambiguous\": false, \"ok\": true, \"error\": null, \"cmd\": \"D1\"}, \"uid\": \"69f7d45962cfdfad\", \"logger_active\": true, \"current_filename\": \"20261129_020231_T001430.csv\"}\r\n",
+  "stderr": "",
+  "snapshot": {
+    "last_test_id": "T001429",
+    "logger_status": "OK",
+    "drop": 0,
+    "comm_busy": false,
+    "protocol_state": "IDLE",
+    "trial_id": "T001430",
+    "qr_simulation": {
+      "discarded_real_bytes": 5843684,
+      "scans": 16,
+      "detached": false,
+      "writes": 16,
+      "restore_verified": true,
+      "trial_id": "T001430",
+      "restores": 16,
+      "baseline_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030"
+    },
+    "test_running": true,
+    "last_transaction": {
+      "ambiguous": false,
+      "ok": true,
+      "error": null,
+      "cmd": "D1"
+    },
+    "uid": "69f7d45962cfdfad",
+    "logger_active": true,
+    "current_filename": "20261129_020231_T001430.csv"
+  }
+}
