@@ -1,0 +1,1327 @@
+{
+  "status": "SEQUENCE_COMPLETE",
+  "planned_sets": 49,
+  "completed_sets": 49,
+  "interval_seconds": 60.0,
+  "clear_command": "CLEAR_ALL",
+  "d2_d3_queries": "UNDEFINED_NOT_SENT",
+  "dmm_role": "REFERENCE_VOLTAGE_ONLY",
+  "started": "2026-11-29T11:59:06.503825+09:00",
+  "measurements": [
+    {
+      "set": 1,
+      "raw": "+039.1904E-03",
+      "volts": "0.0391904",
+      "millivolts": "39.1904000",
+      "range": "R3"
+    },
+    {
+      "set": 2,
+      "raw": "+039.1914E-03",
+      "volts": "0.0391914",
+      "millivolts": "39.1914000",
+      "range": "R3"
+    },
+    {
+      "set": 3,
+      "raw": "+039.1903E-03",
+      "volts": "0.0391903",
+      "millivolts": "39.1903000",
+      "range": "R3"
+    },
+    {
+      "set": 4,
+      "raw": "+039.1895E-03",
+      "volts": "0.0391895",
+      "millivolts": "39.1895000",
+      "range": "R3"
+    },
+    {
+      "set": 5,
+      "raw": "+039.1898E-03",
+      "volts": "0.0391898",
+      "millivolts": "39.1898000",
+      "range": "R3"
+    },
+    {
+      "set": 6,
+      "raw": "+039.1906E-03",
+      "volts": "0.0391906",
+      "millivolts": "39.1906000",
+      "range": "R3"
+    },
+    {
+      "set": 7,
+      "raw": "+039.1914E-03",
+      "volts": "0.0391914",
+      "millivolts": "39.1914000",
+      "range": "R3"
+    },
+    {
+      "set": 8,
+      "raw": "+039.1892E-03",
+      "volts": "0.0391892",
+      "millivolts": "39.1892000",
+      "range": "R3"
+    },
+    {
+      "set": 9,
+      "raw": "+039.1903E-03",
+      "volts": "0.0391903",
+      "millivolts": "39.1903000",
+      "range": "R3"
+    },
+    {
+      "set": 10,
+      "raw": "+039.1887E-03",
+      "volts": "0.0391887",
+      "millivolts": "39.1887000",
+      "range": "R3"
+    },
+    {
+      "set": 11,
+      "raw": "+039.1894E-03",
+      "volts": "0.0391894",
+      "millivolts": "39.1894000",
+      "range": "R3"
+    },
+    {
+      "set": 12,
+      "raw": "+039.1893E-03",
+      "volts": "0.0391893",
+      "millivolts": "39.1893000",
+      "range": "R3"
+    },
+    {
+      "set": 13,
+      "raw": "+039.1890E-03",
+      "volts": "0.0391890",
+      "millivolts": "39.1890000",
+      "range": "R3"
+    },
+    {
+      "set": 14,
+      "raw": "+039.1881E-03",
+      "volts": "0.0391881",
+      "millivolts": "39.1881000",
+      "range": "R3"
+    },
+    {
+      "set": 15,
+      "raw": "+039.1894E-03",
+      "volts": "0.0391894",
+      "millivolts": "39.1894000",
+      "range": "R3"
+    },
+    {
+      "set": 16,
+      "raw": "+039.1914E-03",
+      "volts": "0.0391914",
+      "millivolts": "39.1914000",
+      "range": "R3"
+    },
+    {
+      "set": 17,
+      "raw": "+039.1907E-03",
+      "volts": "0.0391907",
+      "millivolts": "39.1907000",
+      "range": "R3"
+    },
+    {
+      "set": 18,
+      "raw": "+039.1898E-03",
+      "volts": "0.0391898",
+      "millivolts": "39.1898000",
+      "range": "R3"
+    },
+    {
+      "set": 19,
+      "raw": "+039.1890E-03",
+      "volts": "0.0391890",
+      "millivolts": "39.1890000",
+      "range": "R3"
+    },
+    {
+      "set": 20,
+      "raw": "+039.1896E-03",
+      "volts": "0.0391896",
+      "millivolts": "39.1896000",
+      "range": "R3"
+    },
+    {
+      "set": 21,
+      "raw": "+039.1897E-03",
+      "volts": "0.0391897",
+      "millivolts": "39.1897000",
+      "range": "R3"
+    },
+    {
+      "set": 22,
+      "raw": "+039.1890E-03",
+      "volts": "0.0391890",
+      "millivolts": "39.1890000",
+      "range": "R3"
+    },
+    {
+      "set": 23,
+      "raw": "+039.1894E-03",
+      "volts": "0.0391894",
+      "millivolts": "39.1894000",
+      "range": "R3"
+    },
+    {
+      "set": 24,
+      "raw": "+039.1897E-03",
+      "volts": "0.0391897",
+      "millivolts": "39.1897000",
+      "range": "R3"
+    },
+    {
+      "set": 25,
+      "raw": "+039.1881E-03",
+      "volts": "0.0391881",
+      "millivolts": "39.1881000",
+      "range": "R3"
+    },
+    {
+      "set": 26,
+      "raw": "+039.1892E-03",
+      "volts": "0.0391892",
+      "millivolts": "39.1892000",
+      "range": "R3"
+    },
+    {
+      "set": 27,
+      "raw": "+039.1889E-03",
+      "volts": "0.0391889",
+      "millivolts": "39.1889000",
+      "range": "R3"
+    },
+    {
+      "set": 28,
+      "raw": "+039.1893E-03",
+      "volts": "0.0391893",
+      "millivolts": "39.1893000",
+      "range": "R3"
+    },
+    {
+      "set": 29,
+      "raw": "+039.1892E-03",
+      "volts": "0.0391892",
+      "millivolts": "39.1892000",
+      "range": "R3"
+    },
+    {
+      "set": 30,
+      "raw": "+039.1888E-03",
+      "volts": "0.0391888",
+      "millivolts": "39.1888000",
+      "range": "R3"
+    },
+    {
+      "set": 31,
+      "raw": "+039.1892E-03",
+      "volts": "0.0391892",
+      "millivolts": "39.1892000",
+      "range": "R3"
+    },
+    {
+      "set": 32,
+      "raw": "+039.1890E-03",
+      "volts": "0.0391890",
+      "millivolts": "39.1890000",
+      "range": "R3"
+    },
+    {
+      "set": 33,
+      "raw": "+039.1903E-03",
+      "volts": "0.0391903",
+      "millivolts": "39.1903000",
+      "range": "R3"
+    },
+    {
+      "set": 34,
+      "raw": "+039.1897E-03",
+      "volts": "0.0391897",
+      "millivolts": "39.1897000",
+      "range": "R3"
+    },
+    {
+      "set": 35,
+      "raw": "+039.1894E-03",
+      "volts": "0.0391894",
+      "millivolts": "39.1894000",
+      "range": "R3"
+    },
+    {
+      "set": 36,
+      "raw": "+039.1882E-03",
+      "volts": "0.0391882",
+      "millivolts": "39.1882000",
+      "range": "R3"
+    },
+    {
+      "set": 37,
+      "raw": "+039.1901E-03",
+      "volts": "0.0391901",
+      "millivolts": "39.1901000",
+      "range": "R3"
+    },
+    {
+      "set": 38,
+      "raw": "+039.1888E-03",
+      "volts": "0.0391888",
+      "millivolts": "39.1888000",
+      "range": "R3"
+    },
+    {
+      "set": 39,
+      "raw": "+039.1891E-03",
+      "volts": "0.0391891",
+      "millivolts": "39.1891000",
+      "range": "R3"
+    },
+    {
+      "set": 40,
+      "raw": "+039.1890E-03",
+      "volts": "0.0391890",
+      "millivolts": "39.1890000",
+      "range": "R3"
+    },
+    {
+      "set": 41,
+      "raw": "+039.1875E-03",
+      "volts": "0.0391875",
+      "millivolts": "39.1875000",
+      "range": "R3"
+    },
+    {
+      "set": 42,
+      "raw": "+039.1890E-03",
+      "volts": "0.0391890",
+      "millivolts": "39.1890000",
+      "range": "R3"
+    },
+    {
+      "set": 43,
+      "raw": "+039.1885E-03",
+      "volts": "0.0391885",
+      "millivolts": "39.1885000",
+      "range": "R3"
+    },
+    {
+      "set": 44,
+      "raw": "+039.1885E-03",
+      "volts": "0.0391885",
+      "millivolts": "39.1885000",
+      "range": "R3"
+    },
+    {
+      "set": 45,
+      "raw": "+039.1868E-03",
+      "volts": "0.0391868",
+      "millivolts": "39.1868000",
+      "range": "R3"
+    },
+    {
+      "set": 46,
+      "raw": "+039.1873E-03",
+      "volts": "0.0391873",
+      "millivolts": "39.1873000",
+      "range": "R3"
+    },
+    {
+      "set": 47,
+      "raw": "+039.1879E-03",
+      "volts": "0.0391879",
+      "millivolts": "39.1879000",
+      "range": "R3"
+    },
+    {
+      "set": 48,
+      "raw": "+039.1898E-03",
+      "volts": "0.0391898",
+      "millivolts": "39.1898000",
+      "range": "R3"
+    },
+    {
+      "set": 49,
+      "raw": "+039.1887E-03",
+      "volts": "0.0391887",
+      "millivolts": "39.1887000",
+      "range": "R3"
+    }
+  ],
+  "profile": "NF55G_CONTINUITY_RETRY_V3",
+  "excluded": [
+    "AD/AR/CAL",
+    "FU",
+    "D4",
+    "LIFE_SET",
+    "PARAM_RESET",
+    "BATT_CHECK_START/STOP",
+    "CHARGE_ON/CHARGE_ON_STOP"
+  ],
+  "skipped": [],
+  "parameter_restore_complete": true,
+  "charge_restore_complete": true,
+  "backup_restore_complete": true,
+  "sequence_id": "NF55G_CONTINUITY_RETRY_V3",
+  "info_query_fields": [
+    "FW_REV",
+    "UNIT_REV",
+    "UNIT_LOT",
+    "UNIT_SERIAL",
+    "PS_ON_BACKUP",
+    "AC_LINK",
+    "AUTO_CHARGE",
+    "EVENT_ENABLE",
+    "MAX_BACKUP_TIME",
+    "MIN_BACKUP_TIME",
+    "RESTART_TIME",
+    "BATT_LOW_THD",
+    "BATT_CAP_MAH",
+    "BATT_CAP_WH"
+  ],
+  "qr_trials": [
+    {
+      "set": 1,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-00000003-00000003",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 2,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-00000004-00000004",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 3,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-00000005-00000005",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 4,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-00000006-00000006",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 5,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-00000007-00000007",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 6,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-00000008-00000008",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 7,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-00000009-00000009",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 8,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-0000000A-0000000A",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 9,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-0000000B-0000000B",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 10,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-0000000C-0000000C",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 11,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-0000000D-0000000D",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 12,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-0000000E-0000000E",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 13,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-0000000F-0000000F",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 14,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-00000010-00000010",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 15,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-00000011-00000011",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 16,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-00000012-00000012",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 17,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-00000013-00000013",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 18,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-00000014-00000014",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 19,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-00000015-00000015",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 20,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-00000016-00000016",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 21,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-00000017-00000017",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 22,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-00000018-00000018",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 23,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-00000019-00000019",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 24,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-0000001A-0000001A",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 25,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-0000001B-0000001B",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 26,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-0000001C-0000001C",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 27,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-0000001D-0000001D",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 28,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-0000001E-0000001E",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 29,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-0000001F-0000001F",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 30,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-00000020-00000020",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 31,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-00000021-00000021",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 32,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-00000022-00000022",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 33,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-00000023-00000023",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 34,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-00000024-00000024",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 35,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-00000025-00000025",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 36,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-00000026-00000026",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 37,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-00000027-00000027",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 38,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-00000028-00000028",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 39,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-00000029-00000029",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 40,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-0000002A-0000002A",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 41,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-0000002B-0000002B",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 42,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-0000002C-0000002C",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 43,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-0000002D-0000002D",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 44,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-0000002E-0000002E",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 45,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-0000002F-0000002F",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 46,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-00000030-00000030",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 47,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-00000031-00000031",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 48,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-00000032-00000032",
+      "write_completed": true,
+      "write_readback_verified": true
+    },
+    {
+      "set": 49,
+      "restore_verified": true,
+      "label": "US250A-CGXE-009491-101A032601000002",
+      "baseline_d5_hex": "53312e31344230303031303030313030303030313030303030303030303030303030303030303030303030303030303030303130323030304630463332313332343234303030343135303535353530323637303030303030303030303030303030303030",
+      "acquisition_id": "Q31e33650b74763f0-00000033-00000033",
+      "write_completed": true,
+      "write_readback_verified": true
+    }
+  ],
+  "per_set": [
+    {
+      "set": 1,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 2,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 3,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 4,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 5,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 6,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 7,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 8,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 9,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 10,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 11,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 12,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 13,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 14,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 15,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 16,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 17,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 18,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 19,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 20,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 21,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 22,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 23,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 24,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 25,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 26,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 27,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 28,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 29,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 30,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 31,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 32,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 33,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 34,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 35,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 36,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 37,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 38,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 39,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 40,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 41,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 42,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 43,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 44,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 45,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 46,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 47,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 48,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    },
+    {
+      "set": 49,
+      "completed": true,
+      "requests": 2953,
+      "data_refresh": 28,
+      "status_refresh": 28,
+      "info_refresh": 17,
+      "info_queries": 46
+    }
+  ],
+  "timeout_count": 0,
+  "timeouts_by_command": {},
+  "timeouts_by_command_name": {},
+  "timeout_events": [],
+  "recovered_commands": 0,
+  "retry_limit": 1,
+  "retry_count": 0,
+  "retry_redeliveries": 0,
+  "command_interval_seconds": 0.1,
+  "source_sha256": {
+    "run_integration_sequence_v3.py": "6f9357c3e43c0c9e3bc7ab11a029613fbe0d9ec637aa5335cc32affb119e8d30",
+    "run_integration_expanded_20261128.py": "36490b6aadc0b4762e4d9aa2e3bd211419ea76b2a4989c75fd831bd1b665909d",
+    "run_integration_endurance_20261128.py": "a71bc8eab543c3083d9bafcfc00f4f743062b92eb7ae3aa971000f0f44fd1ac3",
+    "run_integration_sequence_v2.py": "bf81082f3cab7fb4f213c0a3686b42b9c892fea06a1a4a525c2f18158d7db571",
+    "integration_qr_sim_ram.py": "fb8c8aa2add26eae7b92f70791939612f634cf92a9c4037a0de1200e2d8b5a29",
+    "integration_retry_ram_v3.py": "c82ff629109d78b4ef8aacd92f9776ad5e62eda0975fc4f1e0715540d44d6b3a"
+  },
+  "inflight": null,
+  "last_attempt": {
+    "set": 49,
+    "sequence": 144700,
+    "command": "COMM_STATUS?",
+    "attempt": 1,
+    "role": "COMMAND",
+    "at": "2026-11-29T17:48:14.143592+09:00",
+    "send_gap_ms": 109.00000000401633,
+    "sent_at": "2026-11-29T17:48:14.235183+09:00",
+    "tx_hex": "434f4d4d5f5354415455533f0d",
+    "raw_hex": "4f4b3a73746174653d49444c450d",
+    "elapsed_ms": 0.0,
+    "reply": "OK:state=IDLE"
+  },
+  "last_original_info": {
+    "FW_REV": "S1.14B",
+    "UNIT_REV": "0001",
+    "UNIT_LOT": "0001",
+    "UNIT_SERIAL": "000001",
+    "PS_ON_BACKUP": "1",
+    "AC_LINK": "0",
+    "AUTO_CHARGE": "2",
+    "EVENT_ENABLE": "0",
+    "MAX_BACKUP_TIME": "0",
+    "MIN_BACKUP_TIME": "15",
+    "RESTART_TIME": "15",
+    "BATT_LOW_THD": "50",
+    "BATT_CAP_MAH": "4900",
+    "BATT_CAP_WH": "36"
+  },
+  "last_original_erp": "1_0",
+  "erp_restored": true,
+  "test_may_be_active": false,
+  "ended": "2026-11-29T17:48:14.268694+09:00",
+  "ate_port": "COM7",
+  "parent_port": "COM6",
+  "ram_token": "e0d2e0774264b22a277a15aa"
+}

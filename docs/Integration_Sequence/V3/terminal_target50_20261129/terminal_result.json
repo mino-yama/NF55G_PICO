@@ -1,0 +1,16 @@
+{
+  "target_total": 50,
+  "previous_completed": 1,
+  "additional_planned": 49,
+  "previous_run": "C:\\Users\\m_yamada\\OneDrive\\My Document\\NF55G\\NF55G_Pico\\docs\\Integration_Sequence\\V3\\runs\\run_20261129_114028_768361",
+  "command_interval_seconds": 0.1,
+  "inter_set_seconds": 60,
+  "execution": "USER_VISIBLE_TERMINAL",
+  "status": "PROCESS_EXITED",
+  "additional_completed": 49,
+  "total_completed": 50,
+  "latest_run": "C:\\Users\\m_yamada\\OneDrive\\My Document\\NF55G\\NF55G_Pico\\docs\\Integration_Sequence\\V3\\terminal_target50_20261129\\runs\\run_20261129_115905_426907",
+  "test_status": "SEQUENCE_COMPLETE",
+  "timeout_count": 0,
+  "exit_code": 0
+}
