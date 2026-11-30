@@ -1,0 +1,863 @@
+﻿NF55G コマンド表 Rev.7 照合記録
+照合日 2026-11-30
+原本 C:\Users\m_yamada\OneDrive\My Document\NF55G\NF55G_Pico\docs\ATE_Command_List_for_Test_Program_Rev6_20261127.docx
+原本SHA-256 b1d66c07a519c215437ecc9bb1cff6c9df339cfb83339ff5ec47d9b8506390e6
+原本保持確認 一致
+変更したWordパーツは本文word/document.xmlと版表記word/footer1.xml。その他のパーツはバイト一致。既存の頁設定・書式定義・画像・関連付けを保持。追記表は列幅を内容に合わせて調整。
+成果物 ATE_Command_List_for_Test_Program_Rev7_20261130.docx / .md
+今回の実機通信・FW変更・回帰試験 なし
+資料照合結果と未確認事項は本表第18節。実機50は先行1＋追加49の通算。V3の実SD全件照合は未確認。
+
+根拠資料のSHA-256
+docs/ATE_Command_List_for_Test_Program_Rev6_20261127.docx
+  b1d66c07a519c215437ecc9bb1cff6c9df339cfb83339ff5ec47d9b8506390e6
+docs/ATE_Command_List_for_Test_Program_Rev6_20261128.md
+  c9dc347d8ebd95e7018b3b07a61aed243d35d2e8c3d728a09aaa5f3f6d811939
+docs/ATE_Command_Master.md
+  65faca1a5f1a49ff116bdffc7dee7564fe0d6f24fc3aa03c8dc63692caad4f98
+docs/Open_Issues.md
+  0837010b1a74adfdf20ee6ffe58e8289d5ebe262f9016552d69c99dc5b23cafc
+docs/CHANGELOG.md
+  80245d9ca4201f246b0f8e1261e93c102587a89a058d4c0db7fb646c232d1883
+docs/Real_Hardware_Test_Log.md
+  3ef611c25e0bed4b256b5498c6ead4205fae01170fcae347fab67762b850bb37
+docs/Calibration_AB_Implementation_20261127_Rev0.md
+  c217eca22b71c970f4d584c867aa6a78f2ce5ca4537907644411b3d54022412b
+docs/Calibration_AB_Pico_Deployment_20261127_Rev1/Result.md
+  3fa767ea5aa45dc234027f34a9f3acf068b5a18b5cda2b654390558566191147
+docs/RTC_Fallback_Log_Deployment_20261128_Rev0/Result.md
+  85d42c42b50e2905f5c9732d8f5e7c11941b9c9587df6828f23a4fdca1ecea3a
+docs/RTC_Fallback_Log_Extended_Test_20261128_Rev0/Result.md
+  bde4dfc9562db16f8d0c1548fd48aec6014dae0eac80a78ad72466c73f844f51
+docs/QR_Production_Integration_20261128_Rev0/Result.md
+  3502a095788f91e97adf2d31de7440350d6902ef15197732036d994a263622a3
+docs/QR_Production_Integration_20261128_Rev0/product_02/Result.md
+  7c408c32c327cfd4aee1c254387e2de88ec589fa78e6581b5d6aab48bea42827
+docs/7355_R3_Acceptance_20261128_Rev0/Final_R3_Acceptance_Rev0.md
+  95365f3ca76e1e365ea64d0c63cb355420b4d6efd6bfc8691436efd516e24c93
+docs/Integration_Sequence/ACK_Separation_20261128_Rev0/Report.md
+  1773f65be07c22021068d18d7bf39347a089a4105c4494f8696123e428bfedbc
+docs/Integration_Sequence/V3/Sequence_V3.md
+  0bcd89552c1128faaa4f9d42b72217d693aeed02c63e753fd6b62a12b194dbe0
+docs/Integration_Sequence/V3/runs/run_20261129_114028_768361/result.json
+  27a7f46fd00583b29f2f322e3f0603ae326b26a9694f5a1b2d6b11e21b58bb39
+docs/Integration_Sequence/V3/terminal_target50_20261129/terminal_result.json
+  b7e74ba4899c304d5888ba88395ca739edc11f7315935cefe4e5d76cd7f62628
+docs/Integration_Sequence/V3/terminal_target50_20261129/runs/run_20261129_115905_426907/result.json
+  a4c252e2e1a6cb715327d52bedaa795adf8b8b22720e762bd4102bc8fdd097e4
+src/command_parser.py
+  f5b3fa4ad93ab3feb4e6435601f8ac4b74ed553c93bc3acb8d2ce02de69333db
+src/calibration_write.py
+  ddfd4cf66904e0cccd4875b64aac7b423491dbd01df5305315c8917b7d3a5332
+src/calibration_guard.py
+  7241038651656a57c545c9a8d144183f7fe878ab95c3abfbd1be52da46ffa07e
+src/config.py
+  783e405e8d74889a176acd62ede29051396ba694ecb866e372a60bae73e0b3b6
+src/external_instrument_link.py
+  1c04ac33ac9151e5878ea483533e16e88448eac20ecf54f840f50f594654cb21
+src/command_dispatcher.py
+  b76f66a52d98a9e1bd432079f2b8fa63987ac256beada8e58b7beff5dca80704
+src/logger.py
+  3573a82ddf4ad19938f0d41c60ab7e4f26e3d0be56b508547d0ae68cfc541569
+src/log_filename.py
+  7f81072fed893463f32fd3a8f64e9af6b69842a875b6d41c8b23a290955673be
+src/sd_sink.py
+  73831a90e834d06a0ff3ab1fdf28ea8a4d7d0ff01311f830a0cb1ba2b382ed2c
+calibration_limits.py
+  340bb0d3090032b64826aedf21cef2b9a7747b501a4bdc75f281a09ed665442b
+
+位置別変更履歴（PはWord本文段落、T/R/Cは表／行／列。いずれも原本の0始まり。追加部分も記録。）
+
+1. P49
+変更前: Revision: Rev.6
+変更後: Revision: Rev.7
+
+2. P3
+変更前: 既知の差異（FW修正予定）
+変更後: 既知の差異と今回の確認結果
+
+3. P50
+変更前: Date: 2026-11-27
+変更後: Date: 2026-11-30　資料照合日 2026-11-30
+
+4. 追加
+変更前: 試験プログラム作成者が、コマンド名、引数形式、応答形式、NF55G 通信有無、Cache 影響、および後続確認を確認するために使用する。
+変更後: Rev.7では校正読戻しをAR_READへ統一し、11月28～29日の配置・RTCログ・QR・R3耐久・統合試験記録を反映した。原本と既存Rev.6は保持。変更点・根拠・未確認事項は第18節を参照。
+
+5. 追加
+変更前: 試験プログラム作成者が、コマンド名、引数形式、応答形式、NF55G 通信有無、Cache 影響、および後続確認を確認するために使用する。
+変更後: 18. 今回の照合結果と未確認事項
+
+6. P61
+変更前: 既知の差異（FW修正予定）
+変更後: 既知の差異と今回の確認結果
+
+7. P62
+変更前: 以下はWord Rev.5作成時に記録された差異であり、修正完了の宣言ではない。校正コマンドの現行確認は本Rev.6の10.2項・10.4項と確認記録を参照する。
+変更後: Word Rev.5／Rev.6の差異を現行ソースと後続実機記録で再確認した。文書を実装に合わせた箇所と、解消を確認できない箇所を区別する。FW修正は今回実施していない。
+
+8. T0R1C3
+変更前: 管理RSTの受付時に、前回の成否不明状態を確認していない。追加RSTが受理される。
+変更後: 現行start_managementはBUSYを検査するが、前回RESULT_UNKNOWN状態を理由に追加RESETを拒否する処理は確認できない。通常中継はfault／新nonce待ちで拒否する。
+
+9. T0R1C4
+変更前: FW修正予定
+変更後: 差異継続。ATEは結果不明時に追加RSTを重ねず、状態を保全する。
+
+10. T0R2C3
+変更前: NO_CARD は現行ソースでは返らない。FILE_EXISTS と FILENAME が返り得るが、Rev.5の一覧にない。
+変更後: logger.status()の状態文字列を返す。FILE_EXISTS／FILENAMEも返り得る。実カードなしのNO_CARD返却は今回確認していない。
+
+11. T0R2C4
+変更前: FW又は文書の整合を決める
+変更後: 第10節を補足。NO_CARDを必ず返す前提にしない。
+
+12. T0R3C3
+変更前: 時刻名を作れず、試験開始・連続記録のファイル作成が失敗する可能性がある。実機未確認。
+変更後: 11月28日改修・37件配置照合。NO_RTC_T／C共通採番、S/N付加時ID保持、実SD異常系6件・30試行＋CONT・保存後電源OFF/ONの採番引継ぎを確認。
+
+13. T0R3C4
+変更前: FW修正予定（要確認）
+変更後: 未実装扱いを解除。書込み途中電源断・物理RTC未接続・量産Timing等は未確認。
+
+14. P64
+変更前: 本書は、2026-11-27時点の開発状況に基づき、NF55G Pico 2 試験治具に対して ATE 試験プログラムから送信するコマンド一覧である。
+変更後: 本書は、2026-11-30に確認できた現行ソース、仕様変更および11月29日までの実機記録に基づく、NF55G Pico 2 試験治具のATEコマンド一覧である。現物を今回再接続して確認した結果ではない。
+
+15. P67
+変更前: 本書は docs/ATE_Command_Master.md と2026-11-27までの追加仕様・実装・実機記録を元にした試験プログラム作成者向け一覧である。
+変更後: 本書はWord Rev.6（20261127）を改訂基底とし、翌日付Markdown Rev.6、ATE_Command_Master、現行srcと設定、配置記録および実機結果と照合した。Word独自の3回路別独立手順を保持する。根拠は第18節と別紙照合記録を参照。
+
+16. P76
+変更前: 実装状況は2026-11-26の共通Command Coreおよび親Picoの追加ATE入口を基準とする。予定コマンドの通信・Cache・応答欄は設計内容であり、空欄の機能を現在実行できる意味ではない。
+変更後: 実装有無は2026-11-30読取り時のソースを基準とし、実機への配置・有効設定・実機確認は第18節で分けて示す。予定コマンドの空欄は現在実行できる意味ではない。
+
+17. P78
+変更前: ATE要求はCRLFで送る。応答終端はATE_RESPONSE_TERMINATORに従い、現行ソース既定はCR。CR／LF／CRLFから設定するためATEの受信設定を配置FWに合わせる。ATEは応答完了後に次のコマンドを送る。NF55G Transactionは常に1件とする。
+変更後: ATE要求はCRLFで送る。応答終端はATE_RESPONSE_TERMINATORに従い、現行ソース既定はCR。CR／LF／CRLFから設定するためATEの受信設定を配置FWに合わせる。ATEは応答完了後に次のコマンドを送る。NF55G Transactionは常に1件とする。 ATE送信開始間隔は0.1秒以上を保ち、前応答完了も待つ。T1/T2は製品通信の待ち時間でありATE全体のtimeoutと区別する。
+
+18. P100
+変更前: 中継の失敗形式はERR:EXT_<理由>:AMBIGUOUS=0/1。HOST管理はERR:HOST_<理由>等で返す。RST送出後にACKがなければERR:HOST_RESULT_UNKNOWNとして保持し、追加RSTで上書きしない。BOOTSEL、QR HOST管理、量産自動復旧は未実装。
+変更後: 中継失敗はERR:EXT_<理由>:AMBIGUOUS=0/1、HOST管理はERR:HOST_<理由>等。RST送出後ACK欠落時はERR:HOST_RESULT_UNKNOWN。現行ソースには追加RESETの受付を一律に阻止する保証がないため、ATEは追加RSTを重ねず記録・状態確認で停止する。新nonce照合前に通常中継を再開しない。BOOTSEL、QR HOST管理、量産自動復旧は未実装。
+
+19. P107
+変更前: 7355は各設定送信の応答後に照会し、原文HEXを復号して設定一致を確認する。機器コマンド間は20 ms以上空ける。以下の4000 msは現行手順の取得期限例であり、ATE全体の待ち時間・量産規定ではない。要求CRLF／応答CR（配置Rev.1）、ATE 57600 bps／8N1。
+変更後: 7355は各設定送信の応答後に照会し、原文HEXを復号して設定一致を確認する。機器側は20 ms以上、ATE送信開始間隔は0.1秒以上とし、各応答完了を待つ。以下の4000 msは現行手順の取得期限例であり、ATE全体の待ち時間・量産規定ではない。要求CRLF／応答CR（配置記録）、ATE 57600 bps／8N1。
+
+20. P115
+変更前: DMMの測定原文・符号・単位と校正候補を確認する。DISCHG_I／BATT_CHGはV原文→mV→A、BATT_VはV→V。ADのVALUE8はビッグエンディアンfloat32。ARのREF8は製品側表現を解釈し、書込み実値と読戻し値、およびAD_ADCとAR_ADCをATEで照合・記録する。HEX文字列の単純比較は禁止。回路名付きAD_VERIFYのOKは受信成立であり一致判定ではない。独立した汎用照合コマンドは追加しない。
+変更後: DMM原文・符号・単位と候補値をATEで確認する。DISCHG_I／BATT_CHGはV→mV→A、BATT_VはV→V。ADのVALUE8はビッグエンディアンfloat32。AR_READは選択点のADC十進値とREF8原文のみを返す。ATEは書込み応答・製品REF表現・両ADCを照合して記録し、HEX文字列の単純一致で判定しない。Picoは比較・分類・PASS判定もAR Cache昇格もしない。旧AD_VERIFY／AD_VERIFY_<回路>はERR:VERIFY_DISABLEDで無送信拒否する。
+
+21. P122
+変更前: 本項ではCAL_MEASURE／CAL_WRITE／AD_VERIFYを実行しない。DMM取得はQR書込みの前提にしない。QR_HOST_ENABLED=True、スキャナー・配線・対象ラベル・RTC／SDを確認する。配置Rev.1はQR_HOST_ARM_ENABLED=Falseのため通常ARMED応答。双方向候補は10.5項・14.17項の対応配置時だけ使用する。
+変更後: 本項ではCAL_MEASURE／CAL_WRITE／AD／AR_READを実行しない。DMM取得はQR書込みの前提にしない。QR_HOST_ENABLED=Trueと対応HOST・配線・対象ラベル・RTC／SDを確認する。11月28日の後続記録ではQR_HOST_ARM_ENABLED=True／双方向候補を配置済みで、QR_SCANはPENDING応答。ソース既定Falseおよび11月27日配置時Falseと混同しない。任意の治具では実配置を確認する。
+
+22. P126
+変更前: 必須回路はDISCHG_I／BATT_CHG／BATT_V（診断TYPEはそれぞれ1／4／2）。AD_VERIFY_<回路>は、現行コードでTYPE3（ACDC12V_V）・TYPE5（12VOUT_V）も受け付ける（必須工程ではない）。旧P1／P2引数、直接ADの数値点1／2、Cache書込みの点二重指定は拒否し、旧形式を自動で読み替えない（ERR:CAL_WRITE_ARGUMENTS／ERR:AD_VERIFY_ARGUMENTS／ERR:AD_POINT）。回路＋A/Bだけを指定し、Cache点と書込み先の取り違えを防ぐ。A→通信点1、B→通信点2は内部で変換する。ADは校正候補を有限のfloat32へ変換したビッグエンディアン8桁HEX（VALUE8）で送る。ATEが測定値の採否と製品合否を判断し、Picoは指定された回路・A/Bの書込み保護範囲を検査する。
+変更後: 必須回路はDISCHG_I／BATT_CHG／BATT_V（TYPE1／4／2）。AR_READはTYPE3相当ACDC12V_V、TYPE5相当12VOUT_Vも選択できるが必須工程ではない。回路＋A/Bを指定し、通信時だけA→1、B→2へ変換する。旧P1/P2、直接ADの数値点1/2、Cache書込みの二重点指定は拒否する。CAL_WRITEの引数不正はERR:CAL_WRITE_ARGUMENTS、直接ADの点不正はERR:AD_POINT。旧VERIFYは引数にかかわらずERR:VERIFY_DISABLED。ADは候補を有限float32の8桁HEXへ変換し、必須6点の許可範囲を送信前検査する。
+
+23. P127
+変更前: AD診断T2=1000ms、ARは有効ACK後100ms。いずれもCommand Retryなし。書込みから自動ARは行わず、AD_VERIFYを別送信する。回路名付きAD_VERIFYのOKはAR受信成立であり、値の一致や校正PASSではない。VALUE8とREF8は表現が異なる可能性があり、HEX文字列の単純一致で合否を決めない。S1.14Bの実測診断では小数の書込み0.50／1.85／1.86／2.25 Aに対しAR REF8は0／1／1／2。内部の小数保持は未確認。
+変更後: AD診断T2=1000ms、AR_READは有効ACK後100ms。両者ともCommand Retryなし。書込みから自動ARを行わず、AR_READ_<回路> <A/B>を別送信する。正常応答はOK:AR_READ:<回路>:<点>:<AR_ADC>:<REF8_RAW>。PicoはVALUE8とREF8を比較・変換せず、AR CacheをVALIDにしない。過去のS1.14B診断で0.50／1.85／1.86／2.25 Aに対しREF8は0／1／1／2を観測した。内部小数保持・係数反映は未確認。現行BATT_CHG A上限は2.22 Aであり、過去診断値2.25 Aを現行の送信例へ流用しない。
+
+24. P131
+変更前: 主な拒否はERR:CAL_WRITE_DISABLED、ERR:CAL_NO_ACTIVE_TRIAL、ERR:CAL_SAMPLE_IDENTITY、ERR:CAL_WRITE_NOT_QUERIED、ERR:CAL_WRITE_VALUE、ERR:AD_VERIFY_NO_WRITE、ERR:BUSY。通信異常はERR:CAL_WRITE_<理由>:AMBIGUOUS=0/1、AD正常フレームの応答内容不正はERR:CAL_WRITE_RESPONSE:AMBIGUOUS=1。AR timeoutはERR:AD_VERIFY_TIMEOUT、形式不正はERR:AD_VERIFY_RESPONSE。成否不明時はADを自動再送せず停止し、原文・対象・値・ログを保全する。
+変更後: 書込みの拒否例はERR:CAL_WRITE_DISABLED、ERR:CAL_NO_ACTIVE_TRIAL、ERR:CAL_SAMPLE_IDENTITY、ERR:CAL_WRITE_NOT_QUERIED、ERR:CAL_WRITE_VALUE、ERR:BUSY。通信異常はERR:CAL_WRITE_<理由>:AMBIGUOUS=0/1、内容不正はERR:CAL_WRITE_RESPONSE:AMBIGUOUS=1。AR_READのエラーはERR:AR_READ_ARGUMENTS／TARGET／TIMEOUT／RESPONSE、ERR:AR_READ_<理由>:AMBIGUOUS=0/1等。VERIFYはERR:VERIFY_DISABLEDで無送信拒否。成否不明時はAD／ARを自動再送せず停止し、原文・対象・値・ログを保全する。
+
+25. P134
+変更前: 旧読取りをHOSTで破棄して同じ受付IDの応答を確認する候補実装。QR_HOST_ARM_ENABLED=Falseが既定であり、現在の単方向配置にPENDINGを期待しない。対応HOSTと配線・設定を確認する。量産採用とATEの待ち条件はOI-23で未確定。手順は第14.17節。
+変更後: 旧読取りをHOSTで破棄し同じ受付IDの応答を照合する候補実装。ソース既定QR_HOST_ARM_ENABLED=Falseに対し、11月28日配置記録はTrueと対応HOST qr-arm-diag-20261126.1。通常20＋旧QR排除10セットと別試行SS／D5照合を確認した。RST後の限定実績であり、正式量産採用・RSTなし起動・待ち条件はOI-23で継続する。第14.17節と第18節参照。
+
+26. P140
+変更前: TYPE表・送信形式・1000msは現行診断の実装条件。直接方式の採用は、製品側正式仕様・量産受入・サンプル制限解除の承認とは区別する。AD_VERIFYは別指令。第14.18節とdocs/AD_Direct_ATE_20261126_Rev0.mdを参照。
+変更後: TYPE表・送信形式・1000msは現行診断の実装条件。直接方式の採用は、製品側正式仕様・量産受入・サンプル制限解除の承認とは区別する。AR_READ_<回路> <A/B>は別指令で、照合はATEだけが行う。第14.18節とdocs/AD_Direct_ATE_20261126_Rev0.mdを参照。
+
+27. P143
+変更前: 本Rev.6は、2026-11-27 14:16更新のWord Rev.5を基に改訂した。元Word／Markdownは履歴として保持する。10.2と10.3を独立手順とし、既存10.4～10.6および第11節以降の項番を維持した。
+変更後: 本Rev.7はWord Rev.6（20261127）を複製し、独立校正手順と既存構成を保持して改訂した。翌日付Markdown Rev.6（20261128）のVERIFY廃止等も照合した。原本・旧版・FW・既存実機記録は変更せず、第17節の履歴と第18節・別紙に差分と未確認事項を記録する。
+
+28. P238
+変更前: 通常10項目のHost / Mock検証済み。Rev.1作成時点ではPico配置・実機送信未実施。今回の照合で項目別の製品設定成立を新たに確認したとはしない。実機試験では元値退避・1項目ずつの変更・非対象項目保持・外部観測・明示復元を記録する。既存PARAM_SETの一括方式やPARAM_RESETとは別の操作として扱う。
+変更後: 通常10項目のHost／Mock検証に加え、11月10日の項目別変更・復元と11月28～29日の同値SP統合試験記録を確認した。11月28日のBATT_LOW_THD同値SPではACK_TIMEOUTがあり、成否と原因は未確定。各項目の全値域・保持・保護動作の実機網羅とは区別し、元値退避・対象／非対象読戻し・明示復元を記録する。
+
+29. P240
+変更前: BATT_CHECK_STARTでNF55G内の充電DCIR測定を実行し、返された寿命診断データをBC Cacheへ保存する。BATT_CHECK_STOPは停止を指示する。r1 p.26で評価用とされており、量産の製品PASS／FAILはATEが別途判定する。Pico配置・バッテリ接続での実機確認は未実施。
+変更後: BATT_CHECK_STARTでNF55G内の充電DCIR測定を実行し、返された寿命診断データをBC Cacheへ保存する。BATT_CHECK_STOPは停止を指示する。r1 p.26で評価用とされており、量産の製品PASS／FAILはATEが別途判定する。Pico配置記録はあるが、バッテリ接続での実機確認は今回確認していない。11月28～29日のバッテリ未接続統合試験ではBCを除外している。
+
+30. P255
+変更前: 例: EXT_QUERY 2000 *IDN? → OK:EXT_RX:<byte数>:<原文HEX>。EXT_SENDのOK:EXT_TXだけで設定成立・測定成功を判定しない。中継は自動再送しない。timeout後は成否不明／faultを確認し、同じ測定や設定を無条件に繰り返さない。2026-11-25にADC・20 V・セット間1秒の400セット耐久を受入済み。過去のSCPI無応答原因、200 mV耐久、他機種への互換性は未確認。
+変更後: 例: EXT_QUERY 2000 *IDN? → OK:EXT_RX:<byte数>:<原文HEX>。EXT_SENDのOK:EXT_TXだけで設定成立・測定成功を判定しない。中継は自動再送しない。timeout後は成否不明／faultを確認し、同じ測定や設定を無条件に繰り返さない。2026-11-25にADC・20 V・セット間1秒の400セット耐久を受入済み。過去のSCPI無応答原因、11月28日はR3（200 mVレンジ）・入力40 mVでも400セットと実SD CSV400件照合を完了した。入力200 mVではOLを観測して取得拒否。実シャント精度、他機種、量産複合条件は未確認。
+
+31. P272
+変更前: 通常モードでは受付前からの読取りが遅着し得る。双方向候補は旧読取りの終端・キー解放後に受付IDを返し、それ以後の一件を同じIDで返す。親のCOM5 RAM試験で旧A破棄後のB照合と未接続書込み拒否を確認したが、実スキャナー30セット、実SD時の終了応答とdrop、製品SS／D5統合は保留。量産での待ち間隔・総待ち条件は未確定のため、本節から独断で量産設定を決めない。
+変更後: 双方向候補は11月28日の実スキャナー通常20＋旧QR排除10セットでB原文／SS候補一致、旧ID失効、drop0、CSV30件SHA一致を確認（製品UARTなし・SS送信0）。別のproduct_02試行では実QR→QR_WRITE→D5でUNIT14バイト更新・他86バイト保持、元100バイト復元を確認した。初回HID前の遅延、RSTなし起動、量産ATEの待ち条件・全体受入は未確認。
+
+32. P275
+変更前: 実測値が44.25 Aなら放電A点の例はAD_1_A_44.25、実測電圧8.12679 VならバッテリA点の例はAD_2_A_8.12679。TYPE3／5も同じ書式。読戻しは回路名付きAD_VERIFY_<回路> <A／B>で行う（例 AD_VERIFY_BATT_CHG A）。TYPE3／5はAD_VERIFY_ACDC12V_V、AD_VERIFY_12VOUT_V（第10.4節）。必須校正は従来の3回路であり、TYPE3／5を必須工程に追加する指示ではない。
+変更後: 実測値44.25 AならAD_1_A_44.25、8.12679 VならAD_2_A_8.12679。読戻しはAR_READ_<回路> <A/B>へ同じ点を指定する。TYPE3/5はAR_READ_ACDC12V_V、AR_READ_12VOUT_Vも使えるが、必須校正は従来の3回路である。旧AD_VERIFYはERR:VERIFY_DISABLEDで無送信拒否する。
+
+33. P276
+変更前: NaN／Inf／OL・単位付き・生HEX・float32 overflow／非ゼロunderflowを拒否する。通常のfloat32丸めは生じるためVALUE8を実送信値として記録する。Picoで物理範囲制限・絶対値化・値の自動補完を行わない。書込み正常／成否不明後は同回路の旧DMM A/B Cacheを再使用しない。成否不明・応答不正は再送せず、先行書込みを比較元にした誤照合も禁止する。
+変更後: NaN／Inf／OL・単位付き・生HEX・float32 overflow／非ゼロunderflowを拒否する。通常のfloat32丸めは生じるためVALUE8を実送信値として記録する。必須6点は第10.4節の書込み保護範囲を検査し、範囲外を無送信拒否する。絶対値化・クリップ・値の補完は行わない。書込み正常／成否不明後は同回路の旧DMM A/B Cacheを再使用しない。成否不明・応答不正は再送せず、先行書込みを比較元にした誤照合も禁止する。
+
+34. P280
+変更前: 2026-11-27までのREADME／CHANGELOG、実装・テストと実機結果を照合した範囲を示す。既存項目の個別条件は2026-11-09時点の確認記録を保持し、下表に直近進捗を追加する。仕様文書中の過去時点の「未実施」は、その後の実機記録と区別する。通信確認は製品PASSや量産承認を意味しない。
+変更後: 2026-11-30の資料照合結果。古い実機記録はその条件・日付を保持し、後続記録で進展した箇所を更新した。ソース確認、配置ハッシュ確認、実機の通信・読戻し、量産受入を区別する。通信確認は製品PASSや量産承認を意味しない。
+
+35. P281
+変更前: 2026-11-27の校正A/B統一後、Host Unit Test / Mock NF55G Test全575件成功。2026-11-27に親Pico（COM6）へ36件を配置し全件読戻し一致・再起動・設定読込み・保護処理を確認（配置Rev.1）。製品への指令・校正値書込みは未実施。既存の直近記録では全557件成功（2026-11-26、双方向QR候補）。11月25日ADC経路は548件、回路名校正入口は543件成功。これらは既存記録であり、本改訂に伴う実機再試験の結果ではない。Rev.1時点の全268件成功は過去実績として保持する。主な対象はD0～D5の取得・完全Decode・Cache、Control / Clearの無効化、SC変換、SP / RP空応答、FU禁止、ATE CRLF、Logger / SD復帰・最終Self Check。実機確認範囲は上表に従い、Host合格から実機成立を推測しない。
+変更後: 既存のHost／Mock実績は11月27日校正A/B統一575件、11月28日RTCログ改修596件。V3ランナーは11月29日Pacing修正後52件成功の記録がある。今回の文書メンテナンスではFW回帰試験・製品通信・再配置を実施していない。配置記録は11月27日36件、11月28日37件へ進展しており、第18節に根拠と状態を示す。
+
+36. P284
+変更前: 正式AD／ARのT2・REF表現・小数保持、量産点対応はOI-04／05／12／16～21とCAL-EXT関連、QRの旧読取り・正式双方向・全体受入はOI-23等で継続する。本改訂はIssue状態と製品FWを変更しない。
+変更後: ARのT2=100msは2026-11-26承認済みでOI-12はResolved。AD正式契約、REF表現・小数保持、係数反映・再投入保持、量産ATE対応はOI-04／05／16～21・CAL-EXT等で継続。QRの正式採用・起動条件はOI-23、統合試験のtimeout原因はINT関連で継続する。今回Issue台帳と製品FWは変更しない。
+
+37. P294
+変更前: 本改訂の根拠：2026-11-27現行src/command_parser.py、src/main.py、src/calibration_acquisition.py、src/calibration_write.py、src/calibration_guard.py、src/nf55_decode.py、calibration_limits.py、docs/Calibration_AB_Implementation_20261127_Rev0.md、docs/Calibration_AB_Pico_Deployment_20261127_Rev1/Result.md。確認した配置は親Pico 69f7d45962cfdfad、36件ハッシュ一致の記録。現物への通信・校正値変更は本改訂では実施していない。
+変更後: 本改訂は11月30日に読取った現行ソースと11月28～29日の後続記録を照合した。親Picoの個体ID、設定、配置ハッシュ、製品FWと試験条件を第18節に記す。現在の現物状態を直接再確認したものではない。
+
+38. P187
+変更前: 校正点はA/Bを一度だけ指定する。書込み前に必須6点（3回路×A/B）の上下限を検査する（第10.4節）。サンプル診断用CAL_WRITE／AD_VERIFYは第10.4節・第14.16節、測定取得は第14.14節に従う。取得・照会だけではADを書き込まない。
+変更後: 校正点はA/Bを一度だけ指定する。書込み前に必須6点（3回路×A/B）の上下限を検査する（第10.4節）。サンプル診断用CAL_WRITE／AR_READは第10.4節・第14.16節、測定取得は第14.14節に従う。取得・照会だけではADを書き込まない。
+
+39. P189
+変更前: AD形式、数値表現、補正点、範囲、反映・保持、AR読戻しはOI-04 / OI-05 / OI-12 / OI-16～OI-21、外部測定はCAL-EXT-01～03で確認する。取得・照会は第10.2節の採用済み契約に従う。サンプル診断入口の実装を正式なAD／AR仕様の確定とは扱わない。
+変更後: AD形式、数値表現、補正点、範囲、反映・保持、AR読戻しはOI-04 / OI-05 / OI-16～OI-21、外部測定はCAL-EXT-01～03で確認する。取得・照会は第10.2節の採用済み契約に従う。サンプル診断入口の実装を正式なAD／AR仕様の確定とは扱わない。 ARのT2は承認済み100msでOI-12はResolved。
+
+40. P228
+変更前: 実装済みはHost / Mock確認を意味する。今回の正式読出し入口とERP全4種の実機デバッグはユーザー指示により後日まとめて実施し、この未配置記述はRev.1作成時点の記録。現行の確認範囲は第16節参照。AR_REFRESH／AR Cache Queryは未実装のまま。診断用の別指令AD_VERIFYは第10.4節に従う。
+変更後: 実装済みはHost / Mock確認を意味する。今回の正式読出し入口とERP全4種の実機デバッグはユーザー指示により後日まとめて実施し、この未配置記述はRev.1作成時点の記録。現行の確認範囲は第16節参照。AR_REFRESH／AR Cache Queryは未実装のまま。診断用の別指令AR_READは第10.4節に従う。
+
+41. T13R6C1
+変更前: AD_VERIFY_DISCHG_I A
+変更後: AR_READ_DISCHG_I A
+
+42. T13R6C2
+変更前: OK:AD_VERIFY:DISCHG_I:A:<VALUE8>:<REF8>:<AD_ADC>:<AR_ADC>。ATEが下記10.2.5で照合。
+変更後: OK:AR_READ:DISCHG_I:A:<AR_ADC>:<REF8_RAW>。ATEが下記10.2.5で照合。
+
+43. T13R11C1
+変更前: AD_VERIFY_DISCHG_I B
+変更後: AR_READ_DISCHG_I B
+
+44. T13R11C2
+変更前: OK:AD_VERIFY:DISCHG_I:B:<VALUE8>:<REF8>:<AD_ADC>:<AR_ADC>。ATEが下記10.2.5で照合。
+変更後: OK:AR_READ:DISCHG_I:B:<AR_ADC>:<REF8_RAW>。ATEが下記10.2.5で照合。
+
+45. T14R6C1
+変更前: AD_VERIFY_BATT_CHG A
+変更後: AR_READ_BATT_CHG A
+
+46. T14R6C2
+変更前: OK:AD_VERIFY:BATT_CHG:A:<VALUE8>:<REF8>:<AD_ADC>:<AR_ADC>。ATEが下記10.2.5で照合。
+変更後: OK:AR_READ:BATT_CHG:A:<AR_ADC>:<REF8_RAW>。ATEが下記10.2.5で照合。
+
+47. T14R11C1
+変更前: AD_VERIFY_BATT_CHG B
+変更後: AR_READ_BATT_CHG B
+
+48. T14R11C2
+変更前: OK:AD_VERIFY:BATT_CHG:B:<VALUE8>:<REF8>:<AD_ADC>:<AR_ADC>。ATEが下記10.2.5で照合。
+変更後: OK:AR_READ:BATT_CHG:B:<AR_ADC>:<REF8_RAW>。ATEが下記10.2.5で照合。
+
+49. T15R6C1
+変更前: AD_VERIFY_BATT_V A
+変更後: AR_READ_BATT_V A
+
+50. T15R6C2
+変更前: OK:AD_VERIFY:BATT_V:A:<VALUE8>:<REF8>:<AD_ADC>:<AR_ADC>。ATEが下記10.2.5で照合。
+変更後: OK:AR_READ:BATT_V:A:<AR_ADC>:<REF8_RAW>。ATEが下記10.2.5で照合。
+
+51. T15R11C1
+変更前: AD_VERIFY_BATT_V B
+変更後: AR_READ_BATT_V B
+
+52. T15R11C2
+変更前: OK:AD_VERIFY:BATT_V:B:<VALUE8>:<REF8>:<AD_ADC>:<AR_ADC>。ATEが下記10.2.5で照合。
+変更後: OK:AR_READ:BATT_V:B:<AR_ADC>:<REF8_RAW>。ATEが下記10.2.5で照合。
+
+53. T40R9C1
+変更前: AD_VERIFY_BATT_CHG A
+変更後: AR_READ_BATT_CHG A
+
+54. T40R9C2
+変更前: OK:AD_VERIFY:BATT_CHG:A:<VALUE8>:<REF8>:<AD_ADC>:<AR_ADC>を保存。ATEが表現を考慮して照合。小数を整数REFで一致確認できなければ照合未成立として停止・記録。
+変更後: OK:AR_READ:BATT_CHG:A:<AR_ADC>:<REF8_RAW>を保存。ATEが表現を考慮して照合。小数を整数REFで一致確認できなければ照合未成立として停止・記録。
+
+55. T40R10C1
+変更前: B点の条件設定→CAL_MEASURE_BATT_CHG B 4000 MD?→CAL_MEASUREMENT_BATT_CHG? B→CAL_WRITE_BATT_CHG B→AD_VERIFY_BATT_CHG B
+変更後: B点の条件設定→CAL_MEASURE_BATT_CHG B 4000 MD?→CAL_MEASUREMENT_BATT_CHG? B→CAL_WRITE_BATT_CHG B→AR_READ_BATT_CHG B
+
+56. T43R5C1
+変更前: AD_VERIFY_BATT_CHG A
+変更後: AR_READ_BATT_CHG A
+
+57. T43R7C1
+変更前: 次点の条件設定→人の新値読取り→別のAD→別のAD_VERIFY
+変更後: 次点の条件設定→人の新値読取り→別のAD→別のAR_READ
+
+58. T46R1C0
+変更前: CAL_WRITE／AD_VERIFY
+変更後: CAL_WRITE／AR_READ
+
+59. T18R2C0
+変更前: AD_VERIFY_<回路> <AまたはB>
+変更後: AR_READ_<回路> <AまたはB>
+
+60. T18R2C1
+変更前: 同試行の正常書込み記録に対する明示AR
+変更後: 選択点のADC十進値とREF8原文をATEへ返す
+
+61. T18R2C2
+変更前: OK:AD_VERIFY:<回路>:<点>:<VALUE8>:<REF8>:<AD_ADC>:<AR_ADC>
+変更後: OK:AR_READ:<回路>:<点>:<AR_ADC>:<REF8_RAW>
+
+62. T18R2C3
+変更前: AR応答140文字から対象欄を返す。AR CacheはVALIDにしない。
+変更後: AR応答140文字をDecodeし対象点を返す。Pico比較なし、AR Cache非採用。T2=100ms、Command Retryなし。
+
+63. T18R4C0
+変更前: AD_VERIFY BATT_CHG A
+変更後: AD_VERIFY／AD_VERIFY_<回路>
+
+64. T18R4C1
+変更前: 整数照合の診断。書込み値とAR整数REF・ADCを比較（BATT_CHG A限定）
+変更後: 旧VERIFY入口。使用しない。
+
+65. T18R4C2
+変更前: OK:AD_VERIFY または ERR:AD_VERIFY_MISMATCH
+変更後: ERR:VERIFY_DISABLED
+
+66. T18R4C3
+変更前: 別の明示AR。小数喪失により不一致になり得る。量産の小数保持確認には使わない。P1／P2指定は ERR:AD_VERIFY_ARGUMENTS。
+変更後: 引数にかかわらず無送信拒否。AR_READの結果をATEが別途照合する。
+
+67. T4R25C7
+変更前: 回路名付きAD_VERIFYを別送信
+変更後: AR_READ_<回路> <A/B>を別送信
+
+68. T3R7C4
+変更前: Open Issue
+変更後: 100 ms（有効ACK後）
+
+69. T3R7C5
+変更前: あり
+変更後: 未実装
+
+70. T3R7C6
+変更前: AR VALID
+変更後: 未実装
+
+71. T3R7C7
+変更前: AR Cache Query
+変更後: AR Cache Queryは未実装
+
+72. T3R7C8
+変更前: OI-12: AR T2 final value 未確定。
+変更後: OI-12待ち時間は承認済み。現行AR_READは100ms、AR Cache非採用。
+
+73. T8R9C1
+変更前: AR_REFRESH
+変更後: 未実装
+
+74. T8R9C2
+変更前: decimal / raw8 or decoded
+変更後: 予定仕様
+
+75. T8R9C3
+変更前: OI-04: REF final wire format 未確定。
+変更後: AR_REFRESH／AR Cache Queryは未実装。現在はAR_READ_<回路> <A/B>の応答原文をATEで扱う。
+
+76. T8R10C1
+変更前: AR_REFRESH
+変更後: 未実装
+
+77. T8R10C2
+変更前: decimal / raw8 or decoded
+変更後: 予定仕様
+
+78. T8R10C3
+変更前: OI-04: REF final wire format 未確定。
+変更後: AR_REFRESH／AR Cache Queryは未実装。現在はAR_READ_<回路> <A/B>の応答原文をATEで扱う。
+
+79. T8R11C1
+変更前: AR_REFRESH
+変更後: 未実装
+
+80. T8R11C2
+変更前: decimal / raw8 or decoded
+変更後: 予定仕様
+
+81. T8R11C3
+変更前: OI-04: REF final wire format 未確定。
+変更後: AR_REFRESH／AR Cache Queryは未実装。現在はAR_READ_<回路> <A/B>の応答原文をATEで扱う。
+
+82. T8R12C1
+変更前: AR_REFRESH
+変更後: 未実装
+
+83. T8R12C2
+変更前: decimal / raw8 or decoded
+変更後: 予定仕様
+
+84. T8R12C3
+変更前: OI-04: REF final wire format 未確定。
+変更後: AR_REFRESH／AR Cache Queryは未実装。現在はAR_READ_<回路> <A/B>の応答原文をATEで扱う。
+
+85. T8R13C1
+変更前: AR_REFRESH
+変更後: 未実装
+
+86. T8R13C2
+変更前: decimal / raw8 or decoded
+変更後: 予定仕様
+
+87. T8R13C3
+変更前: OI-04: REF final wire format 未確定。
+変更後: AR_REFRESH／AR Cache Queryは未実装。現在はAR_READ_<回路> <A/B>の応答原文をATEで扱う。
+
+88. T9R15C3
+変更前: OK / NO_CARD / MOUNT_ERR / OPEN_ERR / WRITE_ERR / FULL
+変更後: OK / MOUNT_ERR / OPEN_ERR / WRITE_ERR / FULL / FILE_EXISTS / FILENAME 等
+
+89. T9R15C4
+変更前: SD failure は NF55G 通信を停止しない。
+変更後: logger.status()の状態文字列。NO_CARD定数はあるが実カードなしでの返却を今回確認していない。SD異常は製品通信を停止しない。
+
+90. T9R16C4
+変更前: 90% of SD capacity を運用上限とする。
+変更後: 3桁小数。例 1024/2048/50.000%。数値単独と解釈しない。90%運用上限の扱いはLogger仕様参照。
+
+91. T45R5C1
+変更前: 全4組合せをHost / Mockで検証。
+変更後: 全4組合せのSE／明示D1読戻しと復元を11月9日実機で確認。11月28～29日の統合試験でも実行。
+
+92. T45R5C2
+変更前: COM14／COM6へ配置・hash照合済み。Sample実機試験は未実施。充電有効は充電開始を保証しない。
+変更後: 充電有効は実充電開始を保証しない。外部BURST動作・PS_OFF充電条件の受入は別途。
+
+93. T45R7C1
+変更前: 通常10項目の範囲・未変更マスク・SP応答・CacheをHost / Mockで検証済み。
+変更後: 11月10日の項目別変更・D5読戻し・復元、および11月28～29日の通常10項目同値SP記録あり。
+
+94. T45R7C2
+変更前: 項目別入口はCOM14／COM6へ配置済み、実製品設定は未実施。保護5項目とCHG_IR_THDは対象外。
+変更後: 11月28日BATT_LOW_THD同値SPのACK_TIMEOUTは成否・原因未確定。全値域・保持・保護の網羅は未確認。
+
+95. T45R12C1
+変更前: Host / Mockで処理・Cache規則の検証あり。
+変更後: CF禁止／解除、BF／BE、ORをバッテリ未接続の統合試験で実行し、D0/D1と元値復元を確認。
+
+96. T45R12C2
+変更前: 本一覧の照合で実機動作成立の記録を確認していない。記録不在だけで未実施や原因を断定しない。OI-09等継続。
+変更後: CN／BCは統合試験から除外。実充放電・バックアップ・出力波形の成立は未確認。OI-09等継続。
+
+97. T45R13C1
+変更前: RTC読書き・FU禁止等の記録あり。2026-11-10の向き修正後、一回の電源切断・再投入で保持と3秒進行、OSF=0を確認。
+変更後: 11月28日保存後のユーザー申告電源OFF/ON前後でRTC進行69秒、OSF=0を確認。
+
+98. T45R13C2
+変更前: 電源断時間・電池電圧・長時間保持は未測定。DEV-RTC-01はOpen。NF_COMM_CHECK?の実通信は未実装。
+変更後: 69秒は観測間隔で無給電時間ではない。VBAT・長時間保持・物理RTC未接続は未確認。NF_COMM_CHECK?は未実装。
+
+99. T45R14C1
+変更前: 試験中の抜去・再挿入、終了後復帰、異常履歴保持、短時間連続記録を確認。
+変更後: 11月28日RTCなし模擬の実SD異常6件・通常UART30試行＋CONT・保存後電源再投入の採番引継ぎを確認。
+
+100. T45R14C2
+変更前: 長時間・ロールオーバー・冷間起動・量産Timingなどは別途確認。
+変更後: 書込み中／rename中電源断、物理RTCなし、通常BANKの実容量循環、量産Timingは未確認。
+
+101. T45R15C1
+変更前: 診断スクリプトの実機実績に加え、正式ATE Refresh / QueryをHost / Mockで検証済み。
+変更後: 11月9日正式ATE全EL／OL取得とQuery、11月28～29日のCL前後全履歴取得の実機記録あり。
+
+102. T45R15C2
+変更前: 今回の正式ATE入口の実機デバッグはERPと同時に後日実施。
+変更後: 履歴の全ID・最大件数・競合・量産全条件の網羅確認とは別。
+
+103. T45R19C1
+変更前: .23.2配置・INFO→RST→INFOで新nonce確認、後続の明示IDN成功。READ10回とREAD＋D1＋SD＋RTCの50burst成功、drop0、通信中SD write/flush0。
+変更後: 20 Vの400セットに加え、11月28日R3・入力40 mVで400／400、実SD CSV400件SHA照合・drop0を確認。HOSTは73AD3A60D10514E9／meter-host-relay-20261125.2。
+
+104. T45R19C2
+変更前: 11月25日にADC・20 V・1秒間隔で400/400セット受入済み。timeout／再送／再起動／drop0、SD CSV400件SHA一致。過去SCPI無応答原因、200 mV耐久、他機種・量産復旧全般は未確認。
+変更後: 11月29日DMM復旧要求停止を記録し、HOST／親各1回再起動後に復帰。原因と量産自動復旧・他機種は未確認。
+
+105. T45R21C1
+変更前: 2026-11-23、S1.14Bで2連続読取りの最初の値固定、SS一回、UNIT3欄完全一致。FW／ADU／BBU／予約／設定不変。CSV80記録・14列・SHA一致、drop0。
+変更後: 11月28日双方向候補の実QR→SS→D5でUNIT3欄一致・非対象86バイト保持・元100バイト復元を確認。V3では疑似QRの通常QR_WRITEと復元確認あり。
+
+106. T45R21C2
+変更前: 11月25日A/B別試行の取得・旧ID失効、再起動後初回取得を確認。11月26日A03<SP>／B7.<SP>のSS→D5一致。旧QR遅着は再現し、双方向は別の候補試験。保持・量産全体受入／OI-14・23は継続。
+変更後: 実QRとRAM疑似QRを区別する。製品値の再投入保持・RSTなし起動・量産受入は未確認。
+
+107. T45R11C2
+変更前: 評価用。COM14／COM6へ配置済み、実機未実施。OI-06 / 07はOpen。
+変更後: 評価用。配置記録はあるが、バッテリ接続での実機確認は今回確認していない。統合試験では除外。OI-06／07はOpen。
+
+108. T46R1C1
+変更前: S1.14BのBATT_CHG A人工値診断で小数REF切捨てを観測。2026-11-27：A/B統一・旧P1/P2拒否・必須6点の範囲保護をHost／Mock 575件で確認し、親Pico配置Rev.1（36件読戻し一致）。
+変更後: A/B統一・範囲保護575件と11月27日配置36件一致を確認。11月28日方針変更でPico VERIFYを停止し、明示AR_READへ移行。
+
+109. T46R2C1
+変更前: 診断で3連続成功、通常ATE COM5のRAM候補で旧A破棄後B一致、未接続拒否・製品送信0。
+変更後: 11月28日双方向候補で通常20＋旧QR排除10、実SD30件SHA一致。別product_02で実SS／D5照合・元情報復元。親arm=Trueと対応HOST配置記録あり。
+
+110. T46R2C2
+変更前: 実スキャナー30セット、実SDの終了応答／drop、製品SS／D5、量産採用は未完。元HOSTへ復元済みの記録があり、恒久配置済みと扱わない。
+変更後: 初回HID前の遅延、RSTなし起動、量産採用・待ち条件は未確認。現物の現在状態は今回再照会していない。
+
+111. T46R3C1
+変更前: 20 V、連続／即時、セット間1秒、400セットとCSV照合を受入済み。
+変更後: R5・20 Vで400セット。11月28日はR3・入力40 mVでも400セット、実SD400件SHA一致、再送・途中リセット・drop0。
+
+112. T46R3C2
+変更前: R3の400セット、7351A／7351E等は未確認。別DMMへ交換した実機治具で機種ごとに確認する。
+変更後: 実シャント精度、3回路A/B→AD／AR通し、他機種、量産複合条件は未確認。
+
+113. 改訂履歴
+変更前: Rev.6
+変更後: Rev.7
+
+114. 改訂履歴
+変更前: 2026-11-27
+変更後: 2026-11-30
+
+115. 改訂履歴
+変更前: 10.2へ3回路×A/BのDMM取得・Cache照会・書込み・明示AR・ATE照合を明記。10.3をQR読出し・書込み・D5照合の独立試験化。10.4以降の項番を維持し参照整合。Cache Queryの文字・セル余白・行間を圧縮。元Word Rev.5を保持。
+変更後: Word Rev.6を基底に翌日Markdown Rev.6と現行実装・配置・実機記録を照合。VERIFY廃止／AR_READ応答を全手順へ反映。RTC仮ID・QR双方向・R3 400セット・V3通算50を更新。既知差異、変更根拠、未確認事項を第18節と別紙へ追加。原本・FW・Issue台帳は保持。
+
+116. 追加
+変更前: 1. 目的
+変更後: 18. 今回の照合結果と未確認事項
+
+117. 追加
+変更前: 1. 目的
+変更後: 18.1 対象資料とFW状態
+
+118. 追加
+変更前: 試験プログラム作成者が、コマンド名、引数形式、応答形式、NF55G 通信有無、Cache 影響、および後続確認を確認するために使用する。
+変更後: 指定されたWord Rev.6（20261127）が改訂基底。翌日付Markdown Rev.6（20261128）はVERIFY廃止等の更新を含むが、Word独自の3回路別手順を全て含むわけではない。更新日時や版番号だけで一方を全面的な正本とせず、差分を現行コード・仕様・実機記録で確認した。
+
+119. 追加表見出し
+変更前: 版数
+変更後: 区分
+
+120. 追加表見出し
+変更前: 日付
+変更後: 確認できた事実
+
+121. 追加表見出し
+変更前: 変更内容
+変更後: 適用範囲
+
+122. 追加表
+変更前: Rev.0-draft
+変更後: 製品FW
+
+123. 追加表
+変更前: 2026-09-01
+変更後: 直近統合試験のD5／INFO記録はS1.14B、UNIT_SERIAL=000001。
+
+124. 追加表
+変更前: 初版。元Markdown / Wordを保持する。
+変更後: 保管されたS1.15_r1レビュー資料を稼働FWと同一視しない。現物の版は今回未照会。
+
+125. 追加表
+変更前: Rev.0-draft
+変更後: 親Pico
+
+126. 追加表
+変更前: 2026-09-01
+変更後: ID 69f7d45962cfdfad。11月27日36件、11月28日RTCログ改修後37件のハッシュ一致記録。
+
+127. 追加表
+変更前: 初版。元Markdown / Wordを保持する。
+変更後: 37件はアプリ対象ファイル数。単一のFW版文字列で全内容を特定できない。
+
+128. 追加表
+変更前: Rev.0-draft
+変更後: 実機設定の記録
+
+129. 追加表
+変更前: 2026-09-01
+変更後: 外部測定器=True、QR=True、サンプル校正=True、応答CR、REPL_LOG=True。11月28日QR後続配置でarm=True、測定器HOST ID=73AD3A60D10514E9。
+
+130. 追加表
+変更前: 初版。元Markdown / Wordを保持する。
+変更後: ソース既定の外部測定器／QR／サンプル校正／arm=Falseと区別する。設定をソース既定へ戻す指示ではない。
+
+131. 追加表
+変更前: Rev.0-draft
+変更後: HOST
+
+132. 追加表
+変更前: 2026-09-01
+変更後: 測定器 meter-host-relay-20261125.2／73AD3A60D10514E9。QR qr-arm-diag-20261126.1／A06FEA01012EC137の配置記録。
+
+133. 追加表
+変更前: 初版。元Markdown / Wordを保持する。
+変更後: QRは候補版。RSTなし起動・正式採用の受入完了ではない。
+
+134. 追加表
+変更前: Rev.0-draft
+変更後: VERIFY廃止の配置確認
+
+135. 追加表
+変更前: 2026-09-01
+変更後: 現行ソースと11月28日の仕様追記で無送信拒否とAR_READを確認。
+
+136. 追加表
+変更前: 初版。元Markdown / Wordを保持する。
+変更後: 今回の資料照合ではVERIFY廃止モジュール個別の配置読戻しとの完全一致・実ATE動作を新たに確認していない。実使用前に照合する。
+
+137. 追加
+変更前: 1. 目的
+変更後: 18.2 RTCログと統合試験の記録
+
+138. 追加
+変更前: 試験プログラム作成者が、コマンド名、引数形式、応答形式、NF55G 通信有無、Cache 影響、および後続確認を確認するために使用する。
+変更後: RTCなし・取得失敗・無効日時ではNO_RTC_T番号.csv／NO_RTC_C番号.csvを使用し、S/N付加後も仮IDを保持する。両BANKの確認済み最大番号＋1をTEST／CONTで共用し、確認失敗時は保存開始を拒否する。実SDの30試行＋CONT、CSV31件・397行の時刻空欄、保存後電源OFF/ONの1→2採番を確認。RTC異常は試験用オブジェクトの模擬であり物理未接続ではない。
+
+139. 追加表見出し
+変更前: 版数
+変更後: 記録
+
+140. 追加表見出し
+変更前: 日付
+変更後: 確認できた事実
+
+141. 追加表見出し
+変更前: 変更内容
+変更後: 制限
+
+142. 追加表
+変更前: Rev.0-draft
+変更後: 11月28日統合拡張
+
+143. 追加表
+変更前: 2026-09-01
+変更後: 正常4セット後、5セット目PARAM_BATT_LOW_THD_50でACK_TIMEOUT。RAWにACKとSPフレームあり。
+
+144. 追加表
+変更前: 初版。元Markdown / Wordを保持する。
+変更後: SP成否・遅延箇所は未確定。10セット完了ではない。INT-SP-ACK-01はOpen。
+
+145. 追加表
+変更前: Rev.0-draft
+変更後: 11月29日V2
+
+146. 追加表
+変更前: 2026-09-01
+変更後: PC中断前15＋追加2＝通算17正常。追加3セット目RETRY_COUNT?無応答で停止。
+
+147. 追加表
+変更前: 初版。元Markdown / Wordを保持する。
+変更後: 20未達。ローカルQuery無応答を製品無応答と断定しない。
+
+148. 追加表
+変更前: Rev.0-draft
+変更後: 11月29日V3
+
+149. 追加表
+変更前: 2026-09-01
+変更後: 先行run正常1＋terminal追加49＝通算50。追加runはSEQUENCE_COMPLETE、timeout0、retry0、QR書込み／D5読戻し／復元49件すべてtrue。
+
+150. 追加表
+変更前: 初版。元Markdown / Wordを保持する。
+変更後: PC結果記録に基づく。無中断50連続ではない。V3全件の実SD回収照合記録は今回確認していない。
+
+151. 追加表
+変更前: Rev.0-draft
+変更後: V3試験条件
+
+152. 追加表
+変更前: 2026-09-01
+変更後: 全ATE送信開始0.1秒以上、各応答完了待ち、セット間60秒。D0/D1全Query、INFO選択14項目・SP対象1項目。
+
+153. 追加表
+変更前: 初版。元Markdown / Wordを保持する。
+変更後: 疑似QRをRAM注入し通常QR_WRITEを使用。DMMは参考値。AD/AR/CAL、FU、D4、寿命設定、RP、CN、BCは除外。
+
+154. 追加表
+変更前: Rev.0-draft
+変更後: V3限定再送
+
+155. 追加表
+変更前: 2026-09-01
+変更後: timeoutを記録し、遅着受信保存・静穏・識別・IDLEを確認後、RAMのIT_RETRY_ARMで同じ指令を1回再送。成功済みSTART／END／QR_WRITE等は受付結果再配信。
+
+156. 追加表
+変更前: 初版。元Markdown / Wordを保持する。
+変更後: IT_*は正式FWコマンドではない。量産ATEへ一般化せず、書込みを無条件再送しない。実機timeout0では回復分岐の実機実証にならない。
+
+157. 追加
+変更前: 試験プログラム作成者が、コマンド名、引数形式、応答形式、NF55G 通信有無、Cache 影響、および後続確認を確認するために使用する。
+変更後: V3の完了記録はterminal_result.jsonと追加runのresult.jsonを直接照合した。古いReal_Hardware_Test_Logの「実機50未実施」は計画作成時の履歴である。正常完了・設定復元の記録を、既存timeout原因の解決や製品PASSへ読み替えない。PCファイル保存ロック、DMM復旧要求、負sleep停止も別の原因未確定事項として保持する。
+
+158. 追加
+変更前: 1. 目的
+変更後: 18.3 未確認事項と推測の扱い
+
+159. 追加表見出し
+変更前: 版数
+変更後: 対象
+
+160. 追加表見出し
+変更前: 日付
+変更後: 未確認事項
+
+161. 追加表見出し
+変更前: 変更内容
+変更後: 現在の扱い
+
+162. 追加表
+変更前: Rev.0-draft
+変更後: 校正
+
+163. 追加表
+変更前: 2026-09-01
+変更後: 実シャント→3回路A/B→AD→別ARの通し、内部小数保持、係数反映、再投入保持、量産ATE移行・個体制限解除。
+
+164. 追加表
+変更前: 初版。元Markdown / Wordを保持する。
+変更後: 書込み保護と配置の成功を製品校正成立と扱わない。TYPE3/5の範囲は未指定。OI-12待ち時間決定済みは維持。
+
+165. 追加表
+変更前: Rev.0-draft
+変更後: QR
+
+166. 追加表
+変更前: 2026-09-01
+変更後: RSTなし起動、受付より前の初回HID遅延、正式量産採用・待ち条件、製品値の再投入保持。
+
+167. 追加表
+変更前: 初版。元Markdown / Wordを保持する。
+変更後: 30セット読取試験、別の実SS/D5、V3疑似QRを分ける。OI-23はOpen。
+
+168. 追加表
+変更前: Rev.0-draft
+変更後: Logger／RTC
+
+169. 追加表
+変更前: 2026-09-01
+変更後: 書込み・flush・rename中電源断、FAT破損回復、物理RTCなし、通常BANK実容量循環、長時間VBAT保持。
+
+170. 追加表
+変更前: 初版。元Markdown / Wordを保持する。
+変更後: 模擬I/O異常と物理故障を分ける。RTC-LOG／DEV-RTCの残件を継続。
+
+171. 追加表
+変更前: Rev.0-draft
+変更後: 統合／HOST
+
+172. 追加表
+変更前: 2026-09-01
+変更後: SP ACK_TIMEOUT、Query無応答、HOST faultの原因、追加RESET抑止の差異、V3の全SD原文照合。
+
+173. 追加表
+変更前: 初版。元Markdown / Wordを保持する。
+変更後: 受信RAWや再起動後復帰だけで原因を断定しない。既存INT課題は独断でCloseしない。
+
+174. 追加表
+変更前: Rev.0-draft
+変更後: 量産
+
+175. 追加表
+変更前: 2026-09-01
+変更後: 製造ATE／GPIB経路、応答上限、実負荷・バッテリ接続・複合条件、他DMM、製品合否。
+
+176. 追加表
+変更前: 初版。元Markdown / Wordを保持する。
+変更後: PC直結試験と限定耐久を全条件の量産承認へ転用しない。
+
+177. 追加
+変更前: 試験プログラム作成者が、コマンド名、引数形式、応答形式、NF55G 通信有無、Cache 影響、および後続確認を確認するために使用する。
+変更後: 推測：SP失敗は遅いSP応答が再送後ACK待ちへ入るMockで再現するため、受信時相の競合が候補になる。ただし独立した線上時刻がなく、製品送信遅延・治具読取り遅延のどちらかは特定できない。記録の不在は未実施の断定材料にしない。
+
+178. 追加
+変更前: 1. 目的
+変更後: 18.4 変更根拠と参照先
+
+179. 追加
+変更前: 試験プログラム作成者が、コマンド名、引数形式、応答形式、NF55G 通信有無、Cache 影響、および後続確認を確認するために使用する。
+変更後: docs/ATE_Command_List_for_Test_Program_Rev6_20261127.docx
+
+180. 追加
+変更前: 試験プログラム作成者が、コマンド名、引数形式、応答形式、NF55G 通信有無、Cache 影響、および後続確認を確認するために使用する。
+変更後: docs/ATE_Command_List_for_Test_Program_Rev6_20261128.md
+
+181. 追加
+変更前: 試験プログラム作成者が、コマンド名、引数形式、応答形式、NF55G 通信有無、Cache 影響、および後続確認を確認するために使用する。
+変更後: docs/ATE_Command_Master.md
+
+182. 追加
+変更前: 試験プログラム作成者が、コマンド名、引数形式、応答形式、NF55G 通信有無、Cache 影響、および後続確認を確認するために使用する。
+変更後: docs/Open_Issues.md
+
+183. 追加
+変更前: 試験プログラム作成者が、コマンド名、引数形式、応答形式、NF55G 通信有無、Cache 影響、および後続確認を確認するために使用する。
+変更後: docs/CHANGELOG.md
+
+184. 追加
+変更前: 試験プログラム作成者が、コマンド名、引数形式、応答形式、NF55G 通信有無、Cache 影響、および後続確認を確認するために使用する。
+変更後: docs/Real_Hardware_Test_Log.md
+
+185. 追加
+変更前: 試験プログラム作成者が、コマンド名、引数形式、応答形式、NF55G 通信有無、Cache 影響、および後続確認を確認するために使用する。
+変更後: docs/Calibration_AB_Implementation_20261127_Rev0.md
+
+186. 追加
+変更前: 試験プログラム作成者が、コマンド名、引数形式、応答形式、NF55G 通信有無、Cache 影響、および後続確認を確認するために使用する。
+変更後: docs/Calibration_AB_Pico_Deployment_20261127_Rev1/Result.md
+
+187. 追加
+変更前: 試験プログラム作成者が、コマンド名、引数形式、応答形式、NF55G 通信有無、Cache 影響、および後続確認を確認するために使用する。
+変更後: docs/RTC_Fallback_Log_Deployment_20261128_Rev0/Result.md
+
+188. 追加
+変更前: 試験プログラム作成者が、コマンド名、引数形式、応答形式、NF55G 通信有無、Cache 影響、および後続確認を確認するために使用する。
+変更後: docs/RTC_Fallback_Log_Extended_Test_20261128_Rev0/Result.md
+
+189. 追加
+変更前: 試験プログラム作成者が、コマンド名、引数形式、応答形式、NF55G 通信有無、Cache 影響、および後続確認を確認するために使用する。
+変更後: docs/QR_Production_Integration_20261128_Rev0/Result.md
+
+190. 追加
+変更前: 試験プログラム作成者が、コマンド名、引数形式、応答形式、NF55G 通信有無、Cache 影響、および後続確認を確認するために使用する。
+変更後: docs/QR_Production_Integration_20261128_Rev0/product_02/Result.md
+
+191. 追加
+変更前: 試験プログラム作成者が、コマンド名、引数形式、応答形式、NF55G 通信有無、Cache 影響、および後続確認を確認するために使用する。
+変更後: docs/7355_R3_Acceptance_20261128_Rev0/Final_R3_Acceptance_Rev0.md
+
+192. 追加
+変更前: 試験プログラム作成者が、コマンド名、引数形式、応答形式、NF55G 通信有無、Cache 影響、および後続確認を確認するために使用する。
+変更後: docs/Integration_Sequence/ACK_Separation_20261128_Rev0/Report.md
+
+193. 追加
+変更前: 試験プログラム作成者が、コマンド名、引数形式、応答形式、NF55G 通信有無、Cache 影響、および後続確認を確認するために使用する。
+変更後: docs/Integration_Sequence/V3/Sequence_V3.md
+
+194. 追加
+変更前: 試験プログラム作成者が、コマンド名、引数形式、応答形式、NF55G 通信有無、Cache 影響、および後続確認を確認するために使用する。
+変更後: docs/Integration_Sequence/V3/runs/run_20261129_114028_768361/result.json
+
+195. 追加
+変更前: 試験プログラム作成者が、コマンド名、引数形式、応答形式、NF55G 通信有無、Cache 影響、および後続確認を確認するために使用する。
+変更後: docs/Integration_Sequence/V3/terminal_target50_20261129/terminal_result.json
+
+196. 追加
+変更前: 試験プログラム作成者が、コマンド名、引数形式、応答形式、NF55G 通信有無、Cache 影響、および後続確認を確認するために使用する。
+変更後: docs/Integration_Sequence/V3/terminal_target50_20261129/runs/run_20261129_115905_426907/result.json
+
+197. 追加
+変更前: 試験プログラム作成者が、コマンド名、引数形式、応答形式、NF55G 通信有無、Cache 影響、および後続確認を確認するために使用する。
+変更後: 現行実装はsrc/command_parser.py、calibration_write.py、calibration_guard.py、config.py、external_instrument_link.py、command_dispatcher.py、logger.py、log_filename.py、sd_sink.pyとルートcalibration_limits.pyを参照。別紙には読取り時点のSHA-256と位置別の変更前後を収録する。
+
+
+最終検証
+Word印刷表示28ページを画像化して確認。文字切れ・表の重なりなし。頁脚もRev.7へ更新。
+DATA43・STATUS37・INFO26のQuery一覧と実装が完全一致。旧VERIFY拒否・現行校正入口・V3集計・原本と根拠28件の保持を含む16項目の確認に成功。
+標準レンダラーはLibreOffice未導入で実行できないため、インストール済みMicrosoft WordによるPDF出力とページ画像で表示確認した。PDF・画像は確認用で納品対象に含めない。

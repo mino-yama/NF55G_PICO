@@ -1,0 +1,47 @@
+{
+  "results": [
+    {
+      "command": "TEST_START",
+      "base_name": "00000000012345.csv",
+      "base_length": 18,
+      "requested_name": "00000000012345_T000001.csv",
+      "requested_length": 26,
+      "accepted_name": false,
+      "response": "OK",
+      "logger_status": "FILENAME",
+      "active": false,
+      "test_running": true,
+      "file_open": false,
+      "log_accepted": false,
+      "drop_count": 4
+    },
+    {
+      "command": "LOG_CONT_START",
+      "base_name": "00000000012345.csv",
+      "base_length": 18,
+      "requested_name": "00000000012345.csv",
+      "requested_length": 18,
+      "accepted_name": false,
+      "response": "ERR:FILENAME",
+      "logger_status": "FILENAME",
+      "active": false,
+      "test_running": false,
+      "file_open": false,
+      "log_accepted": true,
+      "drop_count": 0
+    },
+    {
+      "control": "MemorySDSink",
+      "test_start": true,
+      "filename": "00000000012345_T000001.csv"
+    }
+  ],
+  "source_payload_readback_hashes": {
+    "logger.py": "4898bcfde0568ecc7a38ab0eab8288b949fff296bd6b497badc57793ef6a90dd",
+    "sd_sink.py": "3bfec110ad9b5b51f5f25155e22c04a0b688ef86d70c1263232dd2ed9c92866e",
+    "main.py": "f1fb004aabf28747b19d8c9effe2e884cb75b9ee4ed716d46a0a3fce29a6a9c9",
+    "command_dispatcher.py": "b76f66a52d98a9e1bd432079f2b8fa63987ac256beada8e58b7beff5dca80704"
+  },
+  "device_access": false,
+  "production_code_changed": false
+}

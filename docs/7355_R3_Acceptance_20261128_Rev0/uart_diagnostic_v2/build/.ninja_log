@@ -1,0 +1,112 @@
+# ninja log v5
+249	2501	8175573213320716	pico-sdk/src/rp2350/boot_stage2/CMakeFiles/bs2_default.dir/compile_time_choice.S.obj	e510e8ed4f475375
+2516	4988	8175573237933577	pico-sdk/src/rp2350/boot_stage2/bs2_default.elf	c64f1cd9e33aaf4
+2516	4988	8175573237933577	pico-sdk/src/rp2350/boot_stage2/bs2_default.dis	c64f1cd9e33aaf4
+2516	4988	8175573237933577	C:/Users/m_yamada/OneDrive/My Document/NF55G/NF55G_Pico/docs/7355_R3_Acceptance_20261128_Rev0/uart_diagnostic_v2/build/pico-sdk/src/rp2350/boot_stage2/bs2_default.dis	c64f1cd9e33aaf4
+4990	5481	8175573243161024	pico-sdk/src/rp2350/boot_stage2/bs2_default.bin	8c5a4b0c603768bd
+4990	5481	8175573243161024	C:/Users/m_yamada/OneDrive/My Document/NF55G/NF55G_Pico/docs/7355_R3_Acceptance_20261128_Rev0/uart_diagnostic_v2/build/pico-sdk/src/rp2350/boot_stage2/bs2_default.bin	8c5a4b0c603768bd
+5482	6175	8175573250139401	pico-sdk/src/rp2350/boot_stage2/bs2_default_padded_checksummed.S	e1d13e2b246c41d7
+5482	6175	8175573250139401	C:/Users/m_yamada/OneDrive/My Document/NF55G/NF55G_Pico/docs/7355_R3_Acceptance_20261128_Rev0/uart_diagnostic_v2/build/pico-sdk/src/rp2350/boot_stage2/bs2_default_padded_checksummed.S	e1d13e2b246c41d7
+7929	19327	8175573381147102	CMakeFiles/meter_uart_diagnostic.dir/f5f90dc957547ef3a49cf998ad0ef410/src/rp2_common/pico_platform_common/common.c.obj	e5c97dfff0c7bf9c
+7366	19831	8175573385146382	CMakeFiles/meter_uart_diagnostic.dir/3c6821272ab92386a5a5b13cf07c16e5/pico-sdk-2.2.0/src/rp2350/pico_platform/platform.c.obj	f55da9dea83c38fb
+6958	23321	8175573420809456	CMakeFiles/meter_uart_diagnostic.dir/3c6821272ab92386a5a5b13cf07c16e5/pico-sdk-2.2.0/src/rp2_common/hardware_gpio/gpio.c.obj	ac4b1c83519c02e6
+6448	27306	8175573461028286	CMakeFiles/meter_uart_diagnostic.dir/relay_wire.c.obj	1b837436706756a4
+6296	27891	8175573466608491	CMakeFiles/meter_uart_diagnostic.dir/relay_host.c.obj	b7c018666964d146
+6747	30579	8175573494217998	CMakeFiles/meter_uart_diagnostic.dir/3c6821272ab92386a5a5b13cf07c16e5/pico-sdk-2.2.0/src/rp2_common/pico_stdlib/stdlib.c.obj	3b7761877c8136e3
+27891	31432	8175573502689110	CMakeFiles/meter_uart_diagnostic.dir/f5f90dc957547ef3a49cf998ad0ef410/src/rp2_common/hardware_irq/irq_handler_chain.S.obj	d07a4e3a507489dc
+19328	35345	8175573541170883	CMakeFiles/meter_uart_diagnostic.dir/3c6821272ab92386a5a5b13cf07c16e5/pico-sdk-2.2.0/src/common/hardware_claim/claim.c.obj	f684883a6a868029
+19831	36422	8175573551561263	CMakeFiles/meter_uart_diagnostic.dir/3c6821272ab92386a5a5b13cf07c16e5/pico-sdk-2.2.0/src/rp2_common/hardware_sync/sync.c.obj	5a81c0418aee2a9
+8147	39110	8175573579059525	CMakeFiles/meter_uart_diagnostic.dir/f5f90dc957547ef3a49cf998ad0ef410/src/rp2_common/pico_platform_panic/panic.c.obj	bfd283e8af2cc178
+6176	39636	8175573584058753	CMakeFiles/meter_uart_diagnostic.dir/main.c.obj	728e68191b361bce
+23323	41608	8175573603979999	CMakeFiles/meter_uart_diagnostic.dir/f5f90dc957547ef3a49cf998ad0ef410/src/rp2_common/hardware_sync_spin_lock/sync_spin_lock.c.obj	4299ab6d44efda2c
+31433	46388	8175573650913323	CMakeFiles/meter_uart_diagnostic.dir/3c6821272ab92386a5a5b13cf07c16e5/pico-sdk-2.2.0/src/common/pico_sync/lock_core.c.obj	d8bb53c8ce32133b
+30580	46875	8175573651348748	CMakeFiles/meter_uart_diagnostic.dir/7678233aa5db7cc77449e7420b8ad1df/usb_submcu/pico-sdk-2.2.0/src/common/pico_sync/sem.c.obj	c3b65954ae8552a2
+27306	47203	8175573659171136	CMakeFiles/meter_uart_diagnostic.dir/3c6821272ab92386a5a5b13cf07c16e5/pico-sdk-2.2.0/src/rp2_common/hardware_irq/irq.c.obj	5c2b42fbf46b3753
+36423	50737	8175573694547786	CMakeFiles/meter_uart_diagnostic.dir/3c6821272ab92386a5a5b13cf07c16e5/pico-sdk-2.2.0/src/common/pico_sync/critical_section.c.obj	10bcc458cef2b997
+35346	51464	8175573702393850	CMakeFiles/meter_uart_diagnostic.dir/7678233aa5db7cc77449e7420b8ad1df/usb_submcu/pico-sdk-2.2.0/src/common/pico_sync/mutex.c.obj	14f252dc4c574cda
+39637	51687	8175573702624552	CMakeFiles/meter_uart_diagnostic.dir/3c6821272ab92386a5a5b13cf07c16e5/pico-sdk-2.2.0/src/common/pico_time/timeout_helper.c.obj	cc05d5532f00723a
+41609	56373	8175573751839435	CMakeFiles/meter_uart_diagnostic.dir/3c6821272ab92386a5a5b13cf07c16e5/pico-sdk-2.2.0/src/rp2_common/hardware_timer/timer.c.obj	2be3abc11d140bd9
+39111	64265	8175573830511835	CMakeFiles/meter_uart_diagnostic.dir/7678233aa5db7cc77449e7420b8ad1df/usb_submcu/pico-sdk-2.2.0/src/common/pico_time/time.c.obj	c8ee71da92b44a9f
+51688	65739	8175573845799718	CMakeFiles/meter_uart_diagnostic.dir/3c6821272ab92386a5a5b13cf07c16e5/pico-sdk-2.2.0/src/rp2_common/hardware_pll/pll.c.obj	fb1efa881786ae12
+50738	67163	8175573859729926	CMakeFiles/meter_uart_diagnostic.dir/3c6821272ab92386a5a5b13cf07c16e5/pico-sdk-2.2.0/src/rp2_common/hardware_uart/uart.c.obj	dfa6129285b51703
+46875	67886	8175573866405853	CMakeFiles/meter_uart_diagnostic.dir/7678233aa5db7cc77449e7420b8ad1df/usb_submcu/pico-sdk-2.2.0/src/common/pico_util/pheap.c.obj	3cc476f7015108d7
+51465	69065	8175573878576635	CMakeFiles/meter_uart_diagnostic.dir/3c6821272ab92386a5a5b13cf07c16e5/pico-sdk-2.2.0/src/rp2_common/hardware_clocks/clocks.c.obj	31abc00054f7eb37
+56373	69419	8175573882541942	CMakeFiles/meter_uart_diagnostic.dir/3c6821272ab92386a5a5b13cf07c16e5/pico-sdk-2.2.0/src/rp2_common/hardware_vreg/vreg.c.obj	1b828ea5a27d843
+47203	72094	8175573909188835	CMakeFiles/meter_uart_diagnostic.dir/7678233aa5db7cc77449e7420b8ad1df/usb_submcu/pico-sdk-2.2.0/src/common/pico_util/queue.c.obj	b575857aa7e052a2
+46388	77979	8175573962560933	CMakeFiles/meter_uart_diagnostic.dir/3c6821272ab92386a5a5b13cf07c16e5/pico-sdk-2.2.0/src/common/pico_util/datetime.c.obj	e9435550e8c0f1c2
+65739	80179	8175573990099550	CMakeFiles/meter_uart_diagnostic.dir/3c6821272ab92386a5a5b13cf07c16e5/pico-sdk-2.2.0/src/rp2_common/hardware_ticks/ticks.c.obj	6f59a1e3f15247db
+69065	83822	8175574026255145	CMakeFiles/meter_uart_diagnostic.dir/f5f90dc957547ef3a49cf998ad0ef410/src/rp2_common/hardware_boot_lock/boot_lock.c.obj	a82a5005e44e961e
+67887	84108	8175574026502626	CMakeFiles/meter_uart_diagnostic.dir/f5f90dc957547ef3a49cf998ad0ef410/src/rp2_common/pico_bootrom/bootrom_lock.c.obj	c1246dc63dfe14bb
+69419	84564	8175574030567876	CMakeFiles/meter_uart_diagnostic.dir/3c6821272ab92386a5a5b13cf07c16e5/pico-sdk-2.2.0/src/rp2_common/pico_flash/flash.c.obj	74d44db8b4672fd0
+72095	85675	8175574042721543	CMakeFiles/meter_uart_diagnostic.dir/3c6821272ab92386a5a5b13cf07c16e5/pico-sdk-2.2.0/src/rp2_common/hardware_xosc/xosc.c.obj	add3ab9cde6cb61d
+85675	89110	8175574079229016	CMakeFiles/meter_uart_diagnostic.dir/f5f90dc957547ef3a49cf998ad0ef410/src/rp2_common/pico_bit_ops/bit_ops_aeabi.S.obj	4d434d219591d682
+77980	90811	8175574096133749	CMakeFiles/meter_uart_diagnostic.dir/f5f90dc957547ef3a49cf998ad0ef410/src/rp2_common/hardware_divider/divider.c.obj	7860328581e05104
+64265	92616	8175574114068354	CMakeFiles/meter_uart_diagnostic.dir/f5f90dc957547ef3a49cf998ad0ef410/src/rp2_common/hardware_watchdog/watchdog.c.obj	84bf34faa58f98ec
+67164	93252	8175574119743101	CMakeFiles/meter_uart_diagnostic.dir/3c6821272ab92386a5a5b13cf07c16e5/pico-sdk-2.2.0/src/rp2_common/pico_bootrom/bootrom.c.obj	627efbe458774e50
+80180	96468	8175574152618148	CMakeFiles/meter_uart_diagnostic.dir/3c6821272ab92386a5a5b13cf07c16e5/pico-sdk-2.2.0/src/rp2_common/pico_runtime/runtime.c.obj	e4d9d8e7418e0a2d
+92617	96942	8175574156669815	CMakeFiles/meter_uart_diagnostic.dir/f5f90dc957547ef3a49cf998ad0ef410/src/rp2_common/pico_double/double_aeabi_dcp.S.obj	5c9d79486c3a89a2
+93252	97687	8175574164536705	CMakeFiles/meter_uart_diagnostic.dir/f5f90dc957547ef3a49cf998ad0ef410/src/rp2_common/pico_double/double_fma_dcp.S.obj	a209f2b537f8043c
+96470	100325	8175574190742961	CMakeFiles/meter_uart_diagnostic.dir/f5f90dc957547ef3a49cf998ad0ef410/src/rp2_common/pico_double/double_sci_m33.S.obj	d8cede6e3e89c617
+96942	100840	8175574192519295	CMakeFiles/meter_uart_diagnostic.dir/f5f90dc957547ef3a49cf998ad0ef410/src/rp2_common/pico_double/double_conv_m33.S.obj	a75b51072f93bf9d
+84564	101776	8175574204423789	CMakeFiles/meter_uart_diagnostic.dir/579e4cb8b13c5f953c7f0f4388b6747d/rp2_common/pico_runtime_init/runtime_init_stack_guard.c.obj	bef795b109c0933e
+100325	106686	8175574253724370	CMakeFiles/meter_uart_diagnostic.dir/f5f90dc957547ef3a49cf998ad0ef410/src/rp2_common/pico_float/float_conv32_vfp.S.obj	e4527d725f6f60b8
+100840	108224	8175574268868025	CMakeFiles/meter_uart_diagnostic.dir/f5f90dc957547ef3a49cf998ad0ef410/src/rp2_common/pico_float/float_common_m33.S.obj	2dcd5f34541f2457
+101777	109461	8175574282696336	CMakeFiles/meter_uart_diagnostic.dir/f5f90dc957547ef3a49cf998ad0ef410/src/rp2_common/pico_float/float_sci_m33_vfp.S.obj	47fbd21238824f50
+84109	114203	8175574329988994	CMakeFiles/meter_uart_diagnostic.dir/f5f90dc957547ef3a49cf998ad0ef410/src/rp2_common/pico_runtime_init/runtime_init_clocks.c.obj	4becb06679e2f0be
+89111	114854	8175574334871918	CMakeFiles/meter_uart_diagnostic.dir/f5f90dc957547ef3a49cf998ad0ef410/src/rp2_common/pico_divider/divider_compiler.c.obj	d49e19ab7ef2adeb
+90812	127516	8175574463220799	CMakeFiles/meter_uart_diagnostic.dir/3c6821272ab92386a5a5b13cf07c16e5/pico-sdk-2.2.0/src/rp2_common/pico_double/double_math.c.obj	5712ffe9f381d587
+83823	129561	8175574483808035	CMakeFiles/meter_uart_diagnostic.dir/f5f90dc957547ef3a49cf998ad0ef410/src/rp2_common/pico_runtime_init/runtime_init.c.obj	9e2ddb04b8c272fb
+97688	132750	8175574515546610	CMakeFiles/meter_uart_diagnostic.dir/3c6821272ab92386a5a5b13cf07c16e5/pico-sdk-2.2.0/src/rp2_common/pico_float/float_math.c.obj	945a164671656028
+127516	133483	8175574522809011	CMakeFiles/meter_uart_diagnostic.dir/3c6821272ab92386a5a5b13cf07c16e5/pico-sdk-2.2.0/src/rp2_common/pico_crt0/crt0.S.obj	a4b1ba29de4b695c
+108225	135407	8175574541785088	CMakeFiles/meter_uart_diagnostic.dir/3c6821272ab92386a5a5b13cf07c16e5/pico-sdk-2.2.0/src/rp2_common/pico_atomic/atomic.c.obj	c91ed6c9e8f8e5f
+106687	135873	8175574546838733	CMakeFiles/meter_uart_diagnostic.dir/3c6821272ab92386a5a5b13cf07c16e5/pico-sdk-2.2.0/src/rp2_common/pico_malloc/malloc.c.obj	f95931d1fa445784
+114204	136530	8175574552704335	CMakeFiles/meter_uart_diagnostic.dir/00678c58c44c8bc50304c66d1144537c/pico_standard_binary_info/standard_binary_info.c.obj	3b199046afe36da9
+109461	141670	8175574604627596	CMakeFiles/meter_uart_diagnostic.dir/f5f90dc957547ef3a49cf998ad0ef410/src/rp2_common/pico_cxx_options/new_delete.cpp.obj	5344473e4236139f
+114855	141878	8175574605445165	CMakeFiles/meter_uart_diagnostic.dir/3c6821272ab92386a5a5b13cf07c16e5/pico-sdk-2.2.0/src/rp2_common/pico_printf/printf.c.obj	75074f5a606d4b91
+141878	150694	8175574694628489	CMakeFiles/meter_uart_diagnostic.dir/f5f90dc957547ef3a49cf998ad0ef410/src/rp2_common/hardware_xip_cache/xip_cache.c.obj	8106d3f1d33f5423
+136530	152992	8175574716255881	CMakeFiles/meter_uart_diagnostic.dir/f5f90dc957547ef3a49cf998ad0ef410/src/rp2_common/pico_unique_id/unique_id.c.obj	7e56d584669ad68e
+132750	153332	8175574721565435	CMakeFiles/meter_uart_diagnostic.dir/3c6821272ab92386a5a5b13cf07c16e5/pico-sdk-2.2.0/src/rp2_common/pico_stdio/stdio.c.obj	91ce3688e2f67ba5
+135873	161912	8175574807306063	CMakeFiles/meter_uart_diagnostic.dir/f5f90dc957547ef3a49cf998ad0ef410/src/rp2_common/pico_stdio_usb/stdio_usb_descriptors.c.obj	3d77e076efc7f7c3
+133483	162066	8175574807767413	CMakeFiles/meter_uart_diagnostic.dir/f5f90dc957547ef3a49cf998ad0ef410/src/rp2_common/pico_stdio_usb/reset_interface.c.obj	aec7db28e9f15537
+141670	164117	8175574828730681	CMakeFiles/meter_uart_diagnostic.dir/3c6821272ab92386a5a5b13cf07c16e5/pico-sdk-2.2.0/src/rp2_common/hardware_flash/flash.c.obj	63624b550e7ad426
+129562	165194	8175574839771584	CMakeFiles/meter_uart_diagnostic.dir/f5f90dc957547ef3a49cf998ad0ef410/src/rp2_common/pico_clib_interface/newlib_interface.c.obj	5f464befa27431d6
+135408	166106	8175574849108852	CMakeFiles/meter_uart_diagnostic.dir/f5f90dc957547ef3a49cf998ad0ef410/src/rp2_common/pico_stdio_usb/stdio_usb.c.obj	4e6781304abe80d
+162066	180977	8175574997030794	CMakeFiles/meter_uart_diagnostic.dir/f5f90dc957547ef3a49cf998ad0ef410/lib/tinyusb/src/class/audio/audio_device.c.obj	daed997b3141d681
+165195	183169	8175575019349143	CMakeFiles/meter_uart_diagnostic.dir/3c6821272ab92386a5a5b13cf07c16e5/pico-sdk-2.2.0/lib/tinyusb/src/class/dfu/dfu_device.c.obj	f5b9743e87225a5e
+166107	183372	8175575019505513	CMakeFiles/meter_uart_diagnostic.dir/f5f90dc957547ef3a49cf998ad0ef410/lib/tinyusb/src/class/dfu/dfu_rt_device.c.obj	418e1e0a46d1c8be
+150694	190184	8175575089946308	CMakeFiles/meter_uart_diagnostic.dir/97404edb7dd3a9dbf18cf624d2e6ceeb/tinyusb/src/portable/raspberrypi/rp2040/dcd_rp2040.c.obj	b7d4fc5c50c84fd4
+152993	193351	8175575119739706	CMakeFiles/meter_uart_diagnostic.dir/97404edb7dd3a9dbf18cf624d2e6ceeb/tinyusb/src/portable/raspberrypi/rp2040/rp2040_usb.c.obj	8af5a3aebaba5b08
+153333	193914	8175575121645944	CMakeFiles/meter_uart_diagnostic.dir/7678233aa5db7cc77449e7420b8ad1df/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/device/usbd.c.obj	200cc4559e5710ae
+180978	202663	8175575214341122	CMakeFiles/meter_uart_diagnostic.dir/3c6821272ab92386a5a5b13cf07c16e5/pico-sdk-2.2.0/lib/tinyusb/src/class/hid/hid_device.c.obj	a3f20d3c143ffd21
+161915	203034	8175575217701087	CMakeFiles/meter_uart_diagnostic.dir/3c6821272ab92386a5a5b13cf07c16e5/pico-sdk-2.2.0/lib/tinyusb/src/device/usbd_control.c.obj	fabeac01358ecc7f
+164119	204048	8175575227871072	CMakeFiles/meter_uart_diagnostic.dir/3c6821272ab92386a5a5b13cf07c16e5/pico-sdk-2.2.0/lib/tinyusb/src/class/cdc/cdc_device.c.obj	7b693727275e140e
+183170	206048	8175575245681383	CMakeFiles/meter_uart_diagnostic.dir/3c6821272ab92386a5a5b13cf07c16e5/pico-sdk-2.2.0/lib/tinyusb/src/class/midi/midi_device.c.obj	23cbb7c96ee2acc3
+183372	207028	8175575256370019	CMakeFiles/meter_uart_diagnostic.dir/3c6821272ab92386a5a5b13cf07c16e5/pico-sdk-2.2.0/lib/tinyusb/src/class/msc/msc_device.c.obj	4ed677714af47e96
+190185	213683	8175575324235052	CMakeFiles/meter_uart_diagnostic.dir/f5f90dc957547ef3a49cf998ad0ef410/lib/tinyusb/src/class/net/ecm_rndis_device.c.obj	6d96c196f77bdf85
+193914	214099	8175575327829968	CMakeFiles/meter_uart_diagnostic.dir/f5f90dc957547ef3a49cf998ad0ef410/lib/tinyusb/src/class/usbtmc/usbtmc_device.c.obj	3b66a415e9a7b72e
+193352	214284	8175575331216953	CMakeFiles/meter_uart_diagnostic.dir/3c6821272ab92386a5a5b13cf07c16e5/pico-sdk-2.2.0/lib/tinyusb/src/class/net/ncm_device.c.obj	acabead3486f49a
+213685	215314	8175575341554371	pico-sdk/src/rp2350/boot_stage2/CMakeFiles/bs2_default_library.dir/bs2_default_padded_checksummed.S.obj	12b4d2d313f613a2
+207029	218592	8175575374046690	CMakeFiles/meter_uart_diagnostic.dir/ddd8f370e346050db49070062ed48ce1/rp2040_usb_device_enumeration.c.obj	b3b79ee5482249cb
+203035	219395	8175575381828548	CMakeFiles/meter_uart_diagnostic.dir/f5f90dc957547ef3a49cf998ad0ef410/lib/tinyusb/src/class/video/video_device.c.obj	2ddeae069bd69d75
+202664	228401	8175575472093542	CMakeFiles/meter_uart_diagnostic.dir/f5f90dc957547ef3a49cf998ad0ef410/lib/tinyusb/src/class/vendor/vendor_device.c.obj	1aba0d5d9cd753e5
+204049	229043	8175575478834238	CMakeFiles/meter_uart_diagnostic.dir/ebceb798dcbabaa972a428b739ee0a02/tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/tusb.c.obj	ebff8483b018044a
+206049	229957	8175575487852221	CMakeFiles/meter_uart_diagnostic.dir/3c6821272ab92386a5a5b13cf07c16e5/pico-sdk-2.2.0/lib/tinyusb/src/common/tusb_fifo.c.obj	a65571c62fce0c5
+229958	235387	8175575542199323	meter_uart_diagnostic.elf	874d4975c185f6e5
+229958	235387	8175575542199323	meter_uart_diagnostic.dis	874d4975c185f6e5
+229958	235387	8175575542199323	meter_uart_diagnostic.hex	874d4975c185f6e5
+229958	235387	8175575542199323	meter_uart_diagnostic.bin	874d4975c185f6e5
+229958	235387	8175575542199323	meter_uart_diagnostic.uf2	874d4975c185f6e5
+229958	235387	8175575542199323	C:/Users/m_yamada/OneDrive/My Document/NF55G/NF55G_Pico/docs/7355_R3_Acceptance_20261128_Rev0/uart_diagnostic_v2/build/meter_uart_diagnostic.dis	874d4975c185f6e5
+229958	235387	8175575542199323	C:/Users/m_yamada/OneDrive/My Document/NF55G/NF55G_Pico/docs/7355_R3_Acceptance_20261128_Rev0/uart_diagnostic_v2/build/meter_uart_diagnostic.hex	874d4975c185f6e5
+229958	235387	8175575542199323	C:/Users/m_yamada/OneDrive/My Document/NF55G/NF55G_Pico/docs/7355_R3_Acceptance_20261128_Rev0/uart_diagnostic_v2/build/meter_uart_diagnostic.bin	874d4975c185f6e5
+229958	235387	8175575542199323	C:/Users/m_yamada/OneDrive/My Document/NF55G/NF55G_Pico/docs/7355_R3_Acceptance_20261128_Rev0/uart_diagnostic_v2/build/meter_uart_diagnostic.uf2	874d4975c185f6e5
+264	7130	8175577283004326	CMakeFiles/meter_uart_diagnostic.dir/main.c.obj	728e68191b361bce
+7135	13515	8175577346498169	meter_uart_diagnostic.elf	874d4975c185f6e5
+7135	13515	8175577346498169	meter_uart_diagnostic.dis	874d4975c185f6e5
+7135	13515	8175577346498169	meter_uart_diagnostic.hex	874d4975c185f6e5
+7135	13515	8175577346498169	meter_uart_diagnostic.bin	874d4975c185f6e5
+7135	13515	8175577346498169	meter_uart_diagnostic.uf2	874d4975c185f6e5
+7135	13515	8175577346498169	C:/Users/m_yamada/OneDrive/My Document/NF55G/NF55G_Pico/docs/7355_R3_Acceptance_20261128_Rev0/uart_diagnostic_v2/build/meter_uart_diagnostic.dis	874d4975c185f6e5
+7135	13515	8175577346498169	C:/Users/m_yamada/OneDrive/My Document/NF55G/NF55G_Pico/docs/7355_R3_Acceptance_20261128_Rev0/uart_diagnostic_v2/build/meter_uart_diagnostic.hex	874d4975c185f6e5
+7135	13515	8175577346498169	C:/Users/m_yamada/OneDrive/My Document/NF55G/NF55G_Pico/docs/7355_R3_Acceptance_20261128_Rev0/uart_diagnostic_v2/build/meter_uart_diagnostic.bin	874d4975c185f6e5
+7135	13515	8175577346498169	C:/Users/m_yamada/OneDrive/My Document/NF55G/NF55G_Pico/docs/7355_R3_Acceptance_20261128_Rev0/uart_diagnostic_v2/build/meter_uart_diagnostic.uf2	874d4975c185f6e5
