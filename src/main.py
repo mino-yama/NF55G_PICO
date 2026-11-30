@@ -70,6 +70,7 @@ class FixtureApp:
         self.clock = clock or getattr(protocol, 'clock', None) or SystemClock()
         self.external_link = external_link
         self.external_error = None
+        self.qr_error = None
         self.external_response = None
         self._external_pending = False
         self._external_text = None
@@ -436,7 +437,7 @@ class FixtureApp:
             return 'ERR:QR_' + str(exc)
 
 
-# 実機部品を生成して結合する。RTC/SDの初期化失敗は記録し、通信機能の起動を継続する。
+# 実機部品を生成して結合する。任意機能やRTC/SDの初期化失敗を記録し、ATE起動を継続する。
 def create_fixture_app(enable_hardware=True):
     global startup_sd_diagnostic
     clock = SystemClock()
@@ -447,16 +448,20 @@ def create_fixture_app(enable_hardware=True):
     logger = None
     external_link = None
     external_error = None
+    qr_error = None
     qr_transport = None
     if enable_hardware:
         if config.QR_HOST_ENABLED:
             try:
-                from .qr_pio_rx import QRPioRx, QRPioUART
-            except ImportError:
-                from qr_pio_rx import QRPioRx, QRPioUART
-            qr_port = QRPioUART if config.QR_HOST_ARM_ENABLED else QRPioRx
-            qr_transport = qr_port(rx_pin=9, baudrate=115200, sm_id=0,
-                                   tx_idle_pin=None, buffer_size=2048)
+                try:
+                    from .qr_pio_rx import QRPioRx, QRPioUART
+                except ImportError:
+                    from qr_pio_rx import QRPioRx, QRPioUART
+                qr_port = QRPioUART if config.QR_HOST_ARM_ENABLED else QRPioRx
+                qr_transport = qr_port(rx_pin=9, baudrate=115200, sm_id=0,
+                                       tx_idle_pin=None, buffer_size=2048)
+            except Exception as exc:
+                qr_error = str(exc)
         if config.EXTERNAL_INSTRUMENT_ENABLED:
             transport = None
             try:
@@ -498,6 +503,9 @@ def create_fixture_app(enable_hardware=True):
                      calibration_sample_enabled=config.CALIBRATION_SAMPLE_ENABLED,
                      qr_host_arm=config.QR_HOST_ARM_ENABLED)
     app.external_error = external_error
+    app.qr_error = qr_error
+    if qr_error is not None:
+        app.logger.log(category='QR', event='INIT', result='DISABLED', detail=qr_error)
     return app
 
 

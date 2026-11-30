@@ -81,6 +81,32 @@ class StartupDiagnosticTests(unittest.TestCase):
             self.assertEqual(main.startup_sd_diagnostic, snapshot)
             self.assertIn('CMD0 failed: 31', snapshot['error'])
 
+    def test_qr_init_failure_is_recorded_and_ate_startup_continues(self):
+        qr_module = types.ModuleType('src.qr_pio_rx')
+        class BrokenQRReceiver:
+            def __init__(self, **kwargs):
+                raise RuntimeError('PIO instruction memory exhausted')
+        qr_module.QRPioRx = BrokenQRReceiver
+        qr_module.QRPioUART = BrokenQRReceiver
+        sink = PicoSDSink()
+        with patch.object(main.config, 'QR_HOST_ENABLED', True), \
+                patch.object(main.config, 'QR_HOST_ARM_ENABLED', False), \
+                patch.object(main.config, 'EXTERNAL_INSTRUMENT_ENABLED', False), \
+                patch.dict(sys.modules, {'src.qr_pio_rx': qr_module}), \
+                patch.object(main, 'create_ate_uart', return_value=None) as create_ate, \
+                patch.object(main, 'create_nf55_uart', return_value=None), \
+                patch.object(main, 'DS3231I2CDevice', side_effect=OSError('no RTC')), \
+                patch.object(main, 'PicoSDSink', return_value=sink), \
+                patch.object(sink, 'mount', return_value=None):
+            app = main.create_fixture_app()
+
+        self.assertEqual(app.qr_error, 'PIO instruction memory exhausted')
+        self.assertIsNone(app.qr_write.transport)
+        self.assertIn(('QR', 'INIT', 'DISABLED', 'PIO instruction memory exhausted'),
+                  [(row[1], row[4], row[12], row[13]) for row in app.logger.queue])
+        self.assertEqual(app.execute_ate_line('*IDN?'), 'NF55G_PICO_FIXTURE,Rev.0')
+        create_ate.assert_called_once_with()
+
 
 if __name__ == '__main__':
     unittest.main()

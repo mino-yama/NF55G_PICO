@@ -1,0 +1,20 @@
+{
+  "status": "BOOT_VERIFIED_APP_RESUMED",
+  "unique_id": "69f7d45962cfdfad",
+  "file_hashes_verified": {
+    "config_sha256": "2f130267ace958100ca5b3acbb4d10048b4ff858093ae8e78bb6ce379745c663",
+    "unique_id": "69f7d45962cfdfad",
+    "main_sha256": "3ff511f2b22cb9064ebe3d5e366331a94c892f6db67be55574b11257cbaf779f"
+  },
+  "boot": {
+    "comm_busy": false,
+    "sd_status": "OK",
+    "app_present": true,
+    "qr_error": null,
+    "qr_transport_ready": true,
+    "ate_uart_present": true
+  },
+  "local_ate_idn": "NF55G_PICO_FIXTURE,Rev.0",
+  "product_commands_sent": false,
+  "nf55g_transactions_sent": false
+}

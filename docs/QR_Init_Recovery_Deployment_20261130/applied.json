@@ -1,0 +1,12 @@
+{
+  "status": "APPLIED_READBACK_VERIFIED_RESET_SUBMITTED",
+  "port": "COM6",
+  "unique_id": "69f7d45962cfdfad",
+  "target": "/src/main.py",
+  "old_sha256": "fe3f2c9bc44b321e3531a7df40cc63d6160b02b592182283e97dccb9b4ebea7f",
+  "new_sha256": "3ff511f2b22cb9064ebe3d5e366331a94c892f6db67be55574b11257cbaf779f",
+  "config_sha256_preserved": "2f130267ace958100ca5b3acbb4d10048b4ff858093ae8e78bb6ce379745c663",
+  "device_backup": "/src/main_qr_init_before_20261130.py",
+  "product_commands_sent": false,
+  "reset_submitted": true
+}
