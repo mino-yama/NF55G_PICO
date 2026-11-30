@@ -1,0 +1,22 @@
+{
+  "action": "dump",
+  "port_seconds": 0.109,
+  "stdout": "{\"uart_errors\": [], \"host_info\": null, \"fault\": false, \"rx_ascii\": \"@X1,C5772FB6B945BAE10000000000000000,00000001,E,0,000003E8,0013,4D414E4147454D454E545F464F524D41547C30,89B3DFD8\\r\\n\", \"baseline\": {\"uid\": \"2d35a1e11ac125e3\", \"enabled_config\": false, \"expected_host\": \"BFCF2EDB84B0B37F\", \"runtime_link_present\": false, \"external_error\": null, \"logger_active\": false, \"test_running\": false}, \"tx_ascii\": \"@X1,C5772FB6B945BAE10000000000000000,00000001,I,0,000003E8,0021,373341443341363044313035313445397C30303030303030313030303144324435,8356AF4D\\r\\n\"}\r\n",
+  "stderr": "",
+  "data": {
+    "uart_errors": [],
+    "host_info": null,
+    "fault": false,
+    "rx_ascii": "@X1,C5772FB6B945BAE10000000000000000,00000001,E,0,000003E8,0013,4D414E4147454D454E545F464F524D41547C30,89B3DFD8\r\n",
+    "baseline": {
+      "uid": "2d35a1e11ac125e3",
+      "enabled_config": false,
+      "expected_host": "BFCF2EDB84B0B37F",
+      "runtime_link_present": false,
+      "external_error": null,
+      "logger_active": false,
+      "test_running": false
+    },
+    "tx_ascii": "@X1,C5772FB6B945BAE10000000000000000,00000001,I,0,000003E8,0021,373341443341363044313035313445397C30303030303030313030303144324435,8356AF4D\r\n"
+  }
+}

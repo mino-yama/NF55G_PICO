@@ -247,3 +247,15 @@ qr-fixed-20261114.1はGP0 TXのみ115200/8N1・既存76byte HEXレコードで�
 2026-11-27 calibration_guard.py: check_value(target, point, value_text, encoded)は保護正常でNone、不正設定でSETTINGS、範囲外でRANGEを返す。通信・Cache更新なし。calibration_limits.pyはPicoルート配置、起動時import／再起動反映。
 
 2026-11-28追加API：log_filename.log_identity(name)は認識できる名に(kind,number)、対象外にNoneを返す。日時CONTはnumber=0。sink.reserve_log_number(minimum=0)は確認済み最大番号の次を予約し、未確認・busy・SD異常でLoggerErrorを返す。Logger.snapshot_time()は有効時刻文字列またはNoneを返し、古いスナップショットを異常時に消去する。FileSDSink.namespace_readyは両BANKの確認完了後だけTrue。
+
+
+## 2026-11-30 QRのID省略・直前情報方式
+
+ユーザー指示によりQR_GET?／QR_DATA?／QR_WRITEはIDなしで現試行・直前QR_SCANの取得を処理する。ATEは取得IDの抽出・照合・返送不要。新形式の応答はOK:QR_GET:<原文>／OK:QR_DATA:<100桁HEX>／OK:QR_WRITE。既存ID付き形式は互換用に維持。QR_DATA?照会済み、取消/期限切れ/終了の失効、実行後消費、内部HOST遅着排除を維持。親Pico2台への反映を準備する。
+
+[改良仕様・固定指令手順](QR_Latest_ATE_20261130_Rev0/Specification.md)、[全Host/Mockログ](QR_Latest_ATE_20261130_Rev0/Host_Mock_Tests.log)。
+
+
+## 2026-11-30 DMM電源投入時の初回接続対策
+
+ExternalInstrumentLinkはHELLO_RETRY_MS=100、_queue_helloを追加。初回Hのみを再照会し、NOT_READY/BUSYを元要求期限内で待つ。Q未送信の期限切れは新FAULTなし。管理理由文字はASCII明示検査。 [仕様・検証状況](QR_Latest_ATE_20261130_Rev0/Emergency_T001497_Rev0/DMM_Startup_RootCause_20261130_Rev0/Report.md)。

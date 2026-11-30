@@ -1,0 +1,22 @@
+[
+  {
+    "code": "import sys,machine,binascii,json,hashlib,gc,os\na=sys.modules['src.main'].active_app\nassert binascii.hexlify(machine.unique_id()).decode()=='2d35a1e11ac125e3'\nassert not a._comm_busy() and not a.logger.test_running and not a.logger.active\nassert not a.server.pending and not a.server.tx\ndef digest(path):\n h=hashlib.sha256()\n with open(path,'rb') as f:\n  while True:\n   data=f.read(1024)\n   if not data:break\n   h.update(data)\n return binascii.hexlify(h.digest()).decode()\nprint('EXPECTED_IDLE_PARENT')",
+    "stdout": "EXPECTED_IDLE_PARENT\r\n",
+    "stderr": ""
+  },
+  {
+    "code": "import sys,machine,binascii,json,hashlib,gc,os\na=sys.modules['src.main'].active_app\nassert binascii.hexlify(machine.unique_id()).decode()=='2d35a1e11ac125e3'\nassert not a._comm_busy() and not a.logger.test_running and not a.logger.active\nassert not a.server.pending and not a.server.tx\ndef digest(path):\n h=hashlib.sha256()\n with open(path,'rb') as f:\n  while True:\n   data=f.read(1024)\n   if not data:break\n   h.update(data)\n return binascii.hexlify(h.digest()).decode()\nprint('EXPECTED_IDLE_PARENT')",
+    "stdout": "EXPECTED_IDLE_PARENT\r\n",
+    "stderr": ""
+  },
+  {
+    "code": "import sys,machine,binascii,json,hashlib,gc,os\na=sys.modules['src.main'].active_app\nassert binascii.hexlify(machine.unique_id()).decode()=='2d35a1e11ac125e3'\nassert not a._comm_busy() and not a.logger.test_running and not a.logger.active\nassert not a.server.pending and not a.server.tx\ndef digest(path):\n h=hashlib.sha256()\n with open(path,'rb') as f:\n  while True:\n   data=f.read(1024)\n   if not data:break\n   h.update(data)\n return binascii.hexlify(h.digest()).decode()\nstaged='/_dmm_config_stage_20261130_175126.py'\nbackup='/_dmm_config_before_20261130_175126.py'\nassert digest(staged)=='c6dbca1d8ed97813afd2159e631b815df1739fec25f11f26ba647fc55599a035'\nassert digest(\"/src/config.py\")=='e2670464ee7312ad37918d14302c8330e42c373eb9724ffb5a2b5daf44c68d02'\ngc.collect()\ncompile(open(staged,'rb').read(),staged,'exec')\nos.rename('/src/config.py',backup)\ntry:\n os.rename(staged,'/src/config.py')\n assert digest('/src/config.py')=='c6dbca1d8ed97813afd2159e631b815df1739fec25f11f26ba647fc55599a035'\nexcept Exception:\n os.rename(backup,'/src/config.py');raise\nprint('CONFIG_VERIFIED')",
+    "stdout": "CONFIG_VERIFIED\r\n",
+    "stderr": ""
+  },
+  {
+    "code": "import sys,machine,binascii,json,hashlib,gc,os\na=sys.modules['src.main'].active_app\nassert binascii.hexlify(machine.unique_id()).decode()=='2d35a1e11ac125e3'\nassert not a._comm_busy() and not a.logger.test_running and not a.logger.active\nassert not a.server.pending and not a.server.tx\ndef digest(path):\n h=hashlib.sha256()\n with open(path,'rb') as f:\n  while True:\n   data=f.read(1024)\n   if not data:break\n   h.update(data)\n return binascii.hexlify(h.digest()).decode()\nprint('EXPECTED_IDLE_PARENT')",
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\r\n  File \"<stdin>\", line 2, in <module>\r\nKeyError: src.main\r\n"
+  }
+]

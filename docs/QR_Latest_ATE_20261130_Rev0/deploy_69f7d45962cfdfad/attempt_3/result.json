@@ -1,0 +1,23 @@
+{
+  "status": "PREPARING",
+  "uid": "69f7d45962cfdfad",
+  "port": "COM6",
+  "product_commands_sent": false,
+  "connections": [
+    {
+      "phase": "backup /src/command_parser.py",
+      "seconds": 0.7809999999881256
+    },
+    {
+      "phase": "backup /src/qr_write_session.py",
+      "seconds": 0.6089999999967404
+    },
+    {
+      "phase": "backup /src/main.py",
+      "seconds": 2.2339999999967404
+    }
+  ],
+  "current_phase": "create stage",
+  "port_budget_seconds": 4,
+  "config_sha256_preserved": "2f130267ace958100ca5b3acbb4d10048b4ff858093ae8e78bb6ce379745c663"
+}

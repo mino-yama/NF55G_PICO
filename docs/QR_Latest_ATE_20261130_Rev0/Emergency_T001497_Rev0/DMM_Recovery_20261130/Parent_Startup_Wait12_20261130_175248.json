@@ -1,0 +1,16 @@
+{
+  "wait_seconds": 12,
+  "stdout": "{\"enabled\": true, \"free\": 88560, \"running\": false, \"active_app_present\": true, \"expected_host\": \"BFCF2EDB84B0B37F\", \"external_link_present\": true, \"test_running\": false, \"external_error\": null}\r\n",
+  "stderr": "",
+  "verification_port_seconds": 0.11,
+  "data": {
+    "enabled": true,
+    "free": 88560,
+    "running": false,
+    "active_app_present": true,
+    "expected_host": "BFCF2EDB84B0B37F",
+    "external_link_present": true,
+    "test_running": false,
+    "external_error": null
+  }
+}

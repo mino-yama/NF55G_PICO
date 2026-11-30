@@ -1,0 +1,20 @@
+{
+  "action": "f",
+  "port_seconds": 0.25,
+  "stdout": "{\"enabled\": true, \"fault\": false, \"normal_runtime_link\": true, \"tx_ascii\": \"@X1,613BF1931DF042AC723A2550C0C0E74C,00000002,Q,1,000009C4,0002,463F,7A78FBD2\\r\\n\", \"expected_host\": \"BFCF2EDB84B0B37F\", \"host_info\": [\"BFCF2EDB84B0B37F\", \"meter-host-relay-20261125.2\", \"READY\"], \"rx_ascii\": \"@X1,613BF1931DF042AC723A2550C0C0E74C,00000002,A,1,000009C4,0000,,5943E140\\r\\n@X1,613BF1931DF042AC723A2550C0C0E74C,00000002,T,1,000009C4,0000,,748B57F0\\r\\n@X1,613BF1931DF042AC723A2550C0C0E74C,00000002,R,1,000009C4,0005,4630310D0A,804F55E9\\r\\n\", \"reply\": \"OK:EXT_RX:5:4630310D0A\"}\r\n",
+  "stderr": "",
+  "data": {
+    "enabled": true,
+    "fault": false,
+    "normal_runtime_link": true,
+    "tx_ascii": "@X1,613BF1931DF042AC723A2550C0C0E74C,00000002,Q,1,000009C4,0002,463F,7A78FBD2\r\n",
+    "expected_host": "BFCF2EDB84B0B37F",
+    "host_info": [
+      "BFCF2EDB84B0B37F",
+      "meter-host-relay-20261125.2",
+      "READY"
+    ],
+    "rx_ascii": "@X1,613BF1931DF042AC723A2550C0C0E74C,00000002,A,1,000009C4,0000,,5943E140\r\n@X1,613BF1931DF042AC723A2550C0C0E74C,00000002,T,1,000009C4,0000,,748B57F0\r\n@X1,613BF1931DF042AC723A2550C0C0E74C,00000002,R,1,000009C4,0005,4630310D0A,804F55E9\r\n",
+    "reply": "OK:EXT_RX:5:4630310D0A"
+  }
+}

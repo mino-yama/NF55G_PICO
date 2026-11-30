@@ -1,0 +1,6 @@
+test_management_error_validation_needs_no_str_isalnum (tests.test_external_startup_recovery.StartupRecoveryTests.test_management_error_validation_needs_no_str_isalnum) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 2.975s
+
+OK

@@ -1,0 +1,7 @@
+{
+  "action": "export",
+  "port": "COM14",
+  "port_seconds": 0.25,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\r\n  File \"<stdin>\", line 21, in <module>\r\nMemoryError: memory allocation failed, allocating 11096 bytes\r\n"
+}

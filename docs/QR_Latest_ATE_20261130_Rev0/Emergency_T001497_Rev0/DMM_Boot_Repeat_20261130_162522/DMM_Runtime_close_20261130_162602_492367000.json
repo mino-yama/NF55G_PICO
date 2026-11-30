@@ -1,0 +1,19 @@
+{
+  "action": "close",
+  "port_seconds": 0.125,
+  "stdout": "{\"normal_config_unchanged\": true, \"baseline\": {\"uid\": \"2d35a1e11ac125e3\", \"enabled_config\": false, \"expected_host\": \"BFCF2EDB84B0B37F\", \"runtime_link_present\": false, \"external_error\": null, \"logger_active\": true, \"test_running\": true}, \"temporary_probe_closed\": true}\r\n",
+  "stderr": "",
+  "data": {
+    "normal_config_unchanged": true,
+    "baseline": {
+      "uid": "2d35a1e11ac125e3",
+      "enabled_config": false,
+      "expected_host": "BFCF2EDB84B0B37F",
+      "runtime_link_present": false,
+      "external_error": null,
+      "logger_active": true,
+      "test_running": true
+    },
+    "temporary_probe_closed": true
+  }
+}

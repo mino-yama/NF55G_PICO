@@ -119,7 +119,8 @@ def parse_ate_command(line):
             if not payload or any(c not in '0123456789' for c in payload) or not 100 <= int(payload) <= 60000:
                 raise ParseError('QR_TIMEOUT_RANGE')
             payload = int(payload)
-        elif not payload or len(payload) > 80 or any(c not in '0123456789abcdefABCDEFQ-' for c in payload):
+        # ATEはIDなしで直前のQR_SCAN結果を扱える。ID付きの既存形式も受け付ける。
+        elif payload is not None and (len(payload) > 80 or any(c not in '0123456789abcdefABCDEFQ-' for c in payload)):
             raise ParseError('QR_ID')
         return ParsedCommand(text, name, payload=payload, category='QR_WRITE_SESSION')
 

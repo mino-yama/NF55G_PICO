@@ -1,0 +1,47 @@
+{
+  "action": "remove",
+  "port": "COM14",
+  "port_seconds": 0.15599999998812564,
+  "stdout": "{\"snapshot\": {\"last_seq\": 1457, \"partial_line_hex\": \"4042323035303030303446323231363030304530303030313832314137453532333538313631363030303030303030\", \"protocol_states\": [\"PREPARE\", \"TX_COMMAND\", \"WAIT_ACK\", \"WAIT_RESPONSE\", \"RECEIVE_RESPONSE\", \"VALIDATE_RESPONSE\", \"TX_RESPONSE_ACK\", \"SUCCESS\", \"IDLE\", \"IDLE\"], \"t1\": 200, \"sd_status\": \"OK\", \"qr_uart_bytes\": 2047, \"qr_state\": \"ERROR\", \"token\": \"Q75d883c331134054-00000001-00000002\", \"busy\": false, \"qr_error\": \"HOST_ERROR\", \"logger_active\": true, \"ate_tx_bytes\": 0, \"arm_request_hex\": \"\", \"ate_pending\": 0, \"qr_transport\": \"<class 'QRPioUART'>\", \"arm_discarded\": 0, \"qr_arm\": true, \"ignored\": 0, \"protocol_state\": \"IDLE\", \"ticks\": 1826566, \"test_running\": true, \"uid\": \"2d35a1e11ac125e3\", \"qr_active\": true, \"host_id\": \"75D883C33113405400000002\"}, \"status\": \"RAM_PROBE_DETACHED\"}\r\n",
+  "stderr": "",
+  "data": {
+    "snapshot": {
+      "last_seq": 1457,
+      "partial_line_hex": "4042323035303030303446323231363030304530303030313832314137453532333538313631363030303030303030",
+      "protocol_states": [
+        "PREPARE",
+        "TX_COMMAND",
+        "WAIT_ACK",
+        "WAIT_RESPONSE",
+        "RECEIVE_RESPONSE",
+        "VALIDATE_RESPONSE",
+        "TX_RESPONSE_ACK",
+        "SUCCESS",
+        "IDLE",
+        "IDLE"
+      ],
+      "t1": 200,
+      "sd_status": "OK",
+      "qr_uart_bytes": 2047,
+      "qr_state": "ERROR",
+      "token": "Q75d883c331134054-00000001-00000002",
+      "busy": false,
+      "qr_error": "HOST_ERROR",
+      "logger_active": true,
+      "ate_tx_bytes": 0,
+      "arm_request_hex": "",
+      "ate_pending": 0,
+      "qr_transport": "<class 'QRPioUART'>",
+      "arm_discarded": 0,
+      "qr_arm": true,
+      "ignored": 0,
+      "protocol_state": "IDLE",
+      "ticks": 1826566,
+      "test_running": true,
+      "uid": "2d35a1e11ac125e3",
+      "qr_active": true,
+      "host_id": "75D883C33113405400000002"
+    },
+    "status": "RAM_PROBE_DETACHED"
+  }
+}

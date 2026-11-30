@@ -1,0 +1,9 @@
+{
+  "status": "STOPPED",
+  "round": 1,
+  "events": [],
+  "reset_sent": false,
+  "product_commands_sent": false,
+  "error": "AssertionError('Expected parent COM14 not present')",
+  "port_released": true
+}

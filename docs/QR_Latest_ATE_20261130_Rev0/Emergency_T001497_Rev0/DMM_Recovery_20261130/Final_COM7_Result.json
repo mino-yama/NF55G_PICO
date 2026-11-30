@@ -1,0 +1,32 @@
+{
+  "status": "DMM_RECOVERED_COM7_END_TO_END_VERIFIED",
+  "source": "../DMM_COM7_20261130_175655.json",
+  "checks": [
+    {
+      "command": "HOST_INFO? METER",
+      "tx_hex": "484f53545f494e464f3f204d455445520d",
+      "rx_hex": "4f4b3a484f53545f494e464f3a424643463245444238344230423337463a6d657465722d686f73742d72656c61792d32303236313132352e323a373233413235353043304330453734433a52454144590d",
+      "rx_ascii": "OK:HOST_INFO:BFCF2EDB84B0B37F:meter-host-relay-20261125.2:723A2550C0C0E74C:READY\r",
+      "elapsed_seconds": 0.547
+    },
+    {
+      "command": "EXT_QUERY 2500 *IDN?",
+      "tx_hex": "4558545f51554552592032353030202a49444e3f0d",
+      "rx_hex": "4f4b3a4558545f52583a33323a343134343433323034333646373237303245324333373333333533353243333233343336333433313330333033393339324332303230343133303332304430410d",
+      "rx_ascii": "OK:EXT_RX:32:41444320436F72702E2C373335352C3234363431303039392C20204130320D0A\r",
+      "elapsed_seconds": 0.36,
+      "dmm_reply_ascii": "ADC Corp.,7355,246410099,  A02\r\n",
+      "length_valid": true
+    },
+    {
+      "command": "EXT_QUERY 2500 F?",
+      "tx_hex": "4558545f5155455259203235303020463f0d",
+      "rx_hex": "4f4b3a4558545f52583a353a343633303331304430410d",
+      "rx_ascii": "OK:EXT_RX:5:4630310D0A\r",
+      "elapsed_seconds": 0.266,
+      "dmm_reply_ascii": "F01\r\n",
+      "length_valid": true
+    }
+  ],
+  "port_released": true
+}

@@ -1,0 +1,42 @@
+{
+  "status": "STOPPED",
+  "round": 1,
+  "events": [
+    {
+      "seconds": 0.266,
+      "kind": "TX",
+      "command": "HOST_INFO? METER",
+      "hex": "484f53545f494e464f3f204d455445520d"
+    },
+    {
+      "seconds": 0.469,
+      "kind": "RX_CHUNK",
+      "hex": "4f"
+    },
+    {
+      "seconds": 0.484,
+      "kind": "RX_CHUNK",
+      "hex": "4b3a484f53545f494e464f3a424643463245444238344230423337463a6d657465722d686f73742d72656c61792d32303236313132352e323a334642373746344642304634314441383a5245"
+    },
+    {
+      "seconds": 0.5,
+      "kind": "RX_CHUNK",
+      "hex": "4144590d"
+    },
+    {
+      "seconds": 0.516,
+      "kind": "REPLY",
+      "command": "HOST_INFO? METER",
+      "reply": "OK:HOST_INFO:BFCF2EDB84B0B37F:meter-host-relay-20261125.2:3FB77F4FB0F41DA8:READY"
+    },
+    {
+      "seconds": 0.531,
+      "kind": "WAITING_POWER_OFF"
+    }
+  ],
+  "reset_sent": false,
+  "product_commands_sent": false,
+  "baseline": "OK:HOST_INFO:BFCF2EDB84B0B37F:meter-host-relay-20261125.2:3FB77F4FB0F41DA8:READY",
+  "error": "TimeoutError('No parent USB disappearance within 180s')",
+  "port_released": true
+}

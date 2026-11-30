@@ -1,0 +1,236 @@
+{
+  "status": "PASS",
+  "round": 4,
+  "early_query": true,
+  "initial_timeout_ms": 10000,
+  "events": [
+    {
+      "seconds": 0.125,
+      "kind": "TX",
+      "command": "HOST_INFO? METER",
+      "hex": "484f53545f494e464f3f204d455445520d"
+    },
+    {
+      "seconds": 0.36,
+      "kind": "RX_CHUNK",
+      "hex": "4f"
+    },
+    {
+      "seconds": 0.36,
+      "kind": "RX_CHUNK",
+      "hex": "4b3a484f53545f494e464f3a424643463245444238344230423337463a6d657465722d686f73742d72656c61"
+    },
+    {
+      "seconds": 0.375,
+      "kind": "RX_CHUNK",
+      "hex": "792d32303236313132352e323a313032353038363732374345453238373a4e4f545f52454144590d"
+    },
+    {
+      "seconds": 0.391,
+      "kind": "REPLY",
+      "command": "HOST_INFO? METER",
+      "reply": "OK:HOST_INFO:BFCF2EDB84B0B37F:meter-host-relay-20261125.2:1025086727CEE287:NOT_READY"
+    },
+    {
+      "seconds": 0.391,
+      "kind": "WAITING_POWER_OFF"
+    },
+    {
+      "seconds": 21.032,
+      "kind": "PARENT_USB_DISAPPEARED"
+    },
+    {
+      "seconds": 43.719,
+      "kind": "PARENT_USB_RETURNED"
+    },
+    {
+      "seconds": 43.782,
+      "kind": "TX",
+      "command": "*IDN?",
+      "hex": "2a49444e3f0d"
+    },
+    {
+      "seconds": 45.454,
+      "kind": "NO_MATCHING_REPLY",
+      "command": "*IDN?",
+      "partial_hex": ""
+    },
+    {
+      "seconds": 45.469,
+      "kind": "TX",
+      "command": "*IDN?",
+      "hex": "2a49444e3f0d"
+    },
+    {
+      "seconds": 47.016,
+      "kind": "NO_MATCHING_REPLY",
+      "command": "*IDN?",
+      "partial_hex": ""
+    },
+    {
+      "seconds": 47.032,
+      "kind": "TX",
+      "command": "*IDN?",
+      "hex": "2a49444e3f0d"
+    },
+    {
+      "seconds": 48.547,
+      "kind": "NO_MATCHING_REPLY",
+      "command": "*IDN?",
+      "partial_hex": ""
+    },
+    {
+      "seconds": 48.563,
+      "kind": "TX",
+      "command": "*IDN?",
+      "hex": "2a49444e3f0d"
+    },
+    {
+      "seconds": 50.094,
+      "kind": "NO_MATCHING_REPLY",
+      "command": "*IDN?",
+      "partial_hex": ""
+    },
+    {
+      "seconds": 50.11,
+      "kind": "TX",
+      "command": "*IDN?",
+      "hex": "2a49444e3f0d"
+    },
+    {
+      "seconds": 51.657,
+      "kind": "NO_MATCHING_REPLY",
+      "command": "*IDN?",
+      "partial_hex": ""
+    },
+    {
+      "seconds": 51.672,
+      "kind": "TX",
+      "command": "*IDN?",
+      "hex": "2a49444e3f0d"
+    },
+    {
+      "seconds": 51.907,
+      "kind": "RX_CHUNK",
+      "hex": "4e"
+    },
+    {
+      "seconds": 51.907,
+      "kind": "RX_CHUNK",
+      "hex": "463535475f5049434f5f464958545552452c5265762e300d"
+    },
+    {
+      "seconds": 51.922,
+      "kind": "REPLY",
+      "command": "*IDN?",
+      "reply": "NF55G_PICO_FIXTURE,Rev.0"
+    },
+    {
+      "seconds": 51.954,
+      "kind": "TX",
+      "command": "EXT_QUERY 10000 *IDN?",
+      "hex": "4558545f5155455259203130303030202a49444e3f0d"
+    },
+    {
+      "seconds": 51.954,
+      "kind": "RX_CHUNK",
+      "hex": "4e463535475f5049434f5f464958545552452c5265762e300d4e463535475f5049434f5f464958545552452c5265762e300d4e463535475f5049434f5f464958545552452c5265762e300d"
+    },
+    {
+      "seconds": 51.969,
+      "kind": "REPLY",
+      "command": "EXT_QUERY 10000 *IDN?",
+      "reply": "NF55G_PICO_FIXTURE,Rev.0"
+    },
+    {
+      "seconds": 51.985,
+      "kind": "REPLY",
+      "command": "EXT_QUERY 10000 *IDN?",
+      "reply": "NF55G_PICO_FIXTURE,Rev.0"
+    },
+    {
+      "seconds": 52.0,
+      "kind": "REPLY",
+      "command": "EXT_QUERY 10000 *IDN?",
+      "reply": "NF55G_PICO_FIXTURE,Rev.0"
+    },
+    {
+      "seconds": 52.219,
+      "kind": "RX_CHUNK",
+      "hex": "4f"
+    },
+    {
+      "seconds": 52.235,
+      "kind": "RX_CHUNK",
+      "hex": "4b3a4558545f52583a33323a343134343433323034333646373237303245324333373333333533353243333233343336333433313330333033393339324332303230"
+    },
+    {
+      "seconds": 52.235,
+      "kind": "RX_CHUNK",
+      "hex": "343133303332304430410d"
+    },
+    {
+      "seconds": 52.25,
+      "kind": "REPLY",
+      "command": "EXT_QUERY 10000 *IDN?",
+      "reply": "OK:EXT_RX:32:41444320436F72702E2C373335352C3234363431303039392C20204130320D0A"
+    },
+    {
+      "seconds": 52.266,
+      "kind": "TX",
+      "command": "HOST_INFO? METER",
+      "hex": "484f53545f494e464f3f204d455445520d"
+    },
+    {
+      "seconds": 52.454,
+      "kind": "RX_CHUNK",
+      "hex": "4f"
+    },
+    {
+      "seconds": 52.469,
+      "kind": "RX_CHUNK",
+      "hex": "4b3a484f53545f494e464f3a424643463245444238344230423337463a6d657465722d686f73742d72656c61792d32303236313132352e323a434231353343"
+    },
+    {
+      "seconds": 52.469,
+      "kind": "RX_CHUNK",
+      "hex": "454444444631373237463a52454144590d"
+    },
+    {
+      "seconds": 52.485,
+      "kind": "REPLY",
+      "command": "HOST_INFO? METER",
+      "reply": "OK:HOST_INFO:BFCF2EDB84B0B37F:meter-host-relay-20261125.2:CB153CEDDDF1727F:READY"
+    },
+    {
+      "seconds": 52.5,
+      "kind": "TX",
+      "command": "EXT_QUERY 2500 F?",
+      "hex": "4558545f5155455259203235303020463f0d"
+    },
+    {
+      "seconds": 52.657,
+      "kind": "RX_CHUNK",
+      "hex": "4f"
+    },
+    {
+      "seconds": 52.672,
+      "kind": "RX_CHUNK",
+      "hex": "4b3a4558545f52583a353a343633303331304430410d"
+    },
+    {
+      "seconds": 52.688,
+      "kind": "REPLY",
+      "command": "EXT_QUERY 2500 F?",
+      "reply": "OK:EXT_RX:5:4630310D0A"
+    }
+  ],
+  "reset_sent": false,
+  "product_commands_sent": false,
+  "baseline": "OK:HOST_INFO:BFCF2EDB84B0B37F:meter-host-relay-20261125.2:1025086727CEE287:NOT_READY",
+  "initial_idn": "OK:EXT_RX:32:41444320436F72702E2C373335352C3234363431303039392C20204130320D0A",
+  "last_host_info": "OK:HOST_INFO:BFCF2EDB84B0B37F:meter-host-relay-20261125.2:CB153CEDDDF1727F:READY",
+  "idn": "OK:EXT_RX:32:41444320436F72702E2C373335352C3234363431303039392C20204130320D0A",
+  "f": "OK:EXT_RX:5:4630310D0A",
+  "port_released": true
+}

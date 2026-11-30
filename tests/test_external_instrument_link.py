@@ -235,8 +235,9 @@ class NativeRelayLinkTests(unittest.TestCase):
         self.link = ExternalInstrumentLink(self.transport, self.clock, b'PARENT01', 'BFCF2EDB84B0B37F')
 
     def request(self, line=b'EXT_QUERY 2000 *IDN?'):
-        self.link.start(parse_monitor_request(line))
-        for _ in range(1000):
+        request = parse_monitor_request(line)
+        self.link.start(request)
+        for _ in range(request['timeout_ms'] + 50):
             self.link.poll()
             reply = self.link.take_reply()
             if reply is not None:

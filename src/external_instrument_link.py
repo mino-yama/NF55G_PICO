@@ -1,6 +1,7 @@
 # 親Pico側の非blocking中継リンク。ATE入口とは独立に1要求ずつ処理する。
 # HELLOは起動照合のみで、機器コマンドは明示要求の本文だけを送る。
-# 失敗後は自動再送/再同期せず、旧機器応答を排除した再起動を必要とする。
+# 初回のHだけを要求期限内で再照会し、HOST/USB起動待ちを吸収する。
+# 機器要求Qは再送せず、送信後の成否不明・HOST FAULTは保持する。
 
 try:
     from .external_instrument_contract import (ContractError, encode_frame, decode_frame,
@@ -50,6 +51,8 @@ def new_nonce():
 
 
 class ExternalInstrumentLink:
+    HELLO_RETRY_MS = 100
+
     def __init__(self, transport, clock, parent_nonce, expected_chipid):
         if not isinstance(parent_nonce, bytes) or len(parent_nonce) != 8 or parent_nonce == bytes(8):
             raise ValueError('NONCE')
@@ -75,6 +78,8 @@ class ExternalInstrumentLink:
         self._management_reply = None
         self._management_counter = 0
         self._reset_boot_nonce = None
+        self._hello_retry_at = None
+        self._hello_wait_state = None
 
     @property
     def busy(self):
@@ -134,7 +139,8 @@ class ExternalInstrumentLink:
         if frame["kind"] == "E":
             try:
                 reason, ambiguous = frame["payload"].decode("ascii").split("|")
-                if ambiguous != "0" or not reason or not reason.replace("_", "").isalnum():
+                if (ambiguous != "0" or not reason or
+                        any(c not in "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_" for c in reason)):
                     raise ValueError("management error")
             except (UnicodeError, ValueError):
                 self._management_error("RESPONSE_FRAME")
@@ -206,16 +212,22 @@ class ExternalInstrumentLink:
         self._active = dict(request)
         self._active['started_at'] = self.clock.ticks_ms()
         self._remote_ambiguous = None
+        self._hello_wait_state = None
         if self.session is None:
-            self._tx = encode_frame(self.parent_nonce + bytes(8), 0, 'H', 0, 0, b'')
-            self._tx_kind = 'H'
+            self._queue_hello()
         else:
             self._begin_command()
+
+    def _queue_hello(self):
+        # Hは識別照会だけ。Qを送る前・元のATE要求期限内だけに限定する。
+        self._tx = encode_frame(self.parent_nonce + bytes(8), 0, 'H', 0, 0, b'')
+        self._tx_kind = 'H'
+        self._hello_retry_at = self.clock.ticks_ms() + self.HELLO_RETRY_MS
 
     def _begin_command(self):
         left = self._active['timeout_ms'] - (self.clock.ticks_ms() - self._active['started_at'])
         if left <= 0:
-            self._fail_handshake('TIMEOUT', True)
+            self._fail_handshake('TIMEOUT', False)
             return
         req = self._active
         self._token = self.core.begin(req['command'], req['expects_response'], left, req['response_ending'])
@@ -228,6 +240,7 @@ class ExternalInstrumentLink:
         req['mode'] = 1 if req['expects_response'] else 0
         self._tx = encode_frame(self.session, request_id, 'Q', req['mode'], left, req['command'])
         self._tx_kind = 'Q'
+        self._hello_retry_at = None
 
     def poll(self):
         if self._management is not None:
@@ -238,7 +251,11 @@ class ExternalInstrumentLink:
         if self._active is not None:
             elapsed = self.clock.ticks_ms() - self._active['started_at']
             if elapsed >= self._active['timeout_ms'] and self._token is None:
-                self._fail_handshake('TIMEOUT', True)
+                # Q未作成なので機器への実行可能性はない。次の明示要求を妨げない。
+                self._fail_handshake('LINK_NOT_READY' if self._hello_wait_state else 'TIMEOUT', False)
+            elif (self._token is None and not self._tx and self._hello_retry_at is not None and
+                    self.clock.ticks_ms() >= self._hello_retry_at):
+                self._queue_hello()
         self.core.poll()
         try:
             fault = self.transport.take_error() if hasattr(self.transport, 'take_error') else None
@@ -261,6 +278,8 @@ class ExternalInstrumentLink:
                         if written > 0 and self._management is not None and self._management["stage"] == "RESET":
                             self._management["tx_started"] = True
                         self._tx = self._tx[written:]
+                        if written > 0 and not self._tx and self._tx_kind == 'H':
+                            self._hello_retry_at = self.clock.ticks_ms() + self.HELLO_RETRY_MS
             if self.transport.any():
                 for frame in self.reader.feed(self.transport.read(64) or b''):
                     self._receive_frame(frame)
@@ -291,12 +310,17 @@ class ExternalInstrumentLink:
             except (UnicodeError, ValueError):
                 self._fail_handshake('HOST_IDENTITY', True)
                 return
-            if identity.upper() != self.expected_chipid or not version.startswith('meter-host-relay-'):
+            if (identity.upper() != self.expected_chipid or not version.startswith('meter-host-relay-') or
+                    state not in ('READY', 'NOT_READY', 'BUSY', 'FAULT')):
                 self._fail_handshake('HOST_IDENTITY', True)
                 return
             self.host_info = (identity, version, state)
-            if state != 'READY':
-                self._fail_handshake('RECOVERY_REQUIRED' if state == 'FAULT' else 'LINK_NOT_READY', state == 'FAULT')
+            if state == 'FAULT':
+                self._fail_handshake('RECOVERY_REQUIRED', True)
+                return
+            if state in ('NOT_READY', 'BUSY'):
+                self._hello_wait_state = state
+                self._hello_retry_at = self.clock.ticks_ms() + self.HELLO_RETRY_MS
                 return
             self.session = frame['session']
             self.core.establish_link()
@@ -334,6 +358,7 @@ class ExternalInstrumentLink:
         self._tx = b''
         self._immediate = format_error(reason, False)
         self._active = None
+        self._hello_retry_at = None
         if latch:
             self.fault = True
 

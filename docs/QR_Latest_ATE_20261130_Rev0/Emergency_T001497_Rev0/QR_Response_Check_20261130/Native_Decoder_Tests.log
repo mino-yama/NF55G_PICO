@@ -1,0 +1,26 @@
+test_actual_label_revision_period_and_next_scan (tests.test_usb_submcu_qr_alt_decoder.NativeQRDecoderTests.test_actual_label_revision_period_and_next_scan) ... ok
+test_arm_between_old_hid_start_and_end_excludes_old_qr (tests.test_usb_submcu_qr_alt_decoder.NativeQRDecoderTests.test_arm_between_old_hid_start_and_end_excludes_old_qr) ... ok
+test_arm_expiry_wrap_and_disconnect_cancel (tests.test_usb_submcu_qr_alt_decoder.NativeQRDecoderTests.test_arm_expiry_wrap_and_disconnect_cancel) ... ok
+test_arm_rejects_malformed_or_replayed_requests (tests.test_usb_submcu_qr_alt_decoder.NativeQRDecoderTests.test_arm_rejects_malformed_or_replayed_requests) ... ok
+test_disallowed_character_discards_until_enter (tests.test_usb_submcu_qr_alt_decoder.NativeQRDecoderTests.test_disallowed_character_discards_until_enter) ... ok
+test_exact_device_and_descriptor_required (tests.test_usb_submcu_qr_alt_decoder.NativeQRDecoderTests.test_exact_device_and_descriptor_required) ... ok
+test_incomplete_alt_digits_rejected (tests.test_usb_submcu_qr_alt_decoder.NativeQRDecoderTests.test_incomplete_alt_digits_rejected) ... ok
+test_long_scan_rejected_without_partial_publication (tests.test_usb_submcu_qr_alt_decoder.NativeQRDecoderTests.test_long_scan_rejected_without_partial_publication) ... ok
+test_malformed_hid_does_not_publish_or_contaminate_next (tests.test_usb_submcu_qr_alt_decoder.NativeQRDecoderTests.test_malformed_hid_does_not_publish_or_contaminate_next) ... ok
+test_missing_enter_never_publishes (tests.test_usb_submcu_qr_alt_decoder.NativeQRDecoderTests.test_missing_enter_never_publishes) ... ok
+test_more_than_five_alt_digits_rejected (tests.test_usb_submcu_qr_alt_decoder.NativeQRDecoderTests.test_more_than_five_alt_digits_rejected) ... ok
+test_period_outside_revision_is_rejected_without_partial_publication (tests.test_usb_submcu_qr_alt_decoder.NativeQRDecoderTests.test_period_outside_revision_is_rejected_without_partial_publication) ... ok
+test_physical_orientation_a (tests.test_usb_submcu_qr_alt_decoder.NativeQRDecoderTests.test_physical_orientation_a) ... ok
+test_physical_orientation_b (tests.test_usb_submcu_qr_alt_decoder.NativeQRDecoderTests.test_physical_orientation_b) ... ok
+test_preserve_case_zero_and_hyphen (tests.test_usb_submcu_qr_alt_decoder.NativeQRDecoderTests.test_preserve_case_zero_and_hyphen) ... ok
+test_repeated_held_reports_do_not_duplicate (tests.test_usb_submcu_qr_alt_decoder.NativeQRDecoderTests.test_repeated_held_reports_do_not_duplicate) ... ok
+test_reset_discards_partial_scan (tests.test_usb_submcu_qr_alt_decoder.NativeQRDecoderTests.test_reset_discards_partial_scan) ... ok
+test_short_scan_rejected_and_next_scan_recovers (tests.test_usb_submcu_qr_alt_decoder.NativeQRDecoderTests.test_short_scan_rejected_and_next_scan_recovers) ... ok
+test_timeout_boundary_and_duplicate_reports (tests.test_usb_submcu_qr_alt_decoder.NativeQRDecoderTests.test_timeout_boundary_and_duplicate_reports) ... ok
+test_timeout_handles_tick_wrap (tests.test_usb_submcu_qr_alt_decoder.NativeQRDecoderTests.test_timeout_handles_tick_wrap) ... ok
+test_two_consecutive_scans_are_separate (tests.test_usb_submcu_qr_alt_decoder.NativeQRDecoderTests.test_two_consecutive_scans_are_separate) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.780s
+
+OK

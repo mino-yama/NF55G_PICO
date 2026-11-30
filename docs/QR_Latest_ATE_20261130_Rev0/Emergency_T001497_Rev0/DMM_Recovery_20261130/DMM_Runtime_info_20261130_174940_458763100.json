@@ -1,0 +1,6 @@
+{
+  "action": "info",
+  "port_seconds": 0.266,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\r\n  File \"<stdin>\", line 40, in <module>\r\n  File \"src/external_instrument_link.py\", line 266, in poll\r\n  File \"src/external_instrument_link.py\", line 278, in _receive_frame\r\n  File \"src/external_instrument_link.py\", line 137, in _receive_management_frame\r\nAttributeError: 'str' object has no attribute 'isalnum'\r\n"
+}

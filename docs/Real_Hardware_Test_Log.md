@@ -443,3 +443,52 @@ V3は正常1セット後、2セット目送信前に負sleep例外で停止、AT
 ## 2026-11-30 2台目QR HOSTの双方向FW配置
 
 新29A3112F4A8B04E3を識別し元Flash2MiB退避・独立verify後、qr-arm-diag-20261126.1をload -v・独立verify・版読戻し。通常再起動とBOOTSEL離脱を確認。1台目同一UF2だが新個体のスキャナー読取と親側QR有効化・結合試験は未実施。[配置結果](Second_Fixture_FW_Update_20261130_Rev0/qr_host/Report.md)。
+
+
+## 2026-11-30 QR ID省略版・親Pico 2台反映完了
+
+COM14/2d35a1e11ac125e3とCOM6/69f7d45962cfdfadへ3ソースを反映。個体別設定・旧ソース退避、compile/再起動後SHA-256一致、IDなしQR_GET?/QR_DATA?/QR_WRITEが試行外ERR:QR_NO_TRIALとなり旧ERR:QR_IDを返さないことを確認。COM14はQR/ARMのみ有効化、COM6設定は完全保持。常駐再開・ポート解放、最大占有2.969秒/接続。Host/Mock609件成功。製品通信なし、実スキャナー/ATE/SS/D5結合動作は未確認。両台SD MOUNT_ERRは未解決。[反映報告](QR_Latest_ATE_20261130_Rev0/Report.md)。
+
+
+## 2026-11-30 T001497・ID省略修正後のQR_HOST_ERROR（調査継続）
+
+修正後ATEログでQR_GET?/QR_DATA?/QR_WRITEがIDなしで認識される一方、QR_SCAN受付後に3指令ともERR:QR_HOST_ERROR。SS未到達。HOST種別7/9/10/13が同一エラーへ集約され詳細payloadはCSVにないため、原因は未特定。SC/D0/D5正常、ERP ACK_TIMEOUT2件は別途ACK受信との整合調査。実機/FWは変更なし。[再確認報告](QR_Latest_ATE_20261130_Rev0/T001497_Review_Rev0.md)。既存Open IssueはCloseしない。
+
+
+## 2026-11-30 QR/ERP緊急切分け T001497（実機原文採取待ち）
+
+QR_HOST_ERRORはkind7/9/10/13の集約。今回のID省略差分は受付・応答/選択だけで、親子ID照合とHOST受信処理は変更なし。正常QR完成後の二度読みではREADY保持、完成前エラーでは後続を採用しない挙動を修正前後で再現。ERPは初回ACK8ms→T2超過→再送→遅着SEがWAIT_ACKに入り最終ACK_TIMEOUTとなる流れをMockで再現。初回ACK無視とは断定しない。関連40試験成功。広範囲FW変更なし。実機RAM原文記録を準備し、ATE/REPL待機確認待ち。[詳細](QR_Latest_ATE_20261130_Rev0/Emergency_T001497_Rev0/Report.md)。
+
+
+## 2026-11-30 DMM HOST実接続の確認
+
+親COM14/2d35a1e11ac125e3はDMM無効・設定ID BFCF2EDB84B0B37F。一時診断で実HOST73AD3A60D10514E9/20261125.2 READYとDMM7355識別/F01成功。親設定・FWは未変更。一時診断を解除しHOST READYへ復帰。診断側nonce切替によるFAULTと復旧、MicroPython str.isalnum非対応の既存管理エラー処理問題を記録。QR/ERPとは分離。[結果](QR_Latest_ATE_20261130_Rev0/Emergency_T001497_Rev0/DMM_Check_Result_Rev0.md)。
+
+
+## 2026-11-30 DMM HOST通常再起動3回の反復確認
+
+73AD3A60D10514E9は再起動3回とも新nonce/READY・DMM7355識別・F01正常。コールドスタート/親同時起動/最初の約0～2秒は未検証で、不具合なしと一般化しない。親設定・FWは変更なし。後片付け追加1回再起動で診断sessionを消去、READYと一時PIO解除、COM解放を確認。[報告](QR_Latest_ATE_20261130_Rev0/Emergency_T001497_Rev0/DMM_Boot_Repeat_20261130_162522/Report.md)。
+
+
+## 2026-11-30 QR子機1回読取り・DIGITS詳細取得
+
+親COM14で受付ID一致のARM ACK、qr_enabled/HID入力を確認。ユーザー1回読取りでkind13 payload06=QR_ALT_DIGITS、READINGからERRORへ。QR_GET?/DATA?失敗、SS送信なし、完成kind17なし。量産開始前の取得動作確認は未合格。元T001497と同じ詳細かは未確定。診断回収MemoryError/原文一部欠落を明記し、完全なACK/エラーレコードは保存。RAM診断解除・常駐再開・COM解放、FW変更なし。Cデコーダ21試験成功。[実機結果](QR_Latest_ATE_20261130_Rev0/Emergency_T001497_Rev0/QR_Response_Check_20261130/Report.md)。
+
+
+## 2026-11-30 親COM14 DMM恒久有効化・通常中継復旧
+
+現在の実HOSTはBFCF2EDB84B0B37F/READYで設定IDと一致。親DMM無効が継続していたため、個体別configのEXTERNAL_INSTRUMENT_ENABLEDのみTrueへ変更し、元config退避・compile/SHA照合。親起動後の通常external_linkでHOST READY・DMM7355識別/F01成功、fault=False。HOST追加リセットなし。親初回3秒後接続でimport途中を中断した可能性を残し、12秒待った再起動でactive_app生成を確認。COM7はアクセス拒否のため物理ATE終端未検証。QR/ERP・MicroPython管理エラー処理残件は未解決。[復旧記録](QR_Latest_ATE_20261130_Rev0/Emergency_T001497_Rev0/DMM_Recovery_20261130/Report.md)。
+
+
+2026-11-30 DMM COM7最終確認完了：HOST READY、DMM7355識別、F01成功。COM7解放。DMM復旧はATE物理経路まで確認済み。QR DIGITS等は別件。[原文](QR_Latest_ATE_20261130_Rev0/Emergency_T001497_Rev0/DMM_COM7_20261130_175655.json)。
+
+
+2026-11-30 DMM起動待ち対策を親COM14へ1ファイル配置しcompile/SHA/設定保持/起動確認。全体電源試験待機。[記録](QR_Latest_ATE_20261130_Rev0/Emergency_T001497_Rev0/DMM_Startup_RootCause_20261130_Rev0/Report.md)。
+
+
+2026-11-30 DMM起動対策版を親COM14へ反映済、COM7 HOST READY/7355識別/F01成功。冷間電源試験は電源操作待ちで未実施、COM7解放。[状態](QR_Latest_ATE_20261130_Rev0/Emergency_T001497_Rev0/DMM_Startup_RootCause_20261130_Rev0/Report.md)。
+
+
+## 2026-11-30 DMM起動待ち対策・全体電源投入3回確認
+
+親COM14/2d35a1e11ac125e3とHOST BFCF2EDB84B0B37Fで全体OFF/ON3回、各回新nonce/READY・7355識別・F01成功。2回目初回2500msは未送信LINK_NOT_READYを観測、追加リセットなしで次の明示要求が成功。3回目初回10000msで初回成功。量産開始時の初回DMM識別はEXT_QUERY 10000 *IDN?、通常照会2500ms。全620回帰成功。機器コマンドの再送や曖昧FAULT解除は追加なし。COM7解放。実機の変更前全体電源症状との単一原因の断定や、別治具/片側起動の保証はしない。[受入結果](QR_Latest_ATE_20261130_Rev0/Emergency_T001497_Rev0/DMM_Startup_RootCause_20261130_Rev0/Cold_Power_Acceptance_Rev1.md)。

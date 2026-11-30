@@ -1,0 +1,6 @@
+{
+  "action": "info",
+  "port_seconds": 0.156,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\r\n  File \"<stdin>\", line 4, in <module>\r\nAssertionError: \r\n"
+}

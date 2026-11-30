@@ -1,0 +1,21 @@
+{
+  "action": "status",
+  "port_seconds": 0.296,
+  "stdout": "{\"pending\": 0, \"baseline\": {\"enabled_config\": false, \"expected_host\": \"BFCF2EDB84B0B37F\", \"runtime_link_present\": false, \"external_error\": null, \"uid\": \"2d35a1e11ac125e3\"}, \"qr_state\": \"ERROR\", \"busy\": false, \"protocol_state\": \"IDLE\", \"logger_active\": true, \"test_running\": true}\r\n",
+  "stderr": "",
+  "data": {
+    "pending": 0,
+    "baseline": {
+      "enabled_config": false,
+      "expected_host": "BFCF2EDB84B0B37F",
+      "runtime_link_present": false,
+      "external_error": null,
+      "uid": "2d35a1e11ac125e3"
+    },
+    "qr_state": "ERROR",
+    "busy": false,
+    "protocol_state": "IDLE",
+    "logger_active": true,
+    "test_running": true
+  }
+}

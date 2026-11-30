@@ -409,9 +409,12 @@ class FixtureApp:
                 return response + acquisition
             if name in ('QR_GET?', 'QR_DATA?'):
                 raw, data = self.qr_write.get(token, review=name == 'QR_DATA?')
-                return 'OK:{}:{}:{}'.format(name[:-1], token,
+                # IDなしは現取得の内容だけを返し、ATEにIDの抽出・返送を要求しない。
+                identity = ':' + token if token is not None else ''
+                return 'OK:{}{}:{}'.format(name[:-1], identity,
                     raw if name == 'QR_GET?' else binascii.hexlify(data).decode())
             data = self.qr_write.write_data(token)
+            acquisition = self.qr_write.token  # ログでは内部IDを保持して追跡可能にする。
             if self._comm_busy():
                 return 'ERR:QR_BUSY'
             if self.protocol is None:
@@ -423,16 +426,16 @@ class FixtureApp:
                 self.cache.apply_ambiguous_invalidation('SS')
                 self.logger.log(category='QR', event='WRITE', cmd='SS',
                                 result='ERR:QR_WRITE:UART:AMBIGUOUS=1',
-                                raw_hex=binascii.hexlify(data).decode(), detail='acquisition_id='+token)
+                                raw_hex=binascii.hexlify(data).decode(), detail='acquisition_id='+acquisition)
                 return 'ERR:QR_WRITE:UART:AMBIGUOUS=1'
             finally:
                 self.qr_write.consume()
             response = self._record_result(result)
             self.logger.log(category='QR', event='WRITE', cmd='SS', result=response,
-                            raw_hex=binascii.hexlify(data).decode(), detail='acquisition_id='+token)
+                            raw_hex=binascii.hexlify(data).decode(), detail='acquisition_id='+acquisition)
             if result.transaction is not None and result.transaction.ambiguous:
                 return 'ERR:QR_WRITE:{}:AMBIGUOUS=1'.format(result.error)
-            return 'OK:QR_WRITE:'+token if result.ok else response
+            return ('OK:QR_WRITE' + (':' + token if token is not None else '')) if result.ok else response
         except QRWriteError as exc:
             return 'ERR:QR_' + str(exc)
 

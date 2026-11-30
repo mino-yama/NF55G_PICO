@@ -1,0 +1,10 @@
+{
+  "status": "PREPARING",
+  "uid": "69f7d45962cfdfad",
+  "port": "COM6",
+  "product_commands_sent": false,
+  "connections": [],
+  "backup_source": "C:\\Users\\m_yamada\\OneDrive\\My Document\\NF55G\\NF55G_Pico\\docs\\QR_Latest_ATE_20261130_Rev0\\deploy_69f7d45962cfdfad\\attempt_3",
+  "config_sha256_preserved": "2f130267ace958100ca5b3acbb4d10048b4ff858093ae8e78bb6ce379745c663",
+  "current_phase": "stage compile swap reset in one session"
+}

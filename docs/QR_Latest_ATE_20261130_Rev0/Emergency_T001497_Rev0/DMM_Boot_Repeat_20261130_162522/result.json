@@ -1,0 +1,590 @@
+{
+  "status": "THREE_BOOT_CYCLES_PASS",
+  "test_type": "HOST_NORMAL_RESET_NOT_POWER_CYCLE",
+  "cycles": [
+    {
+      "number": 1,
+      "reset_reply": "OK:HOST_RESET_ACCEPTED:73AD3A60D10514E9:D8EDDCCD7B352819",
+      "boot_observations": [
+        {
+          "seconds_after_reset_ack": 4.797,
+          "reply": "OK:HOST_RESET_DONE:73AD3A60D10514E9:D8EDDCCD7B352819:739438CD9283F91A:READY",
+          "record": "C:\\Users\\m_yamada\\OneDrive\\My Document\\NF55G\\NF55G_Pico\\docs\\QR_Latest_ATE_20261130_Rev0\\Emergency_T001497_Rev0\\DMM_Boot_Repeat_20261130_162522\\DMM_Runtime_verify_20261130_162530_989455500.json"
+        }
+      ],
+      "idn": {
+        "reply": "OK:EXT_RX:32:41444320436F72702E2C373335352C3234363431303039392C20204130320D0A",
+        "decoded": "ADC Corp.,7355,246410099,  A02\r\n",
+        "record": "C:\\Users\\m_yamada\\OneDrive\\My Document\\NF55G\\NF55G_Pico\\docs\\QR_Latest_ATE_20261130_Rev0\\Emergency_T001497_Rev0\\DMM_Boot_Repeat_20261130_162522\\DMM_Runtime_idn_20261130_162534_109637100.json"
+      },
+      "f": {
+        "reply": "OK:EXT_RX:5:4630310D0A",
+        "decoded": "F01\r\n",
+        "record": "C:\\Users\\m_yamada\\OneDrive\\My Document\\NF55G\\NF55G_Pico\\docs\\QR_Latest_ATE_20261130_Rev0\\Emergency_T001497_Rev0\\DMM_Boot_Repeat_20261130_162522\\DMM_Runtime_f_20261130_162536_814857200.json"
+      },
+      "status": "PASS"
+    },
+    {
+      "number": 2,
+      "reset_reply": "OK:HOST_RESET_ACCEPTED:73AD3A60D10514E9:739438CD9283F91A",
+      "boot_observations": [
+        {
+          "seconds_after_reset_ack": 1.984,
+          "reply": "OK:HOST_RESET_DONE:73AD3A60D10514E9:739438CD9283F91A:E96AF34A95E283E8:READY",
+          "record": "C:\\Users\\m_yamada\\OneDrive\\My Document\\NF55G\\NF55G_Pico\\docs\\QR_Latest_ATE_20261130_Rev0\\Emergency_T001497_Rev0\\DMM_Boot_Repeat_20261130_162522\\DMM_Runtime_verify_20261130_162541_209575300.json"
+        }
+      ],
+      "idn": {
+        "reply": "OK:EXT_RX:32:41444320436F72702E2C373335352C3234363431303039392C20204130320D0A",
+        "decoded": "ADC Corp.,7355,246410099,  A02\r\n",
+        "record": "C:\\Users\\m_yamada\\OneDrive\\My Document\\NF55G\\NF55G_Pico\\docs\\QR_Latest_ATE_20261130_Rev0\\Emergency_T001497_Rev0\\DMM_Boot_Repeat_20261130_162522\\DMM_Runtime_idn_20261130_162543_676522900.json"
+      },
+      "f": {
+        "reply": "OK:EXT_RX:5:4630310D0A",
+        "decoded": "F01\r\n",
+        "record": "C:\\Users\\m_yamada\\OneDrive\\My Document\\NF55G\\NF55G_Pico\\docs\\QR_Latest_ATE_20261130_Rev0\\Emergency_T001497_Rev0\\DMM_Boot_Repeat_20261130_162522\\DMM_Runtime_f_20261130_162545_878418100.json"
+      },
+      "status": "PASS"
+    },
+    {
+      "number": 3,
+      "reset_reply": "OK:HOST_RESET_ACCEPTED:73AD3A60D10514E9:E96AF34A95E283E8",
+      "boot_observations": [
+        {
+          "seconds_after_reset_ack": 4.469,
+          "reply": "OK:HOST_RESET_DONE:73AD3A60D10514E9:E96AF34A95E283E8:38BA403037F9C53B:READY",
+          "record": "C:\\Users\\m_yamada\\OneDrive\\My Document\\NF55G\\NF55G_Pico\\docs\\QR_Latest_ATE_20261130_Rev0\\Emergency_T001497_Rev0\\DMM_Boot_Repeat_20261130_162522\\DMM_Runtime_verify_20261130_162551_757100700.json"
+        }
+      ],
+      "idn": {
+        "reply": "OK:EXT_RX:32:41444320436F72702E2C373335352C3234363431303039392C20204130320D0A",
+        "decoded": "ADC Corp.,7355,246410099,  A02\r\n",
+        "record": "C:\\Users\\m_yamada\\OneDrive\\My Document\\NF55G\\NF55G_Pico\\docs\\QR_Latest_ATE_20261130_Rev0\\Emergency_T001497_Rev0\\DMM_Boot_Repeat_20261130_162522\\DMM_Runtime_idn_20261130_162554_327596600.json"
+      },
+      "f": {
+        "reply": "OK:EXT_RX:5:4630310D0A",
+        "decoded": "F01\r\n",
+        "record": "C:\\Users\\m_yamada\\OneDrive\\My Document\\NF55G\\NF55G_Pico\\docs\\QR_Latest_ATE_20261130_Rev0\\Emergency_T001497_Rev0\\DMM_Boot_Repeat_20261130_162522\\DMM_Runtime_f_20261130_162556_512214800.json"
+      },
+      "status": "PASS"
+    }
+  ],
+  "operations": [
+    {
+      "action": "info",
+      "elapsed_seconds": 2.719,
+      "exit_code": 0,
+      "record": "C:\\Users\\m_yamada\\OneDrive\\My Document\\NF55G\\NF55G_Pico\\docs\\QR_Latest_ATE_20261130_Rev0\\Emergency_T001497_Rev0\\DMM_Boot_Repeat_20261130_162522\\DMM_Runtime_info_20261130_162524_683271600.json",
+      "port_seconds": 0.328,
+      "stdout": "{\"fault\": false, \"tx_ascii\": \"@X1,40430A786419286F0000000000000000,00000001,I,0,000003E8,0021,373341443341363044313035313445397C30303030303030313030313742363533,3471F701\\r\\n\", \"rx_ascii\": \"@X1,40430A786419286FD8EDDCCD7B352819,00000001,i,0,000003E8,0043,373341443341363044313035313445397C6D657465722D686F73742D72656C61792D32303236313132352E327C52454144597C30303030303030313030313742363533,8DF7CE11\\r\\n\", \"uart_errors\": [], \"host_info\": [\"73AD3A60D10514E9\", \"meter-host-relay-20261125.2\", \"READY\"], \"temporary_probe_retained\": true, \"baseline\": {\"uid\": \"2d35a1e11ac125e3\", \"enabled_config\": false, \"expected_host\": \"BFCF2EDB84B0B37F\", \"runtime_link_present\": false, \"external_error\": null, \"logger_active\": true, \"test_running\": true}, \"reply\": \"OK:HOST_INFO:73AD3A60D10514E9:meter-host-relay-20261125.2:D8EDDCCD7B352819:READY\"}\r\n",
+      "stderr": "",
+      "data": {
+        "fault": false,
+        "tx_ascii": "@X1,40430A786419286F0000000000000000,00000001,I,0,000003E8,0021,373341443341363044313035313445397C30303030303030313030313742363533,3471F701\r\n",
+        "rx_ascii": "@X1,40430A786419286FD8EDDCCD7B352819,00000001,i,0,000003E8,0043,373341443341363044313035313445397C6D657465722D686F73742D72656C61792D32303236313132352E327C52454144597C30303030303030313030313742363533,8DF7CE11\r\n",
+        "uart_errors": [],
+        "host_info": [
+          "73AD3A60D10514E9",
+          "meter-host-relay-20261125.2",
+          "READY"
+        ],
+        "temporary_probe_retained": true,
+        "baseline": {
+          "uid": "2d35a1e11ac125e3",
+          "enabled_config": false,
+          "expected_host": "BFCF2EDB84B0B37F",
+          "runtime_link_present": false,
+          "external_error": null,
+          "logger_active": true,
+          "test_running": true
+        },
+        "reply": "OK:HOST_INFO:73AD3A60D10514E9:meter-host-relay-20261125.2:D8EDDCCD7B352819:READY"
+      }
+    },
+    {
+      "action": "finish_reset",
+      "elapsed_seconds": 1.922,
+      "exit_code": 0,
+      "record": "C:\\Users\\m_yamada\\OneDrive\\My Document\\NF55G\\NF55G_Pico\\docs\\QR_Latest_ATE_20261130_Rev0\\Emergency_T001497_Rev0\\DMM_Boot_Repeat_20261130_162522\\DMM_Runtime_finish_reset_20261130_162526_529527600.json",
+      "port_seconds": 0.375,
+      "stdout": "{\"operation\": \"RESET\", \"fault\": false, \"tx_ascii\": \"@X1,4E119DE063F2ABBF0000000000000000,00000001,I,0,000003E8,0021,373341443341363044313035313445397C30303030303030313030313742443543,AC95B376\\r\\n@X1,4E119DE063F2ABBFD8EDDCCD7B352819,00000002,S,0,000003E8,0021,373341443341363044313035313445397C30303030303030313030313742443543,7C7649D0\\r\\n\", \"rx_ascii\": \"@X1,4E119DE063F2ABBFD8EDDCCD7B352819,00000001,i,0,000003E8,0043,373341443341363044313035313445397C6D657465722D686F73742D72656C61792D32303236313132352E327C52454144597C30303030303030313030313742443543,EF4479E4\\r\\n@X1,4E119DE063F2ABBFD8EDDCCD7B352819,00000002,K,0,000003E8,000E,52455345545F4143434550544544,6CD40541\\r\\n\", \"host_info\": null, \"uart_errors\": [], \"baseline\": {\"uid\": \"2d35a1e11ac125e3\", \"enabled_config\": false, \"expected_host\": \"BFCF2EDB84B0B37F\", \"runtime_link_present\": false, \"external_error\": null, \"logger_active\": true, \"test_running\": true}, \"reply\": \"OK:HOST_RESET_ACCEPTED:73AD3A60D10514E9:D8EDDCCD7B352819\"}\r\n",
+      "stderr": "",
+      "data": {
+        "operation": "RESET",
+        "fault": false,
+        "tx_ascii": "@X1,4E119DE063F2ABBF0000000000000000,00000001,I,0,000003E8,0021,373341443341363044313035313445397C30303030303030313030313742443543,AC95B376\r\n@X1,4E119DE063F2ABBFD8EDDCCD7B352819,00000002,S,0,000003E8,0021,373341443341363044313035313445397C30303030303030313030313742443543,7C7649D0\r\n",
+        "rx_ascii": "@X1,4E119DE063F2ABBFD8EDDCCD7B352819,00000001,i,0,000003E8,0043,373341443341363044313035313445397C6D657465722D686F73742D72656C61792D32303236313132352E327C52454144597C30303030303030313030313742443543,EF4479E4\r\n@X1,4E119DE063F2ABBFD8EDDCCD7B352819,00000002,K,0,000003E8,000E,52455345545F4143434550544544,6CD40541\r\n",
+        "host_info": null,
+        "uart_errors": [],
+        "baseline": {
+          "uid": "2d35a1e11ac125e3",
+          "enabled_config": false,
+          "expected_host": "BFCF2EDB84B0B37F",
+          "runtime_link_present": false,
+          "external_error": null,
+          "logger_active": true,
+          "test_running": true
+        },
+        "reply": "OK:HOST_RESET_ACCEPTED:73AD3A60D10514E9:D8EDDCCD7B352819"
+      }
+    },
+    {
+      "action": "verify",
+      "elapsed_seconds": 4.437,
+      "exit_code": 0,
+      "record": "C:\\Users\\m_yamada\\OneDrive\\My Document\\NF55G\\NF55G_Pico\\docs\\QR_Latest_ATE_20261130_Rev0\\Emergency_T001497_Rev0\\DMM_Boot_Repeat_20261130_162522\\DMM_Runtime_verify_20261130_162530_989455500.json",
+      "port_seconds": 0.281,
+      "stdout": "{\"operation\": \"INFO\", \"fault\": false, \"tx_ascii\": \"@X1,4E119DE063F2ABBF0000000000000000,00000003,I,0,000003E8,0021,373341443341363044313035313445397C30303030303030333030313743454339,46D708A4\\r\\n\", \"rx_ascii\": \"@X1,4E119DE063F2ABBF739438CD9283F91A,00000003,i,0,000003E8,0043,373341443341363044313035313445397C6D657465722D686F73742D72656C61792D32303236313132352E327C52454144597C30303030303030333030313743454339,5968854A\\r\\n\", \"host_info\": [\"73AD3A60D10514E9\", \"meter-host-relay-20261125.2\", \"READY\"], \"uart_errors\": [], \"baseline\": {\"uid\": \"2d35a1e11ac125e3\", \"enabled_config\": false, \"expected_host\": \"BFCF2EDB84B0B37F\", \"runtime_link_present\": false, \"external_error\": null, \"logger_active\": true, \"test_running\": true}, \"reply\": \"OK:HOST_RESET_DONE:73AD3A60D10514E9:D8EDDCCD7B352819:739438CD9283F91A:READY\"}\r\n",
+      "stderr": "",
+      "data": {
+        "operation": "INFO",
+        "fault": false,
+        "tx_ascii": "@X1,4E119DE063F2ABBF0000000000000000,00000003,I,0,000003E8,0021,373341443341363044313035313445397C30303030303030333030313743454339,46D708A4\r\n",
+        "rx_ascii": "@X1,4E119DE063F2ABBF739438CD9283F91A,00000003,i,0,000003E8,0043,373341443341363044313035313445397C6D657465722D686F73742D72656C61792D32303236313132352E327C52454144597C30303030303030333030313743454339,5968854A\r\n",
+        "host_info": [
+          "73AD3A60D10514E9",
+          "meter-host-relay-20261125.2",
+          "READY"
+        ],
+        "uart_errors": [],
+        "baseline": {
+          "uid": "2d35a1e11ac125e3",
+          "enabled_config": false,
+          "expected_host": "BFCF2EDB84B0B37F",
+          "runtime_link_present": false,
+          "external_error": null,
+          "logger_active": true,
+          "test_running": true
+        },
+        "reply": "OK:HOST_RESET_DONE:73AD3A60D10514E9:D8EDDCCD7B352819:739438CD9283F91A:READY"
+      }
+    },
+    {
+      "action": "idn",
+      "elapsed_seconds": 2.734,
+      "exit_code": 0,
+      "record": "C:\\Users\\m_yamada\\OneDrive\\My Document\\NF55G\\NF55G_Pico\\docs\\QR_Latest_ATE_20261130_Rev0\\Emergency_T001497_Rev0\\DMM_Boot_Repeat_20261130_162522\\DMM_Runtime_idn_20261130_162534_109637100.json",
+      "port_seconds": 0.375,
+      "stdout": "{\"fault\": false, \"tx_ascii\": \"@X1,4E119DE063F2ABBF0000000000000000,00000000,H,0,00000000,0000,,772E7FDF\\r\\n@X1,4E119DE063F2ABBF739438CD9283F91A,00000001,Q,1,00000984,0005,2A49444E3F,A07BCA60\\r\\n\", \"command\": \"EXT_QUERY 2500 *IDN?\", \"rx_ascii\": \"@X1,4E119DE063F2ABBF739438CD9283F91A,00000000,h,0,00000000,0032,373341443341363044313035313445397C6D657465722D686F73742D72656C61792D32303236313132352E327C5245414459,8CC90687\\r\\n@X1,4E119DE063F2ABBF739438CD9283F91A,00000001,A,1,00000984,0000,,6B1E0168\\r\\n@X1,4E119DE063F2ABBF739438CD9283F91A,00000001,T,1,00000984,0000,,46D6B7D8\\r\\n@X1,4E119DE063F2ABBF739438CD9283F91A,00000001,R,1,00000984,0020,41444320436F72702E2C373335352C3234363431303039392C20204130320D0A,893A9AEC\\r\\n\", \"host_info\": [\"73AD3A60D10514E9\", \"meter-host-relay-20261125.2\", \"READY\"], \"uart_errors\": [], \"baseline\": {\"uid\": \"2d35a1e11ac125e3\", \"enabled_config\": false, \"expected_host\": \"BFCF2EDB84B0B37F\", \"runtime_link_present\": false, \"external_error\": null, \"logger_active\": true, \"test_running\": true}, \"reply\": \"OK:EXT_RX:32:41444320436F72702E2C373335352C3234363431303039392C20204130320D0A\"}\r\n",
+      "stderr": "",
+      "data": {
+        "fault": false,
+        "tx_ascii": "@X1,4E119DE063F2ABBF0000000000000000,00000000,H,0,00000000,0000,,772E7FDF\r\n@X1,4E119DE063F2ABBF739438CD9283F91A,00000001,Q,1,00000984,0005,2A49444E3F,A07BCA60\r\n",
+        "command": "EXT_QUERY 2500 *IDN?",
+        "rx_ascii": "@X1,4E119DE063F2ABBF739438CD9283F91A,00000000,h,0,00000000,0032,373341443341363044313035313445397C6D657465722D686F73742D72656C61792D32303236313132352E327C5245414459,8CC90687\r\n@X1,4E119DE063F2ABBF739438CD9283F91A,00000001,A,1,00000984,0000,,6B1E0168\r\n@X1,4E119DE063F2ABBF739438CD9283F91A,00000001,T,1,00000984,0000,,46D6B7D8\r\n@X1,4E119DE063F2ABBF739438CD9283F91A,00000001,R,1,00000984,0020,41444320436F72702E2C373335352C3234363431303039392C20204130320D0A,893A9AEC\r\n",
+        "host_info": [
+          "73AD3A60D10514E9",
+          "meter-host-relay-20261125.2",
+          "READY"
+        ],
+        "uart_errors": [],
+        "baseline": {
+          "uid": "2d35a1e11ac125e3",
+          "enabled_config": false,
+          "expected_host": "BFCF2EDB84B0B37F",
+          "runtime_link_present": false,
+          "external_error": null,
+          "logger_active": true,
+          "test_running": true
+        },
+        "reply": "OK:EXT_RX:32:41444320436F72702E2C373335352C3234363431303039392C20204130320D0A"
+      }
+    },
+    {
+      "action": "f",
+      "elapsed_seconds": 2.625,
+      "exit_code": 0,
+      "record": "C:\\Users\\m_yamada\\OneDrive\\My Document\\NF55G\\NF55G_Pico\\docs\\QR_Latest_ATE_20261130_Rev0\\Emergency_T001497_Rev0\\DMM_Boot_Repeat_20261130_162522\\DMM_Runtime_f_20261130_162536_814857200.json",
+      "port_seconds": 0.265,
+      "stdout": "{\"fault\": false, \"tx_ascii\": \"@X1,4E119DE063F2ABBF739438CD9283F91A,00000002,Q,1,000009C4,0002,463F,190EAB4E\\r\\n\", \"command\": \"EXT_QUERY 2500 F?\", \"rx_ascii\": \"@X1,4E119DE063F2ABBF739438CD9283F91A,00000002,A,1,000009C4,0000,,62F6DE83\\r\\n@X1,4E119DE063F2ABBF739438CD9283F91A,00000002,T,1,000009C4,0000,,4F3E6833\\r\\n@X1,4E119DE063F2ABBF739438CD9283F91A,00000002,R,1,000009C4,0005,4630310D0A,D63DC623\\r\\n\", \"host_info\": [\"73AD3A60D10514E9\", \"meter-host-relay-20261125.2\", \"READY\"], \"uart_errors\": [], \"baseline\": {\"uid\": \"2d35a1e11ac125e3\", \"enabled_config\": false, \"expected_host\": \"BFCF2EDB84B0B37F\", \"runtime_link_present\": false, \"external_error\": null, \"logger_active\": true, \"test_running\": true}, \"reply\": \"OK:EXT_RX:5:4630310D0A\"}\r\n",
+      "stderr": "",
+      "data": {
+        "fault": false,
+        "tx_ascii": "@X1,4E119DE063F2ABBF739438CD9283F91A,00000002,Q,1,000009C4,0002,463F,190EAB4E\r\n",
+        "command": "EXT_QUERY 2500 F?",
+        "rx_ascii": "@X1,4E119DE063F2ABBF739438CD9283F91A,00000002,A,1,000009C4,0000,,62F6DE83\r\n@X1,4E119DE063F2ABBF739438CD9283F91A,00000002,T,1,000009C4,0000,,4F3E6833\r\n@X1,4E119DE063F2ABBF739438CD9283F91A,00000002,R,1,000009C4,0005,4630310D0A,D63DC623\r\n",
+        "host_info": [
+          "73AD3A60D10514E9",
+          "meter-host-relay-20261125.2",
+          "READY"
+        ],
+        "uart_errors": [],
+        "baseline": {
+          "uid": "2d35a1e11ac125e3",
+          "enabled_config": false,
+          "expected_host": "BFCF2EDB84B0B37F",
+          "runtime_link_present": false,
+          "external_error": null,
+          "logger_active": true,
+          "test_running": true
+        },
+        "reply": "OK:EXT_RX:5:4630310D0A"
+      }
+    },
+    {
+      "action": "finish_reset",
+      "elapsed_seconds": 2.203,
+      "exit_code": 0,
+      "record": "C:\\Users\\m_yamada\\OneDrive\\My Document\\NF55G\\NF55G_Pico\\docs\\QR_Latest_ATE_20261130_Rev0\\Emergency_T001497_Rev0\\DMM_Boot_Repeat_20261130_162522\\DMM_Runtime_finish_reset_20261130_162539_120504400.json",
+      "port_seconds": 0.344,
+      "stdout": "{\"operation\": \"RESET\", \"fault\": false, \"tx_ascii\": \"@X1,DC6662B44553A40B0000000000000000,00000001,I,0,000003E8,0021,373341443341363044313035313445397C30303030303030313030313745453841,78B6D68D\\r\\n@X1,DC6662B44553A40B739438CD9283F91A,00000002,S,0,000003E8,0021,373341443341363044313035313445397C30303030303030313030313745453841,EB584A67\\r\\n\", \"rx_ascii\": \"@X1,DC6662B44553A40B739438CD9283F91A,00000001,i,0,000003E8,0043,373341443341363044313035313445397C6D657465722D686F73742D72656C61792D32303236313132352E327C52454144597C30303030303030313030313745453841,88EF1835\\r\\n@X1,DC6662B44553A40B739438CD9283F91A,00000002,K,0,000003E8,000E,52455345545F4143434550544544,9AA1889F\\r\\n\", \"host_info\": null, \"uart_errors\": [], \"baseline\": {\"uid\": \"2d35a1e11ac125e3\", \"enabled_config\": false, \"expected_host\": \"BFCF2EDB84B0B37F\", \"runtime_link_present\": false, \"external_error\": null, \"logger_active\": true, \"test_running\": true}, \"reply\": \"OK:HOST_RESET_ACCEPTED:73AD3A60D10514E9:739438CD9283F91A\"}\r\n",
+      "stderr": "",
+      "data": {
+        "operation": "RESET",
+        "fault": false,
+        "tx_ascii": "@X1,DC6662B44553A40B0000000000000000,00000001,I,0,000003E8,0021,373341443341363044313035313445397C30303030303030313030313745453841,78B6D68D\r\n@X1,DC6662B44553A40B739438CD9283F91A,00000002,S,0,000003E8,0021,373341443341363044313035313445397C30303030303030313030313745453841,EB584A67\r\n",
+        "rx_ascii": "@X1,DC6662B44553A40B739438CD9283F91A,00000001,i,0,000003E8,0043,373341443341363044313035313445397C6D657465722D686F73742D72656C61792D32303236313132352E327C52454144597C30303030303030313030313745453841,88EF1835\r\n@X1,DC6662B44553A40B739438CD9283F91A,00000002,K,0,000003E8,000E,52455345545F4143434550544544,9AA1889F\r\n",
+        "host_info": null,
+        "uart_errors": [],
+        "baseline": {
+          "uid": "2d35a1e11ac125e3",
+          "enabled_config": false,
+          "expected_host": "BFCF2EDB84B0B37F",
+          "runtime_link_present": false,
+          "external_error": null,
+          "logger_active": true,
+          "test_running": true
+        },
+        "reply": "OK:HOST_RESET_ACCEPTED:73AD3A60D10514E9:739438CD9283F91A"
+      }
+    },
+    {
+      "action": "verify",
+      "elapsed_seconds": 1.953,
+      "exit_code": 0,
+      "record": "C:\\Users\\m_yamada\\OneDrive\\My Document\\NF55G\\NF55G_Pico\\docs\\QR_Latest_ATE_20261130_Rev0\\Emergency_T001497_Rev0\\DMM_Boot_Repeat_20261130_162522\\DMM_Runtime_verify_20261130_162541_209575300.json",
+      "port_seconds": 0.266,
+      "stdout": "{\"operation\": \"INFO\", \"fault\": false, \"tx_ascii\": \"@X1,DC6662B44553A40B0000000000000000,00000003,I,0,000003E8,0021,373341443341363044313035313445397C30303030303030333030313746364146,B03C8D39\\r\\n\", \"rx_ascii\": \"@X1,DC6662B44553A40BE96AF34A95E283E8,00000003,i,0,000003E8,0043,373341443341363044313035313445397C6D657465722D686F73742D72656C61792D32303236313132352E327C52454144597C30303030303030333030313746364146,87596DD8\\r\\n\", \"host_info\": [\"73AD3A60D10514E9\", \"meter-host-relay-20261125.2\", \"READY\"], \"uart_errors\": [], \"baseline\": {\"uid\": \"2d35a1e11ac125e3\", \"enabled_config\": false, \"expected_host\": \"BFCF2EDB84B0B37F\", \"runtime_link_present\": false, \"external_error\": null, \"logger_active\": true, \"test_running\": true}, \"reply\": \"OK:HOST_RESET_DONE:73AD3A60D10514E9:739438CD9283F91A:E96AF34A95E283E8:READY\"}\r\n",
+      "stderr": "",
+      "data": {
+        "operation": "INFO",
+        "fault": false,
+        "tx_ascii": "@X1,DC6662B44553A40B0000000000000000,00000003,I,0,000003E8,0021,373341443341363044313035313445397C30303030303030333030313746364146,B03C8D39\r\n",
+        "rx_ascii": "@X1,DC6662B44553A40BE96AF34A95E283E8,00000003,i,0,000003E8,0043,373341443341363044313035313445397C6D657465722D686F73742D72656C61792D32303236313132352E327C52454144597C30303030303030333030313746364146,87596DD8\r\n",
+        "host_info": [
+          "73AD3A60D10514E9",
+          "meter-host-relay-20261125.2",
+          "READY"
+        ],
+        "uart_errors": [],
+        "baseline": {
+          "uid": "2d35a1e11ac125e3",
+          "enabled_config": false,
+          "expected_host": "BFCF2EDB84B0B37F",
+          "runtime_link_present": false,
+          "external_error": null,
+          "logger_active": true,
+          "test_running": true
+        },
+        "reply": "OK:HOST_RESET_DONE:73AD3A60D10514E9:739438CD9283F91A:E96AF34A95E283E8:READY"
+      }
+    },
+    {
+      "action": "idn",
+      "elapsed_seconds": 2.562,
+      "exit_code": 0,
+      "record": "C:\\Users\\m_yamada\\OneDrive\\My Document\\NF55G\\NF55G_Pico\\docs\\QR_Latest_ATE_20261130_Rev0\\Emergency_T001497_Rev0\\DMM_Boot_Repeat_20261130_162522\\DMM_Runtime_idn_20261130_162543_676522900.json",
+      "port_seconds": 0.406,
+      "stdout": "{\"fault\": false, \"tx_ascii\": \"@X1,DC6662B44553A40B0000000000000000,00000000,H,0,00000000,0000,,B6AEAC6D\\r\\n@X1,DC6662B44553A40BE96AF34A95E283E8,00000001,Q,1,00000986,0005,2A49444E3F,7BFCEB1F\\r\\n\", \"command\": \"EXT_QUERY 2500 *IDN?\", \"rx_ascii\": \"@X1,DC6662B44553A40BE96AF34A95E283E8,00000000,h,0,00000000,0032,373341443341363044313035313445397C6D657465722D686F73742D72656C61792D32303236313132352E327C5245414459,F0A03E53\\r\\n@X1,DC6662B44553A40BE96AF34A95E283E8,00000001,A,1,00000986,0000,,12974D77\\r\\n@X1,DC6662B44553A40BE96AF34A95E283E8,00000001,T,1,00000986,0000,,3F5FFBC7\\r\\n@X1,DC6662B44553A40BE96AF34A95E283E8,00000001,R,1,00000986,0020,41444320436F72702E2C373335352C3234363431303039392C20204130320D0A,A399573B\\r\\n\", \"host_info\": [\"73AD3A60D10514E9\", \"meter-host-relay-20261125.2\", \"READY\"], \"uart_errors\": [], \"baseline\": {\"uid\": \"2d35a1e11ac125e3\", \"enabled_config\": false, \"expected_host\": \"BFCF2EDB84B0B37F\", \"runtime_link_present\": false, \"external_error\": null, \"logger_active\": true, \"test_running\": true}, \"reply\": \"OK:EXT_RX:32:41444320436F72702E2C373335352C3234363431303039392C20204130320D0A\"}\r\n",
+      "stderr": "",
+      "data": {
+        "fault": false,
+        "tx_ascii": "@X1,DC6662B44553A40B0000000000000000,00000000,H,0,00000000,0000,,B6AEAC6D\r\n@X1,DC6662B44553A40BE96AF34A95E283E8,00000001,Q,1,00000986,0005,2A49444E3F,7BFCEB1F\r\n",
+        "command": "EXT_QUERY 2500 *IDN?",
+        "rx_ascii": "@X1,DC6662B44553A40BE96AF34A95E283E8,00000000,h,0,00000000,0032,373341443341363044313035313445397C6D657465722D686F73742D72656C61792D32303236313132352E327C5245414459,F0A03E53\r\n@X1,DC6662B44553A40BE96AF34A95E283E8,00000001,A,1,00000986,0000,,12974D77\r\n@X1,DC6662B44553A40BE96AF34A95E283E8,00000001,T,1,00000986,0000,,3F5FFBC7\r\n@X1,DC6662B44553A40BE96AF34A95E283E8,00000001,R,1,00000986,0020,41444320436F72702E2C373335352C3234363431303039392C20204130320D0A,A399573B\r\n",
+        "host_info": [
+          "73AD3A60D10514E9",
+          "meter-host-relay-20261125.2",
+          "READY"
+        ],
+        "uart_errors": [],
+        "baseline": {
+          "uid": "2d35a1e11ac125e3",
+          "enabled_config": false,
+          "expected_host": "BFCF2EDB84B0B37F",
+          "runtime_link_present": false,
+          "external_error": null,
+          "logger_active": true,
+          "test_running": true
+        },
+        "reply": "OK:EXT_RX:32:41444320436F72702E2C373335352C3234363431303039392C20204130320D0A"
+      }
+    },
+    {
+      "action": "f",
+      "elapsed_seconds": 2.031,
+      "exit_code": 0,
+      "record": "C:\\Users\\m_yamada\\OneDrive\\My Document\\NF55G\\NF55G_Pico\\docs\\QR_Latest_ATE_20261130_Rev0\\Emergency_T001497_Rev0\\DMM_Boot_Repeat_20261130_162522\\DMM_Runtime_f_20261130_162545_878418100.json",
+      "port_seconds": 0.266,
+      "stdout": "{\"fault\": false, \"tx_ascii\": \"@X1,DC6662B44553A40BE96AF34A95E283E8,00000002,Q,1,000009C4,0002,463F,4757EC26\\r\\n\", \"command\": \"EXT_QUERY 2500 F?\", \"rx_ascii\": \"@X1,DC6662B44553A40BE96AF34A95E283E8,00000002,A,1,000009C4,0000,,595A95E1\\r\\n@X1,DC6662B44553A40BE96AF34A95E283E8,00000002,T,1,000009C4,0000,,74922351\\r\\n@X1,DC6662B44553A40BE96AF34A95E283E8,00000002,R,1,000009C4,0005,4630310D0A,086E8CDF\\r\\n\", \"host_info\": [\"73AD3A60D10514E9\", \"meter-host-relay-20261125.2\", \"READY\"], \"uart_errors\": [], \"baseline\": {\"uid\": \"2d35a1e11ac125e3\", \"enabled_config\": false, \"expected_host\": \"BFCF2EDB84B0B37F\", \"runtime_link_present\": false, \"external_error\": null, \"logger_active\": true, \"test_running\": true}, \"reply\": \"OK:EXT_RX:5:4630310D0A\"}\r\n",
+      "stderr": "",
+      "data": {
+        "fault": false,
+        "tx_ascii": "@X1,DC6662B44553A40BE96AF34A95E283E8,00000002,Q,1,000009C4,0002,463F,4757EC26\r\n",
+        "command": "EXT_QUERY 2500 F?",
+        "rx_ascii": "@X1,DC6662B44553A40BE96AF34A95E283E8,00000002,A,1,000009C4,0000,,595A95E1\r\n@X1,DC6662B44553A40BE96AF34A95E283E8,00000002,T,1,000009C4,0000,,74922351\r\n@X1,DC6662B44553A40BE96AF34A95E283E8,00000002,R,1,000009C4,0005,4630310D0A,086E8CDF\r\n",
+        "host_info": [
+          "73AD3A60D10514E9",
+          "meter-host-relay-20261125.2",
+          "READY"
+        ],
+        "uart_errors": [],
+        "baseline": {
+          "uid": "2d35a1e11ac125e3",
+          "enabled_config": false,
+          "expected_host": "BFCF2EDB84B0B37F",
+          "runtime_link_present": false,
+          "external_error": null,
+          "logger_active": true,
+          "test_running": true
+        },
+        "reply": "OK:EXT_RX:5:4630310D0A"
+      }
+    },
+    {
+      "action": "finish_reset",
+      "elapsed_seconds": 1.578,
+      "exit_code": 0,
+      "record": "C:\\Users\\m_yamada\\OneDrive\\My Document\\NF55G\\NF55G_Pico\\docs\\QR_Latest_ATE_20261130_Rev0\\Emergency_T001497_Rev0\\DMM_Boot_Repeat_20261130_162522\\DMM_Runtime_finish_reset_20261130_162547_344780300.json",
+      "port_seconds": 0.391,
+      "stdout": "{\"operation\": \"RESET\", \"fault\": false, \"tx_ascii\": \"@X1,5737C988C76919B40000000000000000,00000001,I,0,000003E8,0021,373341443341363044313035313445397C30303030303030313030313830454231,4F3CC2F3\\r\\n@X1,5737C988C76919B4E96AF34A95E283E8,00000002,S,0,000003E8,0021,373341443341363044313035313445397C30303030303030313030313830454231,37765880\\r\\n\", \"rx_ascii\": \"@X1,5737C988C76919B4E96AF34A95E283E8,00000001,i,0,000003E8,0043,373341443341363044313035313445397C6D657465722D686F73742D72656C61792D32303236313132352E327C52454144597C30303030303030313030313830454231,50F982E5\\r\\n@X1,5737C988C76919B4E96AF34A95E283E8,00000002,K,0,000003E8,000E,52455345545F4143434550544544,C8326965\\r\\n\", \"host_info\": null, \"uart_errors\": [], \"baseline\": {\"uid\": \"2d35a1e11ac125e3\", \"enabled_config\": false, \"expected_host\": \"BFCF2EDB84B0B37F\", \"runtime_link_present\": false, \"external_error\": null, \"logger_active\": true, \"test_running\": true}, \"reply\": \"OK:HOST_RESET_ACCEPTED:73AD3A60D10514E9:E96AF34A95E283E8\"}\r\n",
+      "stderr": "",
+      "data": {
+        "operation": "RESET",
+        "fault": false,
+        "tx_ascii": "@X1,5737C988C76919B40000000000000000,00000001,I,0,000003E8,0021,373341443341363044313035313445397C30303030303030313030313830454231,4F3CC2F3\r\n@X1,5737C988C76919B4E96AF34A95E283E8,00000002,S,0,000003E8,0021,373341443341363044313035313445397C30303030303030313030313830454231,37765880\r\n",
+        "rx_ascii": "@X1,5737C988C76919B4E96AF34A95E283E8,00000001,i,0,000003E8,0043,373341443341363044313035313445397C6D657465722D686F73742D72656C61792D32303236313132352E327C52454144597C30303030303030313030313830454231,50F982E5\r\n@X1,5737C988C76919B4E96AF34A95E283E8,00000002,K,0,000003E8,000E,52455345545F4143434550544544,C8326965\r\n",
+        "host_info": null,
+        "uart_errors": [],
+        "baseline": {
+          "uid": "2d35a1e11ac125e3",
+          "enabled_config": false,
+          "expected_host": "BFCF2EDB84B0B37F",
+          "runtime_link_present": false,
+          "external_error": null,
+          "logger_active": true,
+          "test_running": true
+        },
+        "reply": "OK:HOST_RESET_ACCEPTED:73AD3A60D10514E9:E96AF34A95E283E8"
+      }
+    },
+    {
+      "action": "verify",
+      "elapsed_seconds": 4.407,
+      "exit_code": 0,
+      "record": "C:\\Users\\m_yamada\\OneDrive\\My Document\\NF55G\\NF55G_Pico\\docs\\QR_Latest_ATE_20261130_Rev0\\Emergency_T001497_Rev0\\DMM_Boot_Repeat_20261130_162522\\DMM_Runtime_verify_20261130_162551_757100700.json",
+      "port_seconds": 0.297,
+      "stdout": "{\"operation\": \"INFO\", \"fault\": false, \"tx_ascii\": \"@X1,5737C988C76919B40000000000000000,00000003,I,0,000003E8,0021,373341443341363044313035313445397C30303030303030333030313831464637,59659538\\r\\n\", \"rx_ascii\": \"@X1,5737C988C76919B438BA403037F9C53B,00000003,i,0,000003E8,0043,373341443341363044313035313445397C6D657465722D686F73742D72656C61792D32303236313132352E327C52454144597C30303030303030333030313831464637,04F99332\\r\\n\", \"host_info\": [\"73AD3A60D10514E9\", \"meter-host-relay-20261125.2\", \"READY\"], \"uart_errors\": [], \"baseline\": {\"uid\": \"2d35a1e11ac125e3\", \"enabled_config\": false, \"expected_host\": \"BFCF2EDB84B0B37F\", \"runtime_link_present\": false, \"external_error\": null, \"logger_active\": true, \"test_running\": true}, \"reply\": \"OK:HOST_RESET_DONE:73AD3A60D10514E9:E96AF34A95E283E8:38BA403037F9C53B:READY\"}\r\n",
+      "stderr": "",
+      "data": {
+        "operation": "INFO",
+        "fault": false,
+        "tx_ascii": "@X1,5737C988C76919B40000000000000000,00000003,I,0,000003E8,0021,373341443341363044313035313445397C30303030303030333030313831464637,59659538\r\n",
+        "rx_ascii": "@X1,5737C988C76919B438BA403037F9C53B,00000003,i,0,000003E8,0043,373341443341363044313035313445397C6D657465722D686F73742D72656C61792D32303236313132352E327C52454144597C30303030303030333030313831464637,04F99332\r\n",
+        "host_info": [
+          "73AD3A60D10514E9",
+          "meter-host-relay-20261125.2",
+          "READY"
+        ],
+        "uart_errors": [],
+        "baseline": {
+          "uid": "2d35a1e11ac125e3",
+          "enabled_config": false,
+          "expected_host": "BFCF2EDB84B0B37F",
+          "runtime_link_present": false,
+          "external_error": null,
+          "logger_active": true,
+          "test_running": true
+        },
+        "reply": "OK:HOST_RESET_DONE:73AD3A60D10514E9:E96AF34A95E283E8:38BA403037F9C53B:READY"
+      }
+    },
+    {
+      "action": "idn",
+      "elapsed_seconds": 2.422,
+      "exit_code": 0,
+      "record": "C:\\Users\\m_yamada\\OneDrive\\My Document\\NF55G\\NF55G_Pico\\docs\\QR_Latest_ATE_20261130_Rev0\\Emergency_T001497_Rev0\\DMM_Boot_Repeat_20261130_162522\\DMM_Runtime_idn_20261130_162554_327596600.json",
+      "port_seconds": 0.344,
+      "stdout": "{\"fault\": false, \"tx_ascii\": \"@X1,5737C988C76919B40000000000000000,00000000,H,0,00000000,0000,,4F7EF445\\r\\n@X1,5737C988C76919B438BA403037F9C53B,00000001,Q,1,00000985,0005,2A49444E3F,97643EF9\\r\\n\", \"command\": \"EXT_QUERY 2500 *IDN?\", \"rx_ascii\": \"@X1,5737C988C76919B438BA403037F9C53B,00000000,h,0,00000000,0032,373341443341363044313035313445397C6D657465722D686F73742D72656C61792D32303236313132352E327C5245414459,B1F952DA\\r\\n@X1,5737C988C76919B438BA403037F9C53B,00000001,A,1,00000985,0000,,3C49D2B1\\r\\n@X1,5737C988C76919B438BA403037F9C53B,00000001,T,1,00000985,0000,,11816401\\r\\n@X1,5737C988C76919B438BA403037F9C53B,00000001,R,1,00000985,0020,41444320436F72702E2C373335352C3234363431303039392C20204130320D0A,B2A1482D\\r\\n\", \"host_info\": [\"73AD3A60D10514E9\", \"meter-host-relay-20261125.2\", \"READY\"], \"uart_errors\": [], \"baseline\": {\"uid\": \"2d35a1e11ac125e3\", \"enabled_config\": false, \"expected_host\": \"BFCF2EDB84B0B37F\", \"runtime_link_present\": false, \"external_error\": null, \"logger_active\": true, \"test_running\": true}, \"reply\": \"OK:EXT_RX:32:41444320436F72702E2C373335352C3234363431303039392C20204130320D0A\"}\r\n",
+      "stderr": "",
+      "data": {
+        "fault": false,
+        "tx_ascii": "@X1,5737C988C76919B40000000000000000,00000000,H,0,00000000,0000,,4F7EF445\r\n@X1,5737C988C76919B438BA403037F9C53B,00000001,Q,1,00000985,0005,2A49444E3F,97643EF9\r\n",
+        "command": "EXT_QUERY 2500 *IDN?",
+        "rx_ascii": "@X1,5737C988C76919B438BA403037F9C53B,00000000,h,0,00000000,0032,373341443341363044313035313445397C6D657465722D686F73742D72656C61792D32303236313132352E327C5245414459,B1F952DA\r\n@X1,5737C988C76919B438BA403037F9C53B,00000001,A,1,00000985,0000,,3C49D2B1\r\n@X1,5737C988C76919B438BA403037F9C53B,00000001,T,1,00000985,0000,,11816401\r\n@X1,5737C988C76919B438BA403037F9C53B,00000001,R,1,00000985,0020,41444320436F72702E2C373335352C3234363431303039392C20204130320D0A,B2A1482D\r\n",
+        "host_info": [
+          "73AD3A60D10514E9",
+          "meter-host-relay-20261125.2",
+          "READY"
+        ],
+        "uart_errors": [],
+        "baseline": {
+          "uid": "2d35a1e11ac125e3",
+          "enabled_config": false,
+          "expected_host": "BFCF2EDB84B0B37F",
+          "runtime_link_present": false,
+          "external_error": null,
+          "logger_active": true,
+          "test_running": true
+        },
+        "reply": "OK:EXT_RX:32:41444320436F72702E2C373335352C3234363431303039392C20204130320D0A"
+      }
+    },
+    {
+      "action": "f",
+      "elapsed_seconds": 2.031,
+      "exit_code": 0,
+      "record": "C:\\Users\\m_yamada\\OneDrive\\My Document\\NF55G\\NF55G_Pico\\docs\\QR_Latest_ATE_20261130_Rev0\\Emergency_T001497_Rev0\\DMM_Boot_Repeat_20261130_162522\\DMM_Runtime_f_20261130_162556_512214800.json",
+      "port_seconds": 0.265,
+      "stdout": "{\"fault\": false, \"tx_ascii\": \"@X1,5737C988C76919B438BA403037F9C53B,00000002,Q,1,000009C4,0002,463F,56CD959F\\r\\n\", \"command\": \"EXT_QUERY 2500 F?\", \"rx_ascii\": \"@X1,5737C988C76919B438BA403037F9C53B,00000002,A,1,000009C4,0000,,F90B0DC4\\r\\n@X1,5737C988C76919B438BA403037F9C53B,00000002,T,1,000009C4,0000,,D4C3BB74\\r\\n@X1,5737C988C76919B438BA403037F9C53B,00000002,R,1,000009C4,0005,4630310D0A,0E70845B\\r\\n\", \"host_info\": [\"73AD3A60D10514E9\", \"meter-host-relay-20261125.2\", \"READY\"], \"uart_errors\": [], \"baseline\": {\"uid\": \"2d35a1e11ac125e3\", \"enabled_config\": false, \"expected_host\": \"BFCF2EDB84B0B37F\", \"runtime_link_present\": false, \"external_error\": null, \"logger_active\": true, \"test_running\": true}, \"reply\": \"OK:EXT_RX:5:4630310D0A\"}\r\n",
+      "stderr": "",
+      "data": {
+        "fault": false,
+        "tx_ascii": "@X1,5737C988C76919B438BA403037F9C53B,00000002,Q,1,000009C4,0002,463F,56CD959F\r\n",
+        "command": "EXT_QUERY 2500 F?",
+        "rx_ascii": "@X1,5737C988C76919B438BA403037F9C53B,00000002,A,1,000009C4,0000,,F90B0DC4\r\n@X1,5737C988C76919B438BA403037F9C53B,00000002,T,1,000009C4,0000,,D4C3BB74\r\n@X1,5737C988C76919B438BA403037F9C53B,00000002,R,1,000009C4,0005,4630310D0A,0E70845B\r\n",
+        "host_info": [
+          "73AD3A60D10514E9",
+          "meter-host-relay-20261125.2",
+          "READY"
+        ],
+        "uart_errors": [],
+        "baseline": {
+          "uid": "2d35a1e11ac125e3",
+          "enabled_config": false,
+          "expected_host": "BFCF2EDB84B0B37F",
+          "runtime_link_present": false,
+          "external_error": null,
+          "logger_active": true,
+          "test_running": true
+        },
+        "reply": "OK:EXT_RX:5:4630310D0A"
+      }
+    },
+    {
+      "action": "finish_reset",
+      "elapsed_seconds": 1.703,
+      "exit_code": 0,
+      "record": "C:\\Users\\m_yamada\\OneDrive\\My Document\\NF55G\\NF55G_Pico\\docs\\QR_Latest_ATE_20261130_Rev0\\Emergency_T001497_Rev0\\DMM_Boot_Repeat_20261130_162522\\DMM_Runtime_finish_reset_20261130_162558_160422600.json",
+      "port_seconds": 0.36,
+      "stdout": "{\"operation\": \"RESET\", \"fault\": false, \"tx_ascii\": \"@X1,E23B8054489B1B0F0000000000000000,00000001,I,0,000003E8,0021,373341443341363044313035313445397C30303030303030313030313833384532,BD185652\\r\\n@X1,E23B8054489B1B0F38BA403037F9C53B,00000002,S,0,000003E8,0021,373341443341363044313035313445397C30303030303030313030313833384532,94B14638\\r\\n\", \"rx_ascii\": \"@X1,E23B8054489B1B0F38BA403037F9C53B,00000001,i,0,000003E8,0043,373341443341363044313035313445397C6D657465722D686F73742D72656C61792D32303236313132352E327C52454144597C30303030303030313030313833384532,6C18C221\\r\\n@X1,E23B8054489B1B0F38BA403037F9C53B,00000002,K,0,000003E8,000E,52455345545F4143434550544544,7C6353B9\\r\\n\", \"host_info\": null, \"uart_errors\": [], \"baseline\": {\"uid\": \"2d35a1e11ac125e3\", \"enabled_config\": false, \"expected_host\": \"BFCF2EDB84B0B37F\", \"runtime_link_present\": false, \"external_error\": null, \"logger_active\": true, \"test_running\": true}, \"reply\": \"OK:HOST_RESET_ACCEPTED:73AD3A60D10514E9:38BA403037F9C53B\"}\r\n",
+      "stderr": "",
+      "data": {
+        "operation": "RESET",
+        "fault": false,
+        "tx_ascii": "@X1,E23B8054489B1B0F0000000000000000,00000001,I,0,000003E8,0021,373341443341363044313035313445397C30303030303030313030313833384532,BD185652\r\n@X1,E23B8054489B1B0F38BA403037F9C53B,00000002,S,0,000003E8,0021,373341443341363044313035313445397C30303030303030313030313833384532,94B14638\r\n",
+        "rx_ascii": "@X1,E23B8054489B1B0F38BA403037F9C53B,00000001,i,0,000003E8,0043,373341443341363044313035313445397C6D657465722D686F73742D72656C61792D32303236313132352E327C52454144597C30303030303030313030313833384532,6C18C221\r\n@X1,E23B8054489B1B0F38BA403037F9C53B,00000002,K,0,000003E8,000E,52455345545F4143434550544544,7C6353B9\r\n",
+        "host_info": null,
+        "uart_errors": [],
+        "baseline": {
+          "uid": "2d35a1e11ac125e3",
+          "enabled_config": false,
+          "expected_host": "BFCF2EDB84B0B37F",
+          "runtime_link_present": false,
+          "external_error": null,
+          "logger_active": true,
+          "test_running": true
+        },
+        "reply": "OK:HOST_RESET_ACCEPTED:73AD3A60D10514E9:38BA403037F9C53B"
+      }
+    },
+    {
+      "action": "verify",
+      "elapsed_seconds": 2.5,
+      "exit_code": 0,
+      "record": "C:\\Users\\m_yamada\\OneDrive\\My Document\\NF55G\\NF55G_Pico\\docs\\QR_Latest_ATE_20261130_Rev0\\Emergency_T001497_Rev0\\DMM_Boot_Repeat_20261130_162522\\DMM_Runtime_verify_20261130_162600_771819500.json",
+      "port_seconds": 0.281,
+      "stdout": "{\"operation\": \"INFO\", \"fault\": false, \"tx_ascii\": \"@X1,E23B8054489B1B0F0000000000000000,00000003,I,0,000003E8,0021,373341443341363044313035313445397C30303030303030333030313834333230,45843C89\\r\\n\", \"rx_ascii\": \"@X1,E23B8054489B1B0F0BC7946F5D44CE78,00000003,i,0,000003E8,0043,373341443341363044313035313445397C6D657465722D686F73742D72656C61792D32303236313132352E327C52454144597C30303030303030333030313834333230,AD1F77E4\\r\\n\", \"host_info\": [\"73AD3A60D10514E9\", \"meter-host-relay-20261125.2\", \"READY\"], \"uart_errors\": [], \"baseline\": {\"uid\": \"2d35a1e11ac125e3\", \"enabled_config\": false, \"expected_host\": \"BFCF2EDB84B0B37F\", \"runtime_link_present\": false, \"external_error\": null, \"logger_active\": true, \"test_running\": true}, \"reply\": \"OK:HOST_RESET_DONE:73AD3A60D10514E9:38BA403037F9C53B:0BC7946F5D44CE78:READY\"}\r\n",
+      "stderr": "",
+      "data": {
+        "operation": "INFO",
+        "fault": false,
+        "tx_ascii": "@X1,E23B8054489B1B0F0000000000000000,00000003,I,0,000003E8,0021,373341443341363044313035313445397C30303030303030333030313834333230,45843C89\r\n",
+        "rx_ascii": "@X1,E23B8054489B1B0F0BC7946F5D44CE78,00000003,i,0,000003E8,0043,373341443341363044313035313445397C6D657465722D686F73742D72656C61792D32303236313132352E327C52454144597C30303030303030333030313834333230,AD1F77E4\r\n",
+        "host_info": [
+          "73AD3A60D10514E9",
+          "meter-host-relay-20261125.2",
+          "READY"
+        ],
+        "uart_errors": [],
+        "baseline": {
+          "uid": "2d35a1e11ac125e3",
+          "enabled_config": false,
+          "expected_host": "BFCF2EDB84B0B37F",
+          "runtime_link_present": false,
+          "external_error": null,
+          "logger_active": true,
+          "test_running": true
+        },
+        "reply": "OK:HOST_RESET_DONE:73AD3A60D10514E9:38BA403037F9C53B:0BC7946F5D44CE78:READY"
+      }
+    },
+    {
+      "action": "close",
+      "elapsed_seconds": 1.688,
+      "exit_code": 0,
+      "record": "C:\\Users\\m_yamada\\OneDrive\\My Document\\NF55G\\NF55G_Pico\\docs\\QR_Latest_ATE_20261130_Rev0\\Emergency_T001497_Rev0\\DMM_Boot_Repeat_20261130_162522\\DMM_Runtime_close_20261130_162602_492367000.json",
+      "port_seconds": 0.125,
+      "stdout": "{\"normal_config_unchanged\": true, \"baseline\": {\"uid\": \"2d35a1e11ac125e3\", \"enabled_config\": false, \"expected_host\": \"BFCF2EDB84B0B37F\", \"runtime_link_present\": false, \"external_error\": null, \"logger_active\": true, \"test_running\": true}, \"temporary_probe_closed\": true}\r\n",
+      "stderr": "",
+      "data": {
+        "normal_config_unchanged": true,
+        "baseline": {
+          "uid": "2d35a1e11ac125e3",
+          "enabled_config": false,
+          "expected_host": "BFCF2EDB84B0B37F",
+          "runtime_link_present": false,
+          "external_error": null,
+          "logger_active": true,
+          "test_running": true
+        },
+        "temporary_probe_closed": true
+      }
+    }
+  ],
+  "config_changed": false,
+  "product_commands_sent": false,
+  "initial": {
+    "fault": false,
+    "tx_ascii": "@X1,40430A786419286F0000000000000000,00000001,I,0,000003E8,0021,373341443341363044313035313445397C30303030303030313030313742363533,3471F701\r\n",
+    "rx_ascii": "@X1,40430A786419286FD8EDDCCD7B352819,00000001,i,0,000003E8,0043,373341443341363044313035313445397C6D657465722D686F73742D72656C61792D32303236313132352E327C52454144597C30303030303030313030313742363533,8DF7CE11\r\n",
+    "uart_errors": [],
+    "host_info": [
+      "73AD3A60D10514E9",
+      "meter-host-relay-20261125.2",
+      "READY"
+    ],
+    "temporary_probe_retained": true,
+    "baseline": {
+      "uid": "2d35a1e11ac125e3",
+      "enabled_config": false,
+      "expected_host": "BFCF2EDB84B0B37F",
+      "runtime_link_present": false,
+      "external_error": null,
+      "logger_active": true,
+      "test_running": true
+    },
+    "reply": "OK:HOST_INFO:73AD3A60D10514E9:meter-host-relay-20261125.2:D8EDDCCD7B352819:READY"
+  },
+  "cleanup_reset": "OK:HOST_RESET_ACCEPTED:73AD3A60D10514E9:38BA403037F9C53B",
+  "cleanup_boot_observations": [
+    {
+      "seconds_after_reset_ack": 2.531,
+      "reply": "OK:HOST_RESET_DONE:73AD3A60D10514E9:38BA403037F9C53B:0BC7946F5D44CE78:READY",
+      "record": "C:\\Users\\m_yamada\\OneDrive\\My Document\\NF55G\\NF55G_Pico\\docs\\QR_Latest_ATE_20261130_Rev0\\Emergency_T001497_Rev0\\DMM_Boot_Repeat_20261130_162522\\DMM_Runtime_verify_20261130_162600_771819500.json"
+    }
+  ],
+  "close": {
+    "normal_config_unchanged": true,
+    "baseline": {
+      "uid": "2d35a1e11ac125e3",
+      "enabled_config": false,
+      "expected_host": "BFCF2EDB84B0B37F",
+      "runtime_link_present": false,
+      "external_error": null,
+      "logger_active": true,
+      "test_running": true
+    },
+    "temporary_probe_closed": true
+  }
+}

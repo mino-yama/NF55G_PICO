@@ -1,0 +1,65 @@
+{
+  "status": "COUNTERMEASURE_DEPLOYED_COLD_POWER_3_CYCLES_VERIFIED",
+  "parent_uid": "2d35a1e11ac125e3",
+  "dmm_host_uid": "BFCF2EDB84B0B37F",
+  "regression_tests": 620,
+  "cold_power_cycles": [
+    {
+      "physical_cycle": 1,
+      "file": "Cold_Start_R2_20261130_191529.json",
+      "usb_absent_seconds": 19.047,
+      "initial_timeout_ms": 2500,
+      "initial_idn": "OK:EXT_RX:32:41444320436F72702E2C373335352C3234363431303039392C20204130320D0A",
+      "initial_request_elapsed_seconds": 0.297,
+      "first_dmm_query_after_parent_usb_return_seconds": 5.906,
+      "old_host_nonce": "3FB77F4FB0F41DA8",
+      "new_host_nonce": "6BC19335EBFFC3AF",
+      "final_host_state": "READY",
+      "final_idn_verified": true,
+      "f_reply": "F01",
+      "reset_count": 0
+    },
+    {
+      "physical_cycle": 2,
+      "file": "Cold_Start_R3_20261130_191632.json",
+      "usb_absent_seconds": 12.703,
+      "initial_timeout_ms": 2500,
+      "initial_idn": "ERR:EXT_LINK_NOT_READY:AMBIGUOUS=0",
+      "initial_request_elapsed_seconds": 2.516,
+      "first_dmm_query_after_parent_usb_return_seconds": 6.172,
+      "old_host_nonce": "6BC19335EBFFC3AF",
+      "new_host_nonce": "1025086727CEE287",
+      "final_host_state": "READY",
+      "final_idn_verified": true,
+      "f_reply": "F01",
+      "reset_count": 0
+    },
+    {
+      "physical_cycle": 3,
+      "file": "Cold_Start_R4_20261130_191752.json",
+      "usb_absent_seconds": 22.687,
+      "initial_timeout_ms": 10000,
+      "initial_idn": "OK:EXT_RX:32:41444320436F72702E2C373335352C3234363431303039392C20204130320D0A",
+      "initial_request_elapsed_seconds": 0.296,
+      "first_dmm_query_after_parent_usb_return_seconds": 8.235,
+      "old_host_nonce": "1025086727CEE287",
+      "new_host_nonce": "CB153CEDDDF1727F",
+      "final_host_state": "READY",
+      "final_idn_verified": true,
+      "f_reply": "F01",
+      "reset_count": 0
+    }
+  ],
+  "production_startup_timeout_ms": 10000,
+  "normal_query_timeout_ms": 2500,
+  "host_firmware_changed": false,
+  "host_reset_sent_during_tests": false,
+  "product_commands_sent": false,
+  "com7_released": true,
+  "limits": [
+    "Only this parent/HOST combination tested",
+    "Original timeout-latch reproduced on native C/Python, not physically reproduced before update",
+    "Cold cycle 2 first 2500ms request returned definite LINK_NOT_READY then next explicit request recovered",
+    "Independent parent-only or HOST-only restart not accepted as automatic fault recovery"
+  ]
+}

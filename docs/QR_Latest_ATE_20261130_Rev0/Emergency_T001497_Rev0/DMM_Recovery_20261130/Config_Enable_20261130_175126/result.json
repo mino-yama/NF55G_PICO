@@ -1,0 +1,25 @@
+{
+  "status": "STOPPED",
+  "uid": "2d35a1e11ac125e3",
+  "expected_host": "BFCF2EDB84B0B37F",
+  "connections": [
+    {
+      "phase": "backup config",
+      "seconds": 0.281
+    },
+    {
+      "phase": "compile swap reset",
+      "seconds": 0.375
+    },
+    {
+      "phase": "boot verification",
+      "seconds": 0.172
+    }
+  ],
+  "changes": [
+    "EXTERNAL_INSTRUMENT_ENABLED"
+  ],
+  "before_sha256": "e2670464ee7312ad37918d14302c8330e42c373eb9724ffb5a2b5daf44c68d02",
+  "after_sha256": "c6dbca1d8ed97813afd2159e631b815df1739fec25f11f26ba647fc55599a035",
+  "error": "RuntimeError('Traceback (most recent call last):\\r\\n  File \"<stdin>\", line 2, in <module>\\r\\nKeyError: src.main\\r\\n')"
+}

@@ -1,0 +1,33 @@
+{
+  "status": "DEPLOYED_BOOT_VERIFIED_COLD_POWER_TEST_PENDING",
+  "uid": "2d35a1e11ac125e3",
+  "port": "COM14",
+  "connections": [
+    {
+      "phase": "backup",
+      "seconds": 0.734
+    },
+    {
+      "phase": "compile swap reset",
+      "seconds": 0.968
+    },
+    {
+      "phase": "boot verification",
+      "seconds": 0.203
+    }
+  ],
+  "phase": "boot verification",
+  "config_sha256": "c6dbca1d8ed97813afd2159e631b815df1739fec25f11f26ba647fc55599a035",
+  "source_manifest": {
+    "path": "src/external_instrument_link.py",
+    "before_sha256": "1c04ac33ac9151e5878ea483533e16e88448eac20ecf54f840f50f594654cb21",
+    "after_sha256": "1582463c991ccddc2a3aef4ac19c0c30f7b33f294325b7d55793499a0ace1b09"
+  },
+  "boot": {
+    "external_link": true,
+    "hello_retry_ms": 100,
+    "active_app": true,
+    "external_error": null,
+    "config_sha256": "c6dbca1d8ed97813afd2159e631b815df1739fec25f11f26ba647fc55599a035"
+  }
+}

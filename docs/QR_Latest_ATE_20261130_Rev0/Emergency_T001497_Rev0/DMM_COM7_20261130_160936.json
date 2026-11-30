@@ -1,0 +1,29 @@
+{
+  "port": "COM7",
+  "baud": 57600,
+  "results": [
+    {
+      "command": "HOST_INFO? METER",
+      "tx_hex": "484f53545f494e464f3f204d455445520d",
+      "rx_hex": "4552523a484f53545f4d414e4147454d454e545f44495341424c45440d",
+      "rx_ascii": "ERR:HOST_MANAGEMENT_DISABLED\r",
+      "elapsed_seconds": 0.266
+    },
+    {
+      "command": "EXT_QUERY 2500 *IDN?",
+      "tx_hex": "4558545f51554552592032353030202a49444e3f0d",
+      "rx_hex": "4552523a4558545f44495341424c45443a414d424947554f55533d300d",
+      "rx_ascii": "ERR:EXT_DISABLED:AMBIGUOUS=0\r",
+      "elapsed_seconds": 0.125
+    },
+    {
+      "command": "EXT_QUERY 2500 F?",
+      "tx_hex": "4558545f5155455259203235303020463f0d",
+      "rx_hex": "4552523a4558545f44495341424c45443a414d424947554f55533d300d",
+      "rx_ascii": "ERR:EXT_DISABLED:AMBIGUOUS=0\r",
+      "elapsed_seconds": 0.141
+    }
+  ],
+  "reset_sent": false,
+  "product_commands_sent": false
+}

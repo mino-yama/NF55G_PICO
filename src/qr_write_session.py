@@ -1,5 +1,6 @@
 # QR HOSTレコードから、現試行の最初の完成QRを固定する。
-# 照会済み取得IDの明示SSだけに渡し、次のQRで確認済み値を置き換えない。
+# ATEのIDなし指令は直前の取得を扱う。照会済み情報の明示SSだけに渡す。
+# 新取得・取消・終了で失効させ、次のQRで確認済み値を置き換えない。
 import binascii
 import struct
 
@@ -93,19 +94,22 @@ class QRWriteSession:
             self.state = 'READING'
         return self.token
 
-    def require(self, token):
-        if not self.active or token != self.token:
+    def require(self, token=None):
+        if not self.active:
+            raise QRWriteError('NO_TRIAL' if token is None else 'STALE_ID')
+        # ID省略時は照合せず現在の取得を選ぶ。内部HOST受付IDの照合は別に維持する。
+        if token is not None and token != self.token:
             raise QRWriteError('STALE_ID')
         if self.state != 'READY':
             raise QRWriteError(self.error or self.state)
 
-    def get(self, token, review=False):
+    def get(self, token=None, review=False):
         self.require(token)
         if review:
             self.reviewed = True
         return self.raw, self.data
 
-    def write_data(self, token):
+    def write_data(self, token=None):
         self.require(token)
         if not self.reviewed:
             raise QRWriteError('NOT_REVIEWED')

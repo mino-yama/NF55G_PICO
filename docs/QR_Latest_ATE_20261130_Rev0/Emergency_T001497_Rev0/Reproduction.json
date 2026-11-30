@@ -1,0 +1,255 @@
+{
+  "T1_ms": 200,
+  "SE_T2_ms": 100,
+  "erp_cases": [
+    {
+      "response_delay_ms": 80,
+      "ok": true,
+      "error": null,
+      "retries": 0,
+      "elapsed_ms": 80,
+      "states": [
+        "PREPARE",
+        "TX_COMMAND",
+        "WAIT_ACK",
+        "WAIT_RESPONSE",
+        "RECEIVE_RESPONSE",
+        "VALIDATE_RESPONSE",
+        "TX_RESPONSE_ACK",
+        "SUCCESS",
+        "IDLE",
+        "IDLE"
+      ],
+      "trace": [
+        {
+          "ms": 0,
+          "direction": "TX",
+          "hex": "02534531303030033134"
+        },
+        {
+          "ms": 8,
+          "direction": "RX",
+          "hex": "06"
+        },
+        {
+          "ms": 80,
+          "direction": "RX",
+          "hex": "025345313930313030303030303030303030033243"
+        },
+        {
+          "ms": 80,
+          "direction": "TX",
+          "hex": "06"
+        }
+      ]
+    },
+    {
+      "response_delay_ms": 125,
+      "ok": false,
+      "error": "ACK_TIMEOUT",
+      "retries": 1,
+      "elapsed_ms": 125,
+      "states": [
+        "PREPARE",
+        "TX_COMMAND",
+        "WAIT_ACK",
+        "WAIT_RESPONSE",
+        "COMMAND_RETRY",
+        "TX_COMMAND",
+        "WAIT_ACK",
+        "FAILED",
+        "IDLE"
+      ],
+      "trace": [
+        {
+          "ms": 0,
+          "direction": "TX",
+          "hex": "02534531303030033134"
+        },
+        {
+          "ms": 8,
+          "direction": "RX",
+          "hex": "06"
+        },
+        {
+          "ms": 109,
+          "direction": "TX",
+          "hex": "02534531303030033134"
+        },
+        {
+          "ms": 125,
+          "direction": "RX",
+          "hex": "025345313930313030303030303030303030033243"
+        }
+      ]
+    }
+  ],
+  "qr_cases": [
+    {
+      "order": [
+        17,
+        17
+      ],
+      "transitions": [
+        {
+          "kind": 17,
+          "state": "READY",
+          "error": null,
+          "ignored": 0
+        },
+        {
+          "kind": 17,
+          "state": "READY",
+          "error": null,
+          "ignored": 1
+        }
+      ]
+    },
+    {
+      "order": [
+        17,
+        13
+      ],
+      "transitions": [
+        {
+          "kind": 17,
+          "state": "READY",
+          "error": null,
+          "ignored": 0
+        },
+        {
+          "kind": 13,
+          "state": "READY",
+          "error": null,
+          "ignored": 0
+        }
+      ]
+    },
+    {
+      "order": [
+        13,
+        17
+      ],
+      "transitions": [
+        {
+          "kind": 13,
+          "state": "ERROR",
+          "error": "HOST_ERROR",
+          "ignored": 0
+        },
+        {
+          "kind": 17,
+          "state": "ERROR",
+          "error": "HOST_ERROR",
+          "ignored": 1
+        }
+      ]
+    }
+  ],
+  "qr_before_cases": [
+    {
+      "order": [
+        17,
+        17
+      ],
+      "transitions": [
+        {
+          "kind": 17,
+          "state": "READY",
+          "error": null,
+          "ignored": 0
+        },
+        {
+          "kind": 17,
+          "state": "READY",
+          "error": null,
+          "ignored": 1
+        }
+      ]
+    },
+    {
+      "order": [
+        17,
+        13
+      ],
+      "transitions": [
+        {
+          "kind": 17,
+          "state": "READY",
+          "error": null,
+          "ignored": 0
+        },
+        {
+          "kind": 13,
+          "state": "READY",
+          "error": null,
+          "ignored": 0
+        }
+      ]
+    },
+    {
+      "order": [
+        13,
+        17
+      ],
+      "transitions": [
+        {
+          "kind": 13,
+          "state": "ERROR",
+          "error": "HOST_ERROR",
+          "ignored": 0
+        },
+        {
+          "kind": 17,
+          "state": "ERROR",
+          "error": "HOST_ERROR",
+          "ignored": 1
+        }
+      ]
+    }
+  ],
+  "diff_audit": [
+    {
+      "file": "src/command_parser.py",
+      "changed_functions": [
+        "parse_ate_command"
+      ]
+    },
+    {
+      "file": "src/main.py",
+      "changed_functions": [
+        "_execute_qr"
+      ]
+    },
+    {
+      "file": "src/qr_write_session.py",
+      "changed_functions": [
+        "require",
+        "get",
+        "write_data"
+      ]
+    }
+  ],
+  "unchanged_sources": [
+    {
+      "file": "src/nf55_protocol.py",
+      "equal_to_git_HEAD_normalized": true
+    },
+    {
+      "file": "src/qr_pio_rx.py",
+      "equal_to_git_HEAD_normalized": true
+    },
+    {
+      "file": "src/pico_clock.py",
+      "equal_to_git_HEAD_normalized": true
+    },
+    {
+      "file": "firmware/usb_submcu_host_probe/main.c",
+      "equal_to_git_HEAD_normalized": true
+    },
+    {
+      "file": "firmware/usb_submcu_host_probe/qr_arm_gate.c",
+      "equal_to_git_HEAD_normalized": true
+    }
+  ]
+}

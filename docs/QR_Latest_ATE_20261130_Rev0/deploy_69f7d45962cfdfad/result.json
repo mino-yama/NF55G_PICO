@@ -1,0 +1,21 @@
+{
+  "status": "STOPPED",
+  "uid": "69f7d45962cfdfad",
+  "port": "COM6",
+  "product_commands_sent": false,
+  "connections": [
+    {
+      "phase": "backup /src/command_parser.py",
+      "seconds": 1.360000000000582
+    },
+    {
+      "phase": "backup /src/qr_write_session.py",
+      "seconds": 1.0319999999919673
+    },
+    {
+      "phase": "backup /src/main.py",
+      "seconds": 70.0619999999908
+    }
+  ],
+  "error": "TransportError('could not enter raw repl')"
+}

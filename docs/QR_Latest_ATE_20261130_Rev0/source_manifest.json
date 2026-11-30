@@ -1,0 +1,17 @@
+[
+  {
+    "path": "src/command_parser.py",
+    "before_sha256": "f5b3fa4ad93ab3feb4e6435601f8ac4b74ed553c93bc3acb8d2ce02de69333db",
+    "after_sha256": "4b400146ddbb41c7fc081e11f9626c72f94977aff94f979e7f3b8f703c7932df"
+  },
+  {
+    "path": "src/qr_write_session.py",
+    "before_sha256": "04e7b0d596203e10985f793bea73f5c8d19f6c0b32f6238e58c8ec0366f1b35b",
+    "after_sha256": "a29f8211c0c75663e3e8bec1a8a260729ad4ddfece7483730ca39a0434c6748a"
+  },
+  {
+    "path": "src/main.py",
+    "before_sha256": "3ff511f2b22cb9064ebe3d5e366331a94c892f6db67be55574b11257cbaf779f",
+    "after_sha256": "ebfc03c1b61cacb90405ef5811770706c499779afec48c0bde18339b8e505417"
+  }
+]

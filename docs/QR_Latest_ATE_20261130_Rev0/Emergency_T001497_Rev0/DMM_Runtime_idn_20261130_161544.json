@@ -1,0 +1,28 @@
+{
+  "action": "idn",
+  "port_seconds": 0.234,
+  "stdout": "{\"fault\": true, \"tx_ascii\": \"@X1,B6C346AAFB65AA920000000000000000,00000000,H,0,00000000,0000,,61D129C2\\r\\n\", \"command\": \"EXT_QUERY 2500 *IDN?\", \"rx_ascii\": \"@X1,B6C346AAFB65AA926A8B785C325FA72A,00000000,h,0,00000000,0032,373341443341363044313035313445397C6D657465722D686F73742D72656C61792D32303236313132352E327C4641554C54,457F2D37\\r\\n\", \"host_info\": [\"73AD3A60D10514E9\", \"meter-host-relay-20261125.2\", \"FAULT\"], \"uart_errors\": [], \"baseline\": {\"uid\": \"2d35a1e11ac125e3\", \"enabled_config\": false, \"expected_host\": \"BFCF2EDB84B0B37F\", \"runtime_link_present\": false, \"external_error\": null, \"logger_active\": true, \"test_running\": true}, \"reply\": \"ERR:EXT_RECOVERY_REQUIRED:AMBIGUOUS=0\"}\r\n",
+  "stderr": "",
+  "data": {
+    "fault": true,
+    "tx_ascii": "@X1,B6C346AAFB65AA920000000000000000,00000000,H,0,00000000,0000,,61D129C2\r\n",
+    "command": "EXT_QUERY 2500 *IDN?",
+    "rx_ascii": "@X1,B6C346AAFB65AA926A8B785C325FA72A,00000000,h,0,00000000,0032,373341443341363044313035313445397C6D657465722D686F73742D72656C61792D32303236313132352E327C4641554C54,457F2D37\r\n",
+    "host_info": [
+      "73AD3A60D10514E9",
+      "meter-host-relay-20261125.2",
+      "FAULT"
+    ],
+    "uart_errors": [],
+    "baseline": {
+      "uid": "2d35a1e11ac125e3",
+      "enabled_config": false,
+      "expected_host": "BFCF2EDB84B0B37F",
+      "runtime_link_present": false,
+      "external_error": null,
+      "logger_active": true,
+      "test_running": true
+    },
+    "reply": "ERR:EXT_RECOVERY_REQUIRED:AMBIGUOUS=0"
+  }
+}

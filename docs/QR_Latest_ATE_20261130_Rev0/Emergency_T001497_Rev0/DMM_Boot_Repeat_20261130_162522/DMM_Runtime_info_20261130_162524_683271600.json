@@ -1,0 +1,28 @@
+{
+  "action": "info",
+  "port_seconds": 0.328,
+  "stdout": "{\"fault\": false, \"tx_ascii\": \"@X1,40430A786419286F0000000000000000,00000001,I,0,000003E8,0021,373341443341363044313035313445397C30303030303030313030313742363533,3471F701\\r\\n\", \"rx_ascii\": \"@X1,40430A786419286FD8EDDCCD7B352819,00000001,i,0,000003E8,0043,373341443341363044313035313445397C6D657465722D686F73742D72656C61792D32303236313132352E327C52454144597C30303030303030313030313742363533,8DF7CE11\\r\\n\", \"uart_errors\": [], \"host_info\": [\"73AD3A60D10514E9\", \"meter-host-relay-20261125.2\", \"READY\"], \"temporary_probe_retained\": true, \"baseline\": {\"uid\": \"2d35a1e11ac125e3\", \"enabled_config\": false, \"expected_host\": \"BFCF2EDB84B0B37F\", \"runtime_link_present\": false, \"external_error\": null, \"logger_active\": true, \"test_running\": true}, \"reply\": \"OK:HOST_INFO:73AD3A60D10514E9:meter-host-relay-20261125.2:D8EDDCCD7B352819:READY\"}\r\n",
+  "stderr": "",
+  "data": {
+    "fault": false,
+    "tx_ascii": "@X1,40430A786419286F0000000000000000,00000001,I,0,000003E8,0021,373341443341363044313035313445397C30303030303030313030313742363533,3471F701\r\n",
+    "rx_ascii": "@X1,40430A786419286FD8EDDCCD7B352819,00000001,i,0,000003E8,0043,373341443341363044313035313445397C6D657465722D686F73742D72656C61792D32303236313132352E327C52454144597C30303030303030313030313742363533,8DF7CE11\r\n",
+    "uart_errors": [],
+    "host_info": [
+      "73AD3A60D10514E9",
+      "meter-host-relay-20261125.2",
+      "READY"
+    ],
+    "temporary_probe_retained": true,
+    "baseline": {
+      "uid": "2d35a1e11ac125e3",
+      "enabled_config": false,
+      "expected_host": "BFCF2EDB84B0B37F",
+      "runtime_link_present": false,
+      "external_error": null,
+      "logger_active": true,
+      "test_running": true
+    },
+    "reply": "OK:HOST_INFO:73AD3A60D10514E9:meter-host-relay-20261125.2:D8EDDCCD7B352819:READY"
+  }
+}

@@ -1611,3 +1611,30 @@ V3は正常1セット後、2セット目送信前に負sleep例外で停止、AT
 ## 2026-11-30 2台目QR HOSTの双方向FW配置
 
 新29A3112F4A8B04E3を識別し元Flash2MiB退避・独立verify後、qr-arm-diag-20261126.1をload -v・独立verify・版読戻し。通常再起動とBOOTSEL離脱を確認。1台目同一UF2だが新個体のスキャナー読取と親側QR有効化・結合試験は未実施。[配置結果](Second_Fixture_FW_Update_20261130_Rev0/qr_host/Report.md)。
+
+
+## 2026-11-30 QRのID省略・直前情報方式
+
+ユーザー指示によりQR_GET?／QR_DATA?／QR_WRITEはIDなしで現試行・直前QR_SCANの取得を処理する。ATEは取得IDの抽出・照合・返送不要。新形式の応答はOK:QR_GET:<原文>／OK:QR_DATA:<100桁HEX>／OK:QR_WRITE。既存ID付き形式は互換用に維持。QR_DATA?照会済み、取消/期限切れ/終了の失効、実行後消費、内部HOST遅着排除を維持。親Pico2台への反映を準備する。
+
+[改良仕様・固定指令手順](QR_Latest_ATE_20261130_Rev0/Specification.md)、[全Host/Mockログ](QR_Latest_ATE_20261130_Rev0/Host_Mock_Tests.log)。
+
+
+## 2026-11-30 QR ID省略版・親Pico 2台反映完了
+
+COM14/2d35a1e11ac125e3とCOM6/69f7d45962cfdfadへ3ソースを反映。個体別設定・旧ソース退避、compile/再起動後SHA-256一致、IDなしQR_GET?/QR_DATA?/QR_WRITEが試行外ERR:QR_NO_TRIALとなり旧ERR:QR_IDを返さないことを確認。COM14はQR/ARMのみ有効化、COM6設定は完全保持。常駐再開・ポート解放、最大占有2.969秒/接続。Host/Mock609件成功。製品通信なし、実スキャナー/ATE/SS/D5結合動作は未確認。両台SD MOUNT_ERRは未解決。[反映報告](QR_Latest_ATE_20261130_Rev0/Report.md)。
+
+
+## 2026-11-30 親COM14 DMM恒久有効化・通常中継復旧
+
+現在の実HOSTはBFCF2EDB84B0B37F/READYで設定IDと一致。親DMM無効が継続していたため、個体別configのEXTERNAL_INSTRUMENT_ENABLEDのみTrueへ変更し、元config退避・compile/SHA照合。親起動後の通常external_linkでHOST READY・DMM7355識別/F01成功、fault=False。HOST追加リセットなし。親初回3秒後接続でimport途中を中断した可能性を残し、12秒待った再起動でactive_app生成を確認。COM7はアクセス拒否のため物理ATE終端未検証。QR/ERP・MicroPython管理エラー処理残件は未解決。[復旧記録](QR_Latest_ATE_20261130_Rev0/Emergency_T001497_Rev0/DMM_Recovery_20261130/Report.md)。
+
+
+## 2026-11-30 DMM電源投入時の初回接続対策
+
+DMM初回起動のH識別照会を100ms間隔・元要求期限内で再試行し、Q未作成のtimeoutで新規FAULTを保持しない。Q送信後/既存FAULTは維持。MicroPython管理エラーのstr.isalnum非対応を修正。新規11件・関連72件・全620件成功。実機未配置・電源投入未確認。 [仕様・検証状況](QR_Latest_ATE_20261130_Rev0/Emergency_T001497_Rev0/DMM_Startup_RootCause_20261130_Rev0/Report.md)。
+
+
+## 2026-11-30 DMM起動待ち対策・全体電源投入3回確認
+
+親COM14/2d35a1e11ac125e3とHOST BFCF2EDB84B0B37Fで全体OFF/ON3回、各回新nonce/READY・7355識別・F01成功。2回目初回2500msは未送信LINK_NOT_READYを観測、追加リセットなしで次の明示要求が成功。3回目初回10000msで初回成功。量産開始時の初回DMM識別はEXT_QUERY 10000 *IDN?、通常照会2500ms。全620回帰成功。機器コマンドの再送や曖昧FAULT解除は追加なし。COM7解放。実機の変更前全体電源症状との単一原因の断定や、別治具/片側起動の保証はしない。[受入結果](QR_Latest_ATE_20261130_Rev0/Emergency_T001497_Rev0/DMM_Startup_RootCause_20261130_Rev0/Cold_Power_Acceptance_Rev1.md)。

@@ -1,0 +1,47 @@
+{
+  "action": "scan",
+  "port": "COM14",
+  "port_seconds": 0.15700000000651926,
+  "stdout": "{\"response\": \"OK:QR_PENDING:Q75d883c331134054-00000001-00000002\", \"snapshot\": {\"last_seq\": null, \"partial_line_hex\": \"\", \"protocol_states\": [\"PREPARE\", \"TX_COMMAND\", \"WAIT_ACK\", \"WAIT_RESPONSE\", \"RECEIVE_RESPONSE\", \"VALIDATE_RESPONSE\", \"TX_RESPONSE_ACK\", \"SUCCESS\", \"IDLE\", \"IDLE\"], \"t1\": 200, \"sd_status\": \"OK\", \"qr_uart_bytes\": 0, \"qr_state\": \"ARMING\", \"token\": \"Q75d883c331134054-00000001-00000002\", \"busy\": false, \"qr_error\": null, \"logger_active\": true, \"ate_tx_bytes\": 0, \"arm_request_hex\": \"0a413735443838334333333131333430353430303030303030320a\", \"ate_pending\": 0, \"qr_transport\": \"<class 'QRPioUART'>\", \"arm_discarded\": null, \"qr_arm\": true, \"ignored\": 0, \"protocol_state\": \"IDLE\", \"ticks\": 1725407, \"test_running\": true, \"uid\": \"2d35a1e11ac125e3\", \"qr_active\": true, \"host_id\": \"75D883C33113405400000002\"}}\r\n",
+  "stderr": "",
+  "data": {
+    "response": "OK:QR_PENDING:Q75d883c331134054-00000001-00000002",
+    "snapshot": {
+      "last_seq": null,
+      "partial_line_hex": "",
+      "protocol_states": [
+        "PREPARE",
+        "TX_COMMAND",
+        "WAIT_ACK",
+        "WAIT_RESPONSE",
+        "RECEIVE_RESPONSE",
+        "VALIDATE_RESPONSE",
+        "TX_RESPONSE_ACK",
+        "SUCCESS",
+        "IDLE",
+        "IDLE"
+      ],
+      "t1": 200,
+      "sd_status": "OK",
+      "qr_uart_bytes": 0,
+      "qr_state": "ARMING",
+      "token": "Q75d883c331134054-00000001-00000002",
+      "busy": false,
+      "qr_error": null,
+      "logger_active": true,
+      "ate_tx_bytes": 0,
+      "arm_request_hex": "0a413735443838334333333131333430353430303030303030320a",
+      "ate_pending": 0,
+      "qr_transport": "<class 'QRPioUART'>",
+      "arm_discarded": null,
+      "qr_arm": true,
+      "ignored": 0,
+      "protocol_state": "IDLE",
+      "ticks": 1725407,
+      "test_running": true,
+      "uid": "2d35a1e11ac125e3",
+      "qr_active": true,
+      "host_id": "75D883C33113405400000002"
+    }
+  }
+}

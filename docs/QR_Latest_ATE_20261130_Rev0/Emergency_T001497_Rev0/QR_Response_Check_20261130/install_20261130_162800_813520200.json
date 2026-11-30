@@ -1,0 +1,49 @@
+{
+  "action": "install",
+  "port": "COM14",
+  "port_seconds": 0.2029999999795109,
+  "stdout": "{\"product_commands_sent\": false, \"status\": \"RAM_PROBE_INSTALLED_5_MINUTES\", \"snapshot\": {\"last_seq\": 1385, \"partial_line_hex\": \"\", \"protocol_states\": [\"PREPARE\", \"TX_COMMAND\", \"WAIT_ACK\", \"WAIT_RESPONSE\", \"RECEIVE_RESPONSE\", \"VALIDATE_RESPONSE\", \"TX_RESPONSE_ACK\", \"SUCCESS\", \"IDLE\", \"IDLE\"], \"t1\": 200, \"sd_status\": \"OK\", \"qr_uart_bytes\": 0, \"qr_state\": \"ERROR\", \"token\": \"Q75d883c331134054-00000001-00000001\", \"busy\": false, \"qr_error\": \"HOST_ERROR\", \"logger_active\": true, \"ate_tx_bytes\": 0, \"arm_request_hex\": \"\", \"ate_pending\": 0, \"qr_transport\": \"<class 'QRPioUART'>\", \"arm_discarded\": 0, \"qr_arm\": true, \"ignored\": 0, \"protocol_state\": \"IDLE\", \"ticks\": 1713693, \"test_running\": true, \"uid\": \"2d35a1e11ac125e3\", \"qr_active\": true, \"host_id\": \"75D883C33113405400000001\"}, \"no_flash_change\": true}\r\n",
+  "stderr": "",
+  "data": {
+    "product_commands_sent": false,
+    "status": "RAM_PROBE_INSTALLED_5_MINUTES",
+    "snapshot": {
+      "last_seq": 1385,
+      "partial_line_hex": "",
+      "protocol_states": [
+        "PREPARE",
+        "TX_COMMAND",
+        "WAIT_ACK",
+        "WAIT_RESPONSE",
+        "RECEIVE_RESPONSE",
+        "VALIDATE_RESPONSE",
+        "TX_RESPONSE_ACK",
+        "SUCCESS",
+        "IDLE",
+        "IDLE"
+      ],
+      "t1": 200,
+      "sd_status": "OK",
+      "qr_uart_bytes": 0,
+      "qr_state": "ERROR",
+      "token": "Q75d883c331134054-00000001-00000001",
+      "busy": false,
+      "qr_error": "HOST_ERROR",
+      "logger_active": true,
+      "ate_tx_bytes": 0,
+      "arm_request_hex": "",
+      "ate_pending": 0,
+      "qr_transport": "<class 'QRPioUART'>",
+      "arm_discarded": 0,
+      "qr_arm": true,
+      "ignored": 0,
+      "protocol_state": "IDLE",
+      "ticks": 1713693,
+      "test_running": true,
+      "uid": "2d35a1e11ac125e3",
+      "qr_active": true,
+      "host_id": "75D883C33113405400000001"
+    },
+    "no_flash_change": true
+  }
+}
