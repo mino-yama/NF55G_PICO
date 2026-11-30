@@ -1,0 +1,7 @@
+{
+  "normal_boot_command_exit_code": 0,
+  "target_bootsel_usb_absent": true,
+  "rp2350_bootsel_volume_absent": true,
+  "parent_qr_capture_verified": false,
+  "real_scanner_read_verified": false
+}

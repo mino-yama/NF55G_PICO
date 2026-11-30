@@ -1,0 +1,16 @@
+{
+  "status": "LATEST_QR_IMAGE_VERIFIED_NORMAL_BOOT_REQUESTED",
+  "uid": "29A3112F4A8B04E3",
+  "version": "qr-arm-diag-20261126.1",
+  "flash_write_performed": true,
+  "parent_config_changed": false,
+  "scanner_test_performed": false,
+  "product_commands_sent": false,
+  "backup_bytes": 2097152,
+  "backup_sha256": "1b90c7066b977f42d163b59d115742dbb56ba618f5e76862f91f2a490733b474",
+  "uf2_bytes": 86016,
+  "uf2_sha256": "6c3ffd0bd2fc5788c616ff4096df41dc2fb6c6ec7cfcb9a684ddb63d21d5c07c",
+  "backup_verified": true,
+  "flash_verified": true,
+  "normal_boot_requested": true
+}

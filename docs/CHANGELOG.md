@@ -1594,3 +1594,20 @@ PC保存修正版で50セットを開始。QR_WRITE・元情報SS復元と生100
 ## 2026-11-29 V3可視ターミナル・Pacing修正
 
 V3は正常1セット後、2セット目送信前に負sleep例外で停止、ATE timeout0。時刻読取りの境界競合をV3で修正し52件Host/Mock成功。ログ終了・SD/drop0正常。ユーザーのターミナル実行指示により正常1＋残49＝通算50の専用入口を追加。[記録](Integration_Sequence/V3/runs/run_20261129_114028_768361/Report_PC_Pacing_Stop.md)。
+
+
+## 2026-11-30 2台目治具・旧Picoの最新FW配置
+
+旧COM14／Pico2 ID 2d35a1e11ac125e3へ最新標準FW37ファイルを配置。PC/実機compileと配置後SHA-256全件一致、Host/Mock598件成功、再起動・ローカル識別・通信IDLE・RTC正常、常駐再開とCOM14解放を確認。製品通信なし。MicroPython v1.28.0維持、旧ファイルとSD原本を保全。
+
+標準configのため2台目DMM/QR HOSTは未有効化。個体ID/配線/実接続確認後に設定する。SDはCARD_INIT/CMD0 failed:-1のMOUNT_ERR、正式SD_REINIT1回でも未復帰。FW更新と治具全体の受入を区別する。[配置結果](Second_Fixture_FW_Update_20261130_Rev0/Report.md)。
+
+
+## 2026-11-30 2台目DMM HOSTの最新通常FW確認
+
+旧BFCF2EDB84B0B37Fは既にmeter-host-relay-20261125.2。通常UF2との全対象領域一致を独立verify2回で確認し、再書込みは省略。全Flash2MiB退避・独立verify後、通常再起動とBOOTSEL離脱を確認。親設定・DMM/NF55G通信は変更なし。親HOST有効化と配線後の応答確認は未実施。[詳細](Second_Fixture_FW_Update_20261130_Rev0/dmm_host/Report.md)。
+
+
+## 2026-11-30 2台目QR HOSTの双方向FW配置
+
+新29A3112F4A8B04E3を識別し元Flash2MiB退避・独立verify後、qr-arm-diag-20261126.1をload -v・独立verify・版読戻し。通常再起動とBOOTSEL離脱を確認。1台目同一UF2だが新個体のスキャナー読取と親側QR有効化・結合試験は未実施。[配置結果](Second_Fixture_FW_Update_20261130_Rev0/qr_host/Report.md)。

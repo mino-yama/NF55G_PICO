@@ -835,3 +835,8 @@ V3再開始1セット目、HOST READYの後にEXT_QUERY 2500 F?がEXT_RECOVERY_R
 ## INT-PC-PACING-20261129（Host/Mock修正済・実機継続確認待ち）
 
 V3で時刻を2回読む間に期限を跨ぎ負sleepとなる競合を確認。1回の残り時間算出へ変更し境界再現含む52件成功。V2の実装は過去用に保持。実機の継続確認前にCloseしない。[記録](Integration_Sequence/V3/runs/run_20261129_114028_768361/Report_PC_Pacing_Stop.md)。
+
+
+## FIXTURE2-SD-20261130（Open）
+
+旧Pico2 COM14／2d35a1e11ac125e3を最新FW37件へ更新し起動確認。RTC正常だがSDはCARD_INIT/CMD0 failed:-1、SD_REINIT1回でもMOUNT_ERR。物理カード・電源・配線等の原因は未確認でFW原因とも断定しない。DMM/QR HOSTは標準無効設定、2台目の実接続/ID照合と有効化、SD記録の受入が未完。[原記録](Second_Fixture_FW_Update_20261130_Rev0/Report.md)。

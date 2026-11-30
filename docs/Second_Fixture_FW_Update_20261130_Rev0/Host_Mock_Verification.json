@@ -1,0 +1,9 @@
+{
+  "status": "PASSED",
+  "tests_run": 598,
+  "failures": 0,
+  "errors": 0,
+  "command": ".venv/Scripts/python.exe -B -m unittest discover -s tests -q",
+  "source_commit": "f19e6c43eaa4c6610a096a4029e5b6a10e0cb0f7",
+  "hardware_commands_sent_by_host_tests": false
+}
