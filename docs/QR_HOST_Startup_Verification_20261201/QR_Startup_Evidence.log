@@ -1,0 +1,12 @@
+test_ack_near_deadline_does_not_extend_read_deadline (__main__.QRStartupEvidence.test_ack_near_deadline_does_not_extend_read_deadline) ... ok
+test_boot_event_during_arming_fails_current_scan_but_next_scan_recovers (__main__.QRStartupEvidence.test_boot_event_during_arming_fails_current_scan_but_next_scan_recovers) ... ok
+test_delayed_ack_without_boot_event_succeeds_in_original_deadline (__main__.QRStartupEvidence.test_delayed_ack_without_boot_event_succeeds_in_original_deadline) ... ok
+test_missing_host_times_out_without_resend_then_explicit_scan_recovers (__main__.QRStartupEvidence.test_missing_host_times_out_without_resend_then_explicit_scan_recovers) ... ok
+test_ready_data_invalidated_by_host_restart_and_cannot_be_reused (__main__.QRStartupEvidence.test_ready_data_invalidated_by_host_restart_and_cannot_be_reused) ... ok
+test_same_request_id_late_data_cannot_survive_cancel_or_new_trial (__main__.QRStartupEvidence.test_same_request_id_late_data_cannot_survive_cancel_or_new_trial) ... ok
+test_timeout_after_partial_arm_is_recoverable_with_fresh_delimited_request (__main__.QRStartupEvidence.test_timeout_after_partial_arm_is_recoverable_with_fresh_delimited_request) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.006s
+
+OK

@@ -1638,3 +1638,7 @@ DMM初回起動のH識別照会を100ms間隔・元要求期限内で再試行�
 ## 2026-11-30 DMM起動待ち対策・全体電源投入3回確認
 
 親COM14/2d35a1e11ac125e3とHOST BFCF2EDB84B0B37Fで全体OFF/ON3回、各回新nonce/READY・7355識別・F01成功。2回目初回2500msは未送信LINK_NOT_READYを観測、追加リセットなしで次の明示要求が成功。3回目初回10000msで初回成功。量産開始時の初回DMM識別はEXT_QUERY 10000 *IDN?、通常照会2500ms。全620回帰成功。機器コマンドの再送や曖昧FAULT解除は追加なし。COM7解放。実機の変更前全体電源症状との単一原因の断定や、別治具/片側起動の保証はしない。[受入結果](QR_Latest_ATE_20261130_Rev0/Emergency_T001497_Rev0/DMM_Startup_RootCause_20261130_Rev0/Cold_Power_Acceptance_Rev1.md)。
+
+## 2026-11-30 QR HOST起動検証の前倒し・12月1日実機手順
+
+DMM/QRの起動確認・タイムアウト・失効管理を比較。既存620件と追加QR起動/復帰7件が成功。QRの未応答期限切れ後の明示再取得、起動通知での失効、旧ID遅着拒否、元期限維持を確認。製品ソース及びHOST FWは変更せず、実機8条件・反復10回の手順を作成。QR-STARTUP-20261201はOpen、実機未実施。親単独再起動時のDMM既存セッション保護を復帰成功と混同しない。[結果](QR_HOST_Startup_Verification_20261201/Code_Verification_Rev0.md)、[実機手順](QR_HOST_Startup_Verification_20261201/Hardware_Procedure_Rev0.md)。

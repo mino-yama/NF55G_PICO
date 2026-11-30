@@ -896,3 +896,11 @@ DMM初回H未応答が親FAULTを保持する経路をnativeで再現し対策�
 ## 2026-11-30 DMM起動待ち対策・全体電源投入3回確認
 
 親COM14/2d35a1e11ac125e3とHOST BFCF2EDB84B0B37Fで全体OFF/ON3回、各回新nonce/READY・7355識別・F01成功。2回目初回2500msは未送信LINK_NOT_READYを観測、追加リセットなしで次の明示要求が成功。3回目初回10000msで初回成功。量産開始時の初回DMM識別はEXT_QUERY 10000 *IDN?、通常照会2500ms。全620回帰成功。機器コマンドの再送や曖昧FAULT解除は追加なし。COM7解放。実機の変更前全体電源症状との単一原因の断定や、別治具/片側起動の保証はしない。[受入結果](QR_Latest_ATE_20261130_Rev0/Emergency_T001497_Rev0/DMM_Startup_RootCause_20261130_Rev0/Cold_Power_Acceptance_Rev1.md)。
+
+## QR-STARTUP-20261201: QR HOST起動タイミング・片側再起動の検証（Open）
+
+2026-11-30、ユーザー指示でコード検証を前倒し。既存Host/Mock620件及び案件追加QR7件が成功。QRは期限切れ後ERRORから新しい明示SCANで復帰でき、DMM修正前と同じ恒久FAULT保持は今回の対象コード・試験で確認されなかった。製品ソース・HOST FWは未変更。
+
+未確認：QR HOSTの約3秒のUSB初期化前待機中の受付要求保持、起動通知による初回取得失敗の実発生率、全8条件の実機結果。DMMはbind済みHOSTに対する親単独再起動で新nonceを拒否する既存仕様をnative試験で再確認。この保護仕様の成功を今回のリセット不要復帰の達成とは扱わない。DMM HOST単独再起動時も旧session残留の影響を実機確認する。成否不明FAULTを無条件解除しない。
+
+12月1日朝に実機8条件を実施し、必要性確認後のみ修正する。[コード検証結果・証跡](QR_HOST_Startup_Verification_20261201/Code_Verification_Rev0.md)、[実機手順](QR_HOST_Startup_Verification_20261201/Hardware_Procedure_Rev0.md)。

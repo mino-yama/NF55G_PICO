@@ -1,0 +1,47 @@
+{
+  "time_utc": "2026-11-30T13:42:03.692458+00:00",
+  "python": "3.12.3 (tags/v3.12.3:f6650f9, Apr  9 2024, 14:05:25) [MSC v.1938 64 bit (AMD64)]",
+  "base_commit": "9e47ff2a8a6b8421115abee3c349b39de34b5164",
+  "git_status_before": "?? docs/QR_HOST_Startup_Verification_20261201/run_code_verification.py\n?? docs/QR_HOST_Startup_Verification_20261201/test_qr_startup_evidence.py\n",
+  "hardware_access": false,
+  "production_source_modified": false,
+  "runs": [
+    {
+      "command": [
+        "C:\\Users\\m_yamada\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "C:\\Users\\m_yamada\\OneDrive\\My Document\\NF55G\\NF55G_Pico\\docs\\QR_HOST_Startup_Verification_20261201\\test_qr_startup_evidence.py",
+        "-v"
+      ],
+      "log": "QR_Startup_Evidence.log",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "C:\\Users\\m_yamada\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "log": "Host_Mock_Regression.log",
+      "exit_code": 0
+    }
+  ],
+  "sha256": {
+    "src/main.py": "ebfc03c1b61cacb90405ef5811770706c499779afec48c0bde18339b8e505417",
+    "src/qr_write_session.py": "a29f8211c0c75663e3e8bec1a8a260729ad4ddfece7483730ca39a0434c6748a",
+    "src/qr_pio_rx.py": "e406026a591d9be4b85d63c2116205259c5539ccf922961df531f3e81aeffeba",
+    "src/config.py": "783e405e8d74889a176acd62ede29051396ba694ecb866e372a60bae73e0b3b6",
+    "src/external_instrument_link.py": "1582463c991ccddc2a3aef4ac19c0c30f7b33f294325b7d55793499a0ace1b09",
+    "firmware/usb_submcu_host_probe/main.c": "8b4b76d5c6a07beab40bf2477ab7648dbf9bfb85f0dda30f24185df86c01a37e",
+    "firmware/usb_submcu_host_probe/qr_arm_gate.c": "d6273edc0c03c1618d420762c447c89c757ecc3caeb5fc2e2f5dc78332b6ec47",
+    "firmware/usb_submcu_host_probe/CMakeLists.txt": "1538d4f674c269aa740e1170337c5d7d5daadeea4d9b0bab4242159e90ac6097",
+    "firmware/usb_submcu_external_meter_host/relay_main.c": "03f280d99ec132f2c0fdc73be5fc660854e6a50746fb8f0cb8637bb9eed96acc",
+    "firmware/usb_submcu_external_meter_host/relay_host.c": "2df51232feb4f7323124dc9e3e88a095fe7368e73136fa2fb68791240a6df56a",
+    "firmware/usb_submcu_external_meter_host/CMakeLists.txt": "fe32c42ad925f73564bcd5b2e38ad243ee33244fdf69673b4a6088db838e2a9b"
+  }
+}
