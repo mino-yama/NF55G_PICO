@@ -1,0 +1,11 @@
+ADU/BBU製造情報追加結果 2026-12-01 Rev.0
+
+独立設定manufacturing_parameters.pyとQR_WRITE組込みを追加済み。
+初期値はユーザー指定どおりREV/LOT="0000"、SRL="000000"。
+編集正本はリポジトリルートのmanufacturing_parameters.py。
+配置対象はpayload/の2件。関連34件／全Host・Mock662件成功。
+SS全50文字、FWと予約保持、6欄の配置と先頭ゼロを確認。
+設定不正時は無送信、QR_DATA確認済み値をQR_WRITEまで固定。
+実機書込み・実製品SS/D5・保持・量産Timingは未確認。COM14監視は維持。
+詳細はImplementation_Rev0.txt、模擬値はSS_Simulation_Rev0.json、
+配置SHAはCandidate_Manifest_Rev0.json、試験結果はHost_Mock_Test_Rev0.logを参照。

@@ -1,5 +1,9 @@
 # ATE Command List for Test Program
 
+2026-12-01 現行追加：リアルタイム電流3項目はmA整数、AR_READはREFの十進整数単独へ変更。指数・単位・小数点・OK等なし。AR正常例0000073A→1850。ARのREF8と13.4.1の電流4文字は別欄として維持。実機未配置。[仕様](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/Integer_Readback_Rev0/Implementation_Rev0.txt)。
+
+2026-12-01 現行AR_READ_<回路> <A/B>の正常応答は指定点REFの小数点付き十進数単独（例0.0、1.0）。従来のOK:AR_READ:<回路>:<点>:<ADC>:<REF8>は過去書式。ADC・REF原文はログへ保持し、整数HEX8を十進数へ展開するだけで小数復元・一致判定はしない。エラー形式は維持。実機未配置。[変更仕様](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/AR_Decimal_Response_Rev0/Implementation_Rev0.txt)。
+
 通信仕様基準: `reference/RW11用電源通信仕様書r1.pdf`（GVT-284454-001-00、初版 2026/9/4）。基準切替日: 2026-09-07。D0のT2のみ2026-11-11ユーザー指定によりr2事前確認版p.17／28の300msを採用する。r2の他項目は一括採用しない。D6は過去比較用。未確定事項・暫定値は引き続きOpen Issuesに従う。
 Revision: Rev.6
 Date: 2026-11-28
@@ -112,11 +116,11 @@ ATE接続は57600bps／8N1、要求はCRLF、応答は配置FWの設定に従う
 | `NF55_TIME?` | `HHMMSS` | NF55G D0 TIME。 | ※ |
 | `NF55_DATETIME?` | `YYYYMMDD_HHMMSS` | NF55G D0 TIME。 | ※ |
 | `VOUT12?` | decimal | V。 | ※ |
-| `IOUT12?` | decimal | A。 | ※ |
+| `IOUT12?` | decimal integer | mA。0～65535をそのまま返す。 | ※ |
 | `BATT_VOLT?` | decimal | V。 | ※ |
 | `CHG_VOLT?` | decimal | V。 | ※ |
-| `CHG_CURR?` | decimal | A。 | ※ |
-| `BATT_CURR?` | decimal | A。 | ※ |
+| `CHG_CURR?` | decimal integer | mA。0～65535をそのまま返す。 | ※ |
+| `BATT_CURR?` | decimal integer | mA。0～65535をそのまま返す。 | ※ |
 | `BATT_SOC_WH?` | signed decimal | %。 | ※ |
 | `BATT_SOC_MAH?` | signed decimal | %。 | ※ |
 | `BATT_TEMP?` | signed decimal | degC。 | ※ |
@@ -480,9 +484,9 @@ ATEが測定条件を設定して安定後、DATA_REFRESH成功を確認し、�
 
 | 確認対象 | 個別Query | 単位 |
 |---|---|---|
-| 出力電圧 / 電流 | `VOUT12?` / `IOUT12?` | V / A |
+| 出力電圧 / 電流 | `VOUT12?` / `IOUT12?` | V / mA |
 | バッテリ電圧 | `BATT_VOLT?` | V |
-| 電流 | `CHG_CURR?` / `BATT_CURR?` | A |
+| 電流 | `CHG_CURR?` / `BATT_CURR?` | mA |
 | 温度 | `BATT_TEMP?` / `ADU_TEMP?` / `BBU_TEMP?` | degC |
 | FAN回転数 | `FAN_RPM?` | rpm |
 

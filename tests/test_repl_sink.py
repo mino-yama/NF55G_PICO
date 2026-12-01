@@ -99,6 +99,31 @@ class ReplDebugSinkTests(unittest.TestCase):
         self.assertEqual(sd.files[filename][0], row)
         self.assertEqual("".join(stream.output), csv_line(CSV_FIELDS) + csv_line(row))
 
+    def test_raw_nf55_and_ar_readback_are_redacted_only_in_repl_mirror(self):
+        repl, stream, poller = self.make_sink(chunk_size=4096)
+        sd = MemorySDSink()
+        logger = Logger(sd_sink=sd, clock=FakeClock(), repl_sink=repl, flush_record_count=2)
+        self.assertTrue(logger.test_start())
+        logger.log(category="NF55", direction="RX", event="RAW", raw_hex="FEEDBEEF",
+                   detail="ticks_ms=123")
+        logger.log(category="CAL", cmd="AR", event="AR_READ", result="42",
+                   raw_hex="FEEDBEEF", detail="BATT_CHG;B;ADC=977;REF_RAW=0000002A;result=42")
+        filename = logger.current_filename
+
+        poller.event = 4
+        self.assertEqual(logger.service(), 2)
+        while repl.queue:
+            repl.service()
+
+        sd_rows = sd.files[filename]
+        repl_text = "".join(stream.output)
+        self.assertEqual(sd_rows[0][6], "FEEDBEEF")
+        self.assertIn("REF_RAW=0000002A", sd_rows[1][13])
+        self.assertIn("42", repl_text)
+        self.assertIn("raw response retained in SD log", repl_text)
+        self.assertNotIn("FEEDBEEF", repl_text)
+        self.assertNotIn("REF_RAW", repl_text)
+
     def test_logger_skips_repl_output_while_protocol_busy(self):
         repl, stream, poller = self.make_sink()
         logger = Logger(sd_sink=MemorySDSink(), clock=FakeClock(), repl_sink=repl)

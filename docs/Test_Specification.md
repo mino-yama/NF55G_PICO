@@ -1,5 +1,31 @@
 # Test Specification / Mock NF55G Specification
 
+2026-12-01 ATE画像0062/0063の応答ずれを再現する2試験を追加。CAL_WRITE未読→AR_READ送信では受信先頭がCAL_WRITE詳細応答、次がAR整数となること、CAL_WRITE応答を先に消費すればAR整数＋CRだけを受信することを確認。既存AR UART試験と計4件成功。実機FW変更なし。[画像・再現結果](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/AR_ATE_Output_Trace_Rev0/Photo_Response_Order_Rev0/Report_Rev0.txt)。
+
+2026-12-01 ARの生データ混入申告に対し、NF55 MockのAR生フレーム→共通処理→1バイト分割ATE UARTの通し2試験を追加。REF0/42/1850に対し出力が整数ASCII＋CRのみで、不正REF時も原文や偽0が出ないことを確認。実受信CSVとの照合は受領待ち。[経路調査](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/AR_ATE_Output_Trace_Rev0/Investigation_Rev0.txt)。
+
+2026-12-01 整数返却を現行期待値へ更新。リアルタイム電流0/1/500/1850/65535の保持と分割ATE UARTで1850/500/65535を返す2試験追加。AR正常応答の小数点なし・REF8保持も検証し、全672件成功。[結果仕様](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/Integer_Readback_Rev0/Implementation_Rev0.txt)。
+
+2026-12-01 AR数値単独返却5試験を追加。5回路×A/Bで異なるADC/REFを与え選択点REFだけを返すこと、HEX文字とuint32最大値の無丸め変換、不正値拒否、ADC/REFログ保持、書込み1.85に読戻し1.0をそのまま返す無判定を確認する。既存AR待ち時間・エラー試験は維持。[仕様](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/AR_Decimal_Response_Rev0/Implementation_Rev0.txt)。
+
+2026-12-01 製造情報6試験追加：初期0の全欄位置とFW/予約保持、任意値の明示SS→D5→6 Query、照会後設定変化でのDATA保持、不正設定の無送信、設定欠落、6桁号機境界。全662件成功。従来SS期待値を新9欄工程へ更新。[仕様・ログ](ADU_BBU_Manufacturing_Parameters_20261201_Rev0/Implementation_Rev0.txt)。
+
+2026-12-01 校正号機照合切替の7試験を追加：Falseで000832のCache／直接書込み・ARを許可、Trueで000832拒否／000001許可、設定欠落の既存限定、FW・INFO・号機形式とA点範囲保護の維持。[暫定仕様](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/Serial_Gate_Temporary_Off_Rev0/Implementation_Rev0.txt)。
+
+2026-12-01 BATT_CHG B点上限0.9 Aへの変更に伴い、±0.8086／±0.9の許可、±0.9000000001／±0.3999999999の無送信拒否を直接指定・Cache両入口で追加。A点の±0.8086拒否も維持。[結果・ログ](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/Charge_B_Limit_20261201_Rev0/Result_Rev0.txt)。
+
+2026-12-01 ユーザー指摘を反映：書込み直前だけでなく、CAL_MEASURE取得完了／CAL_MEASUREMENT照会のATE正常応答も絶対値へ修正。例-0.8086→0.8086。原文・内部Cache・詳細ログの符号は保持し、AR_READの無判定・ATE判定と書込み範囲保護は維持する。 [ATE絶対値応答仕様](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/ATE_Absolute_Response_Rev0/Implementation_Spec_Rev0.txt)。
+
+
+2026-12-01 絶対値AD回帰を追加：負のCache値全6点・直接指定・旧ID式、絶対値の厳密範囲検査と拒否時Cache保全、異なる整数REFの無判定AR返却・自動ARなしを確認する。 [絶対値書込み・読戻し仕様](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/Absolute_Write_Readback_Rev0/Implementation_Spec_Rev0.txt)。
+
+
+2026-12-01 数値単独応答回帰：正負・負ゼロ・整数小数点・末尾0と精度、3回路×A/B・両照会入口、MD取得完了／照会の実送信バイトが数値と終端だけであること、詳細ログ保持、旧Cache失効・Query無送信・HOST復旧併用を確認する。 [現行数値応答仕様](DMM_MD_Format_Check_20261201_Rev0/FW_Decimal_Response_Preparation_Rev0/Implementation_Spec_Rev0.txt)。
+
+
+2026-12-01 HOST復旧回帰：実HOST Cエンジンと親Pythonでfault→RESET→新nonce/READY→通常HELLO→新Q送信、旧Q非再送、ACK損失、READY未成立、期限、取消、UART異常、旧応答隔離とCAL取得を検証する。実機検証は別途必要。 [取り込み仕様](DMM_MD_Format_Check_20261201_Rev0/FW_Recovery_Preparation_Rev0/Implementation_Spec_Rev0.txt)。
+
+
 2026-11-28 R3限定受入完了：ADC／DCV／R3（200 mVレンジ）・入力設定40 mV・セット間1秒で400／400セットを同一session・無リセット完了。ERR?全400件0、A/T/R相関・CRC等異常0、全セットSD／TEST_LOGGER／TEST_LOG_DROP正常・drop0。実SD CSV400件14列4,400行の開始終了／ATE原文／SHAとPC実ファイルSHA全件一致。回収後のR3／HOST同じnonce／自己診断／配置37件一致・常駐再開を確認。実シャント・製品校正精度・AD／AR通し等とは区別する。[基準・数値・証跡](7355_R3_Acceptance_20261128_Rev0/Final_R3_Acceptance_Rev0.md)。
 
 2026-11-28 R3・入力源40 mV：DISCHG_I／BATT_CHGのA/Bと同点再取得の5件で、V原文→mV→Aの厳密換算、対象・点・ID・原文CRLF、再照会不変とHOST出力0、再取得旧ID拒否・終了失効を確認。診断原文13,315バイト163フレームは独立CRC検査0エラー。単発耐久1件と実SD CSV照合成功。Host／Mock596件・ランナー模擬6件成功、400セットは別記録で実行中。[取得・開始記録](7355_R3_Acceptance_20261128_Rev0/Corrected_R3_Acquisition_Rev0.md)。

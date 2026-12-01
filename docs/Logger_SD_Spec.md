@@ -125,7 +125,7 @@ Logger architecture supports:
 
 ### REPL/debug mirror (2026-11-13)
 
-- `src/config.py`の`REPL_LOG_ENABLED`で起動時に切替える。既定値・量産運用設定は`True`とする（2026-11-28ユーザー確定）。TEST_START／LOG_CONT_START後にSD sinkが受理したCSV行を同じ14列・CSV escape形式でUSB REPL/debug sinkにも出力する。開始時にはCSV headerも出力Queueへ追加する。`False`はデバッグ比較用の一時設定であり、REPL sinkを生成せず、poll／USB stdout writeを行わない。
+- `src/config.py`の`REPL_LOG_ENABLED`で起動時に切替える。既定値・量産運用設定は`True`とする（2026-11-28ユーザー確定）。TEST_START／LOG_CONT_START後にSD sinkが受理したCSV行を14列・CSV escape形式でUSB REPL/debug sinkにも出力する。開始時にはCSV headerも出力Queueへ追加する。ただし`NF55,*,RAW`の`raw_ascii`／`raw_hex`と`CAL,*,AR_READ`の生応答／ADC／REF detailはREPLコピーだけ空欄または伏字にする。SDの正本は従来どおり完全なrawを保持し、ATE UART応答は変更しない。`False`はデバッグ比較用の一時設定であり、REPL sinkを生成せず、poll／USB stdout writeを行わない。
 - REPL出力はSD書込み後に複製し、NF55G通信中・ATE処理中は送信しない。`select.poll()`の書込可能通知をtimeout 0で確認し、1回のserviceにつき最大32文字だけ送る。REPL側Queueは4096 UTF-8 byteまでとする。
 - REPL未接続／非pollable、切断、Queue満杯の場合はREPLコピーを破棄する。SD記録とATE/NF55G処理は継続し、SD sinkを記録の正本とする。REPL drop数は`ReplDebugSink.drop_count`に保持し、ATEの`LOG_DROP_COUNT?`には合算しない。
 - USB書込み可能poll後の1回の`sys.stdout.write()`自体がUSB実装により待つ可能性までは排除できない。Timing影響の切分けでは一時的に`REPL_LOG_ENABLED=False`として配置・再起動できるが、比較後は量産設定の`True`へ戻して配置・再起動する。Hard Rule 17のATE最優先と非阻害要件は維持し、量産複合条件のTiming検証は設定確定とは別に継続する。

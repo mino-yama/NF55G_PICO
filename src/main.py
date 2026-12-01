@@ -18,7 +18,7 @@ try:
     from .ate_uart import create_ate_uart
     from .cache_manager import CacheManager
     from .calibration_measurement import CalibrationMeasurements, MeasurementError
-    from .calibration_acquisition import CalibrationAcquisition, acquisition_id, measurement_reply
+    from .calibration_acquisition import CalibrationAcquisition, acquisition_id, measurement_reply, measurement_detail
     from .calibration_write import SampleCalibrationWrite
     from .command_dispatcher import CommandDispatcher
     from .command_parser import ParseError, parse_ate_command
@@ -42,7 +42,7 @@ except ImportError:  # pragma: no cover
     from ate_uart import create_ate_uart
     from cache_manager import CacheManager
     from calibration_measurement import CalibrationMeasurements, MeasurementError
-    from calibration_acquisition import CalibrationAcquisition, acquisition_id, measurement_reply
+    from calibration_acquisition import CalibrationAcquisition, acquisition_id, measurement_reply, measurement_detail
     from calibration_write import SampleCalibrationWrite
     from command_dispatcher import CommandDispatcher
     from command_parser import ParseError, parse_ate_command
@@ -166,10 +166,13 @@ class FixtureApp:
             if self.logger.active or self.logger.test_running:
                 detail = acquisition_id(result['token'])
                 if reply.startswith('OK:'):
-                    detail = measurement_reply(self.measurements, result['token'])
+                    detail = measurement_detail(self.measurements, result['token'])
                 self.logger.log(category='CAL', event='ACQUIRED' if reply.startswith('OK:') else 'FAILED',
                                 result=reply, detail=detail,
                                 raw_hex=binascii.hexlify(result['raw'] or b'').decode('ascii'))
+            if reply.startswith('OK:'):
+                # 取得完了もATEには数値だけを返す。内部IDはログ・Cache専用。
+                reply = measurement_reply(self.measurements, result['token'])
         else:
             self.external_link.poll()
             if not self._external_pending:
@@ -204,6 +207,11 @@ class FixtureApp:
         if self.protocol is not None:
             self.protocol.service_idle()
         self._service_external()
+        if self.external_link is not None:
+            events = getattr(self.external_link, "recovery_events", None)
+            while events:
+                state = events.pop(0)
+                self.logger.log(category="HOST", event="RECOVERY", result=state)
         if self.server is not None:
             try:
                 if self.server.tx or self.server.pending:
@@ -473,7 +481,8 @@ def create_fixture_app(enable_hardware=True):
                 except ImportError:
                     from external_instrument_pio import ExternalPioUART
                 transport = ExternalPioUART()
-                external_link = ExternalInstrumentLink(transport, clock, new_nonce(), config.EXTERNAL_HOST_CHIPID)
+                external_link = ExternalInstrumentLink(transport, clock, new_nonce(), config.EXTERNAL_HOST_CHIPID,
+                                                       auto_recovery=getattr(config, "EXTERNAL_AUTO_RECOVERY", True))
             except (ImportError, ValueError, OSError, RuntimeError, AttributeError) as exc:
                 external_error = str(exc)
                 if transport is not None:

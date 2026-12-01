@@ -9,18 +9,41 @@ try:
 except ImportError:  # pragma: no cover
     from qr_reader import decode_nf55g_label
 
+try:
+    import manufacturing_parameters
+except Exception:  # 設定欠落・構文異常でも他のATE機能は起動し、QR書込みだけを拒否する。
+    manufacturing_parameters = None
+
 
 class QRWriteError(ValueError):
     pass
 
 
+def manufacturing_data():
+    # 28文字を一括検証し、不正値を補完・切詰め・変更なし指定へ置換しない。
+    settings = manufacturing_parameters
+    if settings is None or not isinstance(getattr(settings, 'SETTINGS_REV', None), str) or not settings.SETTINGS_REV.strip():
+        raise QRWriteError('MANUFACTURING_SETTINGS')
+    fields = []
+    for name, width in (('ADU_REV', 4), ('ADU_LOT', 4), ('ADU_SRL', 6),
+                        ('BBU_REV', 4), ('BBU_LOT', 4), ('BBU_SRL', 6)):
+        value = getattr(settings, name, None)
+        if (not isinstance(value, str) or len(value) != width
+                or any(ord(c) < 32 or ord(c) > 126 for c in value)
+                or not value.strip() or value == 'F' * width
+                or (width == 6 and any(c not in '0123456789' for c in value))):
+            raise QRWriteError('MANUFACTURING_SETTINGS:' + name)
+        fields.append(value)
+    return ''.join(fields)
+
+
 def serial_data_from_qr(raw):
     fields = decode_nf55g_label(raw)
     # 2026-11-23承認：REV右空白、YYWW→LOT、号機→SERIAL。
-    # r1の最大値指定でFW/ADU/BBU/予約を変更しない。
+    # UNIT3欄はQR、ADU/BBU6欄は設定から固定する。FW/予約はr1の変更なし指定。
     data = ('F'*6 + fields['product_rev'] + ' ' +
             fields['manufacture_year'] + fields['manufacture_week'] +
-            fields['serial'] + 'F'*30).encode('ascii')
+            fields['serial'] + manufacturing_data() + 'FF').encode('ascii')
     assert len(data) == 50
     return data
 

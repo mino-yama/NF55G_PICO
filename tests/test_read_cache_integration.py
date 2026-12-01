@@ -160,7 +160,7 @@ class ReadCacheIntegrationTests(unittest.TestCase):
         self.assertEqual(app.execute_ate_line("DATA_REFRESH"), "OK")
         tx_before = list(uart.tx_log)
         expected = {"BATT_VOLT?": "6.0", "CHG_VOLT?": "6.144",
-                    "CHG_CURR?": "0.1", "BATT_CURR?": "0.016"}
+                    "CHG_CURR?": "100", "BATT_CURR?": "16"}
         for query, value in expected.items():
             with self.subTest(query=query):
                 self.assertEqual(app.execute_ate_line(query), value)
@@ -173,8 +173,8 @@ class ReadCacheIntegrationTests(unittest.TestCase):
         expected = {
             "NF55_DATE?": "20260901", "NF55_TIME?": "123456",
             "NF55_DATETIME?": "20260901_123456", "VOUT12?": "12.0",
-            "IOUT12?": "1.0", "BATT_VOLT?": "6.0", "CHG_VOLT?": "6.144",
-            "CHG_CURR?": "0.1", "BATT_CURR?": "0.016", "BATT_SOC_WH?": "100",
+            "IOUT12?": "1000", "BATT_VOLT?": "6.0", "CHG_VOLT?": "6.144",
+            "CHG_CURR?": "100", "BATT_CURR?": "16", "BATT_SOC_WH?": "100",
             "BATT_SOC_MAH?": "-2", "BATT_TEMP?": "25", "ADU_TEMP?": "-10",
             "BBU_TEMP?": "0", "FAN_RPM?": "1234", "FAN_LEVEL?": "5",
             "AC_OFF_HOUR?": "1.0", "PS_OFF_HOUR?": "2.0", "AVE_OFF_TEMP?": "-10",

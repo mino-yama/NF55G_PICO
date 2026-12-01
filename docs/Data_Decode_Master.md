@@ -1,5 +1,9 @@
 # Data Decode Master
 
+2026-12-01 ユーザー指定で13.4.1の電流3欄をmA整数のままCache/ATEへ返却。AR_READの選択点REFは別のHEX8欄として整数単独へ整形し、4桁化・÷1000換算・小数点付加はしない。AR物理単位の既存未確定事項はCloseしない。[仕様](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/Integer_Readback_Rev0/Implementation_Rev0.txt)。
+
+2026-12-01 ARの共通decodeは従来どおりADCとREF_RAWを保持。ATE向けAR_READのみ、現行対応FWの選択点REF整数HEX8を小数点付き十進数へ表示変換する。ADC/REF原文はログへ残し、書込み値・小数桁への補完はしない。正式wire定義・内部小数保持の既存IssueはCloseしない。[表示仕様](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/AR_Decimal_Response_Rev0/Implementation_Rev0.txt)。
+
 2026-11-27 校正改版を実装：校正点はA/B、Cache書込みは回路＋点の一重指定、直接ADもA/B指定へ切替。必須3回路×A/Bの上下限をルートcalibration_limits.pyで管理し、送信直前に共通検証する。旧形式は拒否。現行契約は[校正実装仕様Rev.0](Calibration_AB_Implementation_20261127_Rev0.md)を優先する。以下の過去日付の旧点表記・実装許可待ちは履歴であり現行書式ではない。サンプル個体限定・AR小数保持等のOpen Issueは維持。2026-11-27に親Picoへ配置し、36件読戻し一致・起動・保護処理を確認。[親Pico配置結果Rev.1](Calibration_AB_Pico_Deployment_20261127_Rev1/Result.md)参照。実測校正は未実施。
 
 通信仕様基準: `reference/RW11用電源通信仕様書r1.pdf`（GVT-284454-001-00、初版 2026/9/4）。基準切替日: 2026-09-07。D6は過去比較用。未確定事項・暫定値は引き続きOpen Issuesに従う。
@@ -38,11 +42,11 @@ ATE format:
 | Off | Len | Field | Signed | ATE |
 |---:|---:|---|---|---|
 |0|4|VOUT12|No|mV /1000 -> V|
-|4|4|IOUT12|No|mA /1000 -> A|
+|4|4|IOUT12|No|mA integer 0..65535|
 |8|4|BATT_VOLT|No|V|
 |12|4|CHG_VOLT|No|V|
-|16|4|CHG_CURR|No|A|
-|20|4|BATT_CURR|No|A|
+|16|4|CHG_CURR|No|mA integer 0..65535|
+|20|4|BATT_CURR|No|mA integer 0..65535|
 |24|2|BATT_SOC_WH|Yes|%|
 |26|2|BATT_SOC_MAH|Yes|%|
 |28|2|BATT_TEMP|Yes|degC|

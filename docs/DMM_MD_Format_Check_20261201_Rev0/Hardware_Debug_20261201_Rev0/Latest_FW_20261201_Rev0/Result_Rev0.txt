@@ -1,0 +1,69 @@
+2026-12-01 本日修正分の親Pico書込み・限定実機検証 Rev.0
+
+結論
+本日修正分をCOM14親Picoへ書込み済み。全37ファイルの起動後SHA-256照合一致。
+管理用記録ID: NF55G_Pico_20261201_Rev1（開発候補。FW応答への版数埋込みではない）。
+INFO_REFRESHでERR:ACK_TIMEOUTが再現したため、『問題なし／最新版確定』は保留。
+アプリを通常常駐へ戻し、PC側COM14接続を終了。監視は開始していない。
+
+変更内容・配置
+対象UID: 2d35a1e11ac125e3、COM14、MicroPython 1.28 Pico 2。
+配置対象: src/main.py、external_instrument_link.py、calibration_acquisition.py、
+calibration_write.py、config.py（計5ファイル、配置先はCandidate_Manifest参照）。
+すでに同一内容だった絶対値処理も含めて一式照合した。
+CAL_MEASURE取得完了／CAL_MEASUREMENT照会: 絶対値・指数なし・単位なし・IDなしの小数点付き数値。
+内部の符号付きDMM原文と詳細ログは保持する。
+校正書込み: 絶対値にしてから既存範囲保護とfloat32化。AR_READは読戻しのみ、判定はATE。
+HOST fault後の次の明示要求で一度だけ復旧。旧要求の再送はしない。
+実機設定（校正・外部機器・QR有効）を保持し、EXTERNAL_AUTO_RECOVERY=Trueを明示。
+汎用configの校正診断既定False、実機診断対象S1.14B/000001限定、FU禁止は維持。
+PC退避backup/37件、実機退避/_fw_before_latest_20261201_rev1_a2。
+初回は旧アプリのRAM上でmainのcompileがMemoryErrorとなり配置置換前に中止。
+新しいraw REPL RAMで再実行し、5件compile・配置・読戻し・通常再起動を完了した。
+
+確認できた事実
+・実機configを含む配置payloadでHost Unit Test / Mock NF55G Test 全648件成功（13.856秒）。
+・起動後37件SHA一致、ATE/NF UART生成、SD OK、外部機器/QR初期化エラーなし。
+・実機試行T001534: 負のDMM原文-000.0009E-03（V）をmVへ換算した内部値
+  -000.0009E+00に対し、CAL_MEASURE_BATT_CHG A 10000 MD?と
+  CAL_MEASUREMENT_BATT_CHG? Aの正常応答はともに0.0009。
+・親リンクfaultを意図的に立てた後、次のEXT_QUERY 10000 R?でHOST復旧。
+  RECOVERY START/RESET_WAIT/READYを記録し、HOST nonceが変化、R3応答を取得。
+  自然発生faultの原因解決や全条件の耐久合格を意味しない。
+・実MicroPython上の独立RAM模擬で-1.85からAD本文413FECCCCD（+1.85）を生成。
+  AR REF 00000000/00000001/00000002の全てをそのまま返し、一致判定なし。
+  ここでのAD/ARは模擬プロトコルだけであり、製品へは送信していない。
+・書込み直前パラメータ照合は別途Report_Rev0.txtに記録済み（独立144条件、関連29試験）。
+  BATT_CHG Aは1.48～2.22 Aを維持。0.8086 Aを範囲外として拒否する。
+  calibration_limits.pyの実機SHAは340bb0d3090032b64826aedf21cef2b9a7747b501a4bdc75f281a09ed665442b。
+・接続製品S1.14B/000832は先行試行で確認済み。今回最終試行はD5失敗でINFO無効。
+  AR_READ_BATT_CHG AはERR:CAL_SAMPLE_IDENTITYで拒否。診断個体制限は変更していない。
+・最終試行の実製品コマンドはD5のみ（リトライあり）。実製品AD/AR/FU送信なし。
+・TEST_END OK、PICO_SELF_CHECK全項目OK、SD_STATUS OK、LOG_DROP_COUNT 0、COMM IDLE。
+  SD原本20261201_142616_T001534.csvをReal_SD_Debug_Log.csvへ回収。
+
+未解決の事実
+INFO_REFRESHはD5を2回送信（Command Retry=1）、411msでERR:ACK_TIMEOUT、ambiguous=True。
+最終SD記録には対応するNF55 RX記録なし。ATEの応答待ちtimeoutとは異なる。
+この記録だけから配線、製品状態、製品FW、受信同期のどれが原因かは断定しない。
+ユーザー指定の個体制限を維持し、実製品校正書込み／読戻し試験は対象外とした。
+
+未確認事項・最新版の扱い
+・実ATE UART線を通したATEプログラムの受信・判定は未検証。
+  実機の共通コマンド処理をUSB診断から呼び出し、ATE UARTサーバを一時退避して検証した。
+・許可個体000001への実AD/AR通し、全回路・全範囲の精度、量産複合Timingは未確認。
+・D5 ACK_TIMEOUTの原因特定・復旧を残す。通信仕様・Retry・個体制限を独断で変更しない。
+・既存Open Issue（過去SD欠落、製品REF表現等）はCloseしない。
+・書込み済み開発候補として保管し、最新版承認・量産承認は記録しない。
+
+証跡
+Candidate_Manifest_Rev0.json: 準備時点の候補（hardware_applied=Falseは当時の状態）。
+applied.json: 書込み5件・読戻し・再起動指示。
+Boot_Verification_Rev0.json: 起動後全37件照合。
+Hardware_Debug_Result_Rev0.json: 最終実機試験。Attempt1～4は先行診断の履歴。
+RAM_Calibration_Debug_Rev0.json / Real_DMM_Measurement_Rev0.json / Real_SD_Debug_Log.csv。
+Payload_Host_Mock_Test_Rev0.log: 全648件結果。
+Final_Status_Rev0.json: 現在の配置・検証・最新版保留状態。
+前パラメータ監査: ../Prewrite_Parameter_Check_Rev0/Report_Rev0.txt。
+配布一式ZIPはpayload以下の37件とmanifest・検証記録・本報告を含む。
+設定はこの親Pico個体用。他個体へそのまま配置するための汎用設定ではない。

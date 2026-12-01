@@ -1,0 +1,62 @@
+絶対値書込み・読戻し無判定 対応結果 Rev.0
+日付: 2026-12-01
+ユーザー指示: 負の戻り値を書き込まず絶対値へ変換。小数丸めで読戻し値が一致しなくても
+Picoで判定せず、読戻し値だけを返してATEが判定する。
+結果: ソース実装・全647件成功・実機COM14へ適用・常駐と監視再開完了。
+
+実装
+src/calibration_write.pyへabsolute_write_valueを追加。
+全CAL_WRITE／AD直接指定の共通_write_valueで、先頭の負号だけを除去してから
+既存の範囲保護・float32化・AD送信を行う。指数部の符号と十進桁は維持する。
+例: -1.85 → 1.85 → 3FECCCCD。
+DMM原文・実測Cache・取得照会値の符号は変更しない。
+拒否／書込みログにinput（元の符号付き値）とvalue（絶対値候補）を併記。
+AR_READは既に比較なしの実装だったため、その仕様を維持しコメント・回帰を補強した。
+REF原文とADCを返すのみで、丸め補正・一致／不一致・製品PASS/FAIL判定はしない。
+AD後の自動ARなし、旧AD_VERIFYはVERIFY_DISABLEDのまま無送信拒否。
+
+試験
+関連29件成功後、Host Unit／Mock NF55Gを含む全回帰を実行。
+.venv/Scripts/python.exe -B -m unittest discover -s tests -v
+647件、15.150秒、OK。
+新規test_calibration_absolute_write.pyの6試験には、3回路×A/Bの負Cache値、
+負の直接指定、旧取得ID式、指数符号と精度、厳密範囲外の無送信・Cache保全、
+書込み1.85に対するREF0／1／2の無判定返却を含む。
+既存の直接指定・範囲保護試験を新しい絶対値書込み契約へ更新した。
+
+実機反映
+COM14／UID=2d35a1e11ac125e3。
+対象は/src/calibration_write.pyの1ファイル。
+SHA-256: f7cf2b1d905754e2092bb26f9921039d002034e21967a5810fbe6cf6e49fbaea
+旧実機原文をdevice_calibration_write_before.pyへ保存し、実機にも
+/_absolute_write_before_20261201_rev0.pyとして退避。
+別ファイルへ段階書込み、MicroPython構文compile、SHA・PC読戻し確認後に置換。
+新モジュールを実行中アプリへ接続し、同じmeasurements/protocol/cache/loggerと
+照会済み辞書を維持した。src.mainのクラス参照も更新。
+試行T001520、測定generation=8、Cache件数=0、
+照会済み記録={}、test_running／logger_active／SD状態を前後で保持。
+実機上で-1.85の絶対値が正のfloat32 3FECCCCDになることを確認。
+37ファイルを照合し、他のソース・校正上下限・有効設定config.pyを変更していない。
+親の再起動・TEST_END・AD／AR／FUの実機指令は実行せず、app.runを再開した。
+配置時の試行は既に有効なため、新しいTEST_STARTを強制していない。
+
+監視
+旧監視を一時解放後、COM14_Monitor_After_Absolute_Rev0へ受信専用監視を再開。
+監視停止中のUSBミラーログ連続性は保証しない。
+実ATEからの後続指令による実AD送信・実AR応答は本結果時点で未検証。
+
+維持する条件と残事項
+絶対値化後にも既存の書込み許可範囲を確認する。
+過去の実測-0.8072 Aは絶対値0.8072 AでもBATT_CHG Aの1.48～2.22 A外で、
+その値を使えばCAL_WRITE_RANGEになる。範囲を拡大・解除する変更は行っていない。
+試行・INFOの対象個体S1.14B／000001・最新測定・照会済み条件も維持。
+ARの丸め値から失われた小数をPicoで復元しない。判定・採否はATEが行う。
+実校正精度・製品側のREF表現・実機書込み読戻し通し・量産Timing等は未確認。
+既存Issueを一括Closeしない。
+
+変更ファイル
+src/calibration_write.py、tests/test_calibration_absolute_write.py（新規）、
+tests/test_direct_ad.py、tests/test_calibration_guard.py、関連5文書を同時更新。
+本案件内へ候補・manifest・旧実機原文・読戻し・配置操作・試験ログを保存。
+詳細: Implementation_Spec_Rev0.txt、Manifest_Rev0.json、Deployment_Result_Rev0.json、
+Host_Mock_Test_Rev0.log、deployment_operations.jsonl。

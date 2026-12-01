@@ -1,0 +1,15 @@
+読戻し整数返却 修正結果 2026-12-01 Rev.0
+
+13.4.1の電流3項目はmA整数を保持し、IOUT12?／CHG_CURR?／BATT_CURR?へそのまま返す。
+例HEX 073A→1850、FFFF→65535。Aへの÷1000換算・小数点付加なし。
+AR_READも選択点REF8を十進整数単独で返す。例0000073A→1850。
+ARの8桁REFを通常電流の4桁へ切詰めず、正式物理単位の未確定Issueは維持。
+ADC/REF原文はログ保持し、書込み値との比較・小数補完・製品PASS判定は行わない。
+DMM測定取得・照会の小数返却、電圧Query等は今回変更しない。
+全ソースHost/Mock672件が20.530秒で成功。
+実機config込み配置候補の関連62件も成功。
+配置候補は実機既存37件にcalibration_write.py／nf55_decode.pyの2件だけを反映。
+別案件ADU/BBUの未配置変更は含めない。
+実機への書込み・変更後の実ATE受信・製品AR・量産Timingは未確認。監視は継続。
+詳細Implementation_Rev0.txt、全37件SHA Candidate_Manifest_Rev0.json、
+試験Host_Mock_Test_Rev0.log／Payload_Focused_Test_Rev0.logを参照。

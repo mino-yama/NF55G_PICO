@@ -1,0 +1,20 @@
+{
+  "qr_example": "US250A-CGXE-009491-101A1.2601000001",
+  "ss_ascii": "FFFFFFA1. 26010000010000000000000000000000000000FF",
+  "ss_hex": "46464646464641312E2032363031303030303031303030303030303030303030303030303030303030303030303030304646",
+  "length": 50,
+  "scope": "Host simulation only; no product write",
+  "fields": {
+    "FW_REV": "FFFFFF",
+    "UNIT_REV": "A1. ",
+    "UNIT_LOT": "2601",
+    "UNIT_SERIAL": "000001",
+    "ADU_REV": "0000",
+    "ADU_LOT": "0000",
+    "ADU_SERIAL": "000000",
+    "BBU_REV": "0000",
+    "BBU_LOT": "0000",
+    "BBU_SERIAL": "000000",
+    "RESERVED": "FF"
+  }
+}

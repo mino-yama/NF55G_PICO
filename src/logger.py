@@ -50,6 +50,16 @@ def _raw_ascii(raw_hex):
     )
 
 
+def _repl_mirror_row(row):
+    if len(row) != len(CSV_FIELDS):
+        return row
+    if row[1] == "NF55" and row[4] == "RAW":
+        return row[:5] + ("", "") + row[7:]
+    if row[1] == "CAL" and row[4] == "AR_READ":
+        return row[:5] + ("", "") + row[7:13] + ("raw response retained in SD log",)
+    return row
+
+
 class LoggerError(RuntimeError):
     pass
 
@@ -406,7 +416,7 @@ class Logger:
                 self.queue = []
                 return written
             if self.repl_sink is not None:
-                self.repl_sink.write_record(row)
+                self.repl_sink.write_record(_repl_mirror_row(row))
             self.queue.pop(0)
             written += 1
             self.records_since_flush += 1

@@ -1,0 +1,50 @@
+{
+  "status": "DEPLOYED_AND_APP_RESUMED_WITH_SD_MOUNT_ERR",
+  "port": "COM14",
+  "uid": "2d35a1e11ac125e3",
+  "trial_closed": {
+    "trial_id": "T001548",
+    "test_end_response": "OK",
+    "logger_active": false,
+    "queue_empty": true,
+    "sd_file_closed": true,
+    "sd_status_at_close": "OK"
+  },
+  "targets": {
+    "/src/logger.py": "5d517b604c3fe0ddf9d65ed023b42004bf889bdaa5f9454764542d3f168f910f",
+    "/src/qr_write_session.py": "89de1aafd7b0a46bdff578a1c86fc1a1afcf01303caa59de75c98f55c43ab944",
+    "/manufacturing_parameters.py": "8ed832160e8b47927a555556f41dfb13f2b4159153dc8e09359c8ef377e34644"
+  },
+  "device_backups": "/_latest_src_backup_20261201_174515",
+  "config_sha256_preserved": "516aa258cfa737338e7e56d37e1bbe485eb5c1430336584654c25119fc886dbf",
+  "config_written": false,
+  "normal_entrypoint": "/main.py",
+  "normal_entrypoint_sha256": "b0b2a60bdabebe7f7f576039755b6e135be3731f9a2470d991b95ca540a21b93",
+  "manual_start_after_auto_start_check": true,
+  "post_start_verification": {
+    "idn": "NF55G_PICO_FIXTURE,Rev.0",
+    "pico_self_check": "NG:ATE_UART=OK;NF55_UART=OK;RTC=OK;LOGGER=MOUNT_ERR",
+    "sd_status": "MOUNT_ERR",
+    "log_drop_count": "0",
+    "trial_running": false,
+    "logger_active": false,
+    "comm_busy": false,
+    "last_nf55_transaction_present": false,
+    "config": {
+      "EXTERNAL_INSTRUMENT_ENABLED": true,
+      "EXTERNAL_HOST_CHIPID": "BFCF2EDB84B0B37F",
+      "QR_HOST_ENABLED": true,
+      "QR_HOST_ARM_ENABLED": true,
+      "CALIBRATION_SAMPLE_ENABLED": true,
+      "CALIBRATION_SAMPLE_SERIAL_CHECK_ENABLED": false,
+      "ATE_RESPONSE_TERMINATOR": "CR",
+      "REPL_LOG_ENABLED": true
+    }
+  },
+  "product_commands_sent": false,
+  "nf55g_transactions_sent": false,
+  "host_mock_regression_tests": 675,
+  "focused_ar_logger_tests": 33,
+  "port_closed_after_app_resume": true,
+  "remaining_issue": "SD MOUNT_ERR; unchanged firmware deployment did not attempt SD reinitialization"
+}

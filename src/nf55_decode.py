@@ -83,11 +83,11 @@ def decode_realtime(data):
     _require_len(text, 50, "REALTIME")
     return {
         "VOUT12": _fixed(_slice(text, 0, 4), 1000),
-        "IOUT12": _fixed(_slice(text, 4, 4), 1000),
+        "IOUT12": _num(_slice(text, 4, 4)),  # r1 13.4.1：mA整数を保持する。
         "BATT_VOLT": _fixed(_slice(text, 8, 4), 1000),
         "CHG_VOLT": _fixed(_slice(text, 12, 4), 1000),
-        "CHG_CURR": _fixed(_slice(text, 16, 4), 1000),
-        "BATT_CURR": _fixed(_slice(text, 20, 4), 1000),
+        "CHG_CURR": _num(_slice(text, 16, 4)),
+        "BATT_CURR": _num(_slice(text, 20, 4)),
         "BATT_SOC_WH": _signed8(_slice(text, 24, 2)),
         "BATT_SOC_MAH": _signed8(_slice(text, 26, 2)),
         "BATT_TEMP": _signed8(_slice(text, 28, 2)),

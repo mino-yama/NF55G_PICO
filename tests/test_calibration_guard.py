@@ -78,6 +78,35 @@ class CalibrationGuardTests(unittest.TestCase):
                 self.assertEqual(h.ate('AD_4_A_1.85'), 'ERR:AD_WRITE_SETTINGS')
                 self.assertEqual(h.scenario.handled_command_count, 1)
 
+    def test_charge_b_expanded_range_accepts_new_values_without_relaxing_a(self):
+        # B点の拡張域と厳密な新上限を両入口で確認し、A点の保護も維持する。
+        for point, value, allowed in (('B', '0.8086', True), ('B', '0.9', True),
+                                      ('B', '0.9000000001', False),
+                                      ('B', '0.3999999999', False),
+                                      ('A', '0.8086', False)):
+            for sign in ('', '-'):
+                for direct in (True, False):
+                    candidate = sign + value
+                    with self.subTest(point=point, value=candidate, direct=direct):
+                        h, wire = self.fixture('BATT_CHG', point)
+                        if direct:
+                            command = 'AD_BATT_CHG_{}_{}'.format(point, candidate)
+                            error = 'ERR:AD_WRITE_RANGE'
+                        else:
+                            token = h.app.measurements.begin('BATT_CHG', point)
+                            h.app.measurements.complete(token, b'raw', candidate, 'mV')
+                            h.ate('CAL_MEASUREMENT_BATT_CHG? ' + point)
+                            command = 'CAL_WRITE_BATT_CHG ' + point
+                            error = 'ERR:CAL_WRITE_RANGE'
+                        before = list(h.uart.tx_log)
+                        reply = h.ate(command)
+                        if allowed:
+                            self.assertTrue(reply.startswith('OK:'), reply)
+                            payload = struct.pack('>f', float(value)).hex().upper().encode()
+                            self.assertIn(build_frame('AD', wire + payload), h.uart.tx_log)
+                        else:
+                            self.assertEqual(reply, error)
+                            self.assertEqual(h.uart.tx_log, before)
     def test_rejected_candidate_preserves_caches_and_query_record(self):
         h, _ = self.fixture('BATT_CHG', 'A')
         self.assertTrue(h.ate('AD_4_A_1.85').startswith('OK:'))
@@ -86,7 +115,7 @@ class CalibrationGuardTests(unittest.TestCase):
         h.ate('CAL_MEASUREMENT_DISCHG_I? A')
         h.app.cache.validate('DATA', {'old': 1}, 'D0')
         before = list(h.uart.tx_log)
-        for command in ('CAL_WRITE_DISCHG_I A', 'AD_1_A_0', 'AD_1_A_-44'):
+        for command in ('CAL_WRITE_DISCHG_I A', 'AD_1_A_0', 'AD_1_A_-100'):
             self.assertTrue(h.ate(command).endswith('_RANGE'))
         self.assertEqual(h.uart.tx_log, before)
         self.assertEqual(h.app.measurements.get(token)['value_text'], '0')

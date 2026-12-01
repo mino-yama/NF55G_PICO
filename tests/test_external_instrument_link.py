@@ -8,6 +8,7 @@ import subprocess
 import tempfile
 import unittest
 
+from src.calibration_acquisition import acquisition_id
 from src.external_instrument_contract import encode_frame, decode_frame, parse_monitor_request
 from src.external_instrument_link import ExternalInstrumentLink, FrameReader
 from src.external_instrument_relay import RelayError
@@ -491,16 +492,17 @@ class NativeRelayLinkTests(unittest.TestCase):
         self.assertTrue(self.request().startswith('OK:EXT_RX:32:'))
         self.assertEqual(self.transport.commands, [b'*IDN?\r\n'])
 
-    def test_reset_done_preserves_existing_parent_fault(self):
+    def test_reset_done_ready_releases_parent_fault_and_requires_new_hello(self):
         self.link.fault = True
         self.transport.auto_ack_transmission = True
         self.transport.reboot_on_reset_ack = True
         self.assertTrue(self.run_management('RESET').startswith('OK:HOST_RESET_ACCEPTED:'))
         self.assertTrue(self.run_management('INFO').startswith('OK:HOST_RESET_DONE:'))
-        with self.assertRaisesRegex(RelayError, 'RECOVERY_REQUIRED'):
-            self.link.start(parse_monitor_request(b'EXT_QUERY 2000 *IDN?'))
-        self.assertTrue(self.link.fault)
+        self.assertFalse(self.link.fault)
+        self.assertIsNone(self.link.session)
         self.assertEqual(self.transport.commands, [])
+        self.assertTrue(self.request().startswith('OK:EXT_RX:32:'))
+        self.assertEqual(self.transport.commands, [b'*IDN?\r\n'])
 
     def test_reset_ack_loss_is_result_unknown_and_latches_parent_fault(self):
         self.transport.drop_kinds.add('K')
@@ -541,12 +543,11 @@ class NativeRelayLinkTests(unittest.TestCase):
             for point in ('A', 'B'):
                 self.transport.responses = [b'"VOLT:DC"\r\n', b'-001.8500E-03\r\n']
                 reply = self.calibration_request(app, target, point)
-                self.assertTrue(reply.startswith('OK:CAL_MEASURE:'), reply)
-                token_id = reply.split(':', 2)[2]
+                self.assertEqual(reply, '0.0018500' if target == 'BATT_V' else '1.8500')
+                token_id = acquisition_id(app.measurements.latest_token(target, point))
                 before = list(self.transport.commands)
                 query = app.execute_ate_line('CAL_MEASUREMENT? ' + token_id)
-                unit_fields = ':-001.8500E-03:V:-001.8500E-03:V:' if target == 'BATT_V' else ':-001.8500E+00:mV:-001.8500E+00:A:'
-                self.assertIn(unit_fields, query)
+                self.assertEqual(query, '0.0018500' if target == 'BATT_V' else '1.8500')
                 self.assertEqual(self.transport.commands, before)
         self.assertEqual(self.transport.commands, [b':SENS:FUNC?\r\n', b':READ?\r\n'] * 6)
         self.assertEqual(nf.tx_log, [])
@@ -588,14 +589,18 @@ class NativeRelayLinkTests(unittest.TestCase):
             with self.subTest(circuit=circuit, point=point):
                 self.transport.responses = [b'"VOLT:DC"\r\n', raw]
                 measured = exchange(f'CAL_MEASURE_{circuit} {point} 2000 :READ?')
-                self.assertTrue(measured.startswith('OK:CAL_MEASURE:'), measured)
-                token = measured.split(':')[-1]
+                expected = {'11': '44.2500', '12': '0.3000', '41': '1.8500',
+                            '42': '0.5000', '21': '8.12500', '22': '5.25000'}[type_point]
+                self.assertEqual(measured, expected)
                 self.assertEqual(exchange(f'AD_VERIFY_{circuit} {destination}'), 'ERR:VERIFY_DISABLED')
                 instrument_requests = list(self.transport.commands)
                 before = scenario.handled_command_count
                 cached = exchange(f'CAL_MEASUREMENT_{circuit}? {point}')
-                self.assertTrue(cached.startswith(f'OK:CAL_MEASUREMENT:{token}:{circuit}:{point}:'))
-                self.assertEqual(cached.rsplit(':', 1)[-1], raw.hex().upper())
+                expected = {'11': '44.2500', '12': '0.3000', '41': '1.8500',
+                            '42': '0.5000', '21': '8.12500', '22': '5.25000'}[type_point]
+                self.assertEqual(cached, expected)
+                current = app.measurements.latest_token(circuit, point)
+                self.assertEqual(app.measurements.get(current)['raw'], raw)
                 self.assertEqual(scenario.handled_command_count, before)
                 scenario.add(ScenarioStep.ack_response('AD', type_point.encode() + b'00012344A8699A'))
                 value8 = struct.pack('>f', value).hex().upper()
@@ -605,7 +610,7 @@ class NativeRelayLinkTests(unittest.TestCase):
                 self.assertIn(build_frame('AD', (type_point + value8).encode()), nf.tx_log)
                 scenario.add(ScenarioStep.ack_response('AR', b'00012300000001' * 10))
                 self.assertEqual(exchange(f'AR_READ_{circuit} {destination}'),
-                                 f'OK:AR_READ:{circuit}:{destination}:291:00000001')
+                                 '1')
                 self.assertEqual(exchange(f'CAL_MEASUREMENT_{circuit}? {point}'), 'ERR:CAL_MEASUREMENT_INVALID')
                 self.assertEqual(scenario.handled_command_count, before + 2)
                 self.assertEqual(self.transport.commands, instrument_requests)
@@ -636,7 +641,7 @@ class NativeRelayLinkTests(unittest.TestCase):
         self.assertEqual(app.execute_ate_line('TEST_START'), 'OK')
         self.assertFalse(app.cache.is_valid('STATUS'))
         self.transport.responses = [b'"VOLT:DC"\r\n', b'+09.62123E+00\r\n']
-        self.assertTrue(self.calibration_request(app).startswith('OK:CAL_MEASURE:'))
+        self.assertEqual(self.calibration_request(app), '9.62123')
         self.assertFalse(app.cache.is_valid('STATUS'))
         self.assertTrue(all(not app.cache.is_valid(name) for name in app.cache._entries))
         self.assertEqual(nf.tx_log, [])
@@ -644,7 +649,8 @@ class NativeRelayLinkTests(unittest.TestCase):
     def test_calibration_native_bad_reacquisition_never_restores_prior_id(self):
         app, nf = self.calibration_app()
         self.transport.responses = [b'"VOLT:DC"\r\n', b'+09.62123E+00\r\n']
-        old_id = self.calibration_request(app).split(':', 2)[2]
+        self.assertEqual(self.calibration_request(app), '9.62123')
+        old_id = acquisition_id(app.measurements.latest_token('BATT_V', 'A'))
         self.transport.responses = [b'"VOLT:DC"\r\n', b'+9.999999E+37\r\n']
         self.assertEqual(self.calibration_request(app), 'ERR:CAL_MEASUREMENT_OVERRANGE')
         self.assertEqual(app.execute_ate_line('CAL_MEASUREMENT? ' + old_id), 'ERR:CAL_MEASUREMENT_INVALID')
@@ -663,7 +669,7 @@ class NativeRelayLinkTests(unittest.TestCase):
             if reply is not None:
                 break
             self.clock.sleep_ms(1)
-        self.assertTrue(reply.startswith('OK:CAL_MEASURE:'), reply)
+        self.assertEqual(reply, '9.62123')
         self.assertEqual(nf.tx_log, [])
 
     def test_calibration_native_timeout_keeps_link_fault_and_never_sends_read(self):

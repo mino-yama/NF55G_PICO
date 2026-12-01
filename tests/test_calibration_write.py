@@ -32,13 +32,13 @@ class CalibrationWriteIntegrationTests(unittest.TestCase):
         self.assertEqual(self.ate(command), 'ERR:CAL_SAMPLE_IDENTITY')
         self.assertEqual(self.ate('INFO_REFRESH'), 'OK')
         self.assertEqual(self.ate(command), 'ERR:CAL_WRITE_NOT_QUERIED')
-        self.assertTrue(self.ate('CAL_MEASUREMENT? ' + measure).startswith('OK:CAL_MEASUREMENT:'))
+        self.assertEqual(self.ate('CAL_MEASUREMENT? ' + measure), '1.85')
         self.assertEqual(self.scenario.handled_command_count, 1)
         self.assertEqual(self.ate(command), 'OK:CAL_WRITE')
         self.assertIn(build_frame('AD', b'413FECCCCD'), self.uart.tx_log)
         self.assertEqual(self.ate(command), 'ERR:CAL_MEASUREMENT_INVALID')
         self.assertNotIn(build_frame('AR'), self.uart.tx_log)
-        self.assertEqual(self.ate('AR_READ_BATT_CHG A'), 'OK:AR_READ:BATT_CHG:A:1:00000001')
+        self.assertEqual(self.ate('AR_READ_BATT_CHG A'), '1')
         self.assertEqual(self.scenario.handled_command_count, 3)
         self.assertEqual(self.ate('TEST_END'), 'OK')
         self.assertEqual(self.ate('AR_READ_BATT_CHG A'), 'ERR:CAL_NO_ACTIVE_TRIAL')
@@ -77,14 +77,14 @@ class CalibrationWriteIntegrationTests(unittest.TestCase):
         self.assertEqual(self.ate('INFO_REFRESH'), 'OK')
         command = 'CAL_WRITE_BATT_CHG A'
         self.acquire('+1.85')
-        self.assertTrue(self.ate('CAL_MEASUREMENT_BATT_CHG? A').startswith('OK:CAL_MEASUREMENT:'))
+        self.assertEqual(self.ate('CAL_MEASUREMENT_BATT_CHG? A'), '1.85')
         latest = self.acquire('+1.974')
         self.assertEqual(self.ate(command), 'ERR:CAL_WRITE_NOT_QUERIED')
-        self.assertIn(latest, self.ate('CAL_MEASUREMENT_BATT_CHG? A'))
+        self.assertEqual(self.ate('CAL_MEASUREMENT_BATT_CHG? A'), '1.974')
         value8 = struct.pack('>f', 1.974).hex().upper()
         self.assertEqual(self.ate(command), 'OK:CAL_WRITE:' + value8 + ':1:34282A3434342D2B')
         self.assertIn(build_frame('AD', ('41' + value8).encode()), self.uart.tx_log)
-        self.assertEqual(self.ate('AR_READ_BATT_CHG A'), 'OK:AR_READ:BATT_CHG:A:1:00000001')
+        self.assertEqual(self.ate('AR_READ_BATT_CHG A'), '1')
         self.assertEqual(self.ate('CAL_MEASUREMENT_BATT_CHG? A'), 'ERR:CAL_MEASUREMENT_INVALID')
 
     def test_three_circuits_use_explicit_product_points_and_keep_separate_records(self):
@@ -99,24 +99,24 @@ class CalibrationWriteIntegrationTests(unittest.TestCase):
         for target, measurement_point, product_point, type_point, unit, value in cases:
             token = self.app.measurements.begin(target, measurement_point)
             self.app.measurements.complete(token, b'original\r\n', value, unit)
-            self.assertIn(acquisition_id(token), self.ate(f'CAL_MEASUREMENT_{target}? {measurement_point}'))
+            self.assertEqual(self.ate(f'CAL_MEASUREMENT_{target}? {measurement_point}'), value.lstrip('+'))
             self.assertTrue(self.ate(f'CAL_WRITE_{target} {measurement_point}').startswith('OK:CAL_WRITE:'))
             value8 = struct.pack('>f', float(value)).hex().upper()
             self.assertIn(build_frame('AD', (type_point + value8).encode()), self.uart.tx_log)
         for target, _, product_point, _, _, value in cases:
             value8 = struct.pack('>f', float(value)).hex().upper()
             self.assertEqual(self.ate(f'AR_READ_{target} {product_point}'),
-                             f'OK:AR_READ:{target}:{product_point}:1:00000001')
+                             '1')
         self.assertEqual(self.scenario.handled_command_count, 7)
 
-    def test_ar_readback_returns_raw_values_without_pico_comparison(self):
+    def test_ar_readback_returns_numeric_values_without_pico_comparison(self):
         readback = AR_RESPONSE[:84] + b'00000100000002' + AR_RESPONSE[98:]
         self.set_up_sample(ScenarioStep.ack_response('AR', readback),
                            ScenarioStep.ack_response('AR', AR_RESPONSE))
         self.assertEqual(self.ate('TEST_START'), 'OK')
         self.assertEqual(self.ate('INFO_REFRESH'), 'OK')
-        self.assertEqual(self.ate('AR_READ_BATT_CHG A'), 'OK:AR_READ:BATT_CHG:A:1:00000002')
-        self.assertEqual(self.ate('AR_READ_BATT_CHG A'), 'OK:AR_READ:BATT_CHG:A:1:00000001')
+        self.assertEqual(self.ate('AR_READ_BATT_CHG A'), '2')
+        self.assertEqual(self.ate('AR_READ_BATT_CHG A'), '1')
 
     def test_verify_commands_are_disabled_without_nf55g_transmission(self):
         self.set_up_sample()

@@ -29,7 +29,7 @@ from src.nf55_decode import (
 def realtime_payload():
     return (
         "2EE0"  # VOUT12 12.000 V
-        "03E8"  # IOUT12 1.000 A
+        "03E8"  # IOUT12 1000 mA
         "1770"  # BATT_VOLT
         "1800"  # CHG_VOLT
         "0064"  # CHG_CURR
@@ -150,11 +150,11 @@ GOLDEN_D0_TIME = {
 
 GOLDEN_D0_REALTIME = {
     "VOUT12": 12.0,
-    "IOUT12": 1.0,
+    "IOUT12": 1000,
     "BATT_VOLT": 6.0,
     "CHG_VOLT": 6.144,
-    "CHG_CURR": 0.1,
-    "BATT_CURR": 0.016,
+    "CHG_CURR": 100,
+    "BATT_CURR": 16,
     "BATT_SOC_WH": 100,
     "BATT_SOC_MAH": -2,
     "BATT_TEMP": 25,

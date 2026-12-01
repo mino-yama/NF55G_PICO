@@ -19,7 +19,7 @@ class DirectADTests(unittest.TestCase):
         self.assertEqual(self.ate('TEST_START'), 'OK')
         self.assertEqual(self.ate('INFO_REFRESH'), 'OK')
 
-    def test_all_five_types_and_two_points_encode_exact_manual_value(self):
+    def test_all_five_types_and_two_points_encode_manual_magnitude(self):
         for target, type_byte in DIRECT_AD_TYPES.items():
             for point in ('A', 'B'):
                 with self.subTest(target=target, point=point):
@@ -28,7 +28,7 @@ class DirectADTests(unittest.TestCase):
                     self.sample(ScenarioStep.ack_response('AD', response))
                     self.assertIsNone(self.app.external_link)
                     value = {'DISCHG_I': {'A': 44, 'B': 0.3}, 'BATT_CHG': {'A': 1.85, 'B': 0.5}, 'BATT_V': {'A': 8, 'B': 5}}.get(target, {'A': -1.85, 'B': -1.85})[point]
-                    expected = struct.pack('>f', value).hex().upper()
+                    expected = struct.pack('>f', abs(value)).hex().upper()
                     cmd = 'AD_{}_{}_{}'.format(type_byte.decode(), point, value)
                     self.assertEqual(self.ate(cmd), 'OK:AD_WRITE:{}:{}:{}:1:34282A3434342D2B'.format(
                         type_byte.decode(), point, expected))
@@ -37,7 +37,8 @@ class DirectADTests(unittest.TestCase):
                     self.assertEqual(self.scenario.handled_command_count, 2)
                     rows = str(self.app.logger.queue)
                     self.assertIn('ATE_DIRECT', rows)
-                    self.assertIn('value=' + str(value), rows)
+                    self.assertIn('input=' + str(value), rows)
+                    self.assertIn('value=' + str(abs(value)), rows)
 
     def test_named_type_and_product_point_aliases(self):
         self.assertEqual(parse_ate_command('AD_BATT_CHG_A_1.85').payload, ('BATT_CHG', 'A', '1.85'))
@@ -78,7 +79,7 @@ class DirectADTests(unittest.TestCase):
         self.assertTrue(self.ate('AD_4_A_1.85').startswith('OK:AD_WRITE:'))
         self.assertEqual(self.scenario.handled_command_count, 2)
         self.assertEqual(self.ate('AR_READ_BATT_CHG A'),
-                 'OK:AR_READ:BATT_CHG:A:1:00000001')
+                 '1')
         self.assertIsNone(self.app.cache.get('AR'))
         self.assertEqual(self.ate('TEST_END'), 'OK')
         self.assertEqual(self.ate('AR_READ_BATT_CHG A'), 'ERR:CAL_NO_ACTIVE_TRIAL')
@@ -110,7 +111,7 @@ class DirectADTests(unittest.TestCase):
         self.sample(ScenarioStep.ack_response('AD', b'4200000144A8699A'),
                     ScenarioStep.ack_response('AR', AR_RESPONSE))
         self.assertEqual(self.ate('AD_4_A_1.85'), 'ERR:AD_WRITE_RESPONSE:AMBIGUOUS=1')
-        self.assertEqual(self.ate('AR_READ_BATT_CHG A'), 'OK:AR_READ:BATT_CHG:A:1:00000001')
+        self.assertEqual(self.ate('AR_READ_BATT_CHG A'), '1')
 
     def test_uart_exception_is_ambiguous_and_never_retried(self):
         self.sample()

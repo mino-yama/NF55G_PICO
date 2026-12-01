@@ -1,5 +1,7 @@
 # NF55G試験治具 FW版数管理表
 
+2026-12-01 追記：上限変更設定`20261201-Rev0`を親UID `2d35a1e11ac125e3`（COM14）へ配置・再起動済み。直前開発候補から`/calibration_limits.py`のみ変更、全37件SHA一致。Host/Mock649件成功、実行中BATT_CHG B点0.4～0.9 A確認。D5既存課題により最新版確定は継続保留。旧候補ZIPは当時の設定のまま保持。[配置記録・新旧manifest](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/Charge_B_Limit_20261201_Rev0/Deployment_Result_Rev0.json)、[結果](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/Charge_B_Limit_20261201_Rev0/Result_Rev0.txt)。
+
 文書版: Rev.0  
 作成日: 2026-11-11  
 状態: 管理表の初版。量産リリース実績は未登録。
@@ -113,6 +115,33 @@ UF2 SHA-256: a95639a6062cd69ca670741bbd34a15e3465a7f75da2bd3dd0f993281c668c37。
 - 名称usb_submcu_qr_uart_probe、SDK2.2.0／RP2350 ARM Secure／専用2MB設定。GP0 UART0 TX、115200／8N1・送信専用、Type_C2 PIO Host。正式親子UARTやDMM対応版ではない。
 - UF2は79360byte、SHA-256 31da5f6f743fe6447fa03c56d223ccd6f12ecb074a8cc92374867e1cee754a70。[配布物・manifest・検証](USB_SubMCU_Host_Preparation_20261111/UART_FW_20261111/Result_Rev0.md)。
 - ビルド・ファイル解析・Host／Mock301件成功。基板書込み・実UART受信・QRは未実施。既存RAM版と配置済みUSB確認FW、元Flash退避は保持。
+
+
+## 2026-12-01 開発候補の配置・限定検証追記
+
+記録ID `NF55G_Pico_20261201_Rev1`。正式な版数方式の確定・FW応答への埋込みではない。親UID `2d35a1e11ac125e3`（COM14）へ5件書込み、起動後37件SHA一致。実機設定込みHost/Mock648件成功、DMM絶対値応答・HOST復旧・SD正常を確認。D5 ACK_TIMEOUTが残るため最新版確定保留、量産承認なし。診断個体S1.14B/000001制限維持、接続製品000832への実AD/AR未実施。
+
+[書込み・検証報告](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/Latest_FW_20261201_Rev0/Result_Rev0.txt)、[最終配置manifest](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/Latest_FW_20261201_Rev0/Final_Status_Rev0.json)。
+
+
+## 2026-12-01 校正号機照合の暫定OFF配置
+
+開発配置記録ID `NF55G_Pico_20261201_SerialGateOff_Rev0`。親UID `2d35a1e11ac125e3`へ2件配置、全37件SHA一致。正式版採番・最新版承認は行わず、暫定号機照合Falseとして記録。実機設定込み656件成功。実製品AD/ARは自動送信なし。[配置結果](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/Serial_Gate_Temporary_Off_Rev0/Result_Rev0.txt)。
+
+
+## 2026-12-01 整数返却2件の配置
+
+管理記録ID `NF55G_Pico_20261201_IntegerReadback_Rev0`。親UID `2d35a1e11ac125e3`（COM14）へcalibration_write.py／nf55_decode.pyを配置。全37件SHA一致、全672件／実機設定込み関連62件成功。SD OK/drop0、通常常駐復帰。実ATE通し・既存製品通信課題は継続し、最新版・量産承認なし。ADU/BBU別案件変更は未配置。[配置結果](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/Integer_Readback_Rev0/Deployment_Result_Rev0.txt)。
+
+
+## 2026-12-01 AR整数単独返却の確定再配置
+
+管理記録ID `NF55G_Pico_20261201_AR_Integer_Confirmed_Rev1`。親UID `2d35a1e11ac125e3`、COM14、1ファイル再配置・起動後全37件SHA一致。0有効の整数REF返却をRAM Mockで確認、関連37件成功。監視停止・ポート開放。量産承認なし。[配置結果](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/AR_Integer_Confirmed_Deployment_Rev1/Result_Rev1.txt)。
+
+
+## 2026-12-01 AR整形FW再配置 Rev.2
+
+管理記録ID `NF55G_Pico_20261201_AR_Integer_Confirmed_Rev2`。親COM14 UID `2d35a1e11ac125e3`へ1ファイル再書込み・再起動、全37件SHA一致。承認済み同一FWの関連37件・UART通し2件成功を参照。実RAM上AR経路の整数単独返却を確認、ポート開放。量産承認なし。[配置結果](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/AR_Integer_Confirmed_Deployment_Rev2/Result_Rev2.txt)。
 
 
 2026-12-01 QR HOST配置記録：A06FEA01012EC137、qr-arm-detail-20261201.1 → qr-arm-revnorm-detail-20261201.1。ユーザー指示により全Flash退避/独立verify後に配置・版確認・通常再起動要求済み。REV英数字保持、半角中点をASCIIピリオド化。実QR受入未確認、量産最新版への昇格は未実施。 [配置結果](QR_HOST_ERROR_20261201_Rev0/REV_Normalization_Deployment_Rev0/Report_Rev0.txt)。

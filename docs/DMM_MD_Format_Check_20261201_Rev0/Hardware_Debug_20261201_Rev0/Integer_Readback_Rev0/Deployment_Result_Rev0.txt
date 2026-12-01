@@ -1,0 +1,31 @@
+整数返却プログラム 書込み結果 2026-12-01 Rev.0
+
+親Pico COM14／UID 2d35a1e11ac125e3へ、整数返却2ファイルを配置・読戻し・再起動済み。
+配置対象: /src/calibration_write.py、/src/nf55_decode.py。
+管理記録ID: NF55G_Pico_20261201_IntegerReadback_Rev0（FW内版数埋込みではない）。
+書込み前37件SHA照合・全37件PC退避、実機上の対象2件退避を完了。
+実機退避先 /_fw_before_integer_readback_20261201_rev0。PC退避 backup/。
+既存試行T001540を終了し、ログfile閉・queue空・SD OK/drop0確認後に書込み。
+初回の退避後状態取得でカウンタ名を誤り停止したが、正式なdrop_countへ直して再確認。
+その時点ではFW配置前で、再確認後に2件compile・配置・読戻しを実行した。
+
+起動後確認
+全37件SHA-256が候補manifestと一致。通常アプリ常駐へ復帰済み。
+実MicroPython上の独立RAMデータでIOUT12=1850、CHG_CURR=500、BATT_CURR=65535を確認。
+AR整数整形の結果0／1／1850／65535／4294967295を確認。小数点・単位・ID・OKなし。
+このRAM検証では製品UARTへAD/AR/D0を送信せず、外部ATE通信結果とは区別する。
+校正有効True、6桁全域受付の号機照合False、BATT_CHG B上限0.9 Aを維持。
+SD OK、ログ欠落0、HOST/QR初期化エラーなし。
+全ソースHost/Mock672件成功、実機設定込み配置候補関連62件成功。
+
+監視と残事項
+従前のCOM14監視はUSBエラーで終了していたことを発見。新ログへ受信専用監視を再開する。
+監視の再開状態・保存先はCOM14_Monitor_After_Integer_Rev0/status.json／launch.json。
+新試行の実ATE受信・製品AR通し・量産Timingは未検証。既存NF55通信timeout課題も継続。
+最新版承認・量産承認は記録しない。
+別案件ADU/BBUの新パラメータ・QR変更は今回の配置対象に含めていない。
+
+証跡
+Predeployment_Rev0.json、applied.json、Deployment_Verification_Rev0.json、
+Final_Deployment_Status_Rev0.json、各operations.jsonl、backup/、payload/、readback/。
+試験ログHost_Mock_Test_Rev0.log、Payload_Focused_Test_Rev0.log。

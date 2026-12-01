@@ -1,4 +1,5 @@
-# 確認済みサンプルで、Cache採用またはATE直接指定のADを書込み、別指令ARで読戻す。
+# 対応FWの製品へ実測値の絶対値をADで書き込み、別指令ARで値だけを読戻す。
+# ARの丸め・切捨てによる不一致をPicoで判定せず、最終照合はATEへ委ねる。
 import binascii
 import struct
 
@@ -25,6 +26,13 @@ DIRECT_AD_TYPES = {'DISCHG_I': b'1', 'BATT_V': b'2', 'ACDC12V_V': b'3',
 SAMPLE_T2_MS = 1000  # AD書込みの診断期限。ARは承認済みのconfig.T2_AR_MSを使用。
 
 
+def absolute_write_value(value_text):
+    # 指数部の符号は維持し、数値全体の負号だけを外す。float変換前なので丸めない。
+    if not _decimal_text(value_text):
+        raise MeasurementError('AD_VALUE')
+    return value_text[1:] if value_text.startswith('-') else value_text
+
+
 def encode_ad_value(value_text):
     # ATEのA/V値をfloat32へ変換する。書込み範囲は送信直前に共通検証する。
     if not _decimal_text(value_text):
@@ -41,6 +49,15 @@ def encode_ad_value(value_text):
         if any(c in '123456789' for c in mantissa):
             raise MeasurementError('AD_VALUE')
     return encoded
+
+
+def ar_reference_reply(raw_ref):
+    # AR REF整数HEX8を十進整数として返す。単位換算・float32再解釈・小数点付加はしない。
+    # 2026-12-01ユーザー確定：0も有効な読戻し値。書込み値との比較・補完は行わない。
+    if (not isinstance(raw_ref, str) or len(raw_ref) != 8
+            or any(c not in '0123456789ABCDEFabcdef' for c in raw_ref)):
+        raise ValueError('AR_REF')
+    return str(int(raw_ref, 16))
 
 
 def parse_direct_ad(name, payload=None):
@@ -82,11 +99,21 @@ class SampleCalibrationWrite:
         return self.protocol.transact(command, data, t2_ms=t2_ms, expected_length=length,
                                       allow_command_retry=False)
 
+    def _identity_allowed(self):
+        # 号機限定だけを暫定停止できる。INFO欠落・非対応FW・不正号機は許可しない。
+        info = self.cache.get('INFO') or {}
+        serial = info.get('UNIT_SERIAL')
+        if info.get('FW_REV') != 'S1.14B':
+            return False
+        if not isinstance(serial, str) or len(serial) != 6 or any(c not in '0123456789' for c in serial):
+            return False
+        return (getattr(config, 'CALIBRATION_SAMPLE_SERIAL_CHECK_ENABLED', True) is False
+                or serial == '000001')
+
     def execute(self, name, payload):
         if not self.logger.test_running or not self.logger.active:
             return 'ERR:CAL_NO_ACTIVE_TRIAL'
-        info = self.cache.get('INFO') or {}
-        if (info.get('FW_REV'), info.get('UNIT_SERIAL')) != ('S1.14B', '000001'):
+        if not self._identity_allowed():
             return 'ERR:CAL_SAMPLE_IDENTITY'
         if name == 'AD_DIRECT':
             target, point, value_text = payload
@@ -120,7 +147,9 @@ class SampleCalibrationWrite:
 
     def _write_value(self, target, point, value_text, token=None, report_raw=False, direct=False):
         prefix = 'AD_WRITE' if direct else 'CAL_WRITE'
+        input_value_text = value_text
         try:
+            value_text = absolute_write_value(value_text)
             encoded = encode_ad_value(value_text)
         except MeasurementError:
             return 'ERR:' + prefix + '_VALUE'
@@ -131,8 +160,8 @@ class SampleCalibrationWrite:
             reply = 'ERR:' + prefix + '_' + guard_error
             # 拒否は未送信。Cache・照会済み記録・直前の正常書込み記録を消費しない。
             self.logger.log(category='CAL', event='REJECT', result=reply,
-                            detail='target={};point={};value={};settings={}'.format(
-                                target, point, value_text, self._settings_revision()))
+                            detail='target={};point={};input={};value={};settings={}'.format(
+                                target, point, input_value_text, value_text, self._settings_revision()))
             return reply
         value8 = binascii.hexlify(encoded).upper()
         # 製品通信の点番号への変換はここに集約する。
@@ -172,8 +201,8 @@ class SampleCalibrationWrite:
             reply = 'ERR:' + prefix + '_RESPONSE:AMBIGUOUS=1'
         else:
             reply = 'ERR:{}_{}:AMBIGUOUS={}'.format(prefix, result.error, int(result.ambiguous))
-        self._log('WRITE', reply, 'source={};target={};token={};point={};value={};VALUE8={};AD_DATA={};settings={}'.format(
-            'ATE_DIRECT' if direct else 'MEASUREMENT_CACHE', target, token, point, value_text,
+        self._log('WRITE', reply, 'source={};target={};token={};point={};input={};value={};VALUE8={};AD_DATA={};settings={}'.format(
+            'ATE_DIRECT' if direct else 'MEASUREMENT_CACHE', target, token, point, input_value_text, value_text,
             value8.decode(), (type_point + value8).decode(), self._settings_revision()), result)
         return reply
 
@@ -186,10 +215,10 @@ class SampleCalibrationWrite:
         return getattr(settings, 'SETTINGS_REV', 'INVALID')
 
     def readback(self, target, point):
+        # ATEへは選択点REFの数値だけを返す。原文/ADCはログに保持し、比較・小数復元はしない。
         if not self.logger.test_running or not self.logger.active:
             return 'ERR:CAL_NO_ACTIVE_TRIAL'
-        info = self.cache.get('INFO') or {}
-        if (info.get('FW_REV'), info.get('UNIT_SERIAL')) != ('S1.14B', '000001'):
+        if not self._identity_allowed():
             return 'ERR:CAL_SAMPLE_IDENTITY'
         if target not in DIRECT_AD_TYPES or point not in ('A', 'B'):
             return 'ERR:AR_READ_TARGET'
@@ -200,20 +229,22 @@ class SampleCalibrationWrite:
         except OSError:
             result = TransactionResult(False, 'AR', error='UART', ambiguous=True,
                                        elapsed_ms=None, response_retry_count=None)
+        raw_detail = ''
         if result.ok:
             try:
                 decoded = decode_ar(result.response_data)
                 prefix = 'AR_{}_{}'.format(target, point)
                 raw_ref = decoded[prefix + '_REF_RAW']
                 read_adc = decoded[prefix + '_ADC']
-                reply = 'OK:AR_READ:{}:{}:{}:{}'.format(target, point, read_adc, raw_ref)
+                raw_detail = ';ADC={};REF_RAW={}'.format(read_adc, raw_ref)
+                reply = ar_reference_reply(raw_ref)
             except (KeyError, ValueError):
                 reply = 'ERR:AR_READ_RESPONSE'
         elif result.error in ('ACK_TIMEOUT', 'RESP_TIMEOUT'):
             reply = 'ERR:AR_READ_TIMEOUT'
         else:
             reply = 'ERR:AR_READ_{}:AMBIGUOUS={}'.format(result.error, int(result.ambiguous))
-        self._log('AR_READ', reply, '{};{};result={}'.format(target, point, reply), result)
+        self._log('AR_READ', reply, '{};{}{};result={}'.format(target, point, raw_detail, reply), result)
         return reply
 
     def _log(self, event, reply, detail, result):

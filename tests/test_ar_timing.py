@@ -31,7 +31,7 @@ class ARTimingTests(unittest.TestCase):
         # 送信から119msでも、ACKから99msなら受理する。
         self.sample(119)
         reply = self.ate('AR_READ_BATT_CHG A')
-        self.assertEqual(reply, 'OK:AR_READ:BATT_CHG:A:1:00000002')
+        self.assertEqual(reply, '2')
         self.assertEqual(self.scenario.handled_command_count, 3)
         self.assertIsNone(self.app.cache.get("AR"))
 

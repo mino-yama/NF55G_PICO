@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-01",
+  "input": "F:/BANK_A/20261201_111906_T001510.csv",
+  "sha256": "392d235ed71bc61fbe1326f02e6af906ebb51d2f8139d4393cdb5ac796268041",
+  "raw_ascii": "-000.8033E-03\r\n",
+  "ate_reply": "OK:CAL_MEASUREMENT:00000004-00000003-BATT_CHG-A:BATT_CHG:A:-000.8033E+00:mV:-000.8033E+00:A:2D3030302E38303333452D30330D0A",
+  "checks": {
+    "raw_hex_roundtrip": true,
+    "reply_10_fields": true,
+    "raw_matches_reply_hex": true,
+    "measurement_unit_mV": true,
+    "candidate_unit_A": true,
+    "volts_times_1000_equals_mV": true,
+    "mV_equals_amperes_for_1_milliohm": true,
+    "acquired_detail_equals_ate_reply": true
+  },
+  "method": "Independent JavaScript BigInt decimal checks against CSV; Python application code not executed",
+  "python_tests": "Not executed: process creation denied (CreateProcessAsUserW access denied; node child_process spawn EPERM)"
+}

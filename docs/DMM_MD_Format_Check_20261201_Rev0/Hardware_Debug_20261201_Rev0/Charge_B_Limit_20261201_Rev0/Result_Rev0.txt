@@ -1,0 +1,36 @@
+校正書込み許可範囲の更新 2026-12-01 Rev.0
+
+ユーザー指定によりBATT_CHG B点上限を0.6 Aから0.9 Aへ変更。
+SETTINGS_REV: 20261127-Rev0 → 20261201-Rev0。
+回路・点 | 基準値 | 下限 | 上限 | 単位
+DISCHG_I A | 44 | 35.2 | 52.8 | A
+DISCHG_I B | 0.3 | 0.24 | 0.36 | A
+BATT_CHG A | 1.85 | 1.48 | 2.22 | A
+BATT_CHG B | 0.5 | 0.4 | 0.9 | A
+BATT_V A | 8 | 6.4 | 9.6 | V
+BATT_V B | 5 | 4.0 | 6.0 | V
+
+書込み前に絶対値へ変換し、下限以上・上限以下を許可する。
+B点では±0.8086、±0.9 Aを許可し、±0.9000000001、±0.3999999999 Aは拒否する。
+A点の±0.8086 Aは引き続き拒否する。
+上記を直接指定／Cache方式の両ATE入口からMock製品まで回帰試験に追加。
+製品PASS/FAIL判定、AR読戻しの無判定方針、診断個体制限は変更なし。
+
+変更: calibration_limits.py、tests/test_calibration_guard.py、関連仕様・試験仕様・CHANGELOG。
+ソース設定と案件内の配置用calibration_limits.pyを更新。
+過去の書込み前バックアップ・旧候補ZIP・実機検証証跡は当時の値のまま保持。
+ユーザーの追加指示「書込み」により、COM14親Picoへ設定1件を配置・読戻し・再起動済み。
+再起動後の読込版は20261201-Rev0、BATT_CHG B点は0.4～0.9 A。
+全37ファイルSHA-256照合一致。他36件は直前の候補版と同一。
+実機の純粋な範囲保護関数でB点-0.8086／0.9はALLOW、0.9000000001はRANGE、
+A点0.8086はRANGEを確認。製品への実AD/ARは送信していない。
+SD_STATUS=OK、通常アプリ常駐を再開しCOM14を閉じた。監視は開始していない。
+実機退避: /_cal_limits_before_20261201_rev0.py、PC退避: before_calibration_limits.py。
+読戻し: readback_calibration_limits.py、37件の新旧SHAとRAM値: Deployment_Result_Rev0.json。
+新設定SHA-256: 3f78922d31b2bc2dddb93c9d49bfe370ed338fd4adaea01c2283feb403e216f7。
+初回の再起動後確認はアプリ生成前に割り込んで失敗。起動待ちと通常REPL再起動後に確認完了。
+USB診断のIRQ割込みに伴うraw REPL接続失敗も再試行で解消。経過は操作ログへ保存。
+既存D5 ACK_TIMEOUTと最新版確定保留は継続。
+Host／Mock全649件が17.009秒で成功。結果はHost_Mock_Test_Rev0.logに保存。
+初回のテスト起動指定誤り（-t .）はDiscovery_Invocation_Error_Rev0.logへ保持し、
+プロジェクトのtests構造に合うdiscover -s testsで実行した結果を採用。

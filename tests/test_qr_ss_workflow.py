@@ -56,7 +56,7 @@ class QRSSWorkflowTests(unittest.TestCase):
         self.assertEqual(app.qr_write.ignored,1)
         self.assertEqual(app.execute_ate_line('QR_GET? '+token),'OK:QR_GET:'+token+':'+QR)
         data=self.review(app,token)
-        self.assertEqual(data,b'FFFFFFA1. 2601000001'+b'F'*30)
+        self.assertEqual(data,b'FFFFFFA1. 2601000001'+b'0'*28+b'FF')
         self.assertEqual(self.frames(uart),[])
         for name in ('DATA','STATUS','INFO'):
             app.cache.validate(name,{'old':True},'TEST')

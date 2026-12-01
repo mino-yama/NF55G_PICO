@@ -1,0 +1,64 @@
+DMM MD? 読み取り値・ATE返却形式 確認結果 Rev.0
+確認日: 2026-12-01
+対象ログ: F:\BANK_A\20261201_111906_T001510.csv
+SHA-256: 392d235ed71bc61fbe1326f02e6af906ebb51d2f8139d4393cdb5ac796268041
+
+結論
+現行仕様に対する単位換算・応答フィールド構成の誤りは確認されなかった。
+一方、xx.xxA（固定小数2桁、指数なし、単位直結）の整形処理は現行実装にない。
+現在は符号・仮数の全桁を保持した指数形式を、コロン区切りの数値欄と単位欄で返す。
+今回の依頼は確認として扱い、コード・FW・既存仕様・原典ログは変更していない。
+
+確認できた事実
+1. CSV 87～88行: R?読戻しはHEX 52330D0A = R3\r\n。
+2. 89行、11:20:01: CAL_MEASURE_BATT_CHG A 4000 MD? を受理。
+3. 90行の取得原文HEX: 2d3030302e38303333452d30330d0a
+   復号: -000.8033E-03\r\n（7355電圧応答、VとしてDecode）
+4. 換算: -000.8033E-03 V = -0.0008033 V = -0.8033 mV。
+   指定50 A／50 mV（1mΩ）シャントでは I[A]=U[mV] なので -0.8033 A。
+   mV→A段階で数値を更に1000倍／1000分の1にはしない。
+5. 91行の取得コマンド応答は完了IDのみ:
+   OK:CAL_MEASURE:00000004-00000003-BATT_CHG-A
+6. 92～93行、11:20:04のCache照会で値を返す:
+   OK:CAL_MEASUREMENT:00000004-00000003-BATT_CHG-A:BATT_CHG:A:-000.8033E+00:mV:-000.8033E+00:A:2D3030302E38303333452D30330D0A
+   フィールド順（1始まり）:
+   1 OK / 2 CAL_MEASUREMENT / 3 取得ID / 4 BATT_CHG / 5 A（測定点）
+   6 -000.8033E+00 / 7 mV / 8 -000.8033E+00 / 9 A（電流単位）/ 10 原文HEX
+   5番目のAは測定点、9番目のAはアンペア。指数は符号を含めて解釈する。
+   原文HEXはV表記の取得原文を保持し、mVやAの文字列に置き換えない。
+7. CALのdetailとATE TX resultは完全一致。測定1件／照会1件を確認。
+
+ソース・仕様の根拠
+src/calibration_acquisition.py:108～139 Decode。電流回路では指数に+3しV→mV、丸めなし。
+src/calibration_measurement.py:136～150 mVを同数値のAとして候補返却。符号は保持。
+src/calibration_acquisition.py:34～39 measurement_replyは測定値と校正候補の両方を返す。
+src/main.py:167～172 取得ログ、365～367 Cache照会。
+docs/ATE_Command_List_for_Test_Program_Rev7_20261130.md:467～476 取得／照会の応答契約。
+同1068行: V→mV→A、符号・仮数桁保持、float丸め・絶対値化なし。
+src/ate_server.py:57 応答ASCIIへ設定終端を付加。src/config.py:19 ソース既定CR。
+
+推測
+ATEが数値単独や固定小数2桁を期待、測定点Aと単位Aを混同、指数表記を非対応、
+または取得コマンド直後に値を期待している場合、現行応答との差が問題になる可能性がある。
+ATE側の処理は本ログから断定できない。
+
+未確認事項
+・当該測定時の前面表示、実入力・実電流、シャントの現物定数、配線極性、計測精度。
+・ATE受信プログラムのフィールド抽出、指数対応、期待形式・小数桁数・丸め規則。
+・実配置FWとローカルソースの一致。確認範囲はログと現行ソースの整合性。
+・CSVのATE TXはアプリの応答本文記録。実UART／GPIBの全バイトや終端・EOI、
+  ATEによる受信完了をこの記録だけで保証しない。
+
+検証
+Verification_Rev0.jsonに独立検算8項目を保存、全8項目成功。
+JavaScript BigIntで十進値を厳密に比較し、浮動小数点丸めを使わず確認。
+関連既存テストはtests/test_calibration_acquisition.py、test_calibration_measurement.py、
+test_external_instrument_link.pyを確認。Python unittest実行を試みたが、
+環境のプロセス起動拒否（CreateProcessAsUserW アクセス拒否／spawn EPERM）で未実行。
+Host Unit Test／Mock NF55G Testを実行済み・成功とは扱わない。実機操作なし。
+
+変更ファイル・残事項
+新規成果物: 本報告、Verification_Rev0.jsonのみ。既存ファイル変更なし。
+仕様矛盾は見つからず、Open Issue追加・Closeは行っていない。
+固定小数2桁への変更を行う場合は、対象応答（候補欄のみ／両数値欄／新規の数値単独応答）、
+丸め規則・符号・単位・内部Cache精度の扱いを決めてからCode／Test／Docs／CHANGELOGへ反映する。

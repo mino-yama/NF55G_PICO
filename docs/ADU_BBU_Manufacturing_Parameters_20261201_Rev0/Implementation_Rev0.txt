@@ -1,0 +1,52 @@
+ADU／BBU 製造情報パラメータ追加 2026-12-01 Rev.0
+
+ユーザー承認
+本フォルダを案件保存先とし、初期値REV/LOT=0000、SRL=000000を指定。
+
+正本manufacturing_parameters.py
+ADU_REV、ADU_LOT、ADU_SRL、BBU_REV、BBU_LOT、BBU_SRLの6項目を各1行で編集。
+SETTINGS_REV=20261201-Rev0。変更時は版も更新し、Pico配置後に再起動する。
+REV/LOTは4文字の印字可能ASCII、SRLは000000～999999の6桁ASCII数字。
+先頭ゼロと明記した末尾空白を保持。REV3文字なら例"A03 "と記入する。
+全空白、変更なし指定FFFF、改行、非ASCII、桁数異常、項目欠落、設定版不正は拒否。
+補完・切詰め・数値からの暗黙変換はしない。
+設定欠落や構文異常でも他のATE機能は起動し、QR取得をMANUFACTURING_SETTINGSで拒否する。
+画面SRLは通信・D5のSERIALへ対応する。
+
+SS DATA（全50 ASCII文字、0始まり）
+0～5: FW_REV6 = FFFFFF（変更なし）
+6～9: UNIT_REV4 = QR REV3文字＋空白
+10～13: UNIT_LOT4 = QR YYWW
+14～19: UNIT_SERIAL6 = QR号機
+20～23: ADU_REV4 = 設定ADU_REV
+24～27: ADU_LOT4 = 設定ADU_LOT
+28～33: ADU_SERIAL6 = 設定ADU_SRL
+34～37: BBU_REV4 = 設定BBU_REV
+38～41: BBU_LOT4 = 設定BBU_LOT
+42～47: BBU_SERIAL6 = 設定BBU_SRL
+48～49: 予約2 = FF（変更なし）
+r1 SET SERIALの既存構造を使用。従来のUNIT3欄工程を今回の指示で9欄へ拡張。
+原典PDF・過去成果物は変更しない。
+
+ATE手順
+TEST_START → QR_SCAN → QR_GET?／QR_DATA? → 明示QR_WRITE。
+QR取得時に設定6欄とQR由来UNIT3欄を合わせたSS DATAを固定する。
+QR_DATA?は固定した50文字の100桁HEXを返し、照会済みとする。
+設定オブジェクトが照会後に変化しても送信内容を差し替えない。
+読取のみで自動書込みせず、書込み後の自動INFO_REFRESHもしない。
+明示INFO_REFRESH後、ADU_REV?／ADU_LOT?／ADU_SERIAL?、BBU各Queryで読み戻す。
+SSのDATA/INFO失効・成否不明時失効・使用後QR消費・FU禁止を維持。
+Picoの製品PASS/FAIL判定・号機重複検査は追加しない。
+
+配置と検証
+/manufacturing_parameters.py（新規）と/src/qr_write_session.py（更新）が配置対象。
+既存個体config、校正範囲、号機照合OFF、HOST FWは変更しない。
+関連34件成功（0.117秒）、全Host/Mock662件成功（26.592秒）。
+全6欄位置・任意設定値のSS→D5→各Query・確認済みDATA固定・不正設定の無送信を確認。
+保存payloadの2ファイルとmanifestを準備。実機書込み・実製品SSは未実施。
+COM14監視は継続し、本作業で停止・診断コマンド送信は行っていない。
+
+未確認事項
+実機SS/D5通し、電源再投入後保持、実際の製造値、量産Timingは未確認。
+初期0値はユーザー指定であり、実ADU/BBUの製造情報が0と認定したものではない。
+既存通信timeout・QR ARM課題やOI-23全体はCloseしない。

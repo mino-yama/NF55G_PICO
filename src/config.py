@@ -125,6 +125,13 @@ QR_HOST_ENABLED = False
 # 双方向QR HOST試験版。対応HOSTと組み合わせる場合に有効化する。
 QR_HOST_ARM_ENABLED = False
 
-# S1.14B／UNIT 000001専用の校正診断。Cache採用・ATE直接指定のADと別指令ARに共通。
+# S1.14B用の校正診断。Cache採用・ATE直接指定のADと別指令ARに共通。
 # 直接指定方式の採用と、量産での製品側AD/AR仕様の確定は別に管理する。
 CALIBRATION_SAMPLE_ENABLED = False
+
+# 2026-12-01ユーザー指定の暫定設定：000001限定の号機照合だけを停止する。
+# Trueで000001限定へ戻す。Falseでも有効なINFO・S1.14B・6桁号機・範囲保護は必須。
+CALIBRATION_SAMPLE_SERIAL_CHECK_ENABLED = False
+
+# 次のATE明示要求で一度だけHOST復旧。失敗済み機器指令は自動再送しない。
+EXTERNAL_AUTO_RECOVERY = True

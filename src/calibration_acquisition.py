@@ -3,11 +3,11 @@
 import binascii
 
 try:
-    from .calibration_measurement import MeasurementError, CALIBRATION_TARGETS, CALIBRATION_POINTS
+    from .calibration_measurement import MeasurementError, CALIBRATION_TARGETS, CALIBRATION_POINTS, _decimal_text
     from .external_instrument_contract import format_query_response
     from .external_instrument_relay import RelayError
 except ImportError:  # pragma: no cover
-    from calibration_measurement import MeasurementError, CALIBRATION_TARGETS, CALIBRATION_POINTS
+    from calibration_measurement import MeasurementError, CALIBRATION_TARGETS, CALIBRATION_POINTS, _decimal_text
     from external_instrument_contract import format_query_response
     from external_instrument_relay import RelayError
 
@@ -31,7 +31,39 @@ def parse_acquisition_id(text):
         raise MeasurementError('ACQUISITION_ID')
 
 
+def decimal_response(text):
+    # 浮動小数点を使わず指数を展開する。符号と全小数桁を保ち、必ず小数点を付ける。
+    if not _decimal_text(text) or len(text) > 64:
+        raise MeasurementError('MEASUREMENT_VALUE')
+    parts = text.lower().split('e')
+    power = int(parts[1]) if len(parts) == 2 else 0
+    # 現行DMMの指数は-3～+3。異常なCacheから過大な文字列を作らない。
+    if not -192 <= power <= 192:
+        raise MeasurementError('MEASUREMENT_VALUE')
+    mantissa = parts[0]
+    sign = '-' if mantissa.startswith('-') else ''
+    if mantissa[:1] in ('+', '-'):
+        mantissa = mantissa[1:]
+    whole, _, fraction = mantissa.partition('.')
+    digits = whole + fraction
+    point = len(whole) + power
+    if point <= 0:
+        whole, fraction = '0', '0' * (-point) + digits
+    elif point >= len(digits):
+        whole, fraction = digits + '0' * (point - len(digits)), '0'
+    else:
+        whole, fraction = digits[:point], digits[point:]
+    return sign + (whole.lstrip('0') or '0') + '.' + (fraction or '0')
+
+
 def measurement_reply(measurements, token):
+    # 取得完了・照会ともATEへは絶対値の十進数だけを返す。符号付き原文は内部に保持。
+    text = decimal_response(measurements.get_calibration(token)['value_text'])
+    return text[1:] if text.startswith('-') else text
+
+
+def measurement_detail(measurements, token):
+    # 診断ログ専用。詳細付き旧書式をATE応答に使用しない。
     value = measurements.get_calibration(token)
     return 'OK:CAL_MEASUREMENT:{}:{}:{}:{}:{}:{}:{}:{}'.format(
         acquisition_id(token), value['target'], value['point'],

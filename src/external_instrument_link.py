@@ -1,7 +1,7 @@
 # 親Pico側の非blocking中継リンク。ATE入口とは独立に1要求ずつ処理する。
 # HELLOは起動照合のみで、機器コマンドは明示要求の本文だけを送る。
 # 初回のHだけを要求期限内で再照会し、HOST/USB起動待ちを吸収する。
-# 機器要求Qは再送せず、送信後の成否不明・HOST FAULTは保持する。
+# 機器要求Qは再送しない。次の明示要求で一度だけHOST再起動・新起動照合を行う。
 
 try:
     from .external_instrument_contract import (ContractError, encode_frame, decode_frame,
@@ -53,7 +53,7 @@ def new_nonce():
 class ExternalInstrumentLink:
     HELLO_RETRY_MS = 100
 
-    def __init__(self, transport, clock, parent_nonce, expected_chipid):
+    def __init__(self, transport, clock, parent_nonce, expected_chipid, auto_recovery=False):
         if not isinstance(parent_nonce, bytes) or len(parent_nonce) != 8 or parent_nonce == bytes(8):
             raise ValueError('NONCE')
         # 有効化時に必要なCRC/書式APIを先に検査し、任意機能の欠落をATE起動から分離する。
@@ -67,6 +67,12 @@ class ExternalInstrumentLink:
         self.session = None
         self.host_info = None
         self.fault = False
+        self.auto_recovery = auto_recovery
+        self._recovery = None
+        self._recovery_reply = None
+        self._recovery_attempted = False
+        self._verified_nonce = None
+        self.recovery_events = []
         self._active = None
         self._token = None
         self._tx = b''
@@ -91,6 +97,9 @@ class ExternalInstrumentLink:
             raise RelayError("MANAGEMENT_COMMAND")
         if self.busy or self._tx:
             raise RelayError("BUSY")
+        self._queue_management(operation)
+
+    def _queue_management(self, operation):
         request_id = self._next_management_id()
         challenge = ("{:08X}{:08X}".format(request_id, self.clock.ticks_ms() & 0xffffffff)).encode("ascii")
         payload = self.expected_chipid.encode("ascii") + b"|" + challenge
@@ -117,7 +126,10 @@ class ExternalInstrumentLink:
     def _finish_management(self, reply):
         self._tx = b""
         self._management = None
-        self._management_reply = reply
+        if self._recovery is not None:
+            self._recovery_reply = reply
+        else:
+            self._management_reply = reply
 
     def _management_error(self, reason, ambiguous=False):
         if ambiguous:
@@ -171,11 +183,16 @@ class ExternalInstrumentLink:
                         return
                     old_nonce = self._reset_boot_nonce
                     self._reset_boot_nonce = None
+                    self._verified_nonce = host_nonce
                     # 管理INFOは通常sessionをbindしない。次の明示要求でH/hを照合する。
                     self.session = None
+                    if state == "READY":
+                        self.fault = False
                     self._finish_management("OK:HOST_RESET_DONE:{}:{}:{}:{}".format(
                         identity.upper(), old_nonce.hex().upper(), host_nonce.hex().upper(), state))
                     return
+                if state == "READY" and host_nonce == self._verified_nonce:
+                    self.fault = False
                 self._finish_management("OK:HOST_INFO:{}:{}:{}:{}".format(
                     identity.upper(), version, host_nonce.hex().upper(), state))
                 return
@@ -207,16 +224,81 @@ class ExternalInstrumentLink:
         if self.busy:
             raise RelayError('BUSY')
         # RST受理だけでは通常通信へ戻さず、別INFOによる新boot確認を待つ。
-        if self.fault or self._reset_boot_nonce is not None:
+        recovering = self.fault or self._reset_boot_nonce is not None
+        if recovering and (not self.auto_recovery or self._recovery_attempted):
             raise RelayError('RECOVERY_REQUIRED')
         self._active = dict(request)
         self._active['started_at'] = self.clock.ticks_ms()
         self._remote_ambiguous = None
         self._hello_wait_state = None
-        if self.session is None:
+        if recovering:
+            self._recovery_attempted = True
+            self._recovery = {'stage': 'CONFIRM' if (self._reset_boot_nonce is not None or
+                                                   self._verified_nonce is not None) else 'RESET',
+                              'next_at': self.clock.ticks_ms()}
+            if self._recovery['stage'] == 'RESET':
+                self._verified_nonce = None
+            self._recovery_event('START')
+        elif self.session is None:
             self._queue_hello()
         else:
             self._begin_command()
+
+    def _recovery_event(self, state):
+        # 有界RAM記録。SD出力は上位の既存Logger経路に任せる。
+        self.recovery_events.append(state)
+        if len(self.recovery_events) > 8:
+            self.recovery_events.pop(0)
+
+    def _recovery_failed(self, reason):
+        self._management = None
+        self._recovery = None
+        self._recovery_reply = None
+        self._recovery_event(reason)
+        self._fail_handshake(reason, True)
+
+    def _service_recovery(self):
+        # 新ATE要求の総期限内だけで復旧する。旧Q・RESETの自動再送は行わない。
+        now = self.clock.ticks_ms()
+        left = self._active['timeout_ms'] - (now - self._active['started_at'])
+        if left <= 0:
+            self._recovery_failed('RECOVERY_TIMEOUT')
+            return
+        if self._management is not None:
+            return
+        reply, self._recovery_reply = self._recovery_reply, None
+        if reply is not None:
+            stage = self._recovery['stage']
+            if stage == 'RESET':
+                if (not reply.startswith('OK:HOST_RESET_ACCEPTED:') and
+                        reply != 'ERR:HOST_RESULT_UNKNOWN'):
+                    self._recovery_failed('RECOVERY_FAILED')
+                    return
+                self._recovery['stage'] = 'CONFIRM'
+                self._recovery_event('RESET_WAIT')
+            elif reply.startswith(('OK:HOST_RESET_DONE:', 'OK:HOST_INFO:')):
+                if self._verified_nonce is not None and self.host_info[2] == 'READY':
+                    self._recovery = None
+                    self.session = None
+                    self.fault = False
+                    self._recovery_event('READY')
+                    self._queue_hello()
+                    return
+            elif reply not in ('ERR:HOST_RESET_NOT_CONFIRMED', 'ERR:HOST_TIMEOUT'):
+                self._recovery_failed('RECOVERY_FAILED')
+                return
+            self._recovery['next_at'] = now + self.HELLO_RETRY_MS
+        if now >= self._recovery['next_at']:
+            operation = 'RESET' if self._recovery['stage'] == 'RESET' else 'INFO'
+            try:
+                self._queue_management(operation)
+                self._management['timeout_ms'] = min(1000, left)
+                # フレームと管理照合の期限値を揃える。
+                self._tx = encode_frame(self.parent_nonce + bytes(8),
+                                        self._management['request_id'], 'I', 0,
+                                        self._management['timeout_ms'], self._management['payload'])
+            except RelayError:
+                self._recovery_failed('RECOVERY_FAILED')
 
     def _queue_hello(self):
         # Hは識別照会だけ。Qを送る前・元のATE要求期限内だけに限定する。
@@ -243,12 +325,14 @@ class ExternalInstrumentLink:
         self._hello_retry_at = None
 
     def poll(self):
+        if self._recovery is not None:
+            self._service_recovery()
         if self._management is not None:
             operation = self._management
             if self.clock.ticks_ms() - operation["started_at"] >= operation["timeout_ms"]:
                 ambiguous = operation["stage"] == "RESET" and operation["tx_started"]
                 self._management_error("RESULT_UNKNOWN" if ambiguous else "TIMEOUT", ambiguous)
-        if self._active is not None:
+        if self._active is not None and self._recovery is None:
             elapsed = self.clock.ticks_ms() - self._active['started_at']
             if elapsed >= self._active['timeout_ms'] and self._token is None:
                 # Q未作成なので機器への実行可能性はない。次の明示要求を妨げない。
@@ -285,6 +369,8 @@ class ExternalInstrumentLink:
                     self._receive_frame(frame)
         except OSError:
             self._transport_fail('UART')
+        if self._recovery is not None:
+            self._service_recovery()
         # 期限切れ後に残りQを送らない。resultが未回収でもpendingは既に終了している。
         if self._token is not None:
             try:
@@ -296,7 +382,7 @@ class ExternalInstrumentLink:
         if self._management is not None:
             self._receive_management_frame(frame)
             return
-        if self._active is None:
+        if self._active is None or self._recovery is not None:
             self.stale_frames += 1
             return
         if self._token is None:
@@ -322,7 +408,12 @@ class ExternalInstrumentLink:
                 self._hello_wait_state = state
                 self._hello_retry_at = self.clock.ticks_ms() + self.HELLO_RETRY_MS
                 return
+            if self._verified_nonce is not None and frame['session'][8:] != self._verified_nonce:
+                self._fail_handshake('HOST_IDENTITY', True)
+                return
             self.session = frame['session']
+            self._verified_nonce = None
+            self.fault = False
             self.core.establish_link()
             self._begin_command()
             return
@@ -363,6 +454,9 @@ class ExternalInstrumentLink:
             self.fault = True
 
     def _transport_fail(self, reason):
+        if self._recovery is not None:
+            self._recovery_failed('RECOVERY_FAILED')
+            return
         self.fault = True
         self._tx = b''
         if self._management is not None:
@@ -388,6 +482,8 @@ class ExternalInstrumentLink:
         self._tx = b''
         self._active = None
         self._token = None
+        if result['status'] in ('RESPONSE_COMPLETE', 'TX_COMPLETE'):
+            self._recovery_attempted = False
         if result['status'] == 'RESPONSE_COMPLETE':
             return format_query_response(result['raw'])
         if result['status'] == 'TX_COMPLETE':
@@ -401,7 +497,9 @@ class ExternalInstrumentLink:
         return format_error(result['status'], ambiguous)
 
     def cancel(self):
-        if self._token is not None:
+        if self._recovery is not None:
+            self._recovery_failed('CANCELLED')
+        elif self._token is not None:
             self.core.cancel(self._token)
         elif self._active is not None:
             self._fail_handshake('CANCELLED', True)

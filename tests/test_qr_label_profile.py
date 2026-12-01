@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import unittest
 from src.qr_reader import decode_qr,decode_nf55g_label
+from src.qr_write_session import serial_data_from_qr
 
 
 class NF55GLabelTests(unittest.TestCase):
@@ -32,6 +33,19 @@ class NF55GLabelTests(unittest.TestCase):
             self.assertEqual(fields['product_rev'],rev)
             self.assertEqual(fields['manufacture_year']+fields['manufacture_week'],date)
             self.assertEqual(fields['serial'],serial)
+
+    def test_ascii_normalized_unicode_revision_builds_ss_data(self):
+        prefix='US250A-C'+'GXE-009491-101'
+        for source_rev,ascii_rev in (('A5･','A5.'),('A5A','A5A'),
+                                     ('B6･','B6.'),('B7B','B7B')):
+            with self.subTest(source_rev=source_rev):
+                raw=prefix+ascii_rev+'2601000001'
+                fields=decode_nf55g_label(raw)
+                data=serial_data_from_qr(raw)
+                self.assertEqual(fields['product_rev'],ascii_rev)
+                self.assertEqual(data[6:20],(ascii_rev+' 2601000001').encode('ascii'))
+                self.assertEqual(len(data),50)
+                self.assertTrue(data.isascii())
 
     def test_other_model_and_item_code_are_accepted_without_fixed_prefix(self):
         raw=self.build()

@@ -74,7 +74,7 @@ class DecodeTests(unittest.TestCase):
         )
         decoded = decode_realtime(data)
         self.assertEqual(decoded["VOUT12"], 12.0)
-        self.assertEqual(decoded["IOUT12"], 0.1)
+        self.assertEqual(decoded["IOUT12"], 100)
         self.assertEqual(decoded["BATT_SOC_WH"], -2)
         self.assertEqual(decoded["BATT_TEMP"], 25)
         self.assertEqual(decoded["ADU_TEMP"], -10)

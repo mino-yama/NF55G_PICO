@@ -1,5 +1,46 @@
 # Open Issues
 
+2026-12-01 QR_HOST_ERROR（読取処理で対処完了）：実機で観測したREV欄の半角中点入力Alt+165（3桁）を、該当するREV位置に限ってASCII `.` へ正規化する処理を追加。従来のAlt+65381（5桁）も維持し、その他の桁不足・曖昧値・REV欄外入力は引き続き拒否する。実CデコーダからSS候補生成までの156組合せ回帰、RP2350ビルド・配置照合を実施し、ユーザーから実機QR読取り良好の報告を受領したため、本エラーの原因切分け・対処を完了として残課題から除外する。元の診断記録は履歴として保持する。OI-23全体のSS/D5通し・量産統合確認とは別管理。[対処・実機報告](QR_HOST_ERROR_20261201_Rev0/README.md)。
+
+2026-12-01 校正書込み範囲ガード（実機受入完了）：誤値書込み防止の許可範囲を`calibration_limits.py`へ6点分パラメータ化し、送信直前に絶対値化・範囲検証する。実機に合わせたユーザー指定によりBATT_CHG B点を0.4～0.9 Aへ拡張し、設定版`20261201-Rev0`をCOM14へ反映。全37ファイルSHA-256一致、実機RAM境界判定（B点-0.8086／0.9 A許可、0.9000000001 AとA点0.8086 A拒否）、設定込みHost/Mock回帰649件成功を確認したため、この範囲ガード変更の実機受入を完了とする。実製品AD/AR書込み読戻しや補正精度、AR単位・小数保持、D5 ACK_TIMEOUTおよび最新版全体の受入は本完了範囲に含めない。[実機結果](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/Charge_B_Limit_20261201_Rev0/Result_Rev0.txt)、[校正範囲仕様](calibration_limits.py)。
+
+2026-12-01 ATE-REPLY-PAIRING-20261201（Resolved）：ユーザーよりATE側の待ち時間調整で戻り値問題が解決したとの確定回答。Pico FWの追加修正は不要。従前の応答取り残し仮説と受信手順訂正必須の判断は現行結論とせず、ATE内部原因や待ち時間の具体値は未確認のまま区別する。[解決記録](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/AR_ATE_Output_Trace_Rev0/Photo_Response_Order_Rev0/User_Resolution_20261201_Rev1.txt)。
+
+2026-12-01 NF55-D5-ACK-20261201継続：新試行T001547でD5送信2フレーム・407ms・ACK_TIMEOUT（ambiguous=True）、NF55 RX記録なし。以降D1/D0/ARは中止。TEST_END後SD OK/drop0、SELF CHECK全OK。最新CSVを両BANKの最大試行番号で確認し、SD/PC SHA一致で回収済み。大量一覧取得のRAM不足は逐次列挙で回避、製品通信は再試行せず。原因未特定。[試験・回収結果](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/NF55G_Communication_SD_Capture_Rev0/Report_Rev0.txt)。
+
+2026-12-01 NF55-D5-ACK-20261201継続：COM14で既存試行T001546を維持して通信／SELF CHECKを実施。UART/RTC/LOGGER自己診断、HOST READY、測定器R?→R3、SD OK/drop0は成功。一方INFO_REFRESHのD5はERR:ACK_TIMEOUT。UARTオブジェクト存在と実NF55通信成立を区別する。製品書込み・FW変更なし、通常常駐復帰・ポート開放。[実機確認結果](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/Communication_SelfCheck_Rev0/Report_Rev0.txt)。
+
+2026-12-01 AR小数読戻しの実ログ追加：15:42:24 BATT_CHG Bへ0.8075（VALUE8=3F4EB852）を書き、AD応答ADC977／AR応答ADC977・REF00000000・ATE0。参考FWではfloat point2をARのint_to_aschexへ渡しており返却時整数化が疑われる。接続S1.14Bの内部保存値は未観測のため、保存値0や校正失敗とは断定しない。送信値を読戻し値へ代用せず、製品側ARの仕様・実装確認を継続。[書込み／読戻し照合](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/Integer_Readback_Rev0/AR_Write_Readback_Analysis_Rev0.txt)。
+
+2026-12-01 ユーザー指定で返却書式は整数そのままに確定。13.4.1の通常電流3欄はmA整数、ARのREF8も無換算十進整数単独として実装。ARの正式単位を通常電流表から推定したり、既存AR内部小数保持・精度等のIssueをCloseしない。旧小数点付き候補に代わる配置準備、実機未反映。[現行仕様](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/Integer_Readback_Rev0/Implementation_Rev0.txt)。
+
+2026-12-01 QR-REV-UNICODE-ASCII-01（読取対処完了）：REV欄の半角中点を、実機観測Alt+165（3桁）とUnicode Alt+65381（5桁）のみASCII `.` へ正規化する。変換位置をREV3文字欄に限定し、英数字を保持、その他の桁不足・曖昧値・欄外Unicodeは拒否する。156組合せ回帰・RP2350ビルド・配置照合後、ユーザーから実機QR読取り良好の報告を受領。本読取エラーは対処済みとして除外する。ATE返却・製品SS/D5通し・再投入保持・量産統合は別途確認し、OI-23全体はOpenを維持する。要件は[QR読取要件](QR_Reader_Requirements.md)、経過は[対処記録](QR_HOST_ERROR_20261201_Rev0/README.md)を参照。
+
+2026-12-01 AR-REF-UNIT-20261201（Open）：ユーザーからAR読戻しがHEX整数mAではないかとの指摘。整数表示候補は物理単位確認不足のため未配置のまま保留。mAなら÷1000でAへ変換する必要がある。手元の基本通信PDFにはAR節を確認できず、NF55G治具正本もREF最終形式を未確定としている。該当AR原典を確認し、現行製品との単位差を独断吸収しない。[確認記録](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/AR_Unit_Review_Rev0/Result_Rev0.txt)。
+
+2026-12-01 AR正常応答の表示をユーザー指定で数値単独へ変更。選択点REF整数HEX8を十進数＋.0へ変換し、ADC/REF原文はログ保持。製品が落とした小数桁は復元せず、正式REF表現・内部小数保持・精度・製品通信異常等の既存課題は継続。実機未配置。[現行表示仕様](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/AR_Decimal_Response_Rev0/Implementation_Rev0.txt)。
+
+2026-12-01 OI-23関連追加指示：従来3欄工程をADU/BBU6欄も書く9欄工程へ拡張し、独立Py設定の初期0値をユーザー承認済みとして実装。設定元・保存先を再確認待ちには戻さない。実機SS/D5通し・保持・量産Timing等を分離して継続し、全体はCloseしない。[追加仕様](ADU_BBU_Manufacturing_Parameters_20261201_Rev0/Implementation_Rev0.txt)。
+
+2026-12-01 ユーザー追加指示により000001限定の号機照合だけを暫定Falseへ変更。FW条件・有効INFO・書込み範囲・AR無判定は維持。これは他個体の校正精度・全範囲・量産複合条件の検証完了を意味せず、既存課題はCloseしない。[暫定仕様](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/Serial_Gate_Temporary_Off_Rev0/Implementation_Rev0.txt)。
+
+2026-12-01 NF55-D5-ACK-20261201（Open）：統合配置後T001534でINFO_REFRESHがD5送信2回・411ms・ERR:ACK_TIMEOUT（ambiguous=True）。当該SD記録にNF55 RXなし。ATEの待機timeoutとは扱わず、原因は未特定。実DMM数値応答・HOST復旧・SD確認は成功。個体制限維持のため実AD/AR未実施、最新版確定保留。 [限定検証結果](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/Latest_FW_20261201_Rev0/Result_Rev0.txt)。
+
+2026-12-01 ユーザー指摘を反映：書込み直前だけでなく、CAL_MEASURE取得完了／CAL_MEASUREMENT照会のATE正常応答も絶対値へ修正。例-0.8086→0.8086。原文・内部Cache・詳細ログの符号は保持し、AR_READの無判定・ATE判定と書込み範囲保護は維持する。 [ATE絶対値応答仕様](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/ATE_Absolute_Response_Rev0/Implementation_Spec_Rev0.txt)。
+
+
+2026-12-01 校正書込みの極性はユーザー指示で絶対値へ確定。読戻しで小数が丸められてもPico比較を追加せずATE判定とする。製品側REFの正式表現・内部小数保持・補正精度等の既存課題はCloseしない。 [絶対値書込み・読戻し仕様](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/Absolute_Write_Readback_Rev0/Implementation_Spec_Rev0.txt)。
+
+
+2026-12-01 SD-DEPLOY-20261201（Open）：親FW配置前、T001512のTEST_END応答はOKだがSD WRITE_ERR、last_test_drop_count=6を検出。試験終了・fileクローズを確認し診断履歴をPCへ保存。親再起動後はSD OK／drop0だが、欠落6件の解消や原因特定とは扱わない。HOST復旧と数値応答は実機配置済み、実ATE/DMM縦通しと関連受入は未完了。 [配置結果](DMM_MD_Format_Check_20261201_Rev0/Deployment_20261201_Rev0/Result_Rev0.txt)。
+
+
+2026-12-01 ATE測定正常応答の形式はユーザー回答「両方とも測定数値だけにする」により取得完了／照会とも指数・単位・IDなしの小数点付き十進数値へ確定。関連Issue全体はCloseしない。実ATE受信・実機配置確認、既存の校正・HOST復旧課題は継続。 [現行数値応答仕様](DMM_MD_Format_Check_20261201_Rev0/FW_Decimal_Response_Preparation_Rev0/Implementation_Spec_Rev0.txt)。
+
+
+2026-12-01 USB-RELAY-RECOVERY-20261201（Open）：ユーザー指示で次ATE要求による一度だけの自動HOST復旧と、手動新nonce/READY確認後の親fault解除を実装。T001512の最初のfault発生原因は未特定。実機の復旧成功・時間・USB旧データ隔離・量産複合Timingを残し、既存USB課題もCloseしない。 [取り込み仕様](DMM_MD_Format_Check_20261201_Rev0/FW_Recovery_Preparation_Rev0/Implementation_Spec_Rev0.txt)。
+
+
 2026-11-28 REPL量産設定の確定：ユーザー指示により`REPL_LOG_ENABLED=True`を既定値・量産運用設定とする。Falseはデバッグ時の一時変更であり、量産設定を未決定とは扱わない。Hard Rule 17のATE最優先・通信Timing非阻害は維持し、量産複合条件のTiming検証は別の未確認事項として継続する。過去のOFF配置・比較試験の記録は当時の履歴として保持する。[現行仕様](Logger_SD_Spec.md#multi-sink-logger)。
 
 2026-11-28 R3限定耐久の基準達成（関連OI全体はOpen継続）。配線修正後、R3・入力40 mVの校正用取得5件と400／400セットを完了。全計器エラー0、同一session、機器コマンド自動再送・試験中リセット・ログ欠落0。実SD CSV400件4,400行の個別照合、PC実ファイルSHA400件一致、回収後R3／HOST nonce／37件配置／自己診断／IDLEを確認。R3の400セットを未実施とは扱わない一方、実シャント精度・製品AD／AR通し・他機種・量産複合条件は残す。[最終結果](7355_R3_Acceptance_20261128_Rev0/Final_R3_Acceptance_Rev0.md)。以下の未開始・実行中記載は当時の履歴。

@@ -1,5 +1,9 @@
 # QRコード読取・書込み連携要件
 
+2026-12-01 REV Unicode ASCII化：QR HOSTはHID Alt＋5桁で復元したREV欄（文字位置23～25）の半角中点 U+FF65 をASCIIピリオド `.` に変換してから35バイトの固定形式で送る。例 `A5･`→`A5.`、`A5A`はそのまま、`B6･`→`B6.`、`B7B`はそのまま。変換後のQR_GET・SS候補・通信データはASCIIとし、他欄のUnicodeやREV欄の他の非ASCII文字は拒否する。既存のUNIT_REV4生成 `REV3 + ASCII空白` とUARTフレーム長は変更しない。実QRでのHID受信・SS/D5読戻し確認は継続課題。
+
+2026-12-01 ユーザー追加指示：ADU/BBU製造情報6欄を独立Py設定にし、UNITのQR3欄と合わせ明示QR_WRITEで送る。初期値REV/LOT=0000、SRL=000000を承認済み。FW_REV・予約保持、QR_DATA?照会済み、読取時DATA固定を維持。以降の3欄書込み記載は従来工程の履歴。[現行追加仕様](ADU_BBU_Manufacturing_Parameters_20261201_Rev0/Implementation_Rev0.txt)。
+
 2026-11-26 ユーザー確定（OI-23の書込み範囲と温度取得の分離）: 従来の SERIAL_<ITEM>_<VALUE> に関する書込み方式・対象欄の課題は、実装済みの QR_WRITE <取得ID> でUNIT_REV／UNIT_LOT（LOT）／UNIT_SERIAL（SERIAL）の3欄を書き込む方式として確定。汎用SERIAL入口やADU／BBU製造情報6欄への書込み追加を、本工程の残実装として要求しない。QRのREV3文字＋空白→UNIT_REV4文字、YYWW→UNIT_LOT、号機→UNIT_SERIALという承認済み対応を使用し、他の製造情報欄は変更なし指定とする。
 
 ADU／BBUの温度取得は ADU_TEMP?／BBU_TEMP? として既に実装済みの別機能であり、QR_WRITEの書込み対象・未確定事項に含めない。明示 DATA_REFRESH で取得したDATA Cacheを照会し、個別Queryから自動Refreshしない。SS／D5のADU_REV・ADU_LOT・ADU_SERIAL／BBU_REV・BBU_LOT・BBU_SERIALは製造情報であり、温度項目とは別である。今回確定した書込み方式・3欄の範囲は再確認待ちに戻さない。旧QR遅着、電源再投入保持、実SD・量産ATE統合等の残確認とFW_REV照合条件は分けて管理し、OI-23全体を一括Closeしない。下記の過去記載にある9欄書込み要求・ADU／BBU書込値の確認待ちは、現在の3欄工程には適用しない。

@@ -254,7 +254,7 @@ class RuntimeIntegrationTests(unittest.TestCase):
         ate.rx.extend(b'REFRESH\r\nBATT_VOLT?\r\nCHG_CURR?\r\n')
         for _ in range(60):
             app.service_once()
-        self.assertEqual(bytes(ate.tx), b'OK\r6.0\r0.1\r')
+        self.assertEqual(bytes(ate.tx), b'OK\r6.0\r100\r')
         self.assertEqual(len([tx for tx in nf.tx_log if tx.startswith(b'\x02')]), 1)
 
     def test_overlength_and_non_ascii_recover_at_crlf(self):

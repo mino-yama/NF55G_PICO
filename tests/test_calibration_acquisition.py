@@ -122,7 +122,7 @@ class AcquisitionTests(unittest.TestCase):
         self.assertEqual([r['command'] for r in link.requests], [b':SENS:FUNC?', b':READ?'])
         for _ in range(5):
             reply = measurement_reply(self.cache, token)
-            self.assertIn(':-001.8500E+00:mV:-001.8500E+00:A:', reply)
+            self.assertEqual(reply, '1.8500')
         self.assertEqual(len(link.requests), 2)
         self.assertEqual(self.cache.get(token)['raw'], b'-001.8500E-03\r\n')
 

@@ -1,0 +1,44 @@
+ATE戻り値 絶対値化修正 結果 Rev.0
+日付: 2026-12-01
+指摘ログ: 20261201_140402のCAL_MEASURE_BATT_CHG A 4000 MD?応答が-0.8086。
+原因: 前回はAD書込み直前のみ絶対値化し、ATE取得・照会の応答には符号を残していた。
+今回の結果: 取得完了／照会の正常応答も絶対値へ修正し、実機へ反映済み。
+
+正常応答
+CAL_MEASURE_BATT_CHG A 4000 MD? → 0.8086
+CAL_MEASUREMENT_BATT_CHG? A → 0.8086
+同じ共通処理により取得ID式照会、全回路・A/Bへ適用する。
+指数・単位・ID・OK接頭辞は付加せず、小数点と全小数桁を保持する。
+負のゼロも非負表記へ変換。浮動小数点による新たな丸めなし。
+DMM原文・内部Cache・CAL詳細ログには負の元値を保持。
+既存の書込み絶対値化・書込み範囲保護・AR無判定返却は変更なし。
+
+変更ファイル
+src/calibration_acquisition.py: measurement_replyで十進展開後の先頭負号を除去。
+tests/test_calibration_decimal_response.py: 提示値0.8086のMD取得と照会の実送信バイト、
+原文ログの負号保持、負ゼロ・精度・両照会入口の試験を追加・更新。
+tests/test_calibration_acquisition.py、test_external_instrument_link.py、
+test_external_auto_recovery.py、test_calibration_absolute_write.pyの期待値を更新。
+ATE_Command_Master／Software_Module_Interface／Test_Specification／Open_Issues／
+CHANGELOGへ現行応答契約を追記。以前の「ATEには符号保持」の記述は今回の仕様で更新する。
+
+検証
+Host Unit／Mock NF55Gを含む全648件、25.500秒、OK。
+Host_Mock_Test_Rev0.log参照。
+
+実機反映
+親Pico COM14／UID=2d35a1e11ac125e3。
+対象/src/calibration_acquisition.pyを別ファイルへ段階書込みし、MicroPython構文compile・SHA-256を確認。
+旧実機原文を/_ate_abs_response_before_20261201_rev0.pyとPCのdevice_calibration_acquisition_before.pyへ保存。
+新ファイルへ置換後、現在の取得・照会の共通応答関数とmain側参照を更新。
+独立したRAM Cacheへ提示ログと同じ符号付き値を渡し、実機上の両応答関数が
+0.8086を返し、内部Cacheと詳細ログが負号を保持することを確認。
+SHA-256: 9283e6ad726e001e5ef58a2e9b94d04ef866c69f5e15b8ae41e96fa90e70cdfe
+37ファイル照合で他ファイル変更なし。校正有効設定・実行状態・Cacheを維持。
+常駐アプリ再開済み。親再起動・実AD／AR／FU指令は未実行。
+
+限界と残確認
+実ATEから次の取得／照会を送った際の受信ログは、この配置確認ではまだ採取していない。
+今回の実機確認はMicroPythonの共通応答処理と配置一致の確認。
+実校正精度・製品REFの小数表現等の既存IssueをCloseしない。
+COM14監視は停止指示を維持し、本確認後に自動で開き直していない。

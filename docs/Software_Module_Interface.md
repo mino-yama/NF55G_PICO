@@ -1,5 +1,26 @@
 # Pico Software Module / Interface Specification
 
+2026-12-01 decode_realtimeのIOUT12/CHG_CURR/BATT_CURRは_numでmA整数を保持。ar_reference_replyはHEX8から十進整数文字列へ変換し、.0を付けない。単位換算なし・ADC/REFログ保持・AR無判定を維持。[現行仕様](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/Integer_Readback_Rev0/Implementation_Rev0.txt)。
+
+2026-12-01 calibration_write.ar_reference_reply(raw_ref)はHEX8検証後、floatを使わず符号なし整数を十進数＋.0へ整形。readbackはこれをATE正常応答に用い、ADC/REF_RAWはCALログdetailとraw_hexへ保持。decode_ar／Cache／無判定方針は変更なし。[仕様](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/AR_Decimal_Response_Rev0/Implementation_Rev0.txt)。
+
+2026-12-01 manufacturing_parameters.pyにADU/BBUのREV4／LOT4／SRL6を定義。qr_write_session.manufacturing_data()が6欄28文字を一括検証し、serial_data_from_qr()がQR由来UNIT14文字と結合してSS50文字を生成。設定異常はQRWriteError(MANUFACTURING_SETTINGS[:項目])。設定欠落でも他機能は起動し、取得時DATA固定で照会後差替えを防ぐ。[仕様](ADU_BBU_Manufacturing_Parameters_20261201_Rev0/Implementation_Rev0.txt)。
+
+2026-12-01 ユーザー指摘を反映：書込み直前だけでなく、CAL_MEASURE取得完了／CAL_MEASUREMENT照会のATE正常応答も絶対値へ修正。例-0.8086→0.8086。原文・内部Cache・詳細ログの符号は保持し、AR_READの無判定・ATE判定と書込み範囲保護は維持する。 [ATE絶対値応答仕様](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/ATE_Absolute_Response_Rev0/Implementation_Spec_Rev0.txt)。
+
+
+2026-12-01 absolute_write_valueを校正共通送信前処理へ追加。負号だけを除去し、十進精度と指数部の符号を保持。入力と絶対値をログへ併記。AR_READは比較のない既存原文返却を維持。 [絶対値書込み・読戻し仕様](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/Absolute_Write_Readback_Rev0/Implementation_Spec_Rev0.txt)。
+
+
+2026-12-01 HOST復旧・数値単独応答を親実機へ配置。config保持、37ファイルSHA一致、自動復旧True、実MicroPythonでdecimal_responseとCache数値応答を確認。起動後SD OK・常駐再開。 [配置結果](DMM_MD_Format_Check_20261201_Rev0/Deployment_20261201_Rev0/Result_Rev0.txt)。
+
+
+2026-12-01 測定正常応答を数値単独化。decimal_responseがfloatを使わず指数を展開し、measurement_replyが数値だけ、measurement_detailがログ用詳細を生成する。mainは内部取得結果を正常時だけ数値へ変換し、CAL取得・照会とも付加情報をATEへ送らない。 [現行数値応答仕様](DMM_MD_Format_Check_20261201_Rev0/FW_Decimal_Response_Preparation_Rev0/Implementation_Spec_Rev0.txt)。
+
+
+2026-12-01 ExternalInstrumentLinkへauto_recoveryと内部復旧状態機械を追加。create_fixture_appはEXTERNAL_AUTO_RECOVERY（既定True）を渡す。復旧管理応答と通常応答を分離し、新要求の総期限を共有する。有界RAMのrecovery_eventsをmainがHOST/RECOVERYログへ渡す。 [取り込み仕様](DMM_MD_Format_Check_20261201_Rev0/FW_Recovery_Preparation_Rev0/Implementation_Spec_Rev0.txt)。
+
+
 2026-11-28 RTCログ改修を親Picoへ配置。変更4件の読戻しとアプリ対象37件のSHA-256一致、実SDの仮ID保存・S/N付加・CONT分割・busy延期、ハードリセット後の最大47→48採番を確認。常駐処理再開・COM6解放済み。[配置・実SD結果](RTC_Fallback_Log_Deployment_20261128_Rev0/Result.md)。実電源OFF/ON、物理RTC未接続、途中電源断・量産Timingは未検証。以下のPico未配置の記載はソース実装時点の履歴。
 
 

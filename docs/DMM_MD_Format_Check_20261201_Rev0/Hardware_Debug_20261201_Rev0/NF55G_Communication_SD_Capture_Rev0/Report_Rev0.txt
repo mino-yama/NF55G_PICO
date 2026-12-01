@@ -1,0 +1,43 @@
+NF55G通信試験とSD最新CSV回収 2026-12-01 Rev.0
+
+結果
+NF55GのD5読出しはERR:ACK_TIMEOUT。以後のD1/D0/ARは送信を中止した。
+試行T001547を正常終了し、最新の試験CSVをSDから回収・照合済み。
+PC保存名: 20261201_164022_T001547.csv（本報告と同じフォルダ）。
+SD原本: /sd/BANK_A/20261201_164022_T001547.csv。
+サイズ1318バイト、CSV14列・16レコード（ヘッダ除く）。
+SHA-256: ae8896f50d493978b3fb32c800200c80f45078c3fee2e055b4c25f5ecb692cd1。
+SD側の逐次SHA計算とPC読戻しバイト列のSHAが一致。
+
+通信試験
+COM14／親Pico UID 2d35a1e11ac125e3へ接続。
+初回アクセス失敗はConnection_Attempt1_Rev0.jsonに保持。
+ユーザーのポート開放連絡後に接続し、新試行T001547を開始。
+*IDN?正常、PICO_SELF_CHECK?のATE_UART/NF55_UART/RTC/LOGGERは全OK。
+INFO_REFRESHでD5を送信し、既存Command Retry1回で計2フレームを送信。
+受信NF55 RAWの記録はなく、407msでERR:ACK_TIMEOUT、ambiguous=True。
+STATUS_REFRESH／DATA_REFRESH／AR_READ_BATT_CHG Bは未発行。
+設定・校正書込み、FU、HOSTリセット、FW変更は行っていない。
+
+SD保存と回収
+TEST_END応答OK、試行のfile閉・非activeを確認。
+終了後SELF CHECKはTEST_LOGGER=OK、TEST_LOG_DROP=OKも含め全OK。
+SD_STATUS?=OK、LOG_DROP_COUNT?=0、COMM_STATUS?=OK:state=IDLE。
+最初の全ファイル一覧保持方式はメモリ不足で停止したため、逐次列挙へ変更して回収。
+メモリ不足は診断スクリプトの一覧取得で発生し、SD書込み失敗ではない。
+その後の回収では製品通信を繰り返していない。
+両BANKをos.ilistdirで逐次確認し、BANK_A試験CSV1546件、BANK_B0件。
+日時やFAT更新時刻ではなく、認識可能な試験CSVの試行番号最大1547を確認。
+最大番号のファイルが今回のlast_test_id／last_test_filenameと一致した。
+回収CSV内のTRIAL_START、D5の失敗結果、TRIAL_END_REQUESTも一致。
+
+限界・終了状態
+SELF CHECKのUART存在確認と、製品からの有効ACK受信成立は別である。
+D5 ACK_TIMEOUTの原因はこの結果だけで電源・配線・製品状態・受信同期等へ断定しない。
+USB診断から共通コマンドを呼び出したため、実ATE用RS-232の物理往復試験ではない。
+ATE server／protocol.transactを復元してapp.runを再開し、COM14を閉じた。
+受信監視は開始していない。既存NF55通信課題は継続。
+
+証跡
+Result_Rev0.json、SD_File_Inventory_Rev0.json、operations.jsonl、sd_recovery_operations.jsonl、
+Connection_Attempt1_Rev0.json、SD_Capture_Attempt1_Rev0.json、run.py、recover_csv.py、原CSVコピー。

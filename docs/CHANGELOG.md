@@ -1,5 +1,61 @@
 # CHANGELOG
 
+2026-12-01 QR_HOST_ERROR対処完了：QR読取処理でREV欄のAlt+165（3桁）を該当位置に限定してASCIIピリオドへ正規化し、他の桁不足・曖昧値・REV欄外は拒否する。156組合せ回帰、RP2350ビルド・配置照合を実施。ユーザーより実機QR読取り良好の報告を受領し、本エラーの対処を完了扱いとした。SS/D5の製品通し・量産統合は別途継続。[記録](QR_HOST_ERROR_20261201_Rev0/README.md)。
+
+2026-12-01 校正範囲ガード実機受入完了：6点の許可範囲を`calibration_limits.py`へ集約し、送信直前の絶対値化・範囲検査を適用。ユーザー指定でBATT_CHG B上限を0.9 Aへ拡張、COM14へ配置して設定版・全37ファイルSHA・実機境界判定を確認。設定込みHost/Mock649件成功。製品AD/AR実書込み・精度、AR仕様、D5 timeoutは別課題として維持。[受入結果](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/Charge_B_Limit_20261201_Rev0/Result_Rev0.txt)。
+
+2026-12-01 AR_READ表示の原因切分け・Pico反映：ATE UARTはREF整数＋CRのみを維持。REPL CSVミラーではNF55 RAWとAR_READのraw／ADC／REF detailを伏せ、SDには完全なrawを保持する修正を親COM14／UID 2d35a1e11ac125e3へ配置。src/logger.py・src/qr_write_session.py・manufacturing_parameters.pyのhash一致、/src/config.py個体設定保持、ATE IDN、idle、drop0を確認。試行T001548はTEST_END=OKでclose。Picoの自動起動でactive_appが見つからず、通常/main.pyを手動起動して常駐復帰を確認。自己診断のSD MOUNT_ERRは既知課題として未解決、SD再初期化なし。製品通信なし。[配置結果](AR_ATE_Return_Isolation_Deployment_20261201/Run_20261201_174515/Final_Deployment_Status.json)。
+
+2026-12-01 ユーザー再書込み指示で、承認済みAR整数単独返却FWを親COM14へ実際に再配置。0有効・ADC/原文ログ保持、CAL_WRITE応答は変更なし。起動後全37件SHA一致、RAM上AR経路0/1/42/1850確認、SD OK/drop0、通常常駐復帰・ポート開放。[Rev.2配置結果](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/AR_Integer_Confirmed_Deployment_Rev2/Result_Rev2.txt)。
+
+2026-12-01 ユーザー承認「ARのREF読戻しを整数単独で返す、0も有効」を確定反映。親COM14へcalibration_write.pyを実際に再配置・読戻し・再起動し、全37件SHA一致とRAM上のAR返却0/1/42/1850を確認。関連37件成功。製品AD/AR送信なし、監視停止維持・ポート開放。[配置結果](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/AR_Integer_Confirmed_Deployment_Rev1/Result_Rev1.txt)。
+
+2026-12-01 整数返却を親COM14へ2件配置・再起動済み。全37件SHA一致、実機RAMでmA電流1850/500/65535とAR整数整形を確認。校正有効・号機照合OFF・B点上限0.9 Aを維持。全672件／実機設定込み関連62件成功。SD OK/drop0、製品AD/ARは自動送信なし。[配置結果](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/Integer_Readback_Rev0/Deployment_Result_Rev0.txt)。
+
+2026-12-01 ユーザー確定の整数返却へ修正。リアルタイム電流3項目のA換算を廃止しmA整数を保持・返却、AR_READの.0付加も廃止してREF十進整数単独へ。ADC/原文ログ・無判定は維持。全672件成功。実機未配置、旧小数AR候補は使用しない。[仕様・検証](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/Integer_Readback_Rev0/Implementation_Rev0.txt)。
+
+2026-12-01 QR REVのUnicode正規化：HOSTのHID復元でREV欄内の半角中点 U+FF65 をASCII `.` へ変換。入力例A5･／B6･はA5.／B6.として後段へ渡し、A5A／B7B等は維持する。他欄のUnicodeは拒否し、35バイトUART原文・50バイトASCII SS候補の形式を変更しない。C native HID再生・SS候補回帰後、1台目QR HOST `A06FEA01012EC137`へ`qr-arm-unicode-20261201.1`を配置し、2 MiB退避・load verify・独立verify・版読戻しを確認。通常起動要求済み。実スキャナー読取は未確認。[配置記録](QR_REV_Unicode_Deployment_20261201/README.md)。
+
+2026-12-01 AR数値単独候補を単位確認待ちとして配置保留。ユーザー指摘のmA定義なら÷1000換算が必要で、直前の整数＋.0案をA/V返却の確定仕様とは扱わない。実機は未変更、AR仕様書を照会中。[再確認結果](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/AR_Unit_Review_Rev0/Result_Rev0.txt)。
+
+2026-12-01 ユーザー指定でAR_READの正常応答をREFの小数点付き十進数単独へ変更（例00000001→1.0）。ADC/原文/通信詳細はログ保持、Pico比較・小数補完なし。エラー形式・AR T2=100ms・再送なしを維持。関連37件成功。実機未配置。[仕様・検証](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/AR_Decimal_Response_Rev0/Implementation_Rev0.txt)。
+
+2026-12-01 manufacturing_parameters.pyを追加。ADU_REV/LOT/SRL・BBU_REV/LOT/SRLを6文字列で管理し、QR_WRITEのSS50文字へ全6欄を設定する。初期値0000／000000をユーザー承認済み。UNITはQR、FW_REV/予約は保持。設定検証・無送信拒否・確認済みDATA固定を追加。関連34件／全662件成功。実機未配置。[追加仕様](ADU_BBU_Manufacturing_Parameters_20261201_Rev0/Implementation_Rev0.txt)。
+
+2026-12-01 暫定号機照合OFFを親COM14へ配置・再起動済み。実行中False・校正機能True、全37件SHA一致、実機設定込みHost/Mock656件成功。000832許可をRAM上で確認。実製品AD/ARは自動送信せず、FW・INFO・範囲保護は維持。 [配置結果](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/Serial_Gate_Temporary_Off_Rev0/Result_Rev0.txt)。
+
+2026-12-01 ユーザー指定で000001限定の校正号機照合を暫定停止する設定CALIBRATION_SAMPLE_SERIAL_CHECK_ENABLED=Falseを追加。書込み・読戻しの共通個体条件を分離し、FW S1.14B／有効INFO／6桁号機／範囲保護は維持。校正機能本体は維持し、True復帰と設定欠落時の従来限定も試験する。[仕様・配置資料](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/Serial_Gate_Temporary_Off_Rev0/Implementation_Rev0.txt)。
+
+2026-12-01 BATT_CHG B点上限0.9 A設定をユーザー指示で親COM14へ書込み済み。再起動後SETTINGS_REV=20261201-Rev0、全37件SHA一致、実機RAM境界検査とSD OK確認。Host/Mock649件成功。通常常駐再開、製品AD/AR送信なし。D5既存課題による最新版保留は継続。[配置結果](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/Charge_B_Limit_20261201_Rev0/Result_Rev0.txt)。
+
+2026-12-01 ユーザー表に合わせ、calibration_limits.pyのBATT_CHG_B_UPPERを0.6→0.9 A、SETTINGS_REVを20261201-Rev0へ更新。他5点は維持。直接・Cache両入口の拡張域／境界外／A点保護の回帰を追加。実機未配置、旧候補の証跡は保持。[変更記録](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/Charge_B_Limit_20261201_Rev0/Result_Rev0.txt)。
+
+2026-12-01 本日修正分を親COM14へ一式書込み、起動後37ファイルSHA一致、実機設定込みHost/Mock648件成功。実DMMの負値から取得・照会とも0.0009応答、明示要求によるHOST復旧、SD OK/drop0を確認。S1.14B/000001診断制限はユーザー指定で維持し、製品000832への実AD/ARは未実施。INFO_REFRESHのERR:ACK_TIMEOUTが残り、最新版確定は保留。 [書込み・限定検証結果](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/Latest_FW_20261201_Rev0/Result_Rev0.txt)。
+
+2026-12-01 ATE戻り値の絶対値化を親COM14へ反映済み。CAL_MEASURE／CAL_MEASUREMENTとも0.8086を返す実機共通処理確認、全648件回帰成功。内部符号付き原文は保持。 [修正結果](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/ATE_Absolute_Response_Rev0/Result_Rev0.txt)。
+
+
+2026-12-01 ユーザー指摘を反映：書込み直前だけでなく、CAL_MEASURE取得完了／CAL_MEASUREMENT照会のATE正常応答も絶対値へ修正。例-0.8086→0.8086。原文・内部Cache・詳細ログの符号は保持し、AR_READの無判定・ATE判定と書込み範囲保護は維持する。 [ATE絶対値応答仕様](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/ATE_Absolute_Response_Rev0/Implementation_Spec_Rev0.txt)。
+
+
+2026-12-01 絶対値書込み修正を親COM14へ1ファイル配置。実機37ファイル照合、設定・試行T001520・Cache・照会済み記録を維持し再起動せず適用。全647件成功、実機の正float32化確認、監視再開。実AD／ARは未送信。 [反映結果](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/Absolute_Write_Readback_Rev0/Result_Rev0.txt)。
+
+
+2026-12-01 校正共通書込み処理で負の入力を絶対値化してから範囲保護・float32 AD送信を行う。DMM原文・Cache・取得照会の符号を保持し、元入力と送信候補をログへ保存。AR_READは原文返却のみで判定せず、比較無効の回帰を追加。 [絶対値書込み・読戻し仕様](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/Absolute_Write_Readback_Rev0/Implementation_Spec_Rev0.txt)。
+
+
+2026-12-01 ユーザー指示で実機COM14のCALIBRATION_SAMPLE_ENABLEDをTrueへ永続化し、実行中の校正機能も有効化。試行T001517・測定Cacheを保持して常駐と監視を再開。設定1項目のみ変更、汎用ソース既定Falseは維持。Host／Mock23件成功、実AD／AR指令は未送信。 [設定有効化記録](DMM_MD_Format_Check_20261201_Rev0/Hardware_Debug_20261201_Rev0/Calibration_Enable_Rev0/Result_Rev0.txt)。
+
+
+2026-12-01 親COM14へ更新3件を配置・読戻し・再起動し、37ファイル照合と数値整形・常駐再開を確認。実機config込み641件成功。書込み前のログ終了でSD WRITE_ERR／drop6を検出し別記録、起動後SD OK。 [配置結果](DMM_MD_Format_Check_20261201_Rev0/Deployment_20261201_Rev0/Result_Rev0.txt)。
+
+
+2026-12-01 ATE測定正常応答を数値単独化：CAL_MEASURE／CAL_MEASUREMENTの正常応答からID・単位・OK等を除去し、指数なし小数点付き十進数へ展開。符号と全桁・原文Cache／CALログを保持、エラー応答とHOST復旧処理は維持。実機未配置。 [現行数値応答仕様](DMM_MD_Format_Check_20261201_Rev0/FW_Decimal_Response_Preparation_Rev0/Implementation_Spec_Rev0.txt)。
+
+
+2026-12-01 HOST復旧準備：RECOVERY_REQUIRED保持後の次ATE明示要求でHOST復旧を一度だけ行い、新nonce/READY/通常HELLO成立後に新指令を送る。手動RESET後の親fault解除経路を追加。旧Q再送なし・CRC/個体/要求照合維持。親FWのみ変更、HOST UF2変更・実機配置なし。 [取り込み仕様](DMM_MD_Format_Check_20261201_Rev0/FW_Recovery_Preparation_Rev0/Implementation_Spec_Rev0.txt)。
+
+
 ## 2026-11-28 統合試験Rev.1：制御とQuery拡張
 
 - ユーザー指示とバッテリ未接続確認に基づき、PC側runnerを別ファイル追加。全制御後のD0/D1、通常10項目同値SPとD5照合、CF禁止/解除、PS_ON_BACKUP=0でBE/BFと設定復元、条件付きOR、CD全入口、CL前後の全EL/OLを実施する。

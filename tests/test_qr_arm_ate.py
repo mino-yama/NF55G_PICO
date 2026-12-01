@@ -8,7 +8,7 @@ from tests.test_runtime_integration import BytePort
 
 
 B = 'US250A-CGXE-009491-101A032601000002'
-SS_B = b'FFFFFFA03 2601000002' + b'F' * 30
+SS_B = b'FFFFFFA03 2601000002' + b'0' * 28 + b'FF'
 
 
 class QRArmATETests(unittest.TestCase):
