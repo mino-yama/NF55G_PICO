@@ -904,3 +904,20 @@ DMM初回H未応答が親FAULTを保持する経路をnativeで再現し対策�
 未確認：QR HOSTの約3秒のUSB初期化前待機中の受付要求保持、起動通知による初回取得失敗の実発生率、全8条件の実機結果。DMMはbind済みHOSTに対する親単独再起動で新nonceを拒否する既存仕様をnative試験で再確認。この保護仕様の成功を今回のリセット不要復帰の達成とは扱わない。DMM HOST単独再起動時も旧session残留の影響を実機確認する。成否不明FAULTを無条件解除しない。
 
 12月1日朝に実機8条件を実施し、必要性確認後のみ修正する。[コード検証結果・証跡](QR_HOST_Startup_Verification_20261201/Code_Verification_Rev0.md)、[実機手順](QR_HOST_Startup_Verification_20261201/Hardware_Procedure_Rev0.md)。
+
+
+## QR-HOST-DIGITS-20261201: QR取得中のHOST理由06（Open）
+
+COM14実機RAM診断で要求ID一致のkind16受付ACK後、READING中にkind13 payload06=QR_ALT_DIGITSを確認。親のQR_HOST_ERRORは本試験ではHOSTのAlt数字5桁判定に由来する。実際の桁数・文字位置・欠落有無は未確定。連続運転HOSTは個々のHIDを送らないため、エラー時の限定診断が必要。桁数制約の緩和や異常無視は未実施。既存Host/Mock29件成功。FW/製品書込みなし、RAM診断解除後app.run再開・COM14開放。T001554と同一詳細とは断定しない。[実機報告](QR_HOST_ERROR_20261201_Rev0/Report_Rev0.txt)、[詳細レコード](QR_HOST_ERROR_20261201_Rev0/Capture_Rev0.json)。
+
+
+2026-12-01 QR-HOST-DIGITS-20261201実機追記：UID A06FEA01012EC137の現行Flash全体を退避・verify後、診断版qr-arm-detail-20261201.1を配置・verify・通常再起動。受付ACK後、25文字目（REV3文字目）でAlt数字165・3桁・Alt解除を捕捉。同じ入力のC再生で理由06を再現。Unicode65381とASCII00046は正常。CP932/Shift-JISのA5=半角中点と一致するが、実QR表記を照会中で出力方式は未確定。入力許容条件は未変更。全680テスト成功。通常アプリ復帰・COM14開放、製品書込みなし。[実機詳細](QR_HOST_ERROR_20261201_Rev0/Input_Detail_Capture_Rev1/Interpretation_Rev0.txt)。
+
+
+2026-12-01 QR-HOST-DIGITS-20261201候補追記：ユーザーは半角中点→ASCIIピリオドで続行する方針。観測Alt165/3桁をREV欄限定で正規化する候補を実装、Unicode65381既存経路を保持。関連36件成功。実機未適用・実QRでの候補受入は未確認のためOpenを維持。スキャナ出力方式や欠落有無の一般的な断定はしない。 [対応方法・検証](QR_HOST_ERROR_20261201_Rev0/REV_Normalization_Proposal_Rev0.txt)。
+
+
+2026-12-01 QR-HOST-DIGITS-20261201実機適用：ユーザー書込み指示によりQR HOSTへqr-arm-revnorm-detail-20261201.1を配置・照合、通常再起動要求成功。現行全Flashを新規退避。修正後の実QR読取り/製品SS受入は未確認のためOpenを維持。 [配置結果](QR_HOST_ERROR_20261201_Rev0/REV_Normalization_Deployment_Rev0/Report_Rev0.txt)。
+
+
+2026-12-01 ユーザーより実機QR読取り良好との報告。詳細な実機結果は2026-12-02に継続し、未取得のHID/SS/D5等を確認済みとは扱わない。QR修正をコミット・プッシュする指示を受領。[ユーザー報告](QR_HOST_ERROR_20261201_Rev0/User_Readback_Report_20261201_Rev0.txt)。

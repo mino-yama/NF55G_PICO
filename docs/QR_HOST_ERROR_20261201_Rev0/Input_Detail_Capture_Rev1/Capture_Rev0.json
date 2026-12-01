@@ -1,0 +1,49 @@
+{
+  "firmware_written": false,
+  "product_commands_sent": false,
+  "capture": {
+    "state": "ERROR",
+    "arm_host": true,
+    "events": [
+      [
+        20,
+        13897,
+        16,
+        1,
+        0,
+        25,
+        "38363035343246413346463841323333303030303030304200",
+        "ARMING"
+      ],
+      [
+        69,
+        61624,
+        13,
+        1,
+        0,
+        20,
+        "06011803a5000000040008000000000000000000",
+        "READING"
+      ]
+    ],
+    "elapsed_ms": 47754,
+    "error": "HOST_ERROR"
+  },
+  "decoded_details": [
+    {
+      "reason": 6,
+      "version": 1,
+      "character_position_zero_based": 24,
+      "alt_digits_before_report": 3,
+      "alt_value_before_report": 165,
+      "unicode_candidate": "U+00A5",
+      "previous_modifier": 4,
+      "previous_key": 0,
+      "report_size": 8,
+      "hid_hex": "0000000000000000"
+    }
+  ],
+  "ram_state_restored": true,
+  "application_resumed": true,
+  "port_closed": true
+}

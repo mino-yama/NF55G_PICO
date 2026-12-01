@@ -1642,3 +1642,23 @@ DMM初回起動のH識別照会を100ms間隔・元要求期限内で再試行�
 ## 2026-11-30 QR HOST起動検証の前倒し・12月1日実機手順
 
 DMM/QRの起動確認・タイムアウト・失効管理を比較。既存620件と追加QR起動/復帰7件が成功。QRの未応答期限切れ後の明示再取得、起動通知での失効、旧ID遅着拒否、元期限維持を確認。製品ソース及びHOST FWは変更せず、実機8条件・反復10回の手順を作成。QR-STARTUP-20261201はOpen、実機未実施。親単独再起動時のDMM既存セッション保護を復帰成功と混同しない。[結果](QR_HOST_Startup_Verification_20261201/Code_Verification_Rev0.md)、[実機手順](QR_HOST_Startup_Verification_20261201/Hardware_Procedure_Rev0.md)。
+
+
+## 2026-12-01 QR HOST理由06の診断準備
+
+qr-arm-detail-20261201.1をオプションPROBE_QR_ERROR_DETAIL（既定OFF）で追加。エラーkind13だけに異常直前の桁数・値・位置・HIDを固定長で付加。正常変換や許容条件は維持。Cパッカー境界/親互換性を含む32件成功。実機配置・再現は別記録で管理。[案件資料](QR_HOST_ERROR_20261201_Rev0/Diagnostic_FW_Rev0.txt)。
+
+
+2026-12-01 QR診断実機結果：全680 Host/Mock成功、RP2350ビルド成功。QR HOST UID限定で全Flash退避/verify、診断版load/独立verify・版読戻し後に再起動。25文字目でAlt+165（3桁）の解除を捕捉し、Cで理由06を再現。変換条件の修正は未実施。[配置証跡](QR_HOST_ERROR_20261201_Rev0/Deployment_Rev0/Deployment_Report_Rev0.txt)、[実機詳細](QR_HOST_ERROR_20261201_Rev0/Input_Detail_Capture_Rev1/Interpretation_Rev0.txt)。
+
+
+2026-12-01 REV正規化候補：実機で得た25文字目Alt165/3桁をREV欄だけASCIIピリオド化。Unicode65381/5桁とASCII00046/5桁の既存経路を維持。一般可変桁化・全角中点対応なし。関連36件成功、実機未適用。 [対応方法・検証](QR_HOST_ERROR_20261201_Rev0/REV_Normalization_Proposal_Rev0.txt)。
+
+
+2026-12-01 REV英数字保持の検証追加：A5A/A5Bを含む156組合せと連続読取りをC→SS候補まで確認。47テスト成功。既存の限定正規化候補に処理追加は不要、FWソース・配布物は変更せず、実機適用は未実施。 [組合せ検証](QR_HOST_ERROR_20261201_Rev0/REV_Combinations_Rev0.txt)。
+
+
+2026-12-01 19:12 JST REV変換版をQR HOST UID A06FEA01012EC137へ配置。全Flash退避/verify、load/独立verify、UID・版qr-arm-revnorm-detail-20261201.1読戻し、通常再起動要求に成功。親FW/製品書込みなし。実QR再読取りは未確認。 [配置結果](QR_HOST_ERROR_20261201_Rev0/REV_Normalization_Deployment_Rev0/Report_Rev0.txt)。
+
+
+2026-12-01 ユーザーより実機QR読取り良好との報告。詳細な実機結果は2026-12-02に継続し、未取得のHID/SS/D5等を確認済みとは扱わない。QR修正をコミット・プッシュする指示を受領。[ユーザー報告](QR_HOST_ERROR_20261201_Rev0/User_Readback_Report_20261201_Rev0.txt)。

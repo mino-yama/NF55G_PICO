@@ -1,0 +1,25 @@
+REV組合せの確認 2026-12-01 Rev0
+
+ユーザー指定
+A5A、A5B、A5.、A5･を受付可能とする。英数字の組合せを固定値にしない。
+
+HOSTと書込み候補での扱い
+A5A → ASCII QR A5A → UNIT_REV 'A5A '
+A5B → ASCII QR A5B → UNIT_REV 'A5B '
+A5. → ASCII QR A5. → UNIT_REV 'A5. '
+A5･ → ASCII QR A5. → UNIT_REV 'A5. '
+末尾の空白は既存のUNIT_REV4文字化。中点だけをピリオドへ変換し、A/Bや数字は変更しない。
+半角中点はAlt65381/5桁と、観測したAlt165/3桁をREV欄限定で受け付ける候補を継承。
+
+組合せ検証
+実際のCデコーダから親のserial_data_from_qrまで確認するテストを追加。
+先頭2文字 A5/B6/C0/Z9 × 末尾 英大文字26種・数字10種・ASCIIピリオド・Unicode半角中点・CP932半角中点＝156ケース。
+同じデコーダへ連続投入し、各回のREVと異なるシリアルが保持されることを確認する。
+型式、品目、年月週、シリアルの欄位置を維持し、REV3文字からUNIT_REV4文字へ変換。
+
+状態
+実機の修正候補はREV_Normalization_Candidate_Rev0を継承。変換処理の追加修正は不要。
+今回の追加は組合せテストと確認資料。実機書込み・製品書込みは行わない。
+実機は前回の診断版のままで、修正候補の適用と実QR再読取りは未実施。
+
+結果：関連47テスト成功（2.677秒）、156組合せすべて期待と一致。作成済みFW候補と現在の7ソースのSHA256は全一致。詳細はREV_Combinations_Result_Rev0.jsonとREV_Combinations_Test_Rev0.log。

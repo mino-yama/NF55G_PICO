@@ -1,0 +1,32 @@
+{
+  "status": "PREPARED_NOT_DEPLOYED",
+  "version": "qr-arm-revnorm-detail-20261201.1",
+  "rp2350_build": "success",
+  "host_mock_tests": 684,
+  "host_mock_result": "OK",
+  "product_commands_sent": false,
+  "firmware_written": false,
+  "artifacts": {
+    "usb_submcu_host_probe.uf2": {
+      "bytes": 86528,
+      "sha256": "1f075cf6c19da5e320bb492409a7fc8fb6adb97b48ba1845b5060f4b09dd6368"
+    },
+    "usb_submcu_host_probe.bin": {
+      "bytes": 42900,
+      "sha256": "4d5bd8356a2344726a4a6a7e96d585b437a0daf95ab979eb54920a86453e2542"
+    },
+    "usb_submcu_host_probe.elf": {
+      "bytes": 980388,
+      "sha256": "f5ea2164af6576a4bd62d5dab514ba965c239f203242a68d1474a36cce2579e2"
+    }
+  },
+  "sources": {
+    "main.c": "b3aef800b6843f80d7275b49a9868f9eb08444ecd76195467f6ac30033e2fb3b",
+    "qr_error_detail.h": "dd366cf793162d47195ac978f1b1c74a4fa271001652d2a07f9de9925a8e6a42",
+    "qr_alt_decoder.c": "a6ebc72979b57c0f615b9442fb371934a5bd5d7965d57f5ebe3a8eec113addc8",
+    "qr_alt_decoder.h": "1c8b74183dd4f1cddff8150e31d736547d91c21cdf2a23d0d17ecc9c7dbb7a8b",
+    "qr_arm_gate.c": "d6273edc0c03c1618d420762c447c89c757ecc3caeb5fc2e2f5dc78332b6ec47",
+    "qr_arm_gate.h": "523d6e70663f209cb60acad23ddc026024d3589d0f26e551fe4a30686c758f88",
+    "CMakeLists.txt": "a297558d3c5487011158be1da345ad8dc1a5f9240ed714dde33daa4b832ef6c6"
+  }
+}

@@ -10,6 +10,7 @@
 #include "pio_usb.h"
 #include "tusb.h"
 #include "qr_alt_decoder.h"
+#include "qr_error_detail.h"
 #include "probe_stream.h"
 #if PROBE_QR_ARM
 #include "qr_arm_gate.h"
@@ -138,6 +139,9 @@ void tuh_hid_report_received_cb(uint8_t a,uint8_t i,const uint8_t *report,uint16
 #if PROBE_UART_TX_PIN >= 0
  if(qr_enabled && a==qr_addr && i==qr_instance) {
   char text[36];
+#if PROBE_QR_ERROR_DETAIL
+  qr_alt_decoder_t before=qr_decoder;
+#endif
   qr_alt_result_t result=qr_alt_decoder_feed(&qr_decoder,report,len,
                      to_ms_since_boot(get_absolute_time()),text);
   if(result==QR_ALT_TEXT) {
@@ -155,7 +159,19 @@ void tuh_hid_report_received_cb(uint8_t a,uint8_t i,const uint8_t *report,uint16
    record(12,a,i,text,QR_ALT_TEXT_LENGTH);
 #endif
   }
-  else if(result==QR_ALT_ERROR) qr_error(a,i,qr_decoder.error);
+  else if(result==QR_ALT_ERROR) {
+#if PROBE_QR_ERROR_DETAIL
+   // 完成QR/正常応答は変更せず、異常時のみ同じkind13へ診断情報を付加する。
+   uint8_t detail[20];
+   qr_error_detail_pack(detail,qr_decoder.error,&before,report,len);
+#if PROBE_QR_ARM
+   if(arm_gate.armed) qr_arm_gate_cancel(&arm_gate);
+#endif
+   record(13,a,i,detail,sizeof(detail));
+#else
+   qr_error(a,i,qr_decoder.error);
+#endif
+  }
  }
 #endif
  request(a,i);

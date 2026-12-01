@@ -1,0 +1,10 @@
+{
+  "method": "Restore _record then setattr every saved attribute; exec_raw_no_follow app.run(); close COM14",
+  "restore_stdout": "ERROR\r\n",
+  "restore_stderr": "",
+  "original_qr_state_restored": "ERROR",
+  "application_resume_sent": true,
+  "port_closed": true,
+  "firmware_written": false,
+  "product_commands_sent": false
+}

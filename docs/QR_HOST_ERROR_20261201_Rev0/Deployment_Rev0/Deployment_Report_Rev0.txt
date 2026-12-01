@@ -1,0 +1,10 @@
+QR HOST診断版 配置結果 2026-12-01
+
+対象UID A06FEA01012EC137
+旧版 qr-arm-unicode-20261201.1 → 診断版 qr-arm-detail-20261201.1
+現行Flash 2MiBを新規退避しverify成功。診断版load内verify・独立verify成功。UID・新版を読戻し確認後、通常再起動を要求。
+親Pico FW・METER HOST・製品への書込みなし。
+Host/Mock全680件成功。実QRの詳細結果は上位案件フォルダのInput_Detail_Capture_Rev1に別記。
+この診断版は詳細取得用で、量産最新版としての受入を意味しない。
+
+Flash退避SHA256: 13bcd54a502db4565c5108693b8ab8f92515e0defa149b80cfadc68a340a06c9

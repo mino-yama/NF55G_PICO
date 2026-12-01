@@ -1,0 +1,75 @@
+{
+  "actual_host_c_replayed": true,
+  "product_commands_sent": false,
+  "cases": [
+    {
+      "alt_decimal": "00046",
+      "replies": [
+        [
+          1,
+          "US250A-CGXE-009491-101A5.2601000001"
+        ]
+      ],
+      "error": 0,
+      "ss_ascii": "FFFFFFA5. 26010000010000000000000000000000000000FF",
+      "ss_bytes": 50,
+      "unit_rev": "A5. "
+    },
+    {
+      "alt_decimal": "65381",
+      "replies": [
+        [
+          1,
+          "US250A-CGXE-009491-101A5.2601000001"
+        ]
+      ],
+      "error": 0,
+      "ss_ascii": "FFFFFFA5. 26010000010000000000000000000000000000FF",
+      "ss_bytes": 50,
+      "unit_rev": "A5. "
+    },
+    {
+      "alt_decimal": "165",
+      "replies": [
+        [
+          1,
+          "US250A-CGXE-009491-101A5.2601000001"
+        ]
+      ],
+      "error": 0,
+      "ss_ascii": "FFFFFFA5. 26010000010000000000000000000000000000FF",
+      "ss_bytes": 50,
+      "unit_rev": "A5. "
+    },
+    {
+      "alt_decimal": "12539",
+      "replies": [
+        [
+          2,
+          null
+        ]
+      ],
+      "error": 7
+    },
+    {
+      "alt_decimal": "00165",
+      "replies": [
+        [
+          2,
+          null
+        ]
+      ],
+      "error": 7
+    },
+    {
+      "alt_decimal": "0165",
+      "replies": [
+        [
+          2,
+          null
+        ]
+      ],
+      "error": 6
+    }
+  ]
+}

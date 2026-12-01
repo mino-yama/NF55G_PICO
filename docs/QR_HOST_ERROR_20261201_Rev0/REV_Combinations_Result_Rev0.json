@@ -1,0 +1,16 @@
+{
+  "tests_exit_code": 0,
+  "log": "----------------------------------------------------------------------\nRan 47 tests in 2.677s\n\nOK\n",
+  "combination_cases": 156,
+  "candidate_firmware_sources_unchanged": {
+    "main.c": true,
+    "qr_error_detail.h": true,
+    "qr_alt_decoder.c": true,
+    "qr_alt_decoder.h": true,
+    "qr_arm_gate.c": true,
+    "qr_arm_gate.h": true,
+    "CMakeLists.txt": true
+  },
+  "firmware_written": false,
+  "product_commands_sent": false
+}

@@ -37,11 +37,19 @@ qr_alt_result_t qr_alt_decoder_poll(qr_alt_decoder_t *s, uint32_t now_ms) {
  return QR_ALT_NONE;
 }
 
-static bool allowed(uint32_t value, uint8_t position) {
- return (value>='A' && value<='Z') || (value>='a' && value<='z') ||
-        (value>='0' && value<='9') || value=='-' ||
-        /* 実ラベルのREV A1.。他欄の記号制約は維持する。 */
-        (value=='.' && position>=22 && position<25);
+static bool decode_character(uint32_t value, uint8_t position, char *character) {
+ if(position>=22 && position<25 && value==0xff65) {
+        *character='.';
+        return true;
+ }
+ if((value>='A' && value<='Z') || (value>='a' && value<='z') ||
+                (value>='0' && value<='9') || value=='-' ||
+                /* REV欄のASCIIピリオドを維持し、他欄の記号を拒否する。 */
+                (value=='.' && position>=22 && position<25)) {
+        *character=(char)value;
+        return true;
+ }
+ return false;
 }
 
 qr_alt_result_t qr_alt_decoder_feed(qr_alt_decoder_t *s,
@@ -70,10 +78,17 @@ qr_alt_result_t qr_alt_decoder_feed(qr_alt_decoder_t *s,
  if(s->active || modifier==4) { s->active=true; s->last_ms=now_ms; }
 
  if(alt_released) {
-  if(s->digits!=5) return fail(s,QR_ALT_DIGITS);
-  if(!allowed(s->value,s->length)) return fail(s,QR_ALT_CHARACTER);
+  char character;
+  // 実機のREV半角中点はCP932のAlt+165（3桁）でも届く。
+  // この位置・桁数・値だけをASCII '.'へ正規化し、他の桁不足は拒否する。
+  if(s->length>=22 && s->length<25 && s->digits==3 && s->value==165) {
+   character='.';
+  } else {
+   if(s->digits!=5) return fail(s,QR_ALT_DIGITS);
+   if(!decode_character(s->value,s->length,&character)) return fail(s,QR_ALT_CHARACTER);
+  }
   if(s->length>=QR_ALT_TEXT_LENGTH) return fail(s,QR_ALT_LENGTH);
-  s->text[s->length++]=(char)s->value;
+  s->text[s->length++]=character;
   s->text[s->length]='\0'; s->digits=0; s->value=0;
  }
  if(modifier==4 && pressed) {

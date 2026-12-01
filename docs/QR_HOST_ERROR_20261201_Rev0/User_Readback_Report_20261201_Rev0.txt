@@ -1,0 +1,14 @@
+QR実機読取り ユーザー報告 2026-12-01
+
+ユーザー報告：「実機のQR読取良好。」
+指示：「実機結果は明日として、コミット・プッシュ」
+
+本日の扱い
+qr-arm-revnorm-detail-20261201.1配置後の読取り良好とのユーザー報告として記録する。
+Codexが修正後のHID/完成QR/SS/D5を取得・照合した結果とは区別する。
+詳細な実機結果の整理・受入確認は2026-12-02へ継続し、Open Issueは一括Closeしない。
+
+関連資料
+REV_Normalization_Deployment_Rev0/Report_Rev0.txt：Flash退避・配置・独立照合・通常再起動要求。
+REV_Combinations_Rev0.txt：156組合せを含むHost側検証。
+REV_Normalization_Candidate_Rev0/Candidate_Rev0.json：配置したFWとソースのハッシュ。

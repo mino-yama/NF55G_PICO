@@ -113,3 +113,9 @@ UF2 SHA-256: a95639a6062cd69ca670741bbd34a15e3465a7f75da2bd3dd0f993281c668c37。
 - 名称usb_submcu_qr_uart_probe、SDK2.2.0／RP2350 ARM Secure／専用2MB設定。GP0 UART0 TX、115200／8N1・送信専用、Type_C2 PIO Host。正式親子UARTやDMM対応版ではない。
 - UF2は79360byte、SHA-256 31da5f6f743fe6447fa03c56d223ccd6f12ecb074a8cc92374867e1cee754a70。[配布物・manifest・検証](USB_SubMCU_Host_Preparation_20261111/UART_FW_20261111/Result_Rev0.md)。
 - ビルド・ファイル解析・Host／Mock301件成功。基板書込み・実UART受信・QRは未実施。既存RAM版と配置済みUSB確認FW、元Flash退避は保持。
+
+
+2026-12-01 QR HOST配置記録：A06FEA01012EC137、qr-arm-detail-20261201.1 → qr-arm-revnorm-detail-20261201.1。ユーザー指示により全Flash退避/独立verify後に配置・版確認・通常再起動要求済み。REV英数字保持、半角中点をASCIIピリオド化。実QR受入未確認、量産最新版への昇格は未実施。 [配置結果](QR_HOST_ERROR_20261201_Rev0/REV_Normalization_Deployment_Rev0/Report_Rev0.txt)。
+
+
+2026-12-01 ユーザーより実機QR読取り良好との報告。詳細な実機結果は2026-12-02に継続し、未取得のHID/SS/D5等を確認済みとは扱わない。QR修正をコミット・プッシュする指示を受領。[ユーザー報告](QR_HOST_ERROR_20261201_Rev0/User_Readback_Report_20261201_Rev0.txt)。

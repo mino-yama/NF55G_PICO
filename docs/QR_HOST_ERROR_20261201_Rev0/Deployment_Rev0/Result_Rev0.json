@@ -1,0 +1,9 @@
+{
+  "uid": "A06FEA01012EC137",
+  "backup_sha256": "13bcd54a502db4565c5108693b8ab8f92515e0defa149b80cfadc68a340a06c9",
+  "backup_verified": true,
+  "firmware_written": true,
+  "candidate_verified": true,
+  "normal_reboot_requested": true,
+  "real_qr_acceptance": false
+}

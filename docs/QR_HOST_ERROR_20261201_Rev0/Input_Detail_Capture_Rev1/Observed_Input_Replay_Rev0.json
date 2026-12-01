@@ -1,0 +1,35 @@
+[
+  {
+    "observed_position": 24,
+    "alt_digits": "165",
+    "replies": [
+      [
+        2,
+        null
+      ]
+    ],
+    "error": 6
+  },
+  {
+    "observed_position": 24,
+    "alt_digits": "65381",
+    "replies": [
+      [
+        1,
+        "US250A-CGXE-009491-101A5.2601000001"
+      ]
+    ],
+    "error": 0
+  },
+  {
+    "observed_position": 24,
+    "alt_digits": "00046",
+    "replies": [
+      [
+        1,
+        "US250A-CGXE-009491-101A5.2601000001"
+      ]
+    ],
+    "error": 0
+  }
+]

@@ -26,6 +26,14 @@ def reports_for(text, terminate=True):
     return result
 
 
+def reports_for_alt_digits(digits):
+    result=[]
+    for digit in digits:
+        key=0x62 if digit=='0' else 0x58+int(digit)
+        result.extend([bytes([4,0,key,0,0,0,0,0]),bytes([4,0,0,0,0,0,0,0])])
+    return result+[bytes(8)]
+
+
 class NativeQRDecoderTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -166,6 +174,86 @@ TEST_API void qr_test_gate_expire(qr_arm_gate_t *g, uint32_t now) { qr_arm_gate_
     def test_actual_label_revision_period_and_next_scan(self):
         self.assert_scan('US250A-CGXE-009491-101A1.2601000001')
         self.assert_scan('US250A-CGXE-009491-101B2.2601000010')
+
+    def test_revision_halfwidth_middle_dot_maps_to_ascii_period(self):
+        prefix='US250A-CGXE-009491-101'
+        suffix='2601000001'
+        for source_rev,ascii_rev in (('A5･','A5.'),('A5A','A5A'),
+                                     ('B6･','B6.'),('B7B','B7B')):
+            with self.subTest(source_rev=source_rev):
+                raw=prefix+source_rev+suffix
+                normalized=prefix+ascii_rev+suffix
+                self.assertEqual(len(raw),35)
+                self.assertEqual(self.replay(reports_for(raw)),[(1,normalized)])
+
+    def test_revision_combinations_preserve_letters_and_normalize_only_dot(self):
+        from src.qr_write_session import serial_data_from_qr
+        prefix='US250A-CGXE-009491-101'
+        index=0
+        # 英数字末尾を固定・上書きせず、中点の2入力形式だけをピリオドへ変える。
+        for stem in ('A5','B6','C0','Z9'):
+            endings=[(c,f'{ord(c):05d}',c) for c in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789']
+            endings += [('.', '00046', '.'), ('\uff65','65381','.'), ('CP932 middle dot','165','.')]
+            for label,digits,normalized in endings:
+                index+=1
+                serial=f'{index:06d}'
+                suffix='2601'+serial
+                expected=prefix+stem+normalized+suffix
+                reports=reports_for(prefix+stem,False)+reports_for_alt_digits(digits)+reports_for(suffix)
+                with self.subTest(revision=stem+label):
+                    self.assertEqual(self.replay(reports),[(1,expected)])
+                    data=serial_data_from_qr(expected)
+                    self.assertEqual(data[6:10],(stem+normalized+' ').encode('ascii'))
+                    self.assertEqual(data[10:20],suffix.encode('ascii'))
+                    self.assertEqual(len(data),50)
+                    self.assertTrue(all(value<128 for value in data))
+        self.assertEqual(index,156)
+
+    def test_halfwidth_middle_dot_outside_revision_is_rejected(self):
+        for index in (0,8,21,25,29,34):
+            with self.subTest(index=index):
+                self.setUp()
+                raw=EXPECTED[:index]+'･'+EXPECTED[index+1:]
+                self.assertEqual(self.replay(reports_for(raw)),[(2,None)])
+                self.assertEqual(self.lib.qr_test_error(self.state),7)
+                self.assert_scan()
+
+    def test_observed_alt_165_becomes_ascii_in_revision_and_ss(self):
+        from src.qr_write_session import serial_data_from_qr
+        prefix='US250A-CGXE-009491-101A5'
+        suffix='2601000001'
+        reports=reports_for(prefix,False)+reports_for_alt_digits('165')+reports_for(suffix)
+        expected=prefix+'.'+suffix
+        self.assertEqual(self.replay(reports),[(1,expected)])
+        data=serial_data_from_qr(expected)
+        self.assertEqual(len(data),50)
+        self.assertEqual(data[6:10],b'A5. ')
+        self.assertTrue(all(value<128 for value in data))
+        self.assert_scan('US250A-CGXE-009491-101A5.2601000002')
+
+    def test_alt_165_only_allowed_in_revision_positions(self):
+        for index in (0,21,22,23,24,25,34):
+            with self.subTest(index=index):
+                self.setUp()
+                reports=reports_for(EXPECTED[:index],False)+reports_for_alt_digits('165')+reports_for(EXPECTED[index+1:])
+                expected=EXPECTED[:index]+'.'+EXPECTED[index+1:]
+                self.assertEqual(self.replay(reports),[(1,expected)] if 22<=index<25 else [(2,None)])
+                if not 22<=index<25:
+                    self.assertEqual(self.lib.qr_test_error(self.state),6)
+
+    def test_other_short_and_ambiguous_alt_values_still_rejected(self):
+        for digits,reason in (('65',6),('065',6),('0065',6),('164',6),('166',6),('0165',6),('00165',7),('000165',6)):
+            with self.subTest(digits=digits):
+                self.setUp()
+                reports=reports_for(EXPECTED[:24],False)+reports_for_alt_digits(digits)+reports_for(EXPECTED[25:])
+                self.assertEqual(self.replay(reports),[(2,None)])
+                self.assertEqual(self.lib.qr_test_error(self.state),reason)
+                self.assert_scan()
+
+    def test_fullwidth_middle_dot_still_rejected(self):
+        text='US250A-CGXE-009491-101A5\u30fb2601000001'
+        self.assertEqual(self.replay(reports_for(text)),[(2,None)])
+        self.assertEqual(self.lib.qr_test_error(self.state),7)
 
     def test_period_outside_revision_is_rejected_without_partial_publication(self):
         for index in (0,8,21,25,29,34):

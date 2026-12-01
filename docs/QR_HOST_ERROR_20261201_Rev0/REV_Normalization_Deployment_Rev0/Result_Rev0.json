@@ -1,0 +1,15 @@
+{
+  "uid": "A06FEA01012EC137",
+  "previous_version": "qr-arm-detail-20261201.1",
+  "candidate_version": "qr-arm-revnorm-detail-20261201.1",
+  "started_jst": "2026-12-01T19:12:06.313800+09:00",
+  "product_commands_sent": false,
+  "parent_firmware_written": false,
+  "firmware_write_attempted": true,
+  "candidate_verified": true,
+  "real_qr_acceptance": false,
+  "backup_verified": true,
+  "backup_sha256": "bbd88cfa4f3401557acd245945f771ce8bb76cea1e06c7c553d2730f78b5f429",
+  "status": "FLASH_VERIFIED_NORMAL_REBOOT_REQUESTED",
+  "normal_reboot_requested": true
+}

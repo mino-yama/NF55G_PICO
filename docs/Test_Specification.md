@@ -770,3 +770,14 @@ V3は正常1セット後、2セット目送信前に負sleep例外で停止、AT
 ## 2026-11-30 DMM起動待ち対策・全体電源投入3回確認
 
 親COM14/2d35a1e11ac125e3とHOST BFCF2EDB84B0B37Fで全体OFF/ON3回、各回新nonce/READY・7355識別・F01成功。2回目初回2500msは未送信LINK_NOT_READYを観測、追加リセットなしで次の明示要求が成功。3回目初回10000msで初回成功。量産開始時の初回DMM識別はEXT_QUERY 10000 *IDN?、通常照会2500ms。全620回帰成功。機器コマンドの再送や曖昧FAULT解除は追加なし。COM7解放。実機の変更前全体電源症状との単一原因の断定や、別治具/片側起動の保証はしない。[受入結果](QR_Latest_ATE_20261130_Rev0/Emergency_T001497_Rev0/DMM_Startup_RootCause_20261130_Rev0/Cold_Power_Acceptance_Rev1.md)。
+
+
+## 2026-12-01 QR詳細エラーレコード
+
+追加tests.test_qr_error_detail：実Cパッカーの20バイト境界、短長HIDの切詰め/0埋め、桁数とuint32値の保持、親kind13受信互換性を検証。既存Cデコーダ/ARM Mockと合計32件成功。実機HID再現・配布バイナリの動作保証とは区別する。
+
+
+2026-12-01 REV正規化回帰：実C入力Alt165→完成ASCII QR→親serial_data_from_qrのSS候補50バイト・UNIT_REV A5.空白を確認。REV位置22～24のみ許容、他位置165拒否、65/065/0065/164/166/0165/00165/000165拒否、全角中点拒否と次読取りを検証。関連36件成功。実SS送信は行わない。 [対応方法・検証](QR_HOST_ERROR_20261201_Rev0/REV_Normalization_Proposal_Rev0.txt)。
+
+
+2026-12-01 REV156組合せ：A5/B6/C0/Z9×英大文字26・数字10・ASCIIドット・Unicode中点・Alt165中点。実Cデコーダで連続再生し、親生成のUNIT_REVと試行ごとに異なるシリアルを照合。関連47件成功（2.677秒）。候補FW7ソースのハッシュ一致、FW未変更・未書込み。 [組合せ検証](QR_HOST_ERROR_20261201_Rev0/REV_Combinations_Rev0.txt)。

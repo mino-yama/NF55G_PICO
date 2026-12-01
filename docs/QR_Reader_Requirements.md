@@ -121,3 +121,17 @@ Type_C2 QRの実機HIDに合わせ、HOST基板内でAlt＋テンキー5桁か�
 ## 2026-11-14 Alt入力の復元を用いて続行する指定
 
 英語キーボードへの切替え調査はここまでとし、ユーザーがAlt方式をデコードする方法で続行と指定。実機で得た形式に限定する.2診断Cデコーダを再採用する。QR側の全設定初期化は行わず、正式API／Cache／SSへの統合・タイムアウトの正式仕様は未確定のまま保持。[適用範囲・検証](USB_SubMCU_Host_Preparation_20261111/Hardware_Modification_Power_20261111/QR_Evaluation_20261114/ALT_Decode_Resume_20261114/Resume_Result_Rev0.md)。
+
+
+## 2026-12-01 QR_HOST_ERRORの限定診断
+
+PROBE_QR_ERROR_DETAIL=ONの診断版では、kind13の先頭理由を維持した固定20バイトに異常直前の文字位置・Alt桁数・蓄積値・modifier/key・当該HIDを保存する。既定OFF。正常QR/ASCII変換/桁数制約/ARM照合は維持し、親の既存HOST_ERROR処理と互換。現段階では入力形式緩和や原因確定はしない。[診断形式・実機手順](QR_HOST_ERROR_20261201_Rev0/Diagnostic_FW_Rev0.txt)。
+
+
+2026-12-01 ユーザー方針：ASCIIピリオドは維持、半角中点はASCIIピリオドへ正規化して通信・書込み候補処理を継続。HOST修正候補はREV位置22～24だけでUnicode65381/5桁と観測Alt165/3桁を受け付ける。その他の桁数制約は維持。全角中点・5桁00165は拒否。実機適用前。 [対応方法・検証](QR_HOST_ERROR_20261201_Rev0/REV_Normalization_Proposal_Rev0.txt)。
+
+
+2026-12-01 REV組合せ補足（ユーザー指定）：A5A/A5B/A5.はそのまま、A5･はA5.へ正規化。A5や末尾A/Bに固定しない。先頭2文字4種類×末尾英数字36種類・記号3入力の156組合せを連続読取りし、HOST出力とUNIT_REV4候補を確認。 [組合せ検証](QR_HOST_ERROR_20261201_Rev0/REV_Combinations_Rev0.txt)。
+
+
+2026-12-01 ユーザーより実機QR読取り良好との報告。詳細な実機結果は2026-12-02に継続し、未取得のHID/SS/D5等を確認済みとは扱わない。QR修正をコミット・プッシュする指示を受領。[ユーザー報告](QR_HOST_ERROR_20261201_Rev0/User_Readback_Report_20261201_Rev0.txt)。

@@ -1,0 +1,11 @@
+REV変換FW 実機書込み結果 2026-12-01 Rev0
+
+対象：QR HOST UID A06FEA01012EC137
+旧版：qr-arm-detail-20261201.1
+新版：qr-arm-revnorm-detail-20261201.1
+現行Flash2MiBを新規退避・verify成功。検証済みUF2をload内verify・独立verifyし、UIDと新版を読戻し確認。通常再起動要求に成功。
+A5A/A5Bは保持、A5.は維持、A5･はREV欄のUnicode65381/Alt165をASCIIピリオドへ正規化。
+親Pico FW・製品校正値への書込みなし。修正後の実QR再読取り・SS実書込みは未確認。量産最新版としての受入判定は行っていない。
+事前検証：全684 Host/Mock成功、追加REV156組合せを含む関連47件成功、RP2350ビルド成功。
+退避Flash SHA256：bbd88cfa4f3401557acd245945f771ce8bb76cea1e06c7c553d2730f78b5f429
+証跡：before.log、backup.log、backup_verify.log、load.log、verify.log、after.log、reboot.log、Result_Rev0.json。

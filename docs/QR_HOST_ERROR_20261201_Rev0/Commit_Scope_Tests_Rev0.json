@@ -1,0 +1,6 @@
+{
+  "index_tree_tested": "8c757642c75bb3edb15a66472a9d05a1d8596865",
+  "scope": "Only staged source/tests with baseline parent firmware; excludes unrelated working-tree changes",
+  "test_exit_code": 0,
+  "log": "----------------------------------------------------------------------\nRan 103 tests in 6.154s\n\nOK\n"
+}

@@ -1,0 +1,136 @@
+{
+  "method": "Compile actual HOST C decoder into native DLL and replay synthetic HID reports",
+  "hardware_accessed": false,
+  "firmware_written": false,
+  "source": "firmware\\usb_submcu_host_probe\\qr_alt_decoder.c",
+  "source_sha256": "c91d94deafce5a9580108fa41ffba29976fbc9afcbf95de51ec2b7f3fc8ee99e",
+  "cases": [
+    {
+      "case": "A5.",
+      "alt_decimal_input": [
+        "00065",
+        "00053",
+        "00046"
+      ],
+      "results": [
+        [
+          1,
+          "US250A-CGXE-009491-101A5.2601000001"
+        ]
+      ],
+      "error_code": 0,
+      "expected_error": 0,
+      "pass": true
+    },
+    {
+      "case": "A5･",
+      "alt_decimal_input": [
+        "00065",
+        "00053",
+        "65381"
+      ],
+      "results": [
+        [
+          1,
+          "US250A-CGXE-009491-101A5.2601000001"
+        ]
+      ],
+      "error_code": 0,
+      "expected_error": 0,
+      "pass": true
+    },
+    {
+      "case": "A5・",
+      "alt_decimal_input": [
+        "00065",
+        "00053",
+        "12539"
+      ],
+      "results": [
+        [
+          2,
+          null
+        ]
+      ],
+      "error_code": 7,
+      "expected_error": 7,
+      "pass": true
+    },
+    {
+      "case": "A with Alt+65",
+      "alt_decimal_input": [
+        "65"
+      ],
+      "results": [
+        [
+          2,
+          null
+        ]
+      ],
+      "error_code": 6,
+      "expected_error": 6,
+      "pass": true
+    },
+    {
+      "case": "A with Alt+065",
+      "alt_decimal_input": [
+        "065"
+      ],
+      "results": [
+        [
+          2,
+          null
+        ]
+      ],
+      "error_code": 6,
+      "expected_error": 6,
+      "pass": true
+    },
+    {
+      "case": "A with Alt+0065",
+      "alt_decimal_input": [
+        "0065"
+      ],
+      "results": [
+        [
+          2,
+          null
+        ]
+      ],
+      "error_code": 6,
+      "expected_error": 6,
+      "pass": true
+    },
+    {
+      "case": "A with Alt+000065",
+      "alt_decimal_input": [
+        "000065"
+      ],
+      "results": [
+        [
+          2,
+          null
+        ]
+      ],
+      "error_code": 6,
+      "expected_error": 6,
+      "pass": true
+    },
+    {
+      "case": "ASCII digit 5 via Alt+00053",
+      "alt_decimal_input": [
+        "00053"
+      ],
+      "results": [
+        [
+          1,
+          "US250A-CGXE-009491-101A552601000001"
+        ]
+      ],
+      "error_code": 0,
+      "expected_error": 0,
+      "pass": true
+    }
+  ],
+  "pass": true
+}
