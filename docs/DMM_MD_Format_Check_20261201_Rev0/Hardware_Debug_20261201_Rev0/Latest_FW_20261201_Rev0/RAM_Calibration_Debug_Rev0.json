@@ -1,0 +1,29 @@
+{
+  "write": "OK:CAL_WRITE:3FECCCCD:1:3434413836393941",
+  "calls": [
+    [
+      "AD",
+      "413FECCCCD"
+    ],
+    [
+      "AR",
+      ""
+    ],
+    [
+      "AR",
+      ""
+    ],
+    [
+      "AR",
+      ""
+    ]
+  ],
+  "actual_product_commands": [
+    "D5"
+  ],
+  "readbacks": [
+    "OK:AR_READ:BATT_CHG:A:1:00000000",
+    "OK:AR_READ:BATT_CHG:A:1:00000001",
+    "OK:AR_READ:BATT_CHG:A:1:00000002"
+  ]
+}

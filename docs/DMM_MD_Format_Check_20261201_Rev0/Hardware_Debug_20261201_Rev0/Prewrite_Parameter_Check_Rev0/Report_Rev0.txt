@@ -1,0 +1,62 @@
+書込み直前パラメータ照合 確認結果 Rev.0
+日付: 2026-12-01
+結果: 確認した照合処理・実機設定・境界値に不整合は見つからなかった。
+ただし提示値0.8086 Aは現行BATT_CHG A範囲1.48～2.22 A外であり、書込み拒否が正しい。
+
+実装の処理順
+1. 現在試行・INFOの対象個体S1.14B／000001を確認。
+2. Cache方式では同回路・A/Bの最新tokenと照会済みtokenの一致を確認。
+3. 単位正規化された校正候補を取得（電流はmV→同数値A、電圧はV）。
+4. 書込み候補を絶対値へ変換し、有限float32に符号化。
+5. calibration_limits.pyの必須6点の設定の版・型・有限性・下限≦上限等を検証。
+6. 絶対値化した十進文字列を上下限と厳密比較し、送信float32もfloat32化した上下限内か確認。
+7. 成立した場合だけ、対応TYPEとA→1／B→2の点へADを送信。
+範囲拒否時は送信せず、元Cache・照会済み記録を消費しない。
+
+実機確認
+親Pico COM14／UID=2d35a1e11ac125e3の読込済みguard.settingsがcalibration_limitsと同じオブジェクトであることを確認。
+実機Flashの/calibration_limits.pyを読出し、リポジトリ正本とバイト単位で一致。
+SETTINGS_REV=20261127-Rev0
+SHA-256=340bb0d3090032b64826aedf21cef2b9a7747b501a4bdc75f281a09ed665442b
+RAMの6点上下限も正本と一致した。
+DISCHG_I A: 35.2～52.8 A、B: 0.24～0.36 A
+BATT_CHG A: 1.48～2.22 A、B: 0.4～0.6 A
+BATT_V A: 6.4～9.6 V、B: 4～6 V
+
+BATT_CHG Aの実機純関数確認
+-0.8086 → 絶対値0.8086 → RANGE
++0.8086 → 0.8086 → RANGE
+±1.48 → 1.48 → ALLOW
+±1.85 → 1.85 → ALLOW
+±2.22 → 2.22 → ALLOW
+上下限そのものは許可し、絶対値で比較していることを実MicroPython上で確認。
+check_value等の算術関数だけを呼び、実機CAL_WRITE／AD／ARは送信していない。
+
+独立検算・Host／Mock
+Decimalで独立に期待値を算出し、3回路×A/B、下限直外／下限／中間／上限／上限直外／ゼロ、
+正負入力、直接指定／Cache指定を組み合わせた144条件をATE入口→Mock製品で照合。
+72条件が許可、72条件が範囲拒否で、すべて期待値どおり。
+許可時のAD本文が同じ絶対値のfloat32であること、拒否時に送信・Cache消費がないことを確認。
+境界から1e-10だけ外側の入力がfloat32では境界と同値になっても拒否されることを確認。
+既存の関連Host／Mock29件も2.564秒ですべて成功。
+Test: test_calibration_guard、test_calibration_absolute_write、test_calibration_write、test_direct_ad。
+
+今回の値に対する結論
+0.8086 AのA点書込みがCAL_WRITE_RANGEとなる場合、現在の設定に沿った拒否である。
+A点の入力条件（1.85 A近傍）で測定しているか、意図した校正点と許可範囲が合っているかを確認する必要がある。
+本確認では点対応・上下限・判定を変更／無効化していない。
+前回指示の「Picoで判定しない」はAR読戻し後の一致判定であり、送信前の範囲保護は別に維持している。
+AR_READは引き続き製品値を返すだけで、丸め値との一致・製品PASS/FAIL判定を行わない。
+
+別観測と限界
+確認時のlogger.sd_statusはCOMM_BUSY、test_running=false。
+このステータスの経緯・現在のSD保存成立は本確認では診断していない。
+実機通信idleを確認して作業し、設定変更・FW書込み・製品指令は一切行っていない。
+確認後、通常アプリを再開。COM14の受信監視は停止指示を維持し、開始していない。
+実測の入力条件・計測精度、製品への実AD送信・校正反映、量産複合条件は未検証。
+
+保存物
+Independent_Matrix_Rev0.json（144条件）、Host_Mock_Test_Rev0.log（関連29件）、
+Device_Parameters_Rev0.json（RAM設定・実機照合結果）、device_calibration_limits.py（実機原文）、
+device_operations.jsonl（操作証跡）、検算／読取り用スクリプト、本報告。
+コード・設定・元資料・Open Issuesは変更していない。

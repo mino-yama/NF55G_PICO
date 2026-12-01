@@ -1,0 +1,74 @@
+{
+  "status": "INCOMPLETE",
+  "port": "COM14",
+  "uid": "2d35a1e11ac125e3",
+  "started_jst": "2026-12-01T16:40:22.744609+09:00",
+  "physical_ate_wire_tested": false,
+  "product_write_sent": false,
+  "monitor_started": false,
+  "before_runtime": {
+    "test_running": false,
+    "active": false,
+    "sd_status": "OK",
+    "trial": null
+  },
+  "trial_id": "T001547",
+  "stopped_after": "INFO_REFRESH",
+  "not_issued": [
+    "STATUS_REFRESH",
+    "DATA_REFRESH",
+    "AR_READ_BATT_CHG B"
+  ],
+  "product_commands": [
+    "D5"
+  ],
+  "final_self_check": "OK:ATE_UART=OK;NF55_UART=OK;RTC=OK;LOGGER=OK;TEST_LOGGER=OK;TEST_LOG_DROP=OK",
+  "sd_status": "OK",
+  "log_drop_count": "0",
+  "comm_status": "OK:state=IDLE",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\m_yamada\\OneDrive\\My Document\\NF55G\\NF55G_Pico\\docs\\DMM_MD_Format_Check_20261201_Rev0\\Hardware_Debug_20261201_Rev0\\NF55G_Communication_SD_Capture_Rev0\\run.py\", line 66, in <module>\n    run(\"assert not app._comm_busy()\\nassert not app.logger.active and not app.logger.test_running\\nassert app.logger.sd_sink.file is None\\nfrom src.log_filename import log_identity\\nsd_inventory=[]\\nfor bank in ('BANK_A','BANK_B'):\\n directory=app.logger.sd_sink.root+'/'+bank\\n try:names=os.listdir(directory)\\n except OSError:continue\\n for name in names:\\n  identity=log_identity(name)\\n  if identity and identity[0]=='T':\\n   path=directory+'/'+name\\n   sd_inventory.append({'path':path,'filename':name,'bank':bank,'trial_number':identity[1],'size':os.stat(path)[6]})\\nassert sd_inventory\\nsd_latest=max(sd_inventory,key=lambda item:item['trial_number'])\\nassert sd_latest['filename']==app.logger.last_test_filename\\nassert sd_latest['trial_number']==int(app.logger.last_test_id[1:])\\ndef sd_digest(path):\\n h=hashlib.sha256()\\n with open(path,'rb') as f:\\n  while True:\\n   chunk=f.read(512)\\n   if not chunk:break\\n   h.update(chunk)\\n return binascii.hexlify(h.digest()).decode()\")\n  File \"C:\\Users\\m_yamada\\OneDrive\\My Document\\NF55G\\NF55G_Pico\\docs\\DMM_MD_Format_Check_20261201_Rev0\\Hardware_Debug_20261201_Rev0\\NF55G_Communication_SD_Capture_Rev0\\run.py\", line 15, in run\n    if b:raise RuntimeError(b.decode('utf8','replace'))\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Traceback (most recent call last):\r\n  File \"<stdin>\", line 14, in <module>\r\nMemoryError: memory allocation failed, allocating 2048 bytes\r\n\n",
+  "app_resumed": true,
+  "commands": [
+    {
+      "command": "TEST_START",
+      "response": "OK"
+    },
+    {
+      "command": "*IDN?",
+      "response": "NF55G_PICO_FIXTURE,Rev.0"
+    },
+    {
+      "command": "PICO_SELF_CHECK?",
+      "response": "OK:ATE_UART=OK;NF55_UART=OK;RTC=OK;LOGGER=OK"
+    },
+    {
+      "command": "INFO_REFRESH",
+      "response": "ERR:ACK_TIMEOUT"
+    },
+    {
+      "command": "TEST_END",
+      "response": "OK"
+    },
+    {
+      "command": "PICO_SELF_CHECK?",
+      "response": "OK:ATE_UART=OK;NF55_UART=OK;RTC=OK;LOGGER=OK;TEST_LOGGER=OK;TEST_LOG_DROP=OK"
+    },
+    {
+      "command": "SD_STATUS?",
+      "response": "OK"
+    },
+    {
+      "command": "LOG_DROP_COUNT?",
+      "response": "0"
+    },
+    {
+      "command": "COMM_STATUS?",
+      "response": "OK:state=IDLE"
+    }
+  ],
+  "errors": [
+    "INFO_REFRESH: ERR:ACK_TIMEOUT",
+    "RuntimeError('Traceback (most recent call last):\\r\\n  File \"<stdin>\", line 14, in <module>\\r\\nMemoryError: memory allocation failed, allocating 2048 bytes\\r\\n')"
+  ],
+  "port_closed": true
+}

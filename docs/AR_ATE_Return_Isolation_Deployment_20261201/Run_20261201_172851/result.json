@@ -1,0 +1,15 @@
+{
+  "status": "STOPPED",
+  "port": "COM14",
+  "uid": "2d35a1e11ac125e3",
+  "targets": {
+    "/src/logger.py": "5d517b604c3fe0ddf9d65ed023b42004bf889bdaa5f9454764542d3f168f910f",
+    "/src/qr_write_session.py": "89de1aafd7b0a46bdff578a1c86fc1a1afcf01303caa59de75c98f55c43ab944",
+    "/manufacturing_parameters.py": "8ed832160e8b47927a555556f41dfb13f2b4159153dc8e09359c8ef377e34644"
+  },
+  "config_written": false,
+  "product_commands_sent": false,
+  "nf55g_transactions_sent": false,
+  "error": "TransportError('failed to access COM14')",
+  "reboot_submitted": false
+}

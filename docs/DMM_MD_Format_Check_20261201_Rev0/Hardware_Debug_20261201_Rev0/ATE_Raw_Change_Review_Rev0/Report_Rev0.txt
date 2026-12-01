@@ -1,0 +1,75 @@
+ATE生データ配信調査 変更点レビュー 2026-12-01 Rev.0
+
+対象と操作範囲
+ユーザーが別チャットでATE生データ配信を調査中のため、ソース差分・配置履歴・関連試験を確認。
+本レビューは元ソースや配置スクリプトを修正せず、実機接続・指令送信・FW書込みも行わない。
+差分の変更者はGit未コミット状態だけから断定しない。スナップショット時点の内容を記録する。
+
+1. AR_READのATE応答（本会話で適用・照合済み）
+src/calibration_write.pyのar_reference_replyがREF8をint(raw_ref,16)→strへ変換。
+0も正常値。単位・ID・指数・小数点・OK・ADCを付けない。比較・小数補完なし。
+ADCとREF原文はCALログへ分離して保持。
+本会話の最終確認はAR_Integer_Confirmed_Deployment_Rev2。
+今回の作業ツリーのcalibration_write.pyは、その実機確認済みSHAと一致。
+CSV T001544もNF55 AR受信とATE結果を分けて記録し、B点REF00000000→ATE結果0で一致。
+ATE,TX,RESULTは論理応答ログであり、実ATE受信バイトの捕捉ではない。
+
+2. 新しいUSB保守ログ隔離（作業ツリーで確認）
+src/logger.pyへ_repl_mirror_rowを追加し、REPLへ複製する直前にだけ適用する。
+NF55/*/RAWのraw_asciiとraw_hexを空欄にする。
+CAL/*/AR_READのraw_ascii/raw_hexを空欄、detailをraw response retained in SD logに置換する。
+CALのresult整数は保持。元の完全なrowは先にSDへ保存されるのでSD原本は変化しない。
+ATE用UARTのreply／write処理や返却値は、この変更では変わらない。
+REPL_LOG_ENABLED=Trueの既定も維持され、USB出力はCSV形式のまま。
+もしATEがCOM14のUSB保守ログを読んでいるなら、このマスクだけで数値専用通信にはならない。
+本レビューでは実ATE接続先と物理受信バイトを新たに確認していない。
+変更前のSDログにはRAWが残るのが仕様であり、USBマスク適用の有無をSDのRAW有無で判定しない。
+
+3. ログ隔離配置スクリプトの対象範囲
+docs/AR_ATE_Return_Isolation_Deployment_20261201/deploy.pyのSOURCESは次の3件。
+ /src/logger.py
+ /src/qr_write_session.py
+ /manufacturing_parameters.py
+後2件は別のADU/BBU製造情報追加で、QR_WRITEをUNIT3欄＋ADU/BBU6欄へ拡張する変更。
+生データマスクだけの変更ではないため、調査・配置対象として区別する必要がある。
+本会話での直前の実機SHA照合記録ではloggerは旧版、QR_WRITEは3欄版。
+現在の実機を再読出ししていないため、別手順による適用有無は断定しない。
+
+4. 配置スクリプトの静的検証指摘
+再起動後post_hashesのevaluate式に、文字列連結すべきrepr(list(SOURCES))がリテラル内に残る。
+ for path in "+repr(list(SOURCES))+"
+この式はファイルパス一覧ではなく、文字列の各文字を反復する。
+ASTで式を抽出し、実ファイルへアクセスしないダミーexists/digestで文字キーの辞書になることを確認。
+SOURCESの3ファイルhash辞書とは一致せず、通常は配置後のhash比較で停止する。
+これはFWのAR返却形式とは独立した配置検証の不具合。本レビューでは修正しない。
+該当行番号・スナップショットSHA・抽出式はEvidence_Rev0.jsonを参照。
+再起動後5秒で接続する手順も、初期化が終わる前に割り込まないか実機確認が必要。
+
+5. 本日の他の返却変更（関連するもの）
+CAL_MEASURE/CAL_MEASUREMENTは絶対値・指数なし・小数点付き数値単独。
+リアルタイム電流IOUT12/CHG_CURR/BATT_CURRはmA整数単独。
+CAL_WRITEの詳細付き成功応答はユーザー指定で変更対象外のまま。
+号機は000000～999999の6桁を受付、校正範囲と対応FW条件は維持。
+これらをAR_READの生データ混入の有無と混同しない。
+
+6. 検証・残確認
+tests.test_ar_ate_uart_outputとtests.test_repl_sinkの関連10件が0.012秒で成功。
+前者はNF55 Mock生ARからATE UARTへ整数＋CRだけが出ることを確認。
+後者はSD原文保持とUSBだけのNF55/ARマスクを確認。
+物理ATE線の受信確認、別チャットの実機配置完了、製品通信timeout等は別途確認が必要。
+配置済み／未配置の判断は、証跡と実機SHAで確定し、記録がないだけで未実施とは断定しない。
+
+保存物
+Evidence_Rev0.json、Reviewed_Source_Diff_Rev0.diff、snapshot/、本報告。
+レビュー開始後に作業ツリーが更新される場合、本スナップショットとの差分で再照合する。
+
+ログ隔離配置のresult.json検出数（レビュー時点）: 1。
+post_hashes該当行（スナップショット）: 234。
+
+配置試行の追加照合
+docs/AR_ATE_Return_Isolation_Deployment_20261201/Run_20261201_172851/result.jsonは
+status=STOPPED、error=TransportError('failed to access COM14')、reboot_submitted=false。
+readback_hashes／post_reset／runtime_checksは未記録。
+この配置試行はCOM14接続失敗で書込みへ到達していない。
+現在の実機を本レビューから接続し直していないため、別手順の適用有無は断定しない。
+レビュー対象の元スクリプトは修正せず、指摘を別チャット側で共有できるよう記録した。

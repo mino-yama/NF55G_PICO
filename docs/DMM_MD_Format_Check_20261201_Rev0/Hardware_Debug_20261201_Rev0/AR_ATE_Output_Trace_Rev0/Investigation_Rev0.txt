@@ -1,0 +1,32 @@
+AR 生データ／整形済みATE応答の経路確認 2026-12-01 Rev.0
+
+ユーザー申告
+ATEへ生データが送られているため整形してほしい。実受信CSVを提供予定。
+現在はCSV未受領。実機からの実際の受信文字列・接続先を確認待ち。
+
+コードで確認した事実
+ATE専用通信: UART0、GP0/GP1、57600bps・8N1。
+ATEServer.replyは共通処理の返却文字列をASCII化し、設定終端CRを付けて送信する。
+SampleCalibrationWrite.readbackは指定点REF_RAWをar_reference_replyで十進整数化して返す。
+NF55Protocolの生フレーム送信はNF55用UARTに対して行われる。
+LoggerのNF55 RX RAW行とCAL原文はSDおよびREPL保守ログへ出る。
+COM14のCSVログにはNF55生受信も含まれるが、それ自体はATE UARTへ生データを送った証拠ではない。
+ATE,TX,RESULTは共通処理の論理応答記録で、物理UART送信完了を表す記録ではない。
+
+再現試験
+NF55 Mockの140文字AR応答を実protocol処理へ与え、ATE UARTを1バイトずつ送信させた。
+REF_RAW 00000000 → ATE送信bytes 30 0D（0＋CR）。
+REF_RAW 0000002A → ATE送信bytes 34 32 0D（42＋CR）。
+REF_RAW 0000073A → ATE送信bytes 31 38 35 30 0D（1850＋CR）。
+ATE出力にARフレーム・ADC977・CSV区切りは混入しなかった。
+不正REF時はERR:AR_READ_RESPONSE＋CRのみで、不正原文や偽の数値0は返さなかった。
+Host/MockのUART通し2試験成功（0.013秒）。実機の物理線を観測した結果ではない。
+
+次の確認
+受領CSVのNF55,RX,RAW、CAL,AR_READ、ATE,TX,RESULTを同じ要求で対応付ける。
+ATE実受信がCSV行／REF8原文／AR全フレームのどれかと、COM14／ATE用RS-232の接続を確認する。
+実通信で再現した経路に対して必要な修正を行う。原因未確認でログ出力や通信仕様を変更しない。
+
+変更範囲
+tests/test_ar_ate_uart_output.pyと本調査記録を追加。製品FWコードの変更・書込みなし。
+COM14への接続、監視開始、製品AD/AR送信は行っていない。

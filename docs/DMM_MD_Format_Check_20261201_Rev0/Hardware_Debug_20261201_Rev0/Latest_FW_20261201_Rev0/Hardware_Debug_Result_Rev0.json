@@ -1,0 +1,86 @@
+{
+  "status": "DEBUG_ISSUES",
+  "trial_id": "T001534",
+  "boot": {
+    "sd_status": "OK",
+    "external_error": null,
+    "nf_uart": true,
+    "qr_error": null,
+    "ate_uart": true,
+    "auto_recovery": true,
+    "calibration_enabled": true
+  },
+  "commands": [
+    {
+      "command": "*IDN?",
+      "response": "NF55G_PICO_FIXTURE,Rev.0"
+    },
+    {
+      "command": "TEST_START",
+      "response": "OK"
+    },
+    {
+      "command": "INFO_REFRESH",
+      "response": "ERR:ACK_TIMEOUT"
+    },
+    {
+      "command": "HOST_INFO? METER",
+      "response": "OK:HOST_INFO:BFCF2EDB84B0B37F:meter-host-relay-20261125.2:5B2DD1D1108702E8:READY"
+    },
+    {
+      "command": "EXT_QUERY 10000 R?",
+      "response": "OK:EXT_RX:4:52330D0A"
+    },
+    {
+      "command": "HOST_INFO? METER",
+      "response": "OK:HOST_INFO:BFCF2EDB84B0B37F:meter-host-relay-20261125.2:EFCF3F7AAB4C1649:READY"
+    },
+    {
+      "command": "CAL_MEASURE_BATT_CHG A 10000 MD?",
+      "response": "0.0009"
+    },
+    {
+      "command": "CAL_MEASUREMENT_BATT_CHG? A",
+      "response": "0.0009"
+    },
+    {
+      "command": "AR_READ_BATT_CHG A",
+      "response": "ERR:CAL_SAMPLE_IDENTITY"
+    },
+    {
+      "command": "TEST_END",
+      "response": "OK"
+    },
+    {
+      "command": "PICO_SELF_CHECK?",
+      "response": "OK:ATE_UART=OK;NF55_UART=OK;RTC=OK;LOGGER=OK;TEST_LOGGER=OK;TEST_LOG_DROP=OK"
+    },
+    {
+      "command": "SD_STATUS?",
+      "response": "OK"
+    },
+    {
+      "command": "LOG_DROP_COUNT?",
+      "response": "0"
+    },
+    {
+      "command": "COMM_STATUS?",
+      "response": "OK:state=IDLE"
+    }
+  ],
+  "actual_product_commands": [
+    "D5"
+  ],
+  "product_calibration_written": false,
+  "product_serial": null,
+  "real_dmm_tested": true,
+  "real_ar_read_tested": false,
+  "identity_gate_verified": true,
+  "ram_absolute_write_tested": true,
+  "external_ate_wire_tested": false,
+  "log_filename": "20261201_142616_T001534.csv",
+  "errors": [
+    "INFO_REFRESH: ERR:ACK_TIMEOUT"
+  ],
+  "app_resumed": true
+}

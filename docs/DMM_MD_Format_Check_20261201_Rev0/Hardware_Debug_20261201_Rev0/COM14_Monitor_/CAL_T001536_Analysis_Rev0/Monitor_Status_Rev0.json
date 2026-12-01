@@ -1,0 +1,18 @@
+{
+  "status": "monitoring",
+  "port": "COM14",
+  "started_jst": "2026-12-01T14:42:05+09:00",
+  "bytes": 9165,
+  "lines": 99,
+  "ate_rx": 25,
+  "ate_tx": 24,
+  "cal_events": 1,
+  "errors": 13,
+  "last_received_jst": "2026-12-01T14:43:26+09:00",
+  "latest_ate": {
+    "direction": "TX",
+    "result": "ERR:CAL_SAMPLE_IDENTITY",
+    "command": "AR_READ_BATT_CHG A"
+  },
+  "serial_writes": 0
+}

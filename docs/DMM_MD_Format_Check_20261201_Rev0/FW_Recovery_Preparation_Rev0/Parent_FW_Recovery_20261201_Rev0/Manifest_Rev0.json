@@ -1,0 +1,87 @@
+{
+  "date_jst": "2026-12-01",
+  "scope": "Parent MicroPython recovery patch; no Host UF2 change",
+  "hardware_deployed": false,
+  "tests": {
+    "command": ".venv/Scripts/python.exe -B -m unittest discover -s tests -v",
+    "count": 636,
+    "failures": 0,
+    "result": "OK",
+    "seconds": 21.818,
+    "log": "Host_Mock_Test_Final_Rev1.log"
+  },
+  "deploy_files": [
+    {
+      "path": "src/main.py",
+      "bytes": 25467,
+      "sha256": "d8df2eb48adb84120353c7c26d08853100472ecc32ac1b31034068dce1bbcaef"
+    },
+    {
+      "path": "src/external_instrument_link.py",
+      "bytes": 22954,
+      "sha256": "9efe3a7987eb385c953ac315884dc036cdf6ea0b9591a0dac46da16865e6d1e0"
+    },
+    {
+      "path": "Readme_Rev0.txt",
+      "bytes": 2885,
+      "sha256": "1cc4bc0cc4fbd020c050d145333b451a2f4f80a586ca828c075f371b5e062c14"
+    },
+    {
+      "path": "config_addition.txt",
+      "bytes": 94,
+      "sha256": "e37bdfe133eb156d0fef06326d912329e7ba10454202a601edb9f7c0826c60bc"
+    }
+  ],
+  "workspace_changes": [
+    {
+      "path": "src/external_instrument_link.py",
+      "bytes": 22954,
+      "sha256": "9efe3a7987eb385c953ac315884dc036cdf6ea0b9591a0dac46da16865e6d1e0"
+    },
+    {
+      "path": "src/main.py",
+      "bytes": 25467,
+      "sha256": "d8df2eb48adb84120353c7c26d08853100472ecc32ac1b31034068dce1bbcaef"
+    },
+    {
+      "path": "src/config.py",
+      "bytes": 3299,
+      "sha256": "ba1a709220c5e921a83ab8100d93499360c50905bfe1b127fd941e636c6da4b2"
+    },
+    {
+      "path": "tests/test_external_auto_recovery.py",
+      "bytes": 10376,
+      "sha256": "26689d4ddc737fe2c0ae7891e339796ce730754e1fc944c0d4353e087ea59569"
+    },
+    {
+      "path": "tests/test_external_instrument_link.py",
+      "bytes": 61480,
+      "sha256": "d2bada5ee66cbfe4137dad5249521c8baebe0e0ef5dac0f3ed1313c7679ee62c"
+    },
+    {
+      "path": "docs/ATE_Command_Master.md",
+      "bytes": 51047,
+      "sha256": "201a58cdd282a47f3bbdd20aae298f3c48c89a33650e31e739dc21577e46a775"
+    },
+    {
+      "path": "docs/Software_Module_Interface.md",
+      "bytes": 34644,
+      "sha256": "67d1066a82ed1f4338590cf1e481681ef4f304f99e7e1abc7d5b0a169a85fd80"
+    },
+    {
+      "path": "docs/Test_Specification.md",
+      "bytes": 103878,
+      "sha256": "2bd45a3bfbcf7eb4c97ecaaaf8811546a28442c9dc1710c2324294db32d28aa5"
+    },
+    {
+      "path": "docs/Open_Issues.md",
+      "bytes": 197958,
+      "sha256": "89e528483090c65d0b418779394eedd2cea595847671e11b6fa58804433a238b"
+    },
+    {
+      "path": "docs/CHANGELOG.md",
+      "bytes": 212841,
+      "sha256": "8a77d0e2c7646a24dfe6ab00c1860ea88728efc1e3cb20475dfd734e309928c2"
+    }
+  ]
+}

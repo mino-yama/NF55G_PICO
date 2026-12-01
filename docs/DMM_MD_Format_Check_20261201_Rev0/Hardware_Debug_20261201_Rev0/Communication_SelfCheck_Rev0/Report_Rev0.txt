@@ -1,0 +1,44 @@
+通信経路確認・SELF CHECK 実機結果 2026-12-01 Rev.0
+
+結論
+親Pico・SELF CHECK・測定器HOST管理・測定器R?照会は正常。
+製品NF55GのD5読出しでACK_TIMEOUTが発生し、製品経路の正常通信は確認できなかった。
+SELF CHECKのUART=OKはオブジェクトの存在確認であり、この製品通信異常を打ち消さない。
+
+実行環境と範囲
+COM14／親Pico UID 2d35a1e11ac125e3。
+USB raw REPLから既存アプリの共通コマンド処理を呼び出して診断した。
+ATE UARTサーバを一時退避して診断結果の実ATEへの不用意な返却を防ぎ、完了後に復元。
+既存試行T001546は開始済みだったため、その試行を維持して診断記録を追加。
+TEST_START／TEST_ENDは追加実行していない。製品への書込み、AD／AR、FW変更は行っていない。
+
+確認結果
+*IDN? → NF55G_PICO_FIXTURE,Rev.0。
+PICO_SELF_CHECK? → OK:ATE_UART=OK;NF55_UART=OK;RTC=OK;LOGGER=OK。
+COMM_STATUS? → OK:state=IDLE（前後とも）。
+INFO_REFRESH → ERR:ACK_TIMEOUT。製品コマンドはD5の1トランザクション。
+  既存protocolのCommand Retryは別管理。本スクリプトによる追加再試行は行っていない。
+HOST_INFO? METER → OK:HOST_INFO:BFCF2EDB84B0B37F:meter-host-relay-20261125.2:A0A398EE3EBCE932:READY。
+EXT_QUERY 2500 R? → OK:EXT_RX:4:52330D0A（R3 CR LF）。
+SD_STATUS? → OK。
+LOG_DROP_COUNT? → 0。
+ATE UART、NF55 UART、QR transportのオブジェクト存在を確認。
+
+経路ごとの判断
+PC USB COM14 ↔ 親Pico: 接続・診断応答を確認。
+親Pico ↔ 測定器HOST: 管理情報READYの応答を確認。
+親Pico → HOST → 測定器 → HOST → 親Pico: R?に対するR3応答を確認。
+親Pico ↔ NF55G製品: D5の有効ACKを確認できず、今回の往復通信は不成立。
+実ATE装置 ↔ ATE用RS-232: 物理線の往復試験は今回未実施。SELF CHECKの存在確認のみ。
+QRリーダー／QR HOST: transport存在のみ。実スキャン・ARM応答は今回未検証。
+
+未確認事項と残課題
+D5 ACK_TIMEOUTの原因は未特定。製品電源・状態・配線・製品側応答・受信同期等を
+この1回の結果だけで断定しない。既存NF55-D5-ACK-20261201の課題を継続する。
+SDのcurrent状態OK/drop0は確認したが、実行中試行の最終終了・SD flush結果はまだ未確認。
+本診断は製品PASS/FAIL判定や量産受入完了を意味しない。
+
+終了状態
+一時退避したATE server／protocol.transactを復元し、app.runを再開。
+COM14は閉じて開放済み。監視は開始していない。
+証跡: Result_Rev0.json、operations.jsonl、run.py。

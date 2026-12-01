@@ -1,0 +1,4 @@
+def measurement_reply(measurements, token):
+    # 取得完了・照会ともATEへは絶対値の十進数だけを返す。符号付き原文は内部に保持。
+    text = decimal_response(measurements.get_calibration(token)['value_text'])
+    return text[1:] if text.startswith('-') else text

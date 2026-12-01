@@ -1,0 +1,105 @@
+{
+  "scope": "Frozen complete-line snapshot; no COM access or device commands",
+  "snapshot_sha256": "6f3ad4b1b4f52be90bcb4386be88ebd36c594a0b1a21be014989f400f70c916c",
+  "complete_rows": 195,
+  "last_timestamp": "20261201_125025",
+  "error_counts": {
+    "ERR:CAL_MEASUREMENT_INVALID": 2,
+    "ERR:CAL_WRITE_DISABLED": 2,
+    "ERR:CAL_READBACK_DISABLED": 2
+  },
+  "cal_ate_responses": [
+    {
+      "line": 94,
+      "timestamp": "20261201_124819",
+      "trial": "trial_id=T001513",
+      "command": "CAL_MEASURE_BATT_CHG A 4000 MD?",
+      "response": "-0.8032"
+    },
+    {
+      "line": 96,
+      "timestamp": "20261201_124821",
+      "trial": "trial_id=T001513",
+      "command": "CAL_MEASUREMENT_BATT_CHG_I? A",
+      "response": "ERR:CAL_MEASUREMENT_INVALID"
+    },
+    {
+      "line": 98,
+      "timestamp": "20261201_124822",
+      "trial": "trial_id=T001513",
+      "command": "CAL_WRITE_BATT_CHG A",
+      "response": "ERR:CAL_WRITE_DISABLED"
+    },
+    {
+      "line": 100,
+      "timestamp": "20261201_124822",
+      "trial": "trial_id=T001513",
+      "command": "AR_READ_BATT_CHG A",
+      "response": "ERR:CAL_READBACK_DISABLED"
+    },
+    {
+      "line": 191,
+      "timestamp": "20261201_125022",
+      "trial": "trial_id=T001514",
+      "command": "CAL_MEASURE_BATT_CHG A 4000 MD?",
+      "response": "-0.8065"
+    },
+    {
+      "line": 193,
+      "timestamp": "20261201_125024",
+      "trial": "trial_id=T001514",
+      "command": "CAL_MEASUREMENT_BATT_CHG_I? A",
+      "response": "ERR:CAL_MEASUREMENT_INVALID"
+    },
+    {
+      "line": 195,
+      "timestamp": "20261201_125025",
+      "trial": "trial_id=T001514",
+      "command": "CAL_WRITE_BATT_CHG A",
+      "response": "ERR:CAL_WRITE_DISABLED"
+    },
+    {
+      "line": 197,
+      "timestamp": "20261201_125025",
+      "trial": "trial_id=T001514",
+      "command": "AR_READ_BATT_CHG A",
+      "response": "ERR:CAL_READBACK_DISABLED"
+    }
+  ],
+  "acquired": [
+    {
+      "trial": "trial_id=T001513",
+      "timestamp": "20261201_124819",
+      "line": 93,
+      "raw_hex": "2d3030302e38303332452d30330d0a",
+      "measurement": "-000.8032E+00",
+      "unit": "mV"
+    },
+    {
+      "trial": "trial_id=T001514",
+      "timestamp": "20261201_125022",
+      "line": 190,
+      "raw_hex": "2d3030302e38303635452d30330d0a",
+      "measurement": "-000.8065E+00",
+      "unit": "mV"
+    }
+  ],
+  "offline_reproduction": [
+    {
+      "trial": "trial_id=T001513",
+      "raw_ascii": "-000.8032E-03\r\n",
+      "wrong_query": "ERR:CAL_MEASUREMENT_INVALID",
+      "correct_query": "-0.8032",
+      "cache_unchanged": true,
+      "write_enabled": false
+    },
+    {
+      "trial": "trial_id=T001514",
+      "raw_ascii": "-000.8065E-03\r\n",
+      "wrong_query": "ERR:CAL_MEASUREMENT_INVALID",
+      "correct_query": "-0.8065",
+      "cache_unchanged": true,
+      "write_enabled": false
+    }
+  ]
+}

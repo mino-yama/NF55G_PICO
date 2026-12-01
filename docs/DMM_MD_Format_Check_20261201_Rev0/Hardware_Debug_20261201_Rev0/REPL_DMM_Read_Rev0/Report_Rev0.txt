@@ -1,0 +1,33 @@
+通信確認後のREPL DMM読出し 2026-12-01 Rev.0
+
+実施結果
+COM14／親Pico UID 2d35a1e11ac125e3へ接続。
+親アプリは既に起動済みであり、通常起動のやり直し・FW書込み・再起動は実施していない。
+PICO_SELF_CHECK?はATE_UART/NF55_UART/RTC/LOGGERすべてOK。
+INFO_REFRESHの製品D5読出しはERR:ACK_TIMEOUT。
+製品通信異常とは独立したHOST／DMM経路の確認を続けた。
+HOST_INFO? METERはREADY、HOST版meter-host-relay-20261125.2。
+
+REPLから発行したDMM読出し
+EXT_QUERY 2500 R? → OK:EXT_RX:4:52330D0A（R3 CR LF）。
+EXT_QUERY 4000 MD? → OK:EXT_RX:15:2D3030302E30303137452D30330D0A。
+DMM原文: -000.0017E-03 CR LF。
+十進表示: -0.0000017 V = -0.0017 mV。
+Decimalで文字列を数値化し、符号を保持して表示換算した。
+校正用のA換算や絶対値化は行っていない。
+R3設定等のレンジ変更コマンドは送らず、現在のレンジに対して値を要求した。
+単発MD?の応答取得を確認したもので、校正点や入力電流の成立を保証するものではない。
+
+通信経路と終了状態
+USB REPLから既存appの共通コマンド処理を利用し、非同期のHOST応答を回収した。
+実ATE UARTサーバは一時退避して不要な結果送信を防ぎ、完了後に復元。
+既存試行は非実行状態。TEST_START／TEST_ENDは送っていない。
+製品へのコマンドはD5のみ。製品AD/AR・製品設定・校正値・DMM設定は変更しない。
+FW書込みなし、受信監視開始なし。
+COMM_STATUS?=OK:state=IDLE、SD_STATUS?=OK、LOG_DROP_COUNT?=0。
+app.runへ復帰し、COM14を閉じて開放済み。
+実ATE装置との物理往復試験は本作業では未実施。
+
+残事項
+NF55G製品D5のACK_TIMEOUTは未解決。UART存在の自己診断OKと実通信成立は区別する。
+記録: Result_Rev0.json、operations.jsonl、run.py。

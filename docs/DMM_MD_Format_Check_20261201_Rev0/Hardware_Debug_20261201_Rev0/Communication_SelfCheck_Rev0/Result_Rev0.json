@@ -1,0 +1,73 @@
+{
+  "status": "ISSUES_DETECTED",
+  "port": "COM14",
+  "product_commands": [
+    "D5"
+  ],
+  "product_write_sent": false,
+  "physical_ate_wire_tested": false,
+  "monitor_started": false,
+  "before_runtime": {
+    "test_running": true,
+    "active": true,
+    "sd_status": "OK",
+    "trial": "T001546"
+  },
+  "trial_id": "T001546",
+  "meter_query_response": "OK:EXT_RX:4:52330D0A",
+  "comm_status": "OK:state=IDLE",
+  "sd_status": "OK",
+  "log_drop_count": "0",
+  "uart_presence": {
+    "nf55_uart": true,
+    "ate_uart": true,
+    "qr_transport": true
+  },
+  "app_resumed": true,
+  "commands": [
+    {
+      "command": "*IDN?",
+      "response": "NF55G_PICO_FIXTURE,Rev.0"
+    },
+    {
+      "command": "PICO_SELF_CHECK?",
+      "response": "OK:ATE_UART=OK;NF55_UART=OK;RTC=OK;LOGGER=OK"
+    },
+    {
+      "command": "COMM_STATUS?",
+      "response": "OK:state=IDLE"
+    },
+    {
+      "command": "INFO_REFRESH",
+      "response": "ERR:ACK_TIMEOUT"
+    },
+    {
+      "command": "HOST_INFO? METER",
+      "response": "OK:HOST_INFO:BFCF2EDB84B0B37F:meter-host-relay-20261125.2:A0A398EE3EBCE932:READY"
+    },
+    {
+      "command": "EXT_QUERY 2500 R?",
+      "response": "OK:EXT_RX:4:52330D0A"
+    },
+    {
+      "command": "PICO_SELF_CHECK?",
+      "response": "OK:ATE_UART=OK;NF55_UART=OK;RTC=OK;LOGGER=OK"
+    },
+    {
+      "command": "COMM_STATUS?",
+      "response": "OK:state=IDLE"
+    },
+    {
+      "command": "SD_STATUS?",
+      "response": "OK"
+    },
+    {
+      "command": "LOG_DROP_COUNT?",
+      "response": "0"
+    }
+  ],
+  "errors": [
+    "INFO_REFRESH: ERR:ACK_TIMEOUT"
+  ],
+  "port_closed": true
+}

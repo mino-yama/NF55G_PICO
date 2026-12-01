@@ -1,0 +1,47 @@
+校正診断機能 有効化結果 Rev.0
+日付: 2026-12-01
+ユーザー指示: 設定を有効にして
+結果: 親Pico COM14／UID=2d35a1e11ac125e3のCALIBRATION_SAMPLE_ENABLEDをTrueへ変更し、
+設定ファイル読戻しと実行中の校正オブジェクト生成を確認。アプリ常駐・受信監視を再開した。
+
+変更範囲
+実機/src/config.pyのCALIBRATION_SAMPLE_ENABLEDだけFalse→True。
+他の設定値・キーがすべて同じであることをPC上で比較し確認。
+旧SHA-256: c6dbca1d8ed97813afd2159e631b815df1739fec25f11f26ba647fc55599a035
+新SHA-256: e8eff0cadb2992cff69933e2e138eca4244695aaaa6518977736e0061e125b02
+旧設定の実機退避先: /_cal_config_before_20261201_rev0.py
+PC退避: config_before.py、候補: config_candidate.py、読戻し: config_readback.py。
+リポジトリの汎用src/config.pyは既定Falseのまま。本件は現在の実機個体の診断設定。
+
+再起動せず適用した理由と方法
+試験と測定Cacheを保持するため、アプリの通信idle時に設定ファイルを段階置換し、
+実行中src.config.CALIBRATION_SAMPLE_ENABLED=Trueとした上で、既存実装の
+SampleCalibrationWriteを同じmeasurements/protocol/cache/loggerに接続した。
+ファイルは実MicroPythonのcompile・SHA・PC読戻しを確認した。
+app.run()を再開。設定は永続化したため次回通常起動でもTrueが読み込まれる。
+
+前後確認
+試行T001517、test_running=True、logger_active=True、測定generation=5、
+Cache件数=1を変更前後で保持。SD状態はOK。
+config_enabled／runtime_enabledともFalse→True。
+有効化したオブジェクトの照会済み記録は0。古い照会を事後承認した扱いにはしない。
+CAL_WRITEの前にはCAL_MEASUREMENT_BATT_CHG? Aを改めて照会する必要がある。
+既存のS1.14B／000001条件、試行・INFO確認、書込み範囲等の保護は変更していない。
+
+実施試験
+Host／Mock: test_calibration_write、test_calibration_guard、test_direct_ad。
+23件、2.404秒、すべて成功。Calibration_Host_Mock_Test_Rev0.log参照。
+実機では有効設定・オブジェクト接続・試行Cache保持のみを確認。
+AD／AR指令、実校正書込み・読戻し試験は送信していない。
+
+監視
+旧COM14監視を2026-12-01T13:03:43+09:00に停止してポートを解放。
+設定適用後、2026-12-01T13:05:03+09:00に受信専用監視を再開した。
+この間は監視ファイルの連続性を保証しない。アプリをリセットしていない。
+新ログ: COM14_Monitor_After_Enable_Rev0/COM14_received.log。
+旧ログはCOM14_Monitor_20261201_124704にそのまま保持。
+
+残確認
+有効化後の実ATEからのAR_READ正常応答・実校正書込みは未確認。
+校正範囲・原文単位・極性・製品読戻し表現等の既存課題をCloseしない。
+操作記録: operations.jsonl、Enabled_Result_Rev0.json。

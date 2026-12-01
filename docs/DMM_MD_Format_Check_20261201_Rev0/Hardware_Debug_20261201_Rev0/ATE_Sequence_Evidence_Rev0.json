@@ -1,0 +1,1025 @@
+{
+  "snapshot_sha256": "114f87a2728a99c39b67c7a2f3906adb7dc7afa4773f885e2bb6d8e7d3afe723",
+  "last_log_time": "20261201_125928",
+  "ate_source_available": false,
+  "trials": [
+    {
+      "trial": "T001513",
+      "start": "20261201_124715",
+      "pairs": [
+        {
+          "command": "TEST_START",
+          "rx_time": "20261201_124715",
+          "rx_line": 3,
+          "response": "OK",
+          "tx_time": "20261201_124715",
+          "tx_line": 4
+        },
+        {
+          "command": "ERP_SET_1_0",
+          "rx_time": "20261201_124715",
+          "rx_line": 5,
+          "response": "ERR:ACK_TIMEOUT",
+          "tx_time": "20261201_124715",
+          "tx_line": 11
+        },
+        {
+          "command": "ERP_SET_1_0",
+          "rx_time": "20261201_124715",
+          "rx_line": 12,
+          "response": "ERR:ACK_TIMEOUT",
+          "tx_time": "20261201_124715",
+          "tx_line": 18
+        },
+        {
+          "command": "ERP_SET_0_0",
+          "rx_time": "20261201_124740",
+          "rx_line": 24,
+          "response": "ERR:ACK_TIMEOUT",
+          "tx_time": "20261201_124740",
+          "tx_line": 28
+        },
+        {
+          "command": "ERP_SET_0_0",
+          "rx_time": "20261201_124740",
+          "rx_line": 29,
+          "response": "ERR:RESP_TIMEOUT",
+          "tx_time": "20261201_124740",
+          "tx_line": 34
+        },
+        {
+          "command": "CLOCK_SYNC 261110120000",
+          "rx_time": "20261201_124752",
+          "rx_line": 39,
+          "response": "OK",
+          "tx_time": "20261201_124752",
+          "tx_line": 45
+        },
+        {
+          "command": "DATA_REFRESH",
+          "rx_time": "20261201_124753",
+          "rx_line": 46,
+          "response": "OK",
+          "tx_time": "20261201_124753",
+          "tx_line": 52
+        },
+        {
+          "command": "NF55_DATE?",
+          "rx_time": "20261201_124754",
+          "rx_line": 53,
+          "response": "20261110",
+          "tx_time": "20261201_124754",
+          "tx_line": 54
+        },
+        {
+          "command": "NF55_TIME?",
+          "rx_time": "20261201_124755",
+          "rx_line": 55,
+          "response": "120000",
+          "tx_time": "20261201_124755",
+          "tx_line": 56
+        },
+        {
+          "command": "INFO_REFRESH",
+          "rx_time": "20261201_124800",
+          "rx_line": 57,
+          "response": "OK",
+          "tx_time": "20261201_124800",
+          "tx_line": 63
+        },
+        {
+          "command": "QR_SCAN 10000",
+          "rx_time": "20261201_124801",
+          "rx_line": 64,
+          "response": "OK:QR_PENDING:Q3adacb9e9da46e55-00000001-00000001",
+          "tx_time": "20261201_124801",
+          "tx_line": 65
+        },
+        {
+          "command": "QR_GET?",
+          "rx_time": "20261201_124807",
+          "rx_line": 66,
+          "response": "ERR:QR_HOST_ERROR",
+          "tx_time": "20261201_124807",
+          "tx_line": 67
+        },
+        {
+          "command": "QR_DATA?",
+          "rx_time": "20261201_124808",
+          "rx_line": 68,
+          "response": "ERR:QR_HOST_ERROR",
+          "tx_time": "20261201_124808",
+          "tx_line": 69
+        },
+        {
+          "command": "QR_WRITE",
+          "rx_time": "20261201_124809",
+          "rx_line": 70,
+          "response": "ERR:QR_HOST_ERROR",
+          "tx_time": "20261201_124809",
+          "tx_line": 71
+        },
+        {
+          "command": "INFO_REFRESH",
+          "rx_time": "20261201_124810",
+          "rx_line": 72,
+          "response": "OK",
+          "tx_time": "20261201_124810",
+          "tx_line": 78
+        },
+        {
+          "command": "UNIT_REV?",
+          "rx_time": "20261201_124811",
+          "rx_line": 79,
+          "response": "A1. ",
+          "tx_time": "20261201_124811",
+          "tx_line": 80
+        },
+        {
+          "command": "UNIT_LOT?",
+          "rx_time": "20261201_124812",
+          "rx_line": 81,
+          "response": "2601",
+          "tx_time": "20261201_124812",
+          "tx_line": 82
+        },
+        {
+          "command": "UNIT_SERIAL?",
+          "rx_time": "20261201_124813",
+          "rx_line": 83,
+          "response": "000001",
+          "tx_time": "20261201_124813",
+          "tx_line": 84
+        },
+        {
+          "command": "EXT_SEND 2500 R3",
+          "rx_time": "20261201_124815",
+          "rx_line": 85,
+          "response": "ERR:EXT_RECOVERY_REQUIRED:AMBIGUOUS=0",
+          "tx_time": "20261201_124815",
+          "tx_line": 86
+        },
+        {
+          "command": "EXT_QUERY 2500 R?",
+          "rx_time": "20261201_124816",
+          "rx_line": 87,
+          "response": "OK:EXT_RX:4:52330D0A",
+          "tx_time": "20261201_124816",
+          "tx_line": 91
+        },
+        {
+          "command": "CAL_MEASURE_BATT_CHG A 4000 MD?",
+          "rx_time": "20261201_124819",
+          "rx_line": 92,
+          "response": "-0.8032",
+          "tx_time": "20261201_124819",
+          "tx_line": 94
+        },
+        {
+          "command": "CAL_MEASUREMENT_BATT_CHG_I? A",
+          "rx_time": "20261201_124821",
+          "rx_line": 95,
+          "response": "ERR:CAL_MEASUREMENT_INVALID",
+          "tx_time": "20261201_124821",
+          "tx_line": 96
+        },
+        {
+          "command": "CAL_WRITE_BATT_CHG A",
+          "rx_time": "20261201_124822",
+          "rx_line": 97,
+          "response": "ERR:CAL_WRITE_DISABLED",
+          "tx_time": "20261201_124822",
+          "tx_line": 98
+        },
+        {
+          "command": "AR_READ_BATT_CHG A",
+          "rx_time": "20261201_124822",
+          "rx_line": 99,
+          "response": "ERR:CAL_READBACK_DISABLED",
+          "tx_time": "20261201_124822",
+          "tx_line": 100
+        }
+      ],
+      "acquired": [
+        {
+          "timestamp": "20261201_124819",
+          "line": 93,
+          "raw_hex": "2d3030302e38303332452d30330d0a",
+          "detail": "OK:CAL_MEASUREMENT:00000001-00000001-BATT_CHG-A:BATT_CHG:A:-000.8032E+00:mV:-000.8032E+00:A:2D3030302E38303332452D30330D0A"
+        }
+      ],
+      "errors": {
+        "ERR:ACK_TIMEOUT": 3,
+        "ERR:RESP_TIMEOUT": 1,
+        "ERR:QR_HOST_ERROR": 3,
+        "ERR:EXT_RECOVERY_REQUIRED:AMBIGUOUS=0": 1,
+        "ERR:CAL_MEASUREMENT_INVALID": 1,
+        "ERR:CAL_WRITE_DISABLED": 1,
+        "ERR:CAL_READBACK_DISABLED": 1
+      },
+      "explicit_test_end": false
+    },
+    {
+      "trial": "T001514",
+      "start": "20261201_124932",
+      "pairs": [
+        {
+          "command": "TEST_START",
+          "rx_time": "20261201_124932",
+          "rx_line": 105,
+          "response": "OK",
+          "tx_time": "20261201_124932",
+          "tx_line": 106
+        },
+        {
+          "command": "ERP_SET_1_0",
+          "rx_time": "20261201_124932",
+          "rx_line": 107,
+          "response": "ERR:ACK_TIMEOUT",
+          "tx_time": "20261201_124932",
+          "tx_line": 113
+        },
+        {
+          "command": "ERP_SET_1_0",
+          "rx_time": "20261201_124932",
+          "rx_line": 114,
+          "response": "ERR:ACK_TIMEOUT",
+          "tx_time": "20261201_124932",
+          "tx_line": 120
+        },
+        {
+          "command": "ERP_SET_0_0",
+          "rx_time": "20261201_124950",
+          "rx_line": 124,
+          "response": "ERR:ACK_TIMEOUT",
+          "tx_time": "20261201_124950",
+          "tx_line": 128
+        },
+        {
+          "command": "ERP_SET_0_0",
+          "rx_time": "20261201_124950",
+          "rx_line": 129,
+          "response": "ERR:RESP_TIMEOUT",
+          "tx_time": "20261201_124950",
+          "tx_line": 135
+        },
+        {
+          "command": "CLOCK_SYNC 261110120000",
+          "rx_time": "20261201_125004",
+          "rx_line": 139,
+          "response": "OK",
+          "tx_time": "20261201_125004",
+          "tx_line": 145
+        },
+        {
+          "command": "DATA_REFRESH",
+          "rx_time": "20261201_125005",
+          "rx_line": 146,
+          "response": "OK",
+          "tx_time": "20261201_125005",
+          "tx_line": 152
+        },
+        {
+          "command": "NF55_DATE?",
+          "rx_time": "20261201_125006",
+          "rx_line": 153,
+          "response": "20261110",
+          "tx_time": "20261201_125006",
+          "tx_line": 154
+        },
+        {
+          "command": "NF55_TIME?",
+          "rx_time": "20261201_125007",
+          "rx_line": 155,
+          "response": "120000",
+          "tx_time": "20261201_125007",
+          "tx_line": 156
+        },
+        {
+          "command": "INFO_REFRESH",
+          "rx_time": "20261201_125009",
+          "rx_line": 157,
+          "response": "OK",
+          "tx_time": "20261201_125009",
+          "tx_line": 163
+        },
+        {
+          "command": "QR_SCAN 10000",
+          "rx_time": "20261201_125010",
+          "rx_line": 164,
+          "response": "OK:QR_PENDING:Q3adacb9e9da46e55-00000002-00000002",
+          "tx_time": "20261201_125010",
+          "tx_line": 165
+        },
+        {
+          "command": "QR_GET?",
+          "rx_time": "20261201_125012",
+          "rx_line": 166,
+          "response": "ERR:QR_READING",
+          "tx_time": "20261201_125012",
+          "tx_line": 167
+        },
+        {
+          "command": "QR_DATA?",
+          "rx_time": "20261201_125013",
+          "rx_line": 168,
+          "response": "ERR:QR_READING",
+          "tx_time": "20261201_125013",
+          "tx_line": 169
+        },
+        {
+          "command": "QR_WRITE",
+          "rx_time": "20261201_125014",
+          "rx_line": 170,
+          "response": "ERR:QR_READING",
+          "tx_time": "20261201_125014",
+          "tx_line": 171
+        },
+        {
+          "command": "INFO_REFRESH",
+          "rx_time": "20261201_125015",
+          "rx_line": 172,
+          "response": "OK",
+          "tx_time": "20261201_125015",
+          "tx_line": 178
+        },
+        {
+          "command": "UNIT_REV?",
+          "rx_time": "20261201_125016",
+          "rx_line": 179,
+          "response": "A1. ",
+          "tx_time": "20261201_125016",
+          "tx_line": 180
+        },
+        {
+          "command": "UNIT_LOT?",
+          "rx_time": "20261201_125017",
+          "rx_line": 181,
+          "response": "2601",
+          "tx_time": "20261201_125017",
+          "tx_line": 182
+        },
+        {
+          "command": "UNIT_SERIAL?",
+          "rx_time": "20261201_125018",
+          "rx_line": 183,
+          "response": "000001",
+          "tx_time": "20261201_125018",
+          "tx_line": 184
+        },
+        {
+          "command": "EXT_SEND 2500 R3",
+          "rx_time": "20261201_125020",
+          "rx_line": 185,
+          "response": "OK:EXT_TX",
+          "tx_time": "20261201_125020",
+          "tx_line": 186
+        },
+        {
+          "command": "EXT_QUERY 2500 R?",
+          "rx_time": "20261201_125021",
+          "rx_line": 187,
+          "response": "OK:EXT_RX:4:52330D0A",
+          "tx_time": "20261201_125021",
+          "tx_line": 188
+        },
+        {
+          "command": "CAL_MEASURE_BATT_CHG A 4000 MD?",
+          "rx_time": "20261201_125022",
+          "rx_line": 189,
+          "response": "-0.8065",
+          "tx_time": "20261201_125022",
+          "tx_line": 191
+        },
+        {
+          "command": "CAL_MEASUREMENT_BATT_CHG_I? A",
+          "rx_time": "20261201_125024",
+          "rx_line": 192,
+          "response": "ERR:CAL_MEASUREMENT_INVALID",
+          "tx_time": "20261201_125024",
+          "tx_line": 193
+        },
+        {
+          "command": "CAL_WRITE_BATT_CHG A",
+          "rx_time": "20261201_125025",
+          "rx_line": 194,
+          "response": "ERR:CAL_WRITE_DISABLED",
+          "tx_time": "20261201_125025",
+          "tx_line": 195
+        },
+        {
+          "command": "AR_READ_BATT_CHG A",
+          "rx_time": "20261201_125025",
+          "rx_line": 196,
+          "response": "ERR:CAL_READBACK_DISABLED",
+          "tx_time": "20261201_125025",
+          "tx_line": 197
+        }
+      ],
+      "acquired": [
+        {
+          "timestamp": "20261201_125022",
+          "line": 190,
+          "raw_hex": "2d3030302e38303635452d30330d0a",
+          "detail": "OK:CAL_MEASUREMENT:00000002-00000002-BATT_CHG-A:BATT_CHG:A:-000.8065E+00:mV:-000.8065E+00:A:2D3030302E38303635452D30330D0A"
+        }
+      ],
+      "errors": {
+        "ERR:ACK_TIMEOUT": 3,
+        "ERR:RESP_TIMEOUT": 1,
+        "ERR:QR_READING": 3,
+        "ERR:CAL_MEASUREMENT_INVALID": 1,
+        "ERR:CAL_WRITE_DISABLED": 1,
+        "ERR:CAL_READBACK_DISABLED": 1
+      },
+      "explicit_test_end": false
+    },
+    {
+      "trial": "T001515",
+      "start": "20261201_125518",
+      "pairs": [
+        {
+          "command": "TEST_START",
+          "rx_time": "20261201_125518",
+          "rx_line": 202,
+          "response": "OK",
+          "tx_time": "20261201_125518",
+          "tx_line": 203
+        },
+        {
+          "command": "ERP_SET_1_0",
+          "rx_time": "20261201_125518",
+          "rx_line": 204,
+          "response": "ERR:ACK_TIMEOUT",
+          "tx_time": "20261201_125518",
+          "tx_line": 210
+        },
+        {
+          "command": "ERP_SET_1_0",
+          "rx_time": "20261201_125518",
+          "rx_line": 211,
+          "response": "ERR:ACK_TIMEOUT",
+          "tx_time": "20261201_125518",
+          "tx_line": 217
+        },
+        {
+          "command": "ERP_SET_0_0",
+          "rx_time": "20261201_125541",
+          "rx_line": 223,
+          "response": "ERR:ACK_TIMEOUT",
+          "tx_time": "20261201_125541",
+          "tx_line": 227
+        },
+        {
+          "command": "ERP_SET_0_0",
+          "rx_time": "20261201_125541",
+          "rx_line": 228,
+          "response": "ERR:RESP_TIMEOUT",
+          "tx_time": "20261201_125541",
+          "tx_line": 234
+        },
+        {
+          "command": "CLOCK_SYNC 261110120000",
+          "rx_time": "20261201_125553",
+          "rx_line": 238,
+          "response": "OK",
+          "tx_time": "20261201_125553",
+          "tx_line": 244
+        },
+        {
+          "command": "DATA_REFRESH",
+          "rx_time": "20261201_125554",
+          "rx_line": 245,
+          "response": "OK",
+          "tx_time": "20261201_125554",
+          "tx_line": 251
+        },
+        {
+          "command": "NF55_DATE?",
+          "rx_time": "20261201_125555",
+          "rx_line": 252,
+          "response": "20261110",
+          "tx_time": "20261201_125555",
+          "tx_line": 253
+        },
+        {
+          "command": "NF55_TIME?",
+          "rx_time": "20261201_125556",
+          "rx_line": 254,
+          "response": "120000",
+          "tx_time": "20261201_125556",
+          "tx_line": 255
+        },
+        {
+          "command": "INFO_REFRESH",
+          "rx_time": "20261201_125559",
+          "rx_line": 256,
+          "response": "OK",
+          "tx_time": "20261201_125559",
+          "tx_line": 262
+        },
+        {
+          "command": "QR_SCAN 10000",
+          "rx_time": "20261201_125600",
+          "rx_line": 263,
+          "response": "OK:QR_PENDING:Q3adacb9e9da46e55-00000003-00000003",
+          "tx_time": "20261201_125600",
+          "tx_line": 264
+        },
+        {
+          "command": "QR_GET?",
+          "rx_time": "20261201_125603",
+          "rx_line": 265,
+          "response": "ERR:QR_READING",
+          "tx_time": "20261201_125603",
+          "tx_line": 266
+        },
+        {
+          "command": "QR_DATA?",
+          "rx_time": "20261201_125604",
+          "rx_line": 267,
+          "response": "ERR:QR_READING",
+          "tx_time": "20261201_125604",
+          "tx_line": 268
+        },
+        {
+          "command": "QR_WRITE",
+          "rx_time": "20261201_125605",
+          "rx_line": 269,
+          "response": "ERR:QR_READING",
+          "tx_time": "20261201_125605",
+          "tx_line": 270
+        },
+        {
+          "command": "INFO_REFRESH",
+          "rx_time": "20261201_125606",
+          "rx_line": 271,
+          "response": "OK",
+          "tx_time": "20261201_125606",
+          "tx_line": 277
+        },
+        {
+          "command": "UNIT_REV?",
+          "rx_time": "20261201_125607",
+          "rx_line": 278,
+          "response": "A1. ",
+          "tx_time": "20261201_125607",
+          "tx_line": 279
+        },
+        {
+          "command": "UNIT_LOT?",
+          "rx_time": "20261201_125608",
+          "rx_line": 280,
+          "response": "2601",
+          "tx_time": "20261201_125608",
+          "tx_line": 281
+        },
+        {
+          "command": "UNIT_SERIAL?",
+          "rx_time": "20261201_125609",
+          "rx_line": 282,
+          "response": "000001",
+          "tx_time": "20261201_125609",
+          "tx_line": 283
+        },
+        {
+          "command": "EXT_SEND 2500 R3",
+          "rx_time": "20261201_125611",
+          "rx_line": 284,
+          "response": "OK:EXT_TX",
+          "tx_time": "20261201_125611",
+          "tx_line": 285
+        },
+        {
+          "command": "EXT_QUERY 2500 R?",
+          "rx_time": "20261201_125612",
+          "rx_line": 286,
+          "response": "OK:EXT_RX:4:52330D0A",
+          "tx_time": "20261201_125612",
+          "tx_line": 287
+        },
+        {
+          "command": "CAL_MEASURE_BATT_CHG A 4000 MD?",
+          "rx_time": "20261201_125613",
+          "rx_line": 288,
+          "response": "-0.8069",
+          "tx_time": "20261201_125613",
+          "tx_line": 290
+        },
+        {
+          "command": "CAL_MEASUREMENT_BATT_CHG? A",
+          "rx_time": "20261201_125615",
+          "rx_line": 291,
+          "response": "-0.8069",
+          "tx_time": "20261201_125615",
+          "tx_line": 292
+        },
+        {
+          "command": "CAL_WRITE_BATT_CHG A",
+          "rx_time": "20261201_125616",
+          "rx_line": 293,
+          "response": "ERR:CAL_WRITE_DISABLED",
+          "tx_time": "20261201_125616",
+          "tx_line": 294
+        },
+        {
+          "command": "AR_READ_BATT_CHG A",
+          "rx_time": "20261201_125616",
+          "rx_line": 295,
+          "response": "ERR:CAL_READBACK_DISABLED",
+          "tx_time": "20261201_125616",
+          "tx_line": 296
+        }
+      ],
+      "acquired": [
+        {
+          "timestamp": "20261201_125613",
+          "line": 289,
+          "raw_hex": "2d3030302e38303639452d30330d0a",
+          "detail": "OK:CAL_MEASUREMENT:00000003-00000003-BATT_CHG-A:BATT_CHG:A:-000.8069E+00:mV:-000.8069E+00:A:2D3030302E38303639452D30330D0A"
+        }
+      ],
+      "errors": {
+        "ERR:ACK_TIMEOUT": 3,
+        "ERR:RESP_TIMEOUT": 1,
+        "ERR:QR_READING": 3,
+        "ERR:CAL_WRITE_DISABLED": 1,
+        "ERR:CAL_READBACK_DISABLED": 1
+      },
+      "explicit_test_end": false
+    },
+    {
+      "trial": "T001516",
+      "start": "20261201_125833",
+      "pairs": [
+        {
+          "command": "TEST_START",
+          "rx_time": "20261201_125833",
+          "rx_line": 301,
+          "response": "OK",
+          "tx_time": "20261201_125833",
+          "tx_line": 302
+        },
+        {
+          "command": "ERP_SET_1_0",
+          "rx_time": "20261201_125833",
+          "rx_line": 303,
+          "response": "ERR:ACK_TIMEOUT",
+          "tx_time": "20261201_125833",
+          "tx_line": 309
+        },
+        {
+          "command": "ERP_SET_1_0",
+          "rx_time": "20261201_125833",
+          "rx_line": 310,
+          "response": "ERR:ACK_TIMEOUT",
+          "tx_time": "20261201_125833",
+          "tx_line": 316
+        },
+        {
+          "command": "ERP_SET_0_0",
+          "rx_time": "20261201_125849",
+          "rx_line": 322,
+          "response": "ERR:ACK_TIMEOUT",
+          "tx_time": "20261201_125849",
+          "tx_line": 326
+        },
+        {
+          "command": "ERP_SET_0_0",
+          "rx_time": "20261201_125849",
+          "rx_line": 327,
+          "response": "ERR:RESP_TIMEOUT",
+          "tx_time": "20261201_125849",
+          "tx_line": 332
+        },
+        {
+          "command": "CLOCK_SYNC 261110120000",
+          "rx_time": "20261201_125904",
+          "rx_line": 337,
+          "response": "OK",
+          "tx_time": "20261201_125904",
+          "tx_line": 343
+        },
+        {
+          "command": "DATA_REFRESH",
+          "rx_time": "20261201_125905",
+          "rx_line": 344,
+          "response": "OK",
+          "tx_time": "20261201_125905",
+          "tx_line": 350
+        },
+        {
+          "command": "NF55_DATE?",
+          "rx_time": "20261201_125906",
+          "rx_line": 351,
+          "response": "20261110",
+          "tx_time": "20261201_125906",
+          "tx_line": 352
+        },
+        {
+          "command": "NF55_TIME?",
+          "rx_time": "20261201_125907",
+          "rx_line": 353,
+          "response": "120000",
+          "tx_time": "20261201_125907",
+          "tx_line": 354
+        },
+        {
+          "command": "INFO_REFRESH",
+          "rx_time": "20261201_125910",
+          "rx_line": 355,
+          "response": "OK",
+          "tx_time": "20261201_125910",
+          "tx_line": 361
+        },
+        {
+          "command": "QR_SCAN 10000",
+          "rx_time": "20261201_125911",
+          "rx_line": 362,
+          "response": "OK:QR_PENDING:Q3adacb9e9da46e55-00000004-00000004",
+          "tx_time": "20261201_125911",
+          "tx_line": 363
+        },
+        {
+          "command": "QR_GET?",
+          "rx_time": "20261201_125913",
+          "rx_line": 364,
+          "response": "ERR:QR_READING",
+          "tx_time": "20261201_125913",
+          "tx_line": 365
+        },
+        {
+          "command": "QR_DATA?",
+          "rx_time": "20261201_125914",
+          "rx_line": 366,
+          "response": "ERR:QR_READING",
+          "tx_time": "20261201_125914",
+          "tx_line": 367
+        },
+        {
+          "command": "QR_WRITE",
+          "rx_time": "20261201_125915",
+          "rx_line": 368,
+          "response": "ERR:QR_READING",
+          "tx_time": "20261201_125915",
+          "tx_line": 369
+        },
+        {
+          "command": "INFO_REFRESH",
+          "rx_time": "20261201_125916",
+          "rx_line": 370,
+          "response": "OK",
+          "tx_time": "20261201_125916",
+          "tx_line": 376
+        },
+        {
+          "command": "UNIT_REV?",
+          "rx_time": "20261201_125917",
+          "rx_line": 377,
+          "response": "A1. ",
+          "tx_time": "20261201_125917",
+          "tx_line": 378
+        },
+        {
+          "command": "UNIT_LOT?",
+          "rx_time": "20261201_125918",
+          "rx_line": 379,
+          "response": "2601",
+          "tx_time": "20261201_125918",
+          "tx_line": 380
+        },
+        {
+          "command": "UNIT_SERIAL?",
+          "rx_time": "20261201_125919",
+          "rx_line": 381,
+          "response": "000001",
+          "tx_time": "20261201_125919",
+          "tx_line": 382
+        },
+        {
+          "command": "EXT_SEND 2500 R3",
+          "rx_time": "20261201_125923",
+          "rx_line": 383,
+          "response": "OK:EXT_TX",
+          "tx_time": "20261201_125923",
+          "tx_line": 384
+        },
+        {
+          "command": "EXT_QUERY 2500 R?",
+          "rx_time": "20261201_125924",
+          "rx_line": 385,
+          "response": "OK:EXT_RX:4:52330D0A",
+          "tx_time": "20261201_125924",
+          "tx_line": 386
+        },
+        {
+          "command": "CAL_MEASURE_BATT_CHG A 4000 MD?",
+          "rx_time": "20261201_125925",
+          "rx_line": 387,
+          "response": "-0.8072",
+          "tx_time": "20261201_125925",
+          "tx_line": 389
+        },
+        {
+          "command": "CAL_MEASUREMENT_BATT_CHG? A",
+          "rx_time": "20261201_125927",
+          "rx_line": 390,
+          "response": "-0.8072",
+          "tx_time": "20261201_125927",
+          "tx_line": 391
+        },
+        {
+          "command": "CAL_WRITE_BATT_CHG A",
+          "rx_time": "20261201_125928",
+          "rx_line": 392,
+          "response": "ERR:CAL_WRITE_DISABLED",
+          "tx_time": "20261201_125928",
+          "tx_line": 393
+        },
+        {
+          "command": "AR_READ_BATT_CHG A",
+          "rx_time": "20261201_125928",
+          "rx_line": 394,
+          "response": "ERR:CAL_READBACK_DISABLED",
+          "tx_time": "20261201_125928",
+          "tx_line": 395
+        }
+      ],
+      "acquired": [
+        {
+          "timestamp": "20261201_125925",
+          "line": 388,
+          "raw_hex": "2d3030302e38303732452d30330d0a",
+          "detail": "OK:CAL_MEASUREMENT:00000004-00000004-BATT_CHG-A:BATT_CHG:A:-000.8072E+00:mV:-000.8072E+00:A:2D3030302E38303732452D30330D0A"
+        }
+      ],
+      "errors": {
+        "ERR:ACK_TIMEOUT": 3,
+        "ERR:RESP_TIMEOUT": 1,
+        "ERR:QR_READING": 3,
+        "ERR:CAL_WRITE_DISABLED": 1,
+        "ERR:CAL_READBACK_DISABLED": 1
+      },
+      "explicit_test_end": false
+    }
+  ],
+  "summary": [
+    {
+      "trial": "T001513",
+      "start": "20261201_124715",
+      "command_count": 24,
+      "errors": {
+        "ERR:ACK_TIMEOUT": 3,
+        "ERR:RESP_TIMEOUT": 1,
+        "ERR:QR_HOST_ERROR": 3,
+        "ERR:EXT_RECOVERY_REQUIRED:AMBIGUOUS=0": 1,
+        "ERR:CAL_MEASUREMENT_INVALID": 1,
+        "ERR:CAL_WRITE_DISABLED": 1,
+        "ERR:CAL_READBACK_DISABLED": 1
+      },
+      "qr_first_query_delay_seconds_approx": 6.0,
+      "qr_get": "ERR:QR_HOST_ERROR",
+      "qr_write": "ERR:QR_HOST_ERROR",
+      "measures": [
+        {
+          "command": "CAL_MEASURE_BATT_CHG A 4000 MD?",
+          "response": "-0.8032"
+        }
+      ],
+      "queries": [
+        {
+          "command": "CAL_MEASUREMENT_BATT_CHG_I? A",
+          "response": "ERR:CAL_MEASUREMENT_INVALID"
+        }
+      ],
+      "explicit_test_end": false
+    },
+    {
+      "trial": "T001514",
+      "start": "20261201_124932",
+      "command_count": 24,
+      "errors": {
+        "ERR:ACK_TIMEOUT": 3,
+        "ERR:RESP_TIMEOUT": 1,
+        "ERR:QR_READING": 3,
+        "ERR:CAL_MEASUREMENT_INVALID": 1,
+        "ERR:CAL_WRITE_DISABLED": 1,
+        "ERR:CAL_READBACK_DISABLED": 1
+      },
+      "qr_first_query_delay_seconds_approx": 2.0,
+      "qr_get": "ERR:QR_READING",
+      "qr_write": "ERR:QR_READING",
+      "measures": [
+        {
+          "command": "CAL_MEASURE_BATT_CHG A 4000 MD?",
+          "response": "-0.8065"
+        }
+      ],
+      "queries": [
+        {
+          "command": "CAL_MEASUREMENT_BATT_CHG_I? A",
+          "response": "ERR:CAL_MEASUREMENT_INVALID"
+        }
+      ],
+      "explicit_test_end": false
+    },
+    {
+      "trial": "T001515",
+      "start": "20261201_125518",
+      "command_count": 24,
+      "errors": {
+        "ERR:ACK_TIMEOUT": 3,
+        "ERR:RESP_TIMEOUT": 1,
+        "ERR:QR_READING": 3,
+        "ERR:CAL_WRITE_DISABLED": 1,
+        "ERR:CAL_READBACK_DISABLED": 1
+      },
+      "qr_first_query_delay_seconds_approx": 3.0,
+      "qr_get": "ERR:QR_READING",
+      "qr_write": "ERR:QR_READING",
+      "measures": [
+        {
+          "command": "CAL_MEASURE_BATT_CHG A 4000 MD?",
+          "response": "-0.8069"
+        }
+      ],
+      "queries": [
+        {
+          "command": "CAL_MEASUREMENT_BATT_CHG? A",
+          "response": "-0.8069"
+        }
+      ],
+      "explicit_test_end": false
+    },
+    {
+      "trial": "T001516",
+      "start": "20261201_125833",
+      "command_count": 24,
+      "errors": {
+        "ERR:ACK_TIMEOUT": 3,
+        "ERR:RESP_TIMEOUT": 1,
+        "ERR:QR_READING": 3,
+        "ERR:CAL_WRITE_DISABLED": 1,
+        "ERR:CAL_READBACK_DISABLED": 1
+      },
+      "qr_first_query_delay_seconds_approx": 2.0,
+      "qr_get": "ERR:QR_READING",
+      "qr_write": "ERR:QR_READING",
+      "measures": [
+        {
+          "command": "CAL_MEASURE_BATT_CHG A 4000 MD?",
+          "response": "-0.8072"
+        }
+      ],
+      "queries": [
+        {
+          "command": "CAL_MEASUREMENT_BATT_CHG? A",
+          "response": "-0.8072"
+        }
+      ],
+      "explicit_test_end": false
+    }
+  ],
+  "host_recovery": [
+    {
+      "trial": "T001513",
+      "time": "20261201_124816",
+      "state": "START",
+      "line": 88
+    },
+    {
+      "trial": "T001513",
+      "time": "20261201_124816",
+      "state": "RESET_WAIT",
+      "line": 89
+    },
+    {
+      "trial": "T001513",
+      "time": "20261201_124816",
+      "state": "READY",
+      "line": 90
+    }
+  ],
+  "duplicate_boundary_request_logs": [
+    {
+      "line": 101,
+      "time": "20261201_124931",
+      "old_trial": "T001513"
+    },
+    {
+      "line": 198,
+      "time": "20261201_125518",
+      "old_trial": "T001514"
+    },
+    {
+      "line": 297,
+      "time": "20261201_125833",
+      "old_trial": "T001515"
+    }
+  ],
+  "notes": [
+    "Device timestamps resolve to seconds; sub-second pacing cannot be assessed.",
+    "Boundary TEST_START is logged before and after generation change; do not count it as two physical transmissions.",
+    "Observed continuation after ERR does not establish the ATE internal branching or final product judgement."
+  ]
+}

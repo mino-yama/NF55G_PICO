@@ -1,0 +1,2 @@
+# Existing config may omit this key; new main defaults to True.
+EXTERNAL_AUTO_RECOVERY = True

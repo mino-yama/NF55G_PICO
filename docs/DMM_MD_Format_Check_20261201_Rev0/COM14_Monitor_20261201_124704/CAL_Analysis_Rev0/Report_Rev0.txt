@@ -1,0 +1,79 @@
+ERR:CAL 解析結果 Rev.0
+日付: 2026-12-01
+対象: COM14_Monitor_20261201_124704/COM14_received.log
+解析範囲: T001513／T001514、ログ時刻20261201_125025まで。
+元の監視は継続。解析はCOM14にアクセスせず、完全な行までの固定コピーで実施。
+固定ログSHA-256: 6f3ad4b1b4f52be90bcb4386be88ebd36c594a0b1a21be014989f400f70c916c
+
+結論
+DMM測定取得・数値単独応答は2件とも成功。
+ERR:CALは今回の取得失敗やHOST復旧未成立を示すものではなく、
+誤った照会回路名と、無効化された校正書込み・読戻し入口の3種類に分かれる。
+
+確認できた事実（行番号はLog_Snapshot.csv）
+T001513: 93行CAL ACQUIRED、94行ATE TX=-0.8032。
+原文-000.8032E-03 V → -0.8032 mV → -0.8032 A。
+96行ERR:CAL_MEASUREMENT_INVALID、98行CAL_WRITE_DISABLED、100行CAL_READBACK_DISABLED。
+T001514: 190行CAL ACQUIRED、191行ATE TX=-0.8065。
+原文-000.8065E-03 V → -0.8065 mV → -0.8065 A。
+193行ERR:CAL_MEASUREMENT_INVALID、195行CAL_WRITE_DISABLED、197行CAL_READBACK_DISABLED。
+ATE TXだけで集計したERR:CALは各2件、計6件。同じエラーの重複ログを水増ししていない。
+
+1. ERR:CAL_MEASUREMENT_INVALID（2件）
+ATE送信: CAL_MEASUREMENT_BATT_CHG_I? A
+正式名称: CAL_MEASUREMENT_BATT_CHG? A
+余分な_Iにより、実装はBATT_CHG_Iという別名でCacheを検索する。
+有効な取得値はBATT_CHG／Aに保存されており、BATT_CHG_I／Aは存在しない。
+command_parser.py:134～137は回路名をそのまま切り出し、
+main.py:371～379からCalibrationMeasurements.latest_token()へ渡す。
+calibration_measurement.py:121～126は該当Cacheがない場合MEASUREMENT_INVALIDを返す。
+今回は取得直後に正しいBATT_CHG値の保存ログがあり、照会名の誤りで再現できた。
+このエラーだけで測定Cache全体の破損や失効を断定しない。
+
+2. ERR:CAL_WRITE_DISABLED（2件）
+ATE送信: CAL_WRITE_BATT_CHG A
+main.py:381～384でcalibration_write is Noneなら、製品通信に進む前に返す。
+実機から退避したsrc/config.pyのCALIBRATION_SAMPLE_ENABLED=Falseと、
+配置前後で同configのSHA-256が保持された記録から、無効設定が確認できる。
+今回のHOST復旧・数値単独応答の配置は、この無効設定を変更していない。
+
+3. ERR:CAL_READBACK_DISABLED（2件）
+ATE送信: AR_READ_BATT_CHG A
+main.py:388～390で同じcalibration_write is None条件により返す。
+これらのDISABLEDはコマンド不足や測定値の数値整形異常を意味しない。
+書込み／読戻し入口が無効なので、この指令からAD／AR送信へ進んでいない。
+
+HOST復旧と通信状況
+T001513では初回EXT_SENDがRECOVERY_REQUIREDとなった後、
+次のEXT_QUERYでSTART→RESET_WAIT→READY、R3読戻し成功、CAL取得成功を確認。
+T001514ではEXT_SEND=OK:EXT_TX、R?=R3、CAL取得成功。
+この固定ログ範囲にはERR:CAL_RECOVERY_REQUIREDやCAL取得FAILEDはない。
+ERP_SETのACK／RESP_TIMEOUTやQR_HOST_ERROR／QR_READINGは別に記録されている。
+今回のERR:CALの原因としてそれらを混同しない。
+
+実施したPC再現確認
+analyze_cal.pyで、各ログの原文と正規化済み値をRAM Cacheへ保存して照会した。
+誤った照会: どちらもERR:CAL_MEASUREMENT_INVALID。
+直後の正しい照会: T001513=-0.8032、T001514=-0.8065。
+誤った照会で正しいCacheが変更・消去されないこともassertで確認した。
+無効設定でCAL_WRITE／AR_READがそれぞれDISABLEDになることを再現。
+COM14への送信・REPL・実機設定変更・製品書込みは行っていない。
+
+対応
+測定・照会確認では、ATEを次の2指令へ修正する。
+CAL_MEASURE_BATT_CHG A 4000 MD?
+CAL_MEASUREMENT_BATT_CHG? A
+取得・照会の正常応答はいずれも小数点付き数値だけで、IDの返送は不要。
+CAL_WRITE／AR_READは測定・照会の確認には不要。
+校正書込みを行う工程では別途有効化条件と受入条件を確認する。
+本解析ではCALIBRATION_SAMPLE_ENABLEDを変更しない。
+
+未確認事項
+正しい照会名を送った実ATE通信の記録は、このスナップショットにはない。
+PC再現結果を実ATEでの受信・数値解釈の実証と同一視しない。
+DMMの測定精度・入力条件・極性、実SD CSV全件照合、製品校正成立は未確認。
+監視中の後続ログに追加事象があれば別版で追跡する。
+
+成果物と変更範囲
+Log_Snapshot.csv、Evidence_Rev0.json、analyze_cal.py、本報告を新規保存。
+FW・ATEプログラム・設定・元ログに変更なし。監視プロセスは継続中。

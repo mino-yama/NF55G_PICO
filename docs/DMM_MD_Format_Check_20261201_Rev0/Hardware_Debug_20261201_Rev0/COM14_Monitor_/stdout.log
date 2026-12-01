@@ -1,0 +1,155 @@
+MONITOR_OPEN COM14 RX_ONLY 2026-12-01T14:42:05+09:00
+MONITOR_STATUS {"status": "monitoring", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 0, "lines": 0, "ate_rx": 0, "ate_tx": 0, "cal_events": 0, "errors": 0, "last_received_jst": null, "latest_ate": null, "serial_writes": 0}
+MONITOR_STATUS {"status": "monitoring", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 0, "lines": 0, "ate_rx": 0, "ate_tx": 0, "cal_events": 0, "errors": 0, "last_received_jst": null, "latest_ate": null, "serial_writes": 0}
+ATE RX TEST_START
+ATE RX TEST_START
+ATE TX OK [TEST_START]
+ATE RX ERP_SET_1_0
+ERROR 20261201_144217,NF55,,SE,TRANSACTION,,,,,,1,0,ERR:ACK_TIMEOUT,elapsed_ms=127;ambiguous=True
+ATE TX ERR:ACK_TIMEOUT [ERP_SET_1_0]
+ATE RX STATUS_REFRESH
+ERROR 20261201_144217,NF55,,D1,TRANSACTION,,,,,,1,0,ERR:ACK_TIMEOUT,elapsed_ms=398;ambiguous=True
+ATE TX ERR:ACK_TIMEOUT [STATUS_REFRESH]
+MONITOR_STATUS {"status": "monitoring", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 2211, "lines": 25, "ate_rx": 4, "ate_tx": 3, "cal_events": 0, "errors": 4, "last_received_jst": "2026-12-01T14:42:29+09:00", "latest_ate": {"direction": "TX", "result": "ERR:ACK_TIMEOUT", "command": "STATUS_REFRESH"}, "serial_writes": 0}
+MONITOR_STATUS {"status": "monitoring", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 2211, "lines": 25, "ate_rx": 4, "ate_tx": 3, "cal_events": 0, "errors": 4, "last_received_jst": "2026-12-01T14:42:29+09:00", "latest_ate": {"direction": "TX", "result": "ERR:ACK_TIMEOUT", "command": "STATUS_REFRESH"}, "serial_writes": 0}
+ATE RX ERP_SET_0_0
+ERROR 20261201_144246,NF55,,SE,TRANSACTION,,,,,,1,0,ERR:ACK_TIMEOUT,elapsed_ms=408;ambiguous=True
+ATE TX ERR:ACK_TIMEOUT [ERP_SET_0_0]
+ATE RX ERP_SET_0_0
+ERROR 20261201_144246,NF55,,SE,TRANSACTION,,,,,,1,0,ERR:RESP_TIMEOUT,elapsed_ms=314;ambiguous=True
+ATE TX ERR:RESP_TIMEOUT [ERP_SET_0_0]
+MONITOR_STATUS {"status": "monitoring", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 3551, "lines": 40, "ate_rx": 6, "ate_tx": 5, "cal_events": 0, "errors": 8, "last_received_jst": "2026-12-01T14:42:50+09:00", "latest_ate": {"direction": "TX", "result": "ERR:RESP_TIMEOUT", "command": "ERP_SET_0_0"}, "serial_writes": 0}
+ATE RX CLOCK_SYNC 261110120000
+ATE TX OK [CLOCK_SYNC 261110120000]
+ATE RX DATA_REFRESH
+ATE TX OK [DATA_REFRESH]
+ATE RX NF55_DATE?
+ATE TX 20261110 [NF55_DATE?]
+ATE RX NF55_TIME?
+ATE TX 120000 [NF55_TIME?]
+MONITOR_STATUS {"status": "monitoring", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 5741, "lines": 58, "ate_rx": 10, "ate_tx": 9, "cal_events": 0, "errors": 8, "last_received_jst": "2026-12-01T14:43:06+09:00", "latest_ate": {"direction": "TX", "result": "120000", "command": "NF55_TIME?"}, "serial_writes": 0}
+ATE RX INFO_REFRESH
+ATE TX OK [INFO_REFRESH]
+ATE RX QR_SCAN 10000
+ATE TX OK:QR_PENDING:Qbc1910b17131a37d-00000002-00000002 [QR_SCAN 10000]
+ATE RX QR_GET?
+ATE TX ERR:QR_ARMING [QR_GET?]
+ATE RX QR_DATA?
+ATE TX ERR:QR_ARMING [QR_DATA?]
+ATE RX QR_WRITE
+ATE TX ERR:QR_ARMING [QR_WRITE]
+MONITOR_STATUS {"status": "monitoring", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 6998, "lines": 73, "ate_rx": 15, "ate_tx": 14, "cal_events": 0, "errors": 11, "last_received_jst": "2026-12-01T14:43:15+09:00", "latest_ate": {"direction": "TX", "result": "ERR:QR_ARMING", "command": "QR_WRITE"}, "serial_writes": 0}
+ATE RX INFO_REFRESH
+ATE TX OK [INFO_REFRESH]
+ATE RX UNIT_REV?
+ATE TX A5.  [UNIT_REV?]
+ATE RX UNIT_LOT?
+ATE TX 2610 [UNIT_LOT?]
+ATE RX UNIT_SERIAL?
+ATE TX 000832 [UNIT_SERIAL?]
+ATE RX EXT_SEND 2500 R3
+ATE TX OK:EXT_TX [EXT_SEND 2500 R3]
+ATE RX EXT_QUERY 2500 R?
+ATE TX OK:EXT_RX:4:52330D0A [EXT_QUERY 2500 R?]
+ATE RX CAL_MEASURE_BATT_CHG A 4000 MD?
+CAL ACQUIRED OK:CAL_MEASURE:00000002-00000002-BATT_CHG-A
+ATE TX 0.8070 [CAL_MEASURE_BATT_CHG A 4000 MD?]
+ATE RX CAL_MEASUREMENT_BATT_CHG? A
+ATE TX 0.8070 [CAL_MEASUREMENT_BATT_CHG? A]
+ATE RX CAL_WRITE_BATT_CHG A
+ATE TX ERR:CAL_SAMPLE_IDENTITY [CAL_WRITE_BATT_CHG A]
+ATE RX AR_READ_BATT_CHG A
+ATE TX ERR:CAL_SAMPLE_IDENTITY [AR_READ_BATT_CHG A]
+MONITOR_STATUS {"status": "monitoring", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 9165, "lines": 99, "ate_rx": 25, "ate_tx": 24, "cal_events": 1, "errors": 13, "last_received_jst": "2026-12-01T14:43:26+09:00", "latest_ate": {"direction": "TX", "result": "ERR:CAL_SAMPLE_IDENTITY", "command": "AR_READ_BATT_CHG A"}, "serial_writes": 0}
+MONITOR_STATUS {"status": "monitoring", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 9165, "lines": 99, "ate_rx": 25, "ate_tx": 24, "cal_events": 1, "errors": 13, "last_received_jst": "2026-12-01T14:43:26+09:00", "latest_ate": {"direction": "TX", "result": "ERR:CAL_SAMPLE_IDENTITY", "command": "AR_READ_BATT_CHG A"}, "serial_writes": 0}
+MONITOR_STATUS {"status": "monitoring", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 9165, "lines": 99, "ate_rx": 25, "ate_tx": 24, "cal_events": 1, "errors": 13, "last_received_jst": "2026-12-01T14:43:26+09:00", "latest_ate": {"direction": "TX", "result": "ERR:CAL_SAMPLE_IDENTITY", "command": "AR_READ_BATT_CHG A"}, "serial_writes": 0}
+MONITOR_STATUS {"status": "monitoring", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 9165, "lines": 99, "ate_rx": 25, "ate_tx": 24, "cal_events": 1, "errors": 13, "last_received_jst": "2026-12-01T14:43:26+09:00", "latest_ate": {"direction": "TX", "result": "ERR:CAL_SAMPLE_IDENTITY", "command": "AR_READ_BATT_CHG A"}, "serial_writes": 0}
+MONITOR_STATUS {"status": "monitoring", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 9165, "lines": 99, "ate_rx": 25, "ate_tx": 24, "cal_events": 1, "errors": 13, "last_received_jst": "2026-12-01T14:43:26+09:00", "latest_ate": {"direction": "TX", "result": "ERR:CAL_SAMPLE_IDENTITY", "command": "AR_READ_BATT_CHG A"}, "serial_writes": 0}
+MONITOR_STATUS {"status": "monitoring", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 9165, "lines": 99, "ate_rx": 25, "ate_tx": 24, "cal_events": 1, "errors": 13, "last_received_jst": "2026-12-01T14:43:26+09:00", "latest_ate": {"direction": "TX", "result": "ERR:CAL_SAMPLE_IDENTITY", "command": "AR_READ_BATT_CHG A"}, "serial_writes": 0}
+MONITOR_STATUS {"status": "monitoring", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 9165, "lines": 99, "ate_rx": 25, "ate_tx": 24, "cal_events": 1, "errors": 13, "last_received_jst": "2026-12-01T14:43:26+09:00", "latest_ate": {"direction": "TX", "result": "ERR:CAL_SAMPLE_IDENTITY", "command": "AR_READ_BATT_CHG A"}, "serial_writes": 0}
+MONITOR_STATUS {"status": "monitoring", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 9165, "lines": 99, "ate_rx": 25, "ate_tx": 24, "cal_events": 1, "errors": 13, "last_received_jst": "2026-12-01T14:43:26+09:00", "latest_ate": {"direction": "TX", "result": "ERR:CAL_SAMPLE_IDENTITY", "command": "AR_READ_BATT_CHG A"}, "serial_writes": 0}
+MONITOR_STATUS {"status": "monitoring", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 9165, "lines": 99, "ate_rx": 25, "ate_tx": 24, "cal_events": 1, "errors": 13, "last_received_jst": "2026-12-01T14:43:26+09:00", "latest_ate": {"direction": "TX", "result": "ERR:CAL_SAMPLE_IDENTITY", "command": "AR_READ_BATT_CHG A"}, "serial_writes": 0}
+MONITOR_STATUS {"status": "monitoring", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 9165, "lines": 99, "ate_rx": 25, "ate_tx": 24, "cal_events": 1, "errors": 13, "last_received_jst": "2026-12-01T14:43:26+09:00", "latest_ate": {"direction": "TX", "result": "ERR:CAL_SAMPLE_IDENTITY", "command": "AR_READ_BATT_CHG A"}, "serial_writes": 0}
+MONITOR_STATUS {"status": "monitoring", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 9165, "lines": 99, "ate_rx": 25, "ate_tx": 24, "cal_events": 1, "errors": 13, "last_received_jst": "2026-12-01T14:43:26+09:00", "latest_ate": {"direction": "TX", "result": "ERR:CAL_SAMPLE_IDENTITY", "command": "AR_READ_BATT_CHG A"}, "serial_writes": 0}
+MONITOR_STATUS {"status": "monitoring", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 9165, "lines": 99, "ate_rx": 25, "ate_tx": 24, "cal_events": 1, "errors": 13, "last_received_jst": "2026-12-01T14:43:26+09:00", "latest_ate": {"direction": "TX", "result": "ERR:CAL_SAMPLE_IDENTITY", "command": "AR_READ_BATT_CHG A"}, "serial_writes": 0}
+MONITOR_STATUS {"status": "monitoring", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 9165, "lines": 99, "ate_rx": 25, "ate_tx": 24, "cal_events": 1, "errors": 13, "last_received_jst": "2026-12-01T14:43:26+09:00", "latest_ate": {"direction": "TX", "result": "ERR:CAL_SAMPLE_IDENTITY", "command": "AR_READ_BATT_CHG A"}, "serial_writes": 0}
+MONITOR_STATUS {"status": "monitoring", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 9165, "lines": 99, "ate_rx": 25, "ate_tx": 24, "cal_events": 1, "errors": 13, "last_received_jst": "2026-12-01T14:43:26+09:00", "latest_ate": {"direction": "TX", "result": "ERR:CAL_SAMPLE_IDENTITY", "command": "AR_READ_BATT_CHG A"}, "serial_writes": 0}
+MONITOR_STATUS {"status": "monitoring", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 9165, "lines": 99, "ate_rx": 25, "ate_tx": 24, "cal_events": 1, "errors": 13, "last_received_jst": "2026-12-01T14:43:26+09:00", "latest_ate": {"direction": "TX", "result": "ERR:CAL_SAMPLE_IDENTITY", "command": "AR_READ_BATT_CHG A"}, "serial_writes": 0}
+MONITOR_STATUS {"status": "monitoring", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 9165, "lines": 99, "ate_rx": 25, "ate_tx": 24, "cal_events": 1, "errors": 13, "last_received_jst": "2026-12-01T14:43:26+09:00", "latest_ate": {"direction": "TX", "result": "ERR:CAL_SAMPLE_IDENTITY", "command": "AR_READ_BATT_CHG A"}, "serial_writes": 0}
+MONITOR_STATUS {"status": "monitoring", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 9165, "lines": 99, "ate_rx": 25, "ate_tx": 24, "cal_events": 1, "errors": 13, "last_received_jst": "2026-12-01T14:43:26+09:00", "latest_ate": {"direction": "TX", "result": "ERR:CAL_SAMPLE_IDENTITY", "command": "AR_READ_BATT_CHG A"}, "serial_writes": 0}
+MONITOR_STATUS {"status": "monitoring", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 9165, "lines": 99, "ate_rx": 25, "ate_tx": 24, "cal_events": 1, "errors": 13, "last_received_jst": "2026-12-01T14:43:26+09:00", "latest_ate": {"direction": "TX", "result": "ERR:CAL_SAMPLE_IDENTITY", "command": "AR_READ_BATT_CHG A"}, "serial_writes": 0}
+MONITOR_STATUS {"status": "monitoring", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 9165, "lines": 99, "ate_rx": 25, "ate_tx": 24, "cal_events": 1, "errors": 13, "last_received_jst": "2026-12-01T14:43:26+09:00", "latest_ate": {"direction": "TX", "result": "ERR:CAL_SAMPLE_IDENTITY", "command": "AR_READ_BATT_CHG A"}, "serial_writes": 0}
+MONITOR_STATUS {"status": "monitoring", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 9165, "lines": 99, "ate_rx": 25, "ate_tx": 24, "cal_events": 1, "errors": 13, "last_received_jst": "2026-12-01T14:43:26+09:00", "latest_ate": {"direction": "TX", "result": "ERR:CAL_SAMPLE_IDENTITY", "command": "AR_READ_BATT_CHG A"}, "serial_writes": 0}
+MONITOR_STATUS {"status": "monitoring", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 9165, "lines": 99, "ate_rx": 25, "ate_tx": 24, "cal_events": 1, "errors": 13, "last_received_jst": "2026-12-01T14:43:26+09:00", "latest_ate": {"direction": "TX", "result": "ERR:CAL_SAMPLE_IDENTITY", "command": "AR_READ_BATT_CHG A"}, "serial_writes": 0}
+MONITOR_STATUS {"status": "monitoring", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 9165, "lines": 99, "ate_rx": 25, "ate_tx": 24, "cal_events": 1, "errors": 13, "last_received_jst": "2026-12-01T14:43:26+09:00", "latest_ate": {"direction": "TX", "result": "ERR:CAL_SAMPLE_IDENTITY", "command": "AR_READ_BATT_CHG A"}, "serial_writes": 0}
+MONITOR_STATUS {"status": "monitoring", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 9165, "lines": 99, "ate_rx": 25, "ate_tx": 24, "cal_events": 1, "errors": 13, "last_received_jst": "2026-12-01T14:43:26+09:00", "latest_ate": {"direction": "TX", "result": "ERR:CAL_SAMPLE_IDENTITY", "command": "AR_READ_BATT_CHG A"}, "serial_writes": 0}
+MONITOR_STATUS {"status": "monitoring", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 9165, "lines": 99, "ate_rx": 25, "ate_tx": 24, "cal_events": 1, "errors": 13, "last_received_jst": "2026-12-01T14:43:26+09:00", "latest_ate": {"direction": "TX", "result": "ERR:CAL_SAMPLE_IDENTITY", "command": "AR_READ_BATT_CHG A"}, "serial_writes": 0}
+MONITOR_STATUS {"status": "monitoring", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 9165, "lines": 99, "ate_rx": 25, "ate_tx": 24, "cal_events": 1, "errors": 13, "last_received_jst": "2026-12-01T14:43:26+09:00", "latest_ate": {"direction": "TX", "result": "ERR:CAL_SAMPLE_IDENTITY", "command": "AR_READ_BATT_CHG A"}, "serial_writes": 0}
+ATE RX TEST_START
+MONITOR_STATUS {"status": "monitoring", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 9425, "lines": 102, "ate_rx": 26, "ate_tx": 24, "cal_events": 1, "errors": 13, "last_received_jst": "2026-12-01T14:47:40+09:00", "latest_ate": {"direction": "RX", "result": "", "command": "TEST_START"}, "serial_writes": 0}
+ATE RX TEST_START
+ATE TX OK [TEST_START]
+ATE RX ERP_SET_1_0
+ERROR 20261201_144729,NF55,,SE,TRANSACTION,,,,,,1,0,ERR:ACK_TIMEOUT,elapsed_ms=127;ambiguous=True
+ATE TX ERR:ACK_TIMEOUT [ERP_SET_1_0]
+ATE RX STATUS_REFRESH
+ERROR 20261201_144729,NF55,,D1,TRANSACTION,,,,,,1,0,ERR:ACK_TIMEOUT,elapsed_ms=399;ambiguous=True
+ATE TX ERR:ACK_TIMEOUT [STATUS_REFRESH]
+MONITOR_STATUS {"status": "monitoring", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 11382, "lines": 124, "ate_rx": 29, "ate_tx": 27, "cal_events": 1, "errors": 17, "last_received_jst": "2026-12-01T14:47:41+09:00", "latest_ate": {"direction": "TX", "result": "ERR:ACK_TIMEOUT", "command": "STATUS_REFRESH"}, "serial_writes": 0}
+ATE RX ERP_SET_0_0
+ERROR 20261201_144751,NF55,,SE,TRANSACTION,,,,,,1,0,ERR:ACK_TIMEOUT,elapsed_ms=406;ambiguous=True
+ATE TX ERR:ACK_TIMEOUT [ERP_SET_0_0]
+ATE RX ERP_SET_0_0
+ERROR 20261201_144751,NF55,,SE,TRANSACTION,,,,,,1,0,ERR:RESP_TIMEOUT,elapsed_ms=317;ambiguous=True
+ATE TX ERR:RESP_TIMEOUT [ERP_SET_0_0]
+MONITOR_STATUS {"status": "monitoring", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 12692, "lines": 139, "ate_rx": 31, "ate_tx": 29, "cal_events": 1, "errors": 21, "last_received_jst": "2026-12-01T14:47:54+09:00", "latest_ate": {"direction": "TX", "result": "ERR:RESP_TIMEOUT", "command": "ERP_SET_0_0"}, "serial_writes": 0}
+ATE RX CLOCK_SYNC 261110120000
+ATE TX OK [CLOCK_SYNC 261110120000]
+ATE RX DATA_REFRESH
+ATE TX OK [DATA_REFRESH]
+ATE RX NF55_DATE?
+ATE TX 20261110 [NF55_DATE?]
+MONITOR_STATUS {"status": "monitoring", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 14773, "lines": 155, "ate_rx": 34, "ate_tx": 32, "cal_events": 1, "errors": 21, "last_received_jst": "2026-12-01T14:48:10+09:00", "latest_ate": {"direction": "TX", "result": "20261110", "command": "NF55_DATE?"}, "serial_writes": 0}
+ATE RX NF55_TIME?
+ATE TX 120000 [NF55_TIME?]
+ATE RX INFO_REFRESH
+ATE TX OK [INFO_REFRESH]
+ATE RX QR_SCAN 10000
+ATE TX OK:QR_PENDING:Qbc1910b17131a37d-00000003-00000003 [QR_SCAN 10000]
+ATE RX QR_GET?
+ATE TX ERR:QR_ARMING [QR_GET?]
+MONITOR_STATUS {"status": "monitoring", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 15915, "lines": 168, "ate_rx": 38, "ate_tx": 36, "cal_events": 1, "errors": 22, "last_received_jst": "2026-12-01T14:48:20+09:00", "latest_ate": {"direction": "TX", "result": "ERR:QR_ARMING", "command": "QR_GET?"}, "serial_writes": 0}
+ATE RX QR_DATA?
+ATE TX ERR:QR_ARMING [QR_DATA?]
+ATE RX QR_WRITE
+ATE TX ERR:QR_ARMING [QR_WRITE]
+ATE RX INFO_REFRESH
+ATE TX OK [INFO_REFRESH]
+ATE RX UNIT_REV?
+ATE TX A5.  [UNIT_REV?]
+ATE RX UNIT_LOT?
+ATE TX 2610 [UNIT_LOT?]
+ATE RX UNIT_SERIAL?
+ATE TX 000832 [UNIT_SERIAL?]
+ATE RX EXT_SEND 2500 R3
+ATE TX OK:EXT_TX [EXT_SEND 2500 R3]
+ATE RX EXT_QUERY 2500 R?
+ATE TX OK:EXT_RX:4:52330D0A [EXT_QUERY 2500 R?]
+MONITOR_STATUS {"status": "monitoring", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 17488, "lines": 189, "ate_rx": 46, "ate_tx": 44, "cal_events": 1, "errors": 24, "last_received_jst": "2026-12-01T14:48:30+09:00", "latest_ate": {"direction": "TX", "result": "OK:EXT_RX:4:52330D0A", "command": "EXT_QUERY 2500 R?"}, "serial_writes": 0}
+ATE RX CAL_MEASURE_BATT_CHG B 4000 MD?
+CAL ACQUIRED OK:CAL_MEASURE:00000003-00000003-BATT_CHG-B
+ATE TX 0.8074 [CAL_MEASURE_BATT_CHG B 4000 MD?]
+ATE RX CAL_MEASUREMENT_BATT_CHG? B
+ATE TX 0.8074 [CAL_MEASUREMENT_BATT_CHG? B]
+ATE RX CAL_WRITE_BATT_CHG B
+ATE TX ERR:CAL_SAMPLE_IDENTITY [CAL_WRITE_BATT_CHG B]
+ATE RX AR_READ_BATT_CHG B
+ATE TX ERR:CAL_SAMPLE_IDENTITY [AR_READ_BATT_CHG B]
+MONITOR_STATUS {"status": "monitoring", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 18306, "lines": 198, "ate_rx": 50, "ate_tx": 48, "cal_events": 2, "errors": 26, "last_received_jst": "2026-12-01T14:48:34+09:00", "latest_ate": {"direction": "TX", "result": "ERR:CAL_SAMPLE_IDENTITY", "command": "AR_READ_BATT_CHG B"}, "serial_writes": 0}
+MONITOR_STATUS {"status": "monitoring", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 18306, "lines": 198, "ate_rx": 50, "ate_tx": 48, "cal_events": 2, "errors": 26, "last_received_jst": "2026-12-01T14:48:34+09:00", "latest_ate": {"direction": "TX", "result": "ERR:CAL_SAMPLE_IDENTITY", "command": "AR_READ_BATT_CHG B"}, "serial_writes": 0}
+MONITOR_STATUS {"status": "monitoring", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 18306, "lines": 198, "ate_rx": 50, "ate_tx": 48, "cal_events": 2, "errors": 26, "last_received_jst": "2026-12-01T14:48:34+09:00", "latest_ate": {"direction": "TX", "result": "ERR:CAL_SAMPLE_IDENTITY", "command": "AR_READ_BATT_CHG B"}, "serial_writes": 0}
+MONITOR_STATUS {"status": "monitoring", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 18306, "lines": 198, "ate_rx": 50, "ate_tx": 48, "cal_events": 2, "errors": 26, "last_received_jst": "2026-12-01T14:48:34+09:00", "latest_ate": {"direction": "TX", "result": "ERR:CAL_SAMPLE_IDENTITY", "command": "AR_READ_BATT_CHG B"}, "serial_writes": 0}
+MONITOR_STATUS {"status": "monitoring", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 18306, "lines": 198, "ate_rx": 50, "ate_tx": 48, "cal_events": 2, "errors": 26, "last_received_jst": "2026-12-01T14:48:34+09:00", "latest_ate": {"direction": "TX", "result": "ERR:CAL_SAMPLE_IDENTITY", "command": "AR_READ_BATT_CHG B"}, "serial_writes": 0}
+MONITOR_STATUS {"status": "monitoring", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 18306, "lines": 198, "ate_rx": 50, "ate_tx": 48, "cal_events": 2, "errors": 26, "last_received_jst": "2026-12-01T14:48:34+09:00", "latest_ate": {"direction": "TX", "result": "ERR:CAL_SAMPLE_IDENTITY", "command": "AR_READ_BATT_CHG B"}, "serial_writes": 0}
+MONITOR_STATUS {"status": "monitoring", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 18306, "lines": 198, "ate_rx": 50, "ate_tx": 48, "cal_events": 2, "errors": 26, "last_received_jst": "2026-12-01T14:48:34+09:00", "latest_ate": {"direction": "TX", "result": "ERR:CAL_SAMPLE_IDENTITY", "command": "AR_READ_BATT_CHG B"}, "serial_writes": 0}
+MONITOR_CLOSED {"status": "stopped", "port": "COM14", "started_jst": "2026-12-01T14:42:05+09:00", "bytes": 18306, "lines": 198, "ate_rx": 50, "ate_tx": 48, "cal_events": 2, "errors": 26, "last_received_jst": "2026-12-01T14:48:34+09:00", "latest_ate": {"direction": "TX", "result": "ERR:CAL_SAMPLE_IDENTITY", "command": "AR_READ_BATT_CHG B"}, "serial_writes": 0, "finished_jst": "2026-12-01T14:49:45+09:00"}

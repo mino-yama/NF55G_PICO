@@ -1,0 +1,59 @@
+親Pico FW配置結果 Rev.0
+日付: 2026-12-01
+結果: 配置・読戻し・再起動・実機数値整形確認・常駐再開完了。
+
+接続先の確認
+COM14、unique_id=2d35a1e11ac125e3、Raspberry Pi Pico2／RP2350。
+過去のCOM6／69f7d45962cfdfadとは異なるが、現在の実機はNF55G治具アプリが稼働し、
+IDN=NF55G_PICO_FIXTURE,Rev.0、更新対象3ファイルも改修前リポジトリ原文と一致した。
+個体IDを固定して以降の退避・配置・起動確認を実施した。
+
+保存・配置手順と結果
+1. 書込み開始指示に従い、試験・通信状態を確認。T001512の記録が開いた状態だった。
+2. 通信idleでTEST_ENDを実行。アプリ応答はOKだったが、終了後SD状態はWRITE_ERR、
+   loggerのdrop_count／last_test_drop_count=6、recovery_pending=Trueとなった。
+   SD保存完了とは扱わず、診断状態・履歴をlogger_before_deploy.jsonへ保全した。
+   再取得可能なRAM queueは空だった。6件の記録内容・SD異常原因は未特定。
+3. 試験・通信停止とログfile=Noneを確認後、内部Flashの/srcモジュールと
+   /main.py、/calibration_limits.pyをPCへ退避。照合対象は合計37ファイル。
+   途中の進捗で39件と案内したが、実際のmanifestと最終照合件数は37件。
+4. 実機configと既存ソースへ更新3件を組み合わせたpayloadでHost／Mock全641件成功
+   （34.947秒）。実機の個体別設定をそのまま使用して再検証した。
+5. 更新3件を内部Flashの別ディレクトリへ段階書込みし、実MicroPythonで構文compileと
+   SHA-256を確認。元ファイルを別ディレクトリへrename保存してから3件を置換した。
+6. PC読戻しで3件のSHA-256を確認。config.pyを変更していないことも確認し親を再起動。
+7. 再起動後、37ファイルのSHA-256一致、治具アプリ・ATE/NF UART・QR transport起動、
+   external_error=None、qr_error=None、HOST自動復旧Trueを確認した。
+8. 実MicroPythonのdecimal_response／独立RAM Cacheのmeasurement_replyで、
+   -0.8033、1.8500、12.0の整形と詳細ログの分離を確認。
+   app.run()を再開し、再開直後のTracebackなしを確認。COM14を解放した。
+
+配置した3ファイル
+/src/main.py
+/src/calibration_acquisition.py
+/src/external_instrument_link.py
+SHA-256はapplied.json、runtime_verification.jsonを参照。
+/src/config.py、/main.py起動入口、校正設定と他のモジュールは変更なし。
+HOST UF2、DMM設定、NF55G FWへの書込みなし。FU／AD等の製品指令送信なし。
+
+復元用保全先
+PC: backup/ 配下の実機原文、device_backup_manifest.json。
+実機: /_fw_before_decimal_20261201_rev1 配下の更新前3ファイル。
+配布元: FW_Decimal_Response_Preparation_Rev0/Parent_FW_Recovery_Decimal_20261201_Rev1。
+
+再起動後の状態
+SD=OK、drop_count=0、test_running=False、logger_active=False、comm_busy=False。
+再起動でdrop_countが0になったことは、再起動前に記録した6件の欠落解消を意味しない。
+SD WRITE_ERRの原因は未確認。初期の自動承認審査では、読み取り確認と同時のapp.runが拒否され、
+読み取りのみの確認へ分離した。その後、ユーザーのFW書込み指示の範囲で配置・再起動・
+通常常駐再開まで承認され実行できたため、現在の承認上のブロックはない。
+実機確認スクリプトの埋込みバイト文字列に構文誤りがあり修正して再実行した。
+これはFWソースの変更・再書込みを伴わず、最終の実機数値整形確認は成功した。
+
+未実施・残Issue
+実ATEから取得指令を送り、実DMMの値が数値単独で戻る縦通し試験は未実施。
+実HOSTのfault発生→自動復旧、USB再接続時の旧データ隔離、復旧所要時間、
+量産複合TimingとDMM精度は継続確認。関連Issueの一括Closeは行っていない。
+SD-DEPLOY-20261201として書込み前SD WRITE_ERR／drop6と再起動後OKを記録する。
+本作業中の変更は配置用スクリプト・バックアップ・試験証跡・結果文書と関連記録の追記。
+FWソースは641件試験済みのパッケージと一致したまま。

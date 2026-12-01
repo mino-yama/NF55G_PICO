@@ -1,0 +1,88 @@
+{
+  "status": "COMMUNICATION_ISSUE_CSV_RETRIEVED",
+  "port": "COM14",
+  "uid": "2d35a1e11ac125e3",
+  "started_jst": "2026-12-01T16:40:22.744609+09:00",
+  "physical_ate_wire_tested": false,
+  "product_write_sent": false,
+  "monitor_started": false,
+  "before_runtime": {
+    "test_running": false,
+    "active": false,
+    "sd_status": "OK",
+    "trial": null
+  },
+  "trial_id": "T001547",
+  "stopped_after": "INFO_REFRESH",
+  "not_issued": [
+    "STATUS_REFRESH",
+    "DATA_REFRESH",
+    "AR_READ_BATT_CHG B"
+  ],
+  "product_commands": [
+    "D5"
+  ],
+  "final_self_check": "OK:ATE_UART=OK;NF55_UART=OK;RTC=OK;LOGGER=OK;TEST_LOGGER=OK;TEST_LOG_DROP=OK",
+  "sd_status": "OK",
+  "log_drop_count": "0",
+  "comm_status": "OK:state=IDLE",
+  "app_resumed": true,
+  "commands": [
+    {
+      "command": "TEST_START",
+      "response": "OK"
+    },
+    {
+      "command": "*IDN?",
+      "response": "NF55G_PICO_FIXTURE,Rev.0"
+    },
+    {
+      "command": "PICO_SELF_CHECK?",
+      "response": "OK:ATE_UART=OK;NF55_UART=OK;RTC=OK;LOGGER=OK"
+    },
+    {
+      "command": "INFO_REFRESH",
+      "response": "ERR:ACK_TIMEOUT"
+    },
+    {
+      "command": "TEST_END",
+      "response": "OK"
+    },
+    {
+      "command": "PICO_SELF_CHECK?",
+      "response": "OK:ATE_UART=OK;NF55_UART=OK;RTC=OK;LOGGER=OK;TEST_LOGGER=OK;TEST_LOG_DROP=OK"
+    },
+    {
+      "command": "SD_STATUS?",
+      "response": "OK"
+    },
+    {
+      "command": "LOG_DROP_COUNT?",
+      "response": "0"
+    },
+    {
+      "command": "COMM_STATUS?",
+      "response": "OK:state=IDLE"
+    }
+  ],
+  "errors": [
+    "INFO_REFRESH: ERR:ACK_TIMEOUT"
+  ],
+  "port_closed": true,
+  "latest_csv": {
+    "size": 1318,
+    "path": "/sd/BANK_A/20261201_164022_T001547.csv",
+    "bank": "BANK_A",
+    "filename": "20261201_164022_T001547.csv",
+    "trial_number": 1547
+  },
+  "csv_sha256": "ae8896f50d493978b3fb32c800200c80f45078c3fee2e055b4c25f5ecb692cd1",
+  "csv_records": 16,
+  "csv_retrieved": true,
+  "latest_trial_verified": true,
+  "bank_trial_file_counts": {
+    "BANK_B": 0,
+    "BANK_A": 1546
+  },
+  "sd_capture_recovery": "Streaming ilistdir plus gc; no product command repeated"
+}

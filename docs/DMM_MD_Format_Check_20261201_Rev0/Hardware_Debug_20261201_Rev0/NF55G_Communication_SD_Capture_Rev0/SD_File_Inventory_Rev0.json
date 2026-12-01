@@ -1,0 +1,14 @@
+{
+  "method": "streaming ilistdir; summary only",
+  "bank_trial_file_counts": {
+    "BANK_B": 0,
+    "BANK_A": 1546
+  },
+  "latest": {
+    "size": 1318,
+    "path": "/sd/BANK_A/20261201_164022_T001547.csv",
+    "bank": "BANK_A",
+    "filename": "20261201_164022_T001547.csv",
+    "trial_number": 1547
+  }
+}

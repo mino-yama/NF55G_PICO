@@ -1,0 +1,23 @@
+{
+  "status": "DEBUG_ISSUES",
+  "commands": [
+    {
+      "command": "*IDN?",
+      "response": "NF55G_PICO_FIXTURE,Rev.0"
+    },
+    {
+      "command": "TEST_START",
+      "response": "OK"
+    },
+    {
+      "command": "INFO_REFRESH",
+      "response": "ERR:ACK_TIMEOUT"
+    }
+  ],
+  "errors": [
+    "AssertionError('INFO_REFRESH failed')"
+  ],
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\m_yamada\\OneDrive\\My Document\\NF55G\\NF55G_Pico\\docs\\DMM_MD_Format_Check_20261201_Rev0\\Hardware_Debug_20261201_Rev0\\Latest_FW_20261201_Rev0\\debug_release.py\", line 83, in <module>\n    require(exchange('INFO_REFRESH')=='OK','INFO_REFRESH failed')\n  File \"C:\\Users\\m_yamada\\OneDrive\\My Document\\NF55G\\NF55G_Pico\\docs\\DMM_MD_Format_Check_20261201_Rev0\\Hardware_Debug_20261201_Rev0\\Latest_FW_20261201_Rev0\\debug_release.py\", line 28, in require\n    if not condition:raise AssertionError(message)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: INFO_REFRESH failed\n",
+  "product_calibration_written": false,
+  "app_resumed": true
+}

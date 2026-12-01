@@ -1,0 +1,42 @@
+ATE測定数値単独応答 FW準備 結果 Rev.0
+日付: 2026-12-01
+結果: ソース実装・Host／Mock全641件成功・HOST復旧併合パッケージ準備完了。実機未配置。
+
+確定指示と反映
+「小数点を含む数値以外のデータを付加しない。IDも同様」および
+追加確認回答「両方とも測定数値だけにする」を取得完了・照会の両方へ反映した。
+正常なCAL_MEASURE／CAL_MEASUREMENTのATE返却値は数値1個だけ。
+実ログ値の場合-0.8033 + CR。符号・全桁を保持し、指数を文字列演算で展開。
+単位・ID・OK接頭辞・コロン・HEX・空白を付加しない。整数値も12.0等の小数点付き。
+エラーは従来のERR:CAL_<理由>を維持し、0.0等で代用しない。
+
+変更ファイルと理由
+src/calibration_acquisition.py: decimal_responseで十進文字列化、measurement_replyを数値専用化。
+旧詳細応答はmeasurement_detailとしてログ専用に分離した。
+src/main.py: CAL取得完了をATEへ返す境界で数値化し、CALログの詳細保持と分離した。
+tests/test_calibration_decimal_response.py: 新規5試験。実送信バイト、3回路×A/B、両照会入口、
+MD取得完了と照会、厳密な十進値、異常文字列・過大指数、Cache不変とログ保持を検証。
+tests/test_calibration_acquisition.py、test_calibration_write.py、
+test_external_instrument_link.py、test_external_auto_recovery.py: 期待値を新契約に更新。
+ATE_Command_Master、Software_Module_Interface、Test_Specification、Open_Issues、
+CHANGELOG: 本仕様を現行として追記。過去版の試験報告・原典ログは保持。
+内部取得ID・Cache・照会済み記録・試行境界・既存HOST復旧は維持。
+照会では新しいDMM通信を行わず、AD／ARも自動送信しない。
+
+実行試験
+関連Host／実HOST Cエンジン結合試験108件成功後、MD送信バイト試験を追加し全回帰を実行。
+最終コマンド: .venv/Scripts/python.exe -B -m unittest discover -s tests -v
+結果: 641件、24.822秒、OK、終了コード0。
+ログ: Host_Mock_Test_Rev0.log。
+通常実行のプロセス起動拒否を受け、許可された昇格実行で試験を完了した。
+
+配布物
+Parent_FW_Recovery_Decimal_20261201_Rev1/の3ソース・設定例・配置復元手順・SHA-256。
+同フォルダのZIPが更新版。前回の復旧専用Rev.0 ZIPは変更していない。
+HOST UF2の再ビルド・変更は不要で、親MicroPythonの3ファイルを同時に更新する。
+実機configの個体別設定は保持する。
+ATE_Pico_DMM_Simulation_Rev1.txtへ取得完了・照会とも数値だけとなる一覧を保存。
+
+残Issue
+実機未配置。実ATEでの受信、終端認識、DMM精度、実機HOST復旧・USB遅着隔離・所要時間・
+量産複合Timingは未確認。既存Issue全体のCloseは行っていない。

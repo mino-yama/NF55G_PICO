@@ -1,0 +1,19 @@
+{
+  "status": "stopped",
+  "port": "COM14",
+  "started_jst": "2026-12-01T12:47:25+09:00",
+  "bytes": 40097,
+  "lines": 435,
+  "ate_rx": 105,
+  "ate_tx": 101,
+  "cal_events": 4,
+  "errors": 63,
+  "last_received_jst": "2026-12-01T13:03:42+09:00",
+  "latest_ate": {
+    "direction": "TX",
+    "result": "ERR:RESP_TIMEOUT",
+    "command": "ERP_SET_0_0"
+  },
+  "serial_writes": 0,
+  "finished_jst": "2026-12-01T13:03:43+09:00"
+}

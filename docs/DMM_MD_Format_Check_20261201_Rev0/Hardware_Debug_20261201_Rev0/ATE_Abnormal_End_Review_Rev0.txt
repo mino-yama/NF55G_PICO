@@ -1,0 +1,33 @@
+ATE途中停止時のTEST_END 追加訂正要否 2026-12-01 Rev.0
+
+ユーザーから確認した現在の運用
+ATE試験が途中停止した場合はTEST_ENDが送信されず、最後まで実施してPASS手前でのみ送信する。
+
+推奨
+ATE側で正常終了・NG終了・手動中断・例外から共通終了処理へ入り、通信可能な状態で
+TEST_ENDを送信するよう訂正することを推奨する。
+TEST_ENDは製品PASS指示ではなく、試行終了・ログflush/close・終了診断のための指令。
+可能な終了経路でTEST_END→PICO_SELF_CHECK?を行い、製品PASS/FAILはATEが決める。
+進行中のコマンド応答へ割り込ませず、現在の要求の完了後に終了処理を行う。
+強制プロセス終了や電源断では送信できないため、通常の共通終了処理だけで全中断を保証しない。
+
+現行Picoに既にある処理
+CommandDispatcherは試行中に次TEST_STARTを受けると、前試行を
+test_end(reason='NEXT_TEST_START')で閉じてから新試行を開始する。
+新試行では旧QR・測定値・関連Cacheを失効する。
+TEST_ENDは残Queue排出・flush・close・S/N付加・最終SD診断結果を確定する。
+従って次STARTでの救済は既にあるが、次STARTが来ない最後の中断試行は終了未確定になる。
+それだけで全ログが失われたとは断定しない。通常の途中write/flushは別途行われる。
+
+Pico側の追加について
+無通信時間だけで自動TEST_ENDする変更は、正常な長時間待機を中断と誤認するため推奨しない。
+ATEの共通終了経路の訂正を優先し、必要なら明示中断の運用を設計する。
+今回は新コマンドやタイムアウト基準を独断で追加しない。
+
+未確認事項
+ATEプログラム本体の中断・NG・例外分岐、強制停止方法、再試験の開始経路は未確認。
+本記録は提案・現行コード確認であり、ATEプログラム／Pico FW／実機設定は変更していない。
+
+確認元
+src/command_dispatcher.pyのexecute_logger(TEST_START/TEST_END)、src/logger.pyのtest_end、
+src/main.pyのexecute_ate_lineと試行世代処理、docs/Logger_SD_Spec.md。

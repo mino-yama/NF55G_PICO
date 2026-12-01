@@ -1,0 +1,91 @@
+{
+  "uid": "2d35a1e11ac125e3",
+  "port": "COM14",
+  "loaded_settings": {
+    "revision": "20261127-Rev0",
+    "limits": {
+      "BATT_CHG": {
+        "A": [
+          1.48,
+          2.22
+        ],
+        "B": [
+          0.4,
+          0.6
+        ]
+      },
+      "DISCHG_I": {
+        "A": [
+          35.2,
+          52.8
+        ],
+        "B": [
+          0.24,
+          0.36
+        ]
+      },
+      "BATT_V": {
+        "A": [
+          6.4,
+          9.6
+        ],
+        "B": [
+          4.0,
+          6.0
+        ]
+      }
+    }
+  },
+  "flash_equals_repository": true,
+  "parameters_sha256": "340bb0d3090032b64826aedf21cef2b9a7747b501a4bdc75f281a09ed665442b",
+  "pure_function_results": [
+    {
+      "verdict": "RANGE",
+      "input": "-0.8086",
+      "absolute": "0.8086"
+    },
+    {
+      "verdict": "RANGE",
+      "input": "0.8086",
+      "absolute": "0.8086"
+    },
+    {
+      "verdict": "ALLOW",
+      "input": "-1.48",
+      "absolute": "1.48"
+    },
+    {
+      "verdict": "ALLOW",
+      "input": "1.48",
+      "absolute": "1.48"
+    },
+    {
+      "verdict": "ALLOW",
+      "input": "-1.85",
+      "absolute": "1.85"
+    },
+    {
+      "verdict": "ALLOW",
+      "input": "1.85",
+      "absolute": "1.85"
+    },
+    {
+      "verdict": "ALLOW",
+      "input": "-2.22",
+      "absolute": "2.22"
+    },
+    {
+      "verdict": "ALLOW",
+      "input": "2.22",
+      "absolute": "2.22"
+    }
+  ],
+  "runtime": {
+    "sd_status": "COMM_BUSY",
+    "trial_id": "T001530",
+    "calibration_enabled": true,
+    "test_running": false
+  },
+  "ad_ar_sent": false,
+  "files_changed": false
+}

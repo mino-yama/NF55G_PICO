@@ -1,0 +1,73 @@
+{
+  "history": [
+    {
+      "filename": "20261201_133535_T001522.csv",
+      "reason": "NEXT_TEST_START",
+      "serial": null,
+      "sd_status": "OK",
+      "drop_count": 0,
+      "trial_id": "T001522"
+    },
+    {
+      "filename": "20261201_134206_T001523.csv",
+      "reason": "NEXT_TEST_START",
+      "serial": null,
+      "sd_status": "OK",
+      "drop_count": 0,
+      "trial_id": "T001523"
+    },
+    {
+      "filename": "20261201_134450_T001524.csv",
+      "reason": "NEXT_TEST_START",
+      "serial": null,
+      "sd_status": "OK",
+      "drop_count": 0,
+      "trial_id": "T001524"
+    },
+    {
+      "filename": "20261201_134752_T001525.csv",
+      "reason": "NEXT_TEST_START",
+      "serial": null,
+      "sd_status": "OK",
+      "drop_count": 0,
+      "trial_id": "T001525"
+    },
+    {
+      "filename": "20261201_134941_T001526.csv",
+      "reason": "NEXT_TEST_START",
+      "serial": null,
+      "sd_status": "OK",
+      "drop_count": 0,
+      "trial_id": "T001526"
+    },
+    {
+      "filename": "20261201_135136_T001527.csv",
+      "reason": "NEXT_TEST_START",
+      "serial": null,
+      "sd_status": "OK",
+      "drop_count": 0,
+      "trial_id": "T001527"
+    },
+    {
+      "filename": "20261201_135633_T001528.csv",
+      "reason": "NEXT_TEST_START",
+      "serial": null,
+      "sd_status": "OK",
+      "drop_count": 0,
+      "trial_id": "T001528"
+    },
+    {
+      "filename": "20261201_140303_T001529.csv",
+      "reason": "NEXT_TEST_START",
+      "serial": null,
+      "sd_status": "OK",
+      "drop_count": 0,
+      "trial_id": "T001529"
+    }
+  ],
+  "test_running": false,
+  "sd_status": "COMM_BUSY",
+  "active": false,
+  "queue": [],
+  "trial_id": "T001530"
+}

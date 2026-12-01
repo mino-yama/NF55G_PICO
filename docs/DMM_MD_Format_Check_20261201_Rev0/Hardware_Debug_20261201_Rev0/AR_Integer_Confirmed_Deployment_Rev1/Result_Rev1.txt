@@ -1,0 +1,30 @@
+AR整数単独返却 確定反映・書込み結果 2026-12-01 Rev.1
+
+承認内容: AR校正読戻しのREFを十進整数のみでATEへ返す。0も有効。
+単位・指数・小数点・ID・OK・ADCを付加せず、比較・補完を行わない。
+既存実装と同じ動作を維持し、0有効の確定をソースコメントへ明記した。
+
+書込み
+初回COM14アクセス拒否後、ユーザーの開放連絡を受けて再接続。
+親UID 2d35a1e11ac125e3へ/src/calibration_write.pyを実際に再配置した。
+現在試行があればTEST_ENDでログを閉じ、queue空・通信待機を確認してから更新。
+旧ファイルをPCと実機へ退避し、ステージcompile・置換・読戻し・親再起動を完了。
+実機退避: /_ar_integer_before_confirm_20261201_rev1.py。
+PC退避: before_calibration_write.py、候補: payload/calibration_write.py、
+読戻し: readback_calibration_write.py。
+対象SHA-256: 5b0c2408fac2e3135faac85ee3f09efb464ea2e4dd90f1233637ef84e838ac65。
+
+確認結果
+関連Host/Mock37件成功（2.619秒）。
+起動後の全37件SHAが今回の配置期待値と一致し、非対象ファイルは保持。
+実MicroPythonの独立RAM MockでAR_READの選択点REFを0／1／42／1850と返すことを確認。
+この確認は実製品の校正値を変更・取得するものではなく、製品AD/ARは送信していない。
+SD状態=OK、ログ欠落=0。
+校正有効=True、号機限定照合=Falseを維持。
+アプリ通常常駐へ復帰しCOM14を閉じた。監視は停止したまま。
+
+残事項
+実製品での今回再配置後AR通信・量産Timing・既存NF55通信課題は本作業の検証外。
+返却仕様の承認と、最新版／量産承認を区別し、後者は記録しない。
+詳細Requirement_Rev1.txt、Applied_Rev1.json、Verification_Rev1.json、
+Final_Status_Rev1.json、各operations.jsonl、Host_Mock_Test_Rev1.logを参照。

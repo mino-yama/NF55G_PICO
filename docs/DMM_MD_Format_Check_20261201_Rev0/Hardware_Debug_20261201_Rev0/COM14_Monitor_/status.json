@@ -1,0 +1,19 @@
+{
+  "status": "stopped",
+  "port": "COM14",
+  "started_jst": "2026-12-01T14:42:05+09:00",
+  "bytes": 18306,
+  "lines": 198,
+  "ate_rx": 50,
+  "ate_tx": 48,
+  "cal_events": 2,
+  "errors": 26,
+  "last_received_jst": "2026-12-01T14:48:34+09:00",
+  "latest_ate": {
+    "direction": "TX",
+    "result": "ERR:CAL_SAMPLE_IDENTITY",
+    "command": "AR_READ_BATT_CHG B"
+  },
+  "serial_writes": 0,
+  "finished_jst": "2026-12-01T14:49:45+09:00"
+}

@@ -1,0 +1,43 @@
+HOST復旧 FW取り込み準備 結果 Rev.0
+日付: 2026-12-01
+結果: 親FWソース実装・全回帰・取り込み用パッケージ準備完了。実機未配置。
+
+変更内容と理由
+・親ExternalInstrumentLinkのfault保持後、次の明示ATE要求の期限内で一度だけHOST復旧を行う。
+・新nonce／READY確認後も親faultが残る経路を修正。通常HELLOで通信を確立してから新Qを送る。
+・失敗した旧指令は自動再送せず、旧要求の成否不明を上書きしない。
+・復旧失敗後の無限RESETを防止。取消・UART異常・期限で結果を返し、診断操作を維持する。
+・復旧管理応答と機器測定応答を分離し、HOST/RECOVERYログをRAM経由で記録。
+・手動RESET_DONEがNOT_READYでも新起動の証拠を保持し、READY待ちのための二重RESETを防ぐ。
+
+変更ファイル
+src/external_instrument_link.py: 復旧状態機械、手動復旧後のfault解除、新起動照合。
+src/main.py: 実機生成時の自動復旧有効化、復旧ログ。
+src/config.py: EXTERNAL_AUTO_RECOVERY=True。
+tests/test_external_auto_recovery.py: 実HOST Cエンジン利用の新規16試験。
+tests/test_external_instrument_link.py: 手動新起動READY後の継続動作へ期待値を更新。
+docs/ATE_Command_Master.md、Software_Module_Interface.md、Test_Specification.md、
+Open_Issues.md、CHANGELOG.md: 本仕様と残確認を同時反映。
+
+実行テスト
+.venv/Scripts/python.exe -B -m unittest discover -s tests -v
+最終結果: 636件、21.818秒、OK、終了コード0。
+Host Unit／Mock NF55G、親Python↔実HOST Cエンジン、その他既存回帰を含む。
+最終証跡: Host_Mock_Test_Final_Rev1.log。
+追加16件にはfault復帰、旧Q非再送、管理ACK損失、新起動未成立、READY未成立、
+期限、取消、UART異常、旧h／R隔離、誤個体、CAL取得の縦通し、手動起動待ちが含まれる。
+初期の失敗は模擬HOST時計の同期と旧仕様期待値を修正して解消。仕様を曲げて成功扱いにしていない。
+通常プロセス起動が拒否されたため、許可された昇格実行で試験を完了。
+
+取り込み用成果物
+Parent_FW_Recovery_20261201_Rev0/srcの2ファイル、設定追記例、配置／復元手順、SHA-256 manifest。
+親FWはMicroPythonのため、この変更に新規HOST UF2は不要。既存HOSTの管理RST機能を使用。
+同フォルダをZIP化して配布可能にする。実機の個体別configを丸ごと置き換えない。
+beforeには変更前のリポジトリファイルを保存。実機バックアップは未取得。
+
+未確認・残Issue
+USB-RELAY-RECOVERY-20261201はOpen。T001512の最初のfault発生原因は未特定。
+実機での自動復旧、USB再接続、旧機器データの隔離、所要時間、量産複合Timingは未確認。
+HOSTの故障・断線等で復旧できない場合はエラーが残る。無停止を保証しない。
+実機配置／動作変更／校正書込み／FU送信は行っていない。
+数値だけのATE照会応答は本復旧変更と別で、今回は従来形式を維持。

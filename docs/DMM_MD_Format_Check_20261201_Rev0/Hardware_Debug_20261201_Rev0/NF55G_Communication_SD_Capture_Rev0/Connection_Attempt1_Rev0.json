@@ -1,0 +1,15 @@
+{
+  "status": "INCOMPLETE",
+  "port": "COM14",
+  "uid": "2d35a1e11ac125e3",
+  "started_jst": "2026-12-01T16:39:36.363011+09:00",
+  "physical_ate_wire_tested": false,
+  "product_write_sent": false,
+  "monitor_started": false,
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\m_yamada\\OneDrive\\My Document\\NF55G\\NF55G_Pico\\docs\\DMM_MD_Format_Check_20261201_Rev0\\Hardware_Debug_20261201_Rev0\\NF55G_Communication_SD_Capture_Rev0\\run.py\", line 27, in <module>\n    t=SerialTransport('COM14',timeout=2)\n      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\m_yamada\\OneDrive\\My Document\\NF55G\\NF55G_Pico\\.venv\\Lib\\site-packages\\mpremote\\transport_serial.py\", line 104, in __init__\n    raise TransportError(\"failed to access \" + device)\nmpremote.transport.TransportError: failed to access COM14\n",
+  "commands": [],
+  "errors": [
+    "TransportError('failed to access COM14')"
+  ],
+  "port_closed": true
+}

@@ -1,0 +1,52 @@
+ATE画面画像によるCAL_WRITE応答取り残しの照合 2026-12-01 Rev.0
+
+結論
+UART0のATE応答とSD/USB保守ログは分離されている。
+画像のOK:CAL_WRITE:3F4E9100:977:...は、CAL_WRITEの正規ATE応答として返す文字列。
+AR生フレームやCSVログが混入した文字列ではない。
+画像の手順と現在の応答契約から、CAL_WRITEの応答を受信しないままAR_READへ進み、
+AR受信のタイミングで前のCAL_WRITE応答を取り出している可能性が高い。
+同じ順序のHost/Mockでこの現象を再現し、受信順を正せばAR整数単独になることを確認。
+
+画像で確認できる事実
+画像: ユーザー提供IMG_4995.jpeg。
+0061: CAL_MEASUREMENT_BATT_CHG? B送信後、GPIB receiveで0.8069を受信。
+0062: CAL_WRITE_BATT_CHG B送信の表示があり、その項目内にreceive行は表示されていない。
+0063: AR_READ_BATT_CHG B送信後、GPIB receiveでOK:CAL_WRITE:3F4E9100:977:...を受信。
+受信文字列自身がCAL_WRITEの応答種別を示しており、AR_READの整数返却書式ではない。
+画面外の自動受信／バッファ処理の有無はATE本体ソース未確認。
+
+現行ソースの確認
+SampleCalibrationWrite._write_valueのreport_raw経路は
+OK:CAL_WRITE:<VALUE8>:<ADC>:<AD計算値原文HEX>を返す。
+直近ユーザー回答で対象はAR_READだけと確定したため、このCAL_WRITE応答は維持している。
+SampleCalibrationWrite.readbackは選択REFを十進整数文字列で返す。
+ATEServerは返却文字列とCRだけをUART0へ送る。
+Loggerは別途SDへ書き、USB REPLへ複製する。Loggerの出力をATEServerへ渡す経路は確認されない。
+
+Host/Mock再現（実機へ送信なし）
+準備: 測定／照会済みBATT_CHG B=0.8069、AD応答ADC977、AR REF=00000000。
+CAL_WRITEをATE UARTへ送信→詳細付き応答が出力される。
+ATEが未読のままAR_READを送信→AR整数0が続いて出力される。
+まとめて読んだ受信順はCAL_WRITE詳細応答、次に0。
+CAL_WRITE応答を先に1行受信してからAR_READを送信する対照条件では0＋CRだけを受信。
+tests.test_ate_unread_write_replyと既存AR UART試験、計4件成功（0.020秒）。
+MockはPicoの応答順を再現したもので、実ATEソフト内部の受信バッファを直接観測した結果ではない。
+
+必要なATE手順訂正案
+0062 CAL_WRITE_BATT_CHG Bを送る → その応答をCRまで1行受信して処理する。
+0063 AR_READ_BATT_CHG Bを送る → その応答をCRまで1行受信する。
+1要求1応答を対応付け、前の応答を残したまま次の要求へ進めない。
+WAIT時間を延ばすだけでは、未読の前応答は消費されない。
+CAL_WRITEの応答を数値に変えるだけでも未読なら順序ずれは残る。
+CAL_WRITE応答を無条件破棄・無応答化すると、書込み拒否や通信異常を取り逃すため独断で行わない。
+ARの値を書込み値で代用したり、ADCカウントを返す変更は不要。
+
+未確認・操作範囲
+実ATEの制御プログラム本体・GPIB/シリアル変換器の受信バッファ処理は未確認。
+画面のABORTの直接原因はこの画像だけで確定しない。
+Pico本体のFWや設定、実ATEプログラムは変更していない。COM14接続・製品AD/AR送信もなし。
+追加物は再現テストと本調査資料のみ。
+
+保存物
+IMG_4995.jpeg（元画像コピー）、Host_Reproduction_Rev0.log、Source_Image_SHA256.txt、本報告。

@@ -1,0 +1,50 @@
+AR_READ ATE向け数値単独応答 2026-12-01 Rev.0
+
+ユーザー要求
+AR READ値を校正確認と同様に整形してATEへ返す。
+既存の数値返却要求に合わせ、正常応答は指数・単位・ID・OK・回路名・ADCを含めず、
+小数点のある絶対値の十進数値一つだけとする。
+
+返却対象と表現
+明示AR_READ_<回路> <A/B>で得た、指定点のREF8を返却対象とする。
+現行対応FW S1.14B条件を維持し、整数HEX8のREFを符号なし十進整数＋.0へ変換。
+ADCカウントではなく、校正基準値REFを返す。単位換算・浮動小数再解釈は追加しない。
+00000000 → 0.0、00000001 → 1.0、00000002 → 2.0、0000000A → 10.0。
+FFFFFFFF → 4294967295.0。floatを使わず変換するため上位値でも丸めない。
+不正HEXや桁数異常はERR:AR_READ_RESPONSE。数値0への置換はしない。
+既存の無効設定・個体/FW条件・試行なし・timeout等のエラー応答は維持する。
+
+確認済みの根拠
+既存実機記録S1.14Bでは書込み0.50/1.85/1.86/2.25 Aに対しREF8は0/1/1/2。
+直近COM14受信ログ20261201_150350のBATT_CHG BはADC973、REF8=00000000。
+この既存応答は、変更後の形式なら0.0となる（変換例であり変更後の実機結果ではない）。
+参考製品ソースreference/FW_Review_S1.15_r1_20261118/S1.15_r1/NF55G/src/NF55_serial.c
+2368行以降のCMD_ID_ARは各point1/point2をint_to_aschex(...,8)で送信する。
+AD応答のfloat_to_aschexとは異なる。参考版ソースを現物S1.14Bの完全一致ソースとは扱わない。
+正式wire定義や内部小数保持等の既存Open IssueはCloseしない。
+
+小数桁と判定
+製品がREF=1を返した場合は1.0とし、直前書込みが1.85でも1.85へ置換・補完しない。
+一致・不一致・丸め判定・製品PASS/FAILはPicoで行わずATEへ委ねる。
+小数点を付けるのはATEの書式条件に合わせるためで、製品の小数保持を保証しない。
+
+内部データとログ
+decode_arは従来どおりADCとREF_RAWを保持し、共通デコーダの意味付けは変更しない。
+CAL/AR_READのdetailへADC=<十進カウント>;REF_RAW=<原文>を保存。
+AR全受信フレームのraw_hex、対象回路・点・通信結果・所要時間・再送回数も維持。
+ATEのRESULTだけを数値単独へ変更する。
+AR CacheへVALID昇格しない。自動AR、追加D5、製品ADの送信は追加しない。
+AR T2=有効ACK後100ms、Command Retryなし、1 transactionを維持。
+
+変更ファイル
+src/calibration_write.py: ar_reference_reply追加、readbackのATE応答と診断詳細を分離。
+関連既存テストの期待応答を更新し、全10点・HEX文字・最大値・不正値・ログ・無比較を追加。
+ATE Command Master、一覧Rev.6、Data Decode Master、Module Interface、Test、CHANGELOG、
+Open Issuesへ現行の返却仕様を追記。過去成果物は変更しない。
+
+配置・実機範囲
+本変更の配置対象は/src/calibration_write.pyのみ。
+直前のADU/BBU製造パラメータ追加（別案件、未配置）をこの配置対象へ混在させない。
+校正範囲・全6桁号機受付・個体config・HOST FWは変更しない。
+本作業では実機書込み・AR送信・試行終了・監視停止を行わない。
+実ATEでの変更後返却・AR実応答時間・量産Timingは未確認。

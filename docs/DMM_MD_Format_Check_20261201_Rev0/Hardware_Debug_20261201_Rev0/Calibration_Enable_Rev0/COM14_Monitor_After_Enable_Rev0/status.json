@@ -1,0 +1,16 @@
+{
+  "status": "error",
+  "port": "COM14",
+  "started_jst": "2026-12-01T13:05:03+09:00",
+  "bytes": 0,
+  "lines": 0,
+  "ate_rx": 0,
+  "ate_tx": 0,
+  "cal_events": 0,
+  "errors": 0,
+  "last_received_jst": null,
+  "latest_ate": null,
+  "serial_writes": 0,
+  "error": "SerialException(\"ClearCommError failed (PermissionError(13, 'デバイスがコマンドを認識できません。', None, 22))\")",
+  "finished_jst": "2026-12-01T13:08:42+09:00"
+}

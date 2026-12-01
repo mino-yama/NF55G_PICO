@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\m_yamada\OneDrive\My Document\NF55G\NF55G_Pico\docs\DMM_MD_Format_Check_20261201_Rev0\Hardware_Debug_20261201_Rev0\Six_Digit_Serial_Acceptance_Rev0\COM14_Monitor_Rev0\monitor_com14.py", line 24, in <module>
+    data=s.read(max(1,min(s.in_waiting,8192)))
+                          ^^^^^^^^^^^^
+  File "C:\Users\m_yamada\OneDrive\My Document\NF55G\NF55G_Pico\.venv\Lib\site-packages\serial\serialwin32.py", line 259, in in_waiting
+    raise SerialException("ClearCommError failed ({!r})".format(ctypes.WinError()))
+serial.serialutil.SerialException: ClearCommError failed (PermissionError(13, 'デバイスがコマンドを認識できません。', None, 22))

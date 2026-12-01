@@ -1,0 +1,1202 @@
+{
+  "cases": 144,
+  "accepted": 72,
+  "rejected": 72,
+  "all_passed": true,
+  "examples": [
+    {
+      "input": "-0.8086",
+      "absolute": "0.8086",
+      "verdict": "RANGE"
+    },
+    {
+      "input": "0.8086",
+      "absolute": "0.8086",
+      "verdict": "RANGE"
+    },
+    {
+      "input": "-1.48",
+      "absolute": "1.48",
+      "verdict": "ALLOW"
+    },
+    {
+      "input": "1.48",
+      "absolute": "1.48",
+      "verdict": "ALLOW"
+    },
+    {
+      "input": "-1.85",
+      "absolute": "1.85",
+      "verdict": "ALLOW"
+    },
+    {
+      "input": "1.85",
+      "absolute": "1.85",
+      "verdict": "ALLOW"
+    },
+    {
+      "input": "-2.22",
+      "absolute": "2.22",
+      "verdict": "ALLOW"
+    },
+    {
+      "input": "2.22",
+      "absolute": "2.22",
+      "verdict": "ALLOW"
+    }
+  ],
+  "results": [
+    {
+      "target": "DISCHG_I",
+      "point": "A",
+      "input": "35.1999999999",
+      "mode": "direct",
+      "allowed_expected": false,
+      "reply": "ERR:AD_WRITE_RANGE"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "A",
+      "input": "35.1999999999",
+      "mode": "cache",
+      "allowed_expected": false,
+      "reply": "ERR:CAL_WRITE_RANGE"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "A",
+      "input": "-35.1999999999",
+      "mode": "direct",
+      "allowed_expected": false,
+      "reply": "ERR:AD_WRITE_RANGE"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "A",
+      "input": "-35.1999999999",
+      "mode": "cache",
+      "allowed_expected": false,
+      "reply": "ERR:CAL_WRITE_RANGE"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "A",
+      "input": "35.2",
+      "mode": "direct",
+      "allowed_expected": true,
+      "reply": "OK:AD_WRITE:1:A:420CCCCD:1:3434413836393941"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "A",
+      "input": "35.2",
+      "mode": "cache",
+      "allowed_expected": true,
+      "reply": "OK:CAL_WRITE:420CCCCD:1:3434413836393941"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "A",
+      "input": "-35.2",
+      "mode": "direct",
+      "allowed_expected": true,
+      "reply": "OK:AD_WRITE:1:A:420CCCCD:1:3434413836393941"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "A",
+      "input": "-35.2",
+      "mode": "cache",
+      "allowed_expected": true,
+      "reply": "OK:CAL_WRITE:420CCCCD:1:3434413836393941"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "A",
+      "input": "44.0",
+      "mode": "direct",
+      "allowed_expected": true,
+      "reply": "OK:AD_WRITE:1:A:42300000:1:3434413836393941"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "A",
+      "input": "44.0",
+      "mode": "cache",
+      "allowed_expected": true,
+      "reply": "OK:CAL_WRITE:42300000:1:3434413836393941"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "A",
+      "input": "-44.0",
+      "mode": "direct",
+      "allowed_expected": true,
+      "reply": "OK:AD_WRITE:1:A:42300000:1:3434413836393941"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "A",
+      "input": "-44.0",
+      "mode": "cache",
+      "allowed_expected": true,
+      "reply": "OK:CAL_WRITE:42300000:1:3434413836393941"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "A",
+      "input": "52.8",
+      "mode": "direct",
+      "allowed_expected": true,
+      "reply": "OK:AD_WRITE:1:A:42533333:1:3434413836393941"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "A",
+      "input": "52.8",
+      "mode": "cache",
+      "allowed_expected": true,
+      "reply": "OK:CAL_WRITE:42533333:1:3434413836393941"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "A",
+      "input": "-52.8",
+      "mode": "direct",
+      "allowed_expected": true,
+      "reply": "OK:AD_WRITE:1:A:42533333:1:3434413836393941"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "A",
+      "input": "-52.8",
+      "mode": "cache",
+      "allowed_expected": true,
+      "reply": "OK:CAL_WRITE:42533333:1:3434413836393941"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "A",
+      "input": "52.8000000001",
+      "mode": "direct",
+      "allowed_expected": false,
+      "reply": "ERR:AD_WRITE_RANGE"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "A",
+      "input": "52.8000000001",
+      "mode": "cache",
+      "allowed_expected": false,
+      "reply": "ERR:CAL_WRITE_RANGE"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "A",
+      "input": "-52.8000000001",
+      "mode": "direct",
+      "allowed_expected": false,
+      "reply": "ERR:AD_WRITE_RANGE"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "A",
+      "input": "-52.8000000001",
+      "mode": "cache",
+      "allowed_expected": false,
+      "reply": "ERR:CAL_WRITE_RANGE"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "A",
+      "input": "0",
+      "mode": "direct",
+      "allowed_expected": false,
+      "reply": "ERR:AD_WRITE_RANGE"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "A",
+      "input": "0",
+      "mode": "cache",
+      "allowed_expected": false,
+      "reply": "ERR:CAL_WRITE_RANGE"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "A",
+      "input": "-0",
+      "mode": "direct",
+      "allowed_expected": false,
+      "reply": "ERR:AD_WRITE_RANGE"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "A",
+      "input": "-0",
+      "mode": "cache",
+      "allowed_expected": false,
+      "reply": "ERR:CAL_WRITE_RANGE"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "B",
+      "input": "0.2399999999",
+      "mode": "direct",
+      "allowed_expected": false,
+      "reply": "ERR:AD_WRITE_RANGE"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "B",
+      "input": "0.2399999999",
+      "mode": "cache",
+      "allowed_expected": false,
+      "reply": "ERR:CAL_WRITE_RANGE"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "B",
+      "input": "-0.2399999999",
+      "mode": "direct",
+      "allowed_expected": false,
+      "reply": "ERR:AD_WRITE_RANGE"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "B",
+      "input": "-0.2399999999",
+      "mode": "cache",
+      "allowed_expected": false,
+      "reply": "ERR:CAL_WRITE_RANGE"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "B",
+      "input": "0.24",
+      "mode": "direct",
+      "allowed_expected": true,
+      "reply": "OK:AD_WRITE:1:B:3E75C28F:1:3434413836393941"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "B",
+      "input": "0.24",
+      "mode": "cache",
+      "allowed_expected": true,
+      "reply": "OK:CAL_WRITE:3E75C28F:1:3434413836393941"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "B",
+      "input": "-0.24",
+      "mode": "direct",
+      "allowed_expected": true,
+      "reply": "OK:AD_WRITE:1:B:3E75C28F:1:3434413836393941"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "B",
+      "input": "-0.24",
+      "mode": "cache",
+      "allowed_expected": true,
+      "reply": "OK:CAL_WRITE:3E75C28F:1:3434413836393941"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "B",
+      "input": "0.30",
+      "mode": "direct",
+      "allowed_expected": true,
+      "reply": "OK:AD_WRITE:1:B:3E99999A:1:3434413836393941"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "B",
+      "input": "0.30",
+      "mode": "cache",
+      "allowed_expected": true,
+      "reply": "OK:CAL_WRITE:3E99999A:1:3434413836393941"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "B",
+      "input": "-0.30",
+      "mode": "direct",
+      "allowed_expected": true,
+      "reply": "OK:AD_WRITE:1:B:3E99999A:1:3434413836393941"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "B",
+      "input": "-0.30",
+      "mode": "cache",
+      "allowed_expected": true,
+      "reply": "OK:CAL_WRITE:3E99999A:1:3434413836393941"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "B",
+      "input": "0.36",
+      "mode": "direct",
+      "allowed_expected": true,
+      "reply": "OK:AD_WRITE:1:B:3EB851EC:1:3434413836393941"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "B",
+      "input": "0.36",
+      "mode": "cache",
+      "allowed_expected": true,
+      "reply": "OK:CAL_WRITE:3EB851EC:1:3434413836393941"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "B",
+      "input": "-0.36",
+      "mode": "direct",
+      "allowed_expected": true,
+      "reply": "OK:AD_WRITE:1:B:3EB851EC:1:3434413836393941"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "B",
+      "input": "-0.36",
+      "mode": "cache",
+      "allowed_expected": true,
+      "reply": "OK:CAL_WRITE:3EB851EC:1:3434413836393941"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "B",
+      "input": "0.3600000001",
+      "mode": "direct",
+      "allowed_expected": false,
+      "reply": "ERR:AD_WRITE_RANGE"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "B",
+      "input": "0.3600000001",
+      "mode": "cache",
+      "allowed_expected": false,
+      "reply": "ERR:CAL_WRITE_RANGE"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "B",
+      "input": "-0.3600000001",
+      "mode": "direct",
+      "allowed_expected": false,
+      "reply": "ERR:AD_WRITE_RANGE"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "B",
+      "input": "-0.3600000001",
+      "mode": "cache",
+      "allowed_expected": false,
+      "reply": "ERR:CAL_WRITE_RANGE"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "B",
+      "input": "0",
+      "mode": "direct",
+      "allowed_expected": false,
+      "reply": "ERR:AD_WRITE_RANGE"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "B",
+      "input": "0",
+      "mode": "cache",
+      "allowed_expected": false,
+      "reply": "ERR:CAL_WRITE_RANGE"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "B",
+      "input": "-0",
+      "mode": "direct",
+      "allowed_expected": false,
+      "reply": "ERR:AD_WRITE_RANGE"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "B",
+      "input": "-0",
+      "mode": "cache",
+      "allowed_expected": false,
+      "reply": "ERR:CAL_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "A",
+      "input": "1.4799999999",
+      "mode": "direct",
+      "allowed_expected": false,
+      "reply": "ERR:AD_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "A",
+      "input": "1.4799999999",
+      "mode": "cache",
+      "allowed_expected": false,
+      "reply": "ERR:CAL_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "A",
+      "input": "-1.4799999999",
+      "mode": "direct",
+      "allowed_expected": false,
+      "reply": "ERR:AD_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "A",
+      "input": "-1.4799999999",
+      "mode": "cache",
+      "allowed_expected": false,
+      "reply": "ERR:CAL_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "A",
+      "input": "1.48",
+      "mode": "direct",
+      "allowed_expected": true,
+      "reply": "OK:AD_WRITE:4:A:3FBD70A4:1:3434413836393941"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "A",
+      "input": "1.48",
+      "mode": "cache",
+      "allowed_expected": true,
+      "reply": "OK:CAL_WRITE:3FBD70A4:1:3434413836393941"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "A",
+      "input": "-1.48",
+      "mode": "direct",
+      "allowed_expected": true,
+      "reply": "OK:AD_WRITE:4:A:3FBD70A4:1:3434413836393941"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "A",
+      "input": "-1.48",
+      "mode": "cache",
+      "allowed_expected": true,
+      "reply": "OK:CAL_WRITE:3FBD70A4:1:3434413836393941"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "A",
+      "input": "1.85",
+      "mode": "direct",
+      "allowed_expected": true,
+      "reply": "OK:AD_WRITE:4:A:3FECCCCD:1:3434413836393941"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "A",
+      "input": "1.85",
+      "mode": "cache",
+      "allowed_expected": true,
+      "reply": "OK:CAL_WRITE:3FECCCCD:1:3434413836393941"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "A",
+      "input": "-1.85",
+      "mode": "direct",
+      "allowed_expected": true,
+      "reply": "OK:AD_WRITE:4:A:3FECCCCD:1:3434413836393941"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "A",
+      "input": "-1.85",
+      "mode": "cache",
+      "allowed_expected": true,
+      "reply": "OK:CAL_WRITE:3FECCCCD:1:3434413836393941"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "A",
+      "input": "2.22",
+      "mode": "direct",
+      "allowed_expected": true,
+      "reply": "OK:AD_WRITE:4:A:400E147B:1:3434413836393941"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "A",
+      "input": "2.22",
+      "mode": "cache",
+      "allowed_expected": true,
+      "reply": "OK:CAL_WRITE:400E147B:1:3434413836393941"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "A",
+      "input": "-2.22",
+      "mode": "direct",
+      "allowed_expected": true,
+      "reply": "OK:AD_WRITE:4:A:400E147B:1:3434413836393941"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "A",
+      "input": "-2.22",
+      "mode": "cache",
+      "allowed_expected": true,
+      "reply": "OK:CAL_WRITE:400E147B:1:3434413836393941"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "A",
+      "input": "2.2200000001",
+      "mode": "direct",
+      "allowed_expected": false,
+      "reply": "ERR:AD_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "A",
+      "input": "2.2200000001",
+      "mode": "cache",
+      "allowed_expected": false,
+      "reply": "ERR:CAL_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "A",
+      "input": "-2.2200000001",
+      "mode": "direct",
+      "allowed_expected": false,
+      "reply": "ERR:AD_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "A",
+      "input": "-2.2200000001",
+      "mode": "cache",
+      "allowed_expected": false,
+      "reply": "ERR:CAL_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "A",
+      "input": "0",
+      "mode": "direct",
+      "allowed_expected": false,
+      "reply": "ERR:AD_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "A",
+      "input": "0",
+      "mode": "cache",
+      "allowed_expected": false,
+      "reply": "ERR:CAL_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "A",
+      "input": "-0",
+      "mode": "direct",
+      "allowed_expected": false,
+      "reply": "ERR:AD_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "A",
+      "input": "-0",
+      "mode": "cache",
+      "allowed_expected": false,
+      "reply": "ERR:CAL_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "B",
+      "input": "0.3999999999",
+      "mode": "direct",
+      "allowed_expected": false,
+      "reply": "ERR:AD_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "B",
+      "input": "0.3999999999",
+      "mode": "cache",
+      "allowed_expected": false,
+      "reply": "ERR:CAL_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "B",
+      "input": "-0.3999999999",
+      "mode": "direct",
+      "allowed_expected": false,
+      "reply": "ERR:AD_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "B",
+      "input": "-0.3999999999",
+      "mode": "cache",
+      "allowed_expected": false,
+      "reply": "ERR:CAL_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "B",
+      "input": "0.4",
+      "mode": "direct",
+      "allowed_expected": true,
+      "reply": "OK:AD_WRITE:4:B:3ECCCCCD:1:3434413836393941"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "B",
+      "input": "0.4",
+      "mode": "cache",
+      "allowed_expected": true,
+      "reply": "OK:CAL_WRITE:3ECCCCCD:1:3434413836393941"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "B",
+      "input": "-0.4",
+      "mode": "direct",
+      "allowed_expected": true,
+      "reply": "OK:AD_WRITE:4:B:3ECCCCCD:1:3434413836393941"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "B",
+      "input": "-0.4",
+      "mode": "cache",
+      "allowed_expected": true,
+      "reply": "OK:CAL_WRITE:3ECCCCCD:1:3434413836393941"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "B",
+      "input": "0.5",
+      "mode": "direct",
+      "allowed_expected": true,
+      "reply": "OK:AD_WRITE:4:B:3F000000:1:3434413836393941"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "B",
+      "input": "0.5",
+      "mode": "cache",
+      "allowed_expected": true,
+      "reply": "OK:CAL_WRITE:3F000000:1:3434413836393941"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "B",
+      "input": "-0.5",
+      "mode": "direct",
+      "allowed_expected": true,
+      "reply": "OK:AD_WRITE:4:B:3F000000:1:3434413836393941"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "B",
+      "input": "-0.5",
+      "mode": "cache",
+      "allowed_expected": true,
+      "reply": "OK:CAL_WRITE:3F000000:1:3434413836393941"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "B",
+      "input": "0.6",
+      "mode": "direct",
+      "allowed_expected": true,
+      "reply": "OK:AD_WRITE:4:B:3F19999A:1:3434413836393941"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "B",
+      "input": "0.6",
+      "mode": "cache",
+      "allowed_expected": true,
+      "reply": "OK:CAL_WRITE:3F19999A:1:3434413836393941"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "B",
+      "input": "-0.6",
+      "mode": "direct",
+      "allowed_expected": true,
+      "reply": "OK:AD_WRITE:4:B:3F19999A:1:3434413836393941"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "B",
+      "input": "-0.6",
+      "mode": "cache",
+      "allowed_expected": true,
+      "reply": "OK:CAL_WRITE:3F19999A:1:3434413836393941"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "B",
+      "input": "0.6000000001",
+      "mode": "direct",
+      "allowed_expected": false,
+      "reply": "ERR:AD_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "B",
+      "input": "0.6000000001",
+      "mode": "cache",
+      "allowed_expected": false,
+      "reply": "ERR:CAL_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "B",
+      "input": "-0.6000000001",
+      "mode": "direct",
+      "allowed_expected": false,
+      "reply": "ERR:AD_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "B",
+      "input": "-0.6000000001",
+      "mode": "cache",
+      "allowed_expected": false,
+      "reply": "ERR:CAL_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "B",
+      "input": "0",
+      "mode": "direct",
+      "allowed_expected": false,
+      "reply": "ERR:AD_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "B",
+      "input": "0",
+      "mode": "cache",
+      "allowed_expected": false,
+      "reply": "ERR:CAL_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "B",
+      "input": "-0",
+      "mode": "direct",
+      "allowed_expected": false,
+      "reply": "ERR:AD_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "B",
+      "input": "-0",
+      "mode": "cache",
+      "allowed_expected": false,
+      "reply": "ERR:CAL_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_V",
+      "point": "A",
+      "input": "6.3999999999",
+      "mode": "direct",
+      "allowed_expected": false,
+      "reply": "ERR:AD_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_V",
+      "point": "A",
+      "input": "6.3999999999",
+      "mode": "cache",
+      "allowed_expected": false,
+      "reply": "ERR:CAL_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_V",
+      "point": "A",
+      "input": "-6.3999999999",
+      "mode": "direct",
+      "allowed_expected": false,
+      "reply": "ERR:AD_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_V",
+      "point": "A",
+      "input": "-6.3999999999",
+      "mode": "cache",
+      "allowed_expected": false,
+      "reply": "ERR:CAL_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_V",
+      "point": "A",
+      "input": "6.4",
+      "mode": "direct",
+      "allowed_expected": true,
+      "reply": "OK:AD_WRITE:2:A:40CCCCCD:1:3434413836393941"
+    },
+    {
+      "target": "BATT_V",
+      "point": "A",
+      "input": "6.4",
+      "mode": "cache",
+      "allowed_expected": true,
+      "reply": "OK:CAL_WRITE:40CCCCCD:1:3434413836393941"
+    },
+    {
+      "target": "BATT_V",
+      "point": "A",
+      "input": "-6.4",
+      "mode": "direct",
+      "allowed_expected": true,
+      "reply": "OK:AD_WRITE:2:A:40CCCCCD:1:3434413836393941"
+    },
+    {
+      "target": "BATT_V",
+      "point": "A",
+      "input": "-6.4",
+      "mode": "cache",
+      "allowed_expected": true,
+      "reply": "OK:CAL_WRITE:40CCCCCD:1:3434413836393941"
+    },
+    {
+      "target": "BATT_V",
+      "point": "A",
+      "input": "8.0",
+      "mode": "direct",
+      "allowed_expected": true,
+      "reply": "OK:AD_WRITE:2:A:41000000:1:3434413836393941"
+    },
+    {
+      "target": "BATT_V",
+      "point": "A",
+      "input": "8.0",
+      "mode": "cache",
+      "allowed_expected": true,
+      "reply": "OK:CAL_WRITE:41000000:1:3434413836393941"
+    },
+    {
+      "target": "BATT_V",
+      "point": "A",
+      "input": "-8.0",
+      "mode": "direct",
+      "allowed_expected": true,
+      "reply": "OK:AD_WRITE:2:A:41000000:1:3434413836393941"
+    },
+    {
+      "target": "BATT_V",
+      "point": "A",
+      "input": "-8.0",
+      "mode": "cache",
+      "allowed_expected": true,
+      "reply": "OK:CAL_WRITE:41000000:1:3434413836393941"
+    },
+    {
+      "target": "BATT_V",
+      "point": "A",
+      "input": "9.6",
+      "mode": "direct",
+      "allowed_expected": true,
+      "reply": "OK:AD_WRITE:2:A:4119999A:1:3434413836393941"
+    },
+    {
+      "target": "BATT_V",
+      "point": "A",
+      "input": "9.6",
+      "mode": "cache",
+      "allowed_expected": true,
+      "reply": "OK:CAL_WRITE:4119999A:1:3434413836393941"
+    },
+    {
+      "target": "BATT_V",
+      "point": "A",
+      "input": "-9.6",
+      "mode": "direct",
+      "allowed_expected": true,
+      "reply": "OK:AD_WRITE:2:A:4119999A:1:3434413836393941"
+    },
+    {
+      "target": "BATT_V",
+      "point": "A",
+      "input": "-9.6",
+      "mode": "cache",
+      "allowed_expected": true,
+      "reply": "OK:CAL_WRITE:4119999A:1:3434413836393941"
+    },
+    {
+      "target": "BATT_V",
+      "point": "A",
+      "input": "9.6000000001",
+      "mode": "direct",
+      "allowed_expected": false,
+      "reply": "ERR:AD_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_V",
+      "point": "A",
+      "input": "9.6000000001",
+      "mode": "cache",
+      "allowed_expected": false,
+      "reply": "ERR:CAL_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_V",
+      "point": "A",
+      "input": "-9.6000000001",
+      "mode": "direct",
+      "allowed_expected": false,
+      "reply": "ERR:AD_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_V",
+      "point": "A",
+      "input": "-9.6000000001",
+      "mode": "cache",
+      "allowed_expected": false,
+      "reply": "ERR:CAL_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_V",
+      "point": "A",
+      "input": "0",
+      "mode": "direct",
+      "allowed_expected": false,
+      "reply": "ERR:AD_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_V",
+      "point": "A",
+      "input": "0",
+      "mode": "cache",
+      "allowed_expected": false,
+      "reply": "ERR:CAL_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_V",
+      "point": "A",
+      "input": "-0",
+      "mode": "direct",
+      "allowed_expected": false,
+      "reply": "ERR:AD_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_V",
+      "point": "A",
+      "input": "-0",
+      "mode": "cache",
+      "allowed_expected": false,
+      "reply": "ERR:CAL_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_V",
+      "point": "B",
+      "input": "3.9999999999",
+      "mode": "direct",
+      "allowed_expected": false,
+      "reply": "ERR:AD_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_V",
+      "point": "B",
+      "input": "3.9999999999",
+      "mode": "cache",
+      "allowed_expected": false,
+      "reply": "ERR:CAL_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_V",
+      "point": "B",
+      "input": "-3.9999999999",
+      "mode": "direct",
+      "allowed_expected": false,
+      "reply": "ERR:AD_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_V",
+      "point": "B",
+      "input": "-3.9999999999",
+      "mode": "cache",
+      "allowed_expected": false,
+      "reply": "ERR:CAL_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_V",
+      "point": "B",
+      "input": "4.0",
+      "mode": "direct",
+      "allowed_expected": true,
+      "reply": "OK:AD_WRITE:2:B:40800000:1:3434413836393941"
+    },
+    {
+      "target": "BATT_V",
+      "point": "B",
+      "input": "4.0",
+      "mode": "cache",
+      "allowed_expected": true,
+      "reply": "OK:CAL_WRITE:40800000:1:3434413836393941"
+    },
+    {
+      "target": "BATT_V",
+      "point": "B",
+      "input": "-4.0",
+      "mode": "direct",
+      "allowed_expected": true,
+      "reply": "OK:AD_WRITE:2:B:40800000:1:3434413836393941"
+    },
+    {
+      "target": "BATT_V",
+      "point": "B",
+      "input": "-4.0",
+      "mode": "cache",
+      "allowed_expected": true,
+      "reply": "OK:CAL_WRITE:40800000:1:3434413836393941"
+    },
+    {
+      "target": "BATT_V",
+      "point": "B",
+      "input": "5.0",
+      "mode": "direct",
+      "allowed_expected": true,
+      "reply": "OK:AD_WRITE:2:B:40A00000:1:3434413836393941"
+    },
+    {
+      "target": "BATT_V",
+      "point": "B",
+      "input": "5.0",
+      "mode": "cache",
+      "allowed_expected": true,
+      "reply": "OK:CAL_WRITE:40A00000:1:3434413836393941"
+    },
+    {
+      "target": "BATT_V",
+      "point": "B",
+      "input": "-5.0",
+      "mode": "direct",
+      "allowed_expected": true,
+      "reply": "OK:AD_WRITE:2:B:40A00000:1:3434413836393941"
+    },
+    {
+      "target": "BATT_V",
+      "point": "B",
+      "input": "-5.0",
+      "mode": "cache",
+      "allowed_expected": true,
+      "reply": "OK:CAL_WRITE:40A00000:1:3434413836393941"
+    },
+    {
+      "target": "BATT_V",
+      "point": "B",
+      "input": "6.0",
+      "mode": "direct",
+      "allowed_expected": true,
+      "reply": "OK:AD_WRITE:2:B:40C00000:1:3434413836393941"
+    },
+    {
+      "target": "BATT_V",
+      "point": "B",
+      "input": "6.0",
+      "mode": "cache",
+      "allowed_expected": true,
+      "reply": "OK:CAL_WRITE:40C00000:1:3434413836393941"
+    },
+    {
+      "target": "BATT_V",
+      "point": "B",
+      "input": "-6.0",
+      "mode": "direct",
+      "allowed_expected": true,
+      "reply": "OK:AD_WRITE:2:B:40C00000:1:3434413836393941"
+    },
+    {
+      "target": "BATT_V",
+      "point": "B",
+      "input": "-6.0",
+      "mode": "cache",
+      "allowed_expected": true,
+      "reply": "OK:CAL_WRITE:40C00000:1:3434413836393941"
+    },
+    {
+      "target": "BATT_V",
+      "point": "B",
+      "input": "6.0000000001",
+      "mode": "direct",
+      "allowed_expected": false,
+      "reply": "ERR:AD_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_V",
+      "point": "B",
+      "input": "6.0000000001",
+      "mode": "cache",
+      "allowed_expected": false,
+      "reply": "ERR:CAL_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_V",
+      "point": "B",
+      "input": "-6.0000000001",
+      "mode": "direct",
+      "allowed_expected": false,
+      "reply": "ERR:AD_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_V",
+      "point": "B",
+      "input": "-6.0000000001",
+      "mode": "cache",
+      "allowed_expected": false,
+      "reply": "ERR:CAL_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_V",
+      "point": "B",
+      "input": "0",
+      "mode": "direct",
+      "allowed_expected": false,
+      "reply": "ERR:AD_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_V",
+      "point": "B",
+      "input": "0",
+      "mode": "cache",
+      "allowed_expected": false,
+      "reply": "ERR:CAL_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_V",
+      "point": "B",
+      "input": "-0",
+      "mode": "direct",
+      "allowed_expected": false,
+      "reply": "ERR:AD_WRITE_RANGE"
+    },
+    {
+      "target": "BATT_V",
+      "point": "B",
+      "input": "-0",
+      "mode": "cache",
+      "allowed_expected": false,
+      "reply": "ERR:CAL_WRITE_RANGE"
+    }
+  ]
+}

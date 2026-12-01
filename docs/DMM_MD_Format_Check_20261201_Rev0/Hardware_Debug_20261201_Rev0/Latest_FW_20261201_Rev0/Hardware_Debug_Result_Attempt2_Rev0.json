@@ -1,0 +1,10 @@
+{
+  "status": "DEBUG_ISSUES",
+  "commands": [],
+  "errors": [
+    "RuntimeError('Traceback (most recent call last):\\r\\n  File \"<stdin>\", line 2, in <module>\\r\\nAssertionError: \\r\\n')"
+  ],
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\m_yamada\\OneDrive\\My Document\\NF55G\\NF55G_Pico\\docs\\DMM_MD_Format_Check_20261201_Rev0\\Hardware_Debug_20261201_Rev0\\Latest_FW_20261201_Rev0\\debug_release.py\", line 36, in <module>\n    execute('''assert not app._comm_busy()\n  File \"C:\\Users\\m_yamada\\OneDrive\\My Document\\NF55G\\NF55G_Pico\\docs\\DMM_MD_Format_Check_20261201_Rev0\\Hardware_Debug_20261201_Rev0\\Latest_FW_20261201_Rev0\\debug_release.py\", line 18, in execute\n    if err:raise RuntimeError(err.decode('utf8','replace'))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Traceback (most recent call last):\r\n  File \"<stdin>\", line 2, in <module>\r\nAssertionError: \r\n\n",
+  "product_calibration_written": false,
+  "app_resumed": true
+}

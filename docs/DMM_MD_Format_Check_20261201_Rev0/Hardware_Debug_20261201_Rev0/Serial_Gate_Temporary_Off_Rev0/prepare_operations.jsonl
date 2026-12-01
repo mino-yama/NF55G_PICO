@@ -1,0 +1,2 @@
+{"code": "import sys,machine,binascii,json\nassert binascii.hexlify(machine.unique_id()).decode()=='2d35a1e11ac125e3'\napp=getattr(sys.modules.get('src.main'),'active_app',None)\nassert app is not None\nassert not app._comm_busy()", "stdout": "", "stderr": ""}
+{"code": "if app.logger.active or app.logger.test_running:\n assert app.execute_ate_line('TEST_END')=='OK'\napp.service_once()\nassert not app.logger.active and not app.logger.test_running\nassert not app.logger.queue\nassert app.logger.sd_sink.file is None", "stdout": "20261201_144954,ATE,RX,,REQUEST,", "stderr": ""}

@@ -1,0 +1,10 @@
+{
+  "archive_files_match_manifest": {
+    "src/main.py": true,
+    "src/calibration_acquisition.py": true,
+    "src/external_instrument_link.py": true,
+    "Readme_Rev1.txt": true,
+    "config_addition.txt": true
+  },
+  "archive_sha256": "3723b1f51a8c3133c70a22ffa60b112d9543d9dff79c98a217afb9c661cd5955"
+}

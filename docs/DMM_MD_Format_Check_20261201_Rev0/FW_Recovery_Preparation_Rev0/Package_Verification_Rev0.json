@@ -1,0 +1,10 @@
+{
+  "archive_files_match_manifest": {
+    "src/main.py": true,
+    "src/external_instrument_link.py": true,
+    "Readme_Rev0.txt": true,
+    "config_addition.txt": true
+  },
+  "archive_sha256": "da2f0ff5cce784b02dc0bc7aee79e6847571a967775f5db3647b3ba6c2496b7a",
+  "git_diff_check": "passed"
+}

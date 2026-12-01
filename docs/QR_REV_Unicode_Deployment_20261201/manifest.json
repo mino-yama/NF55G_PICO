@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-01",
+  "status": "FLASH_VERIFIED_NORMAL_REBOOT_REQUESTED",
+  "target_serial": "A06FEA01012EC137",
+  "expected_previous_version": "qr-arm-diag-20261126.1",
+  "candidate_version": "qr-arm-unicode-20261201.1",
+  "target": "Waveshare RP2350 USB-C QR HOST",
+  "sdk": "2.2.0",
+  "platform": "rp2350-arm-s",
+  "settings": {
+    "PROBE_UART_TX_PIN": 0,
+    "PROBE_CONTINUOUS": true,
+    "PROBE_QR_ARM": true
+  },
+  "flash_written": true,
+  "full_flash_backup": true,
+  "artifacts": {
+    "usb_submcu_host_probe.uf2": {
+      "bytes": 87040,
+      "sha256": "ded9e30b5fccb9ccf29764f641a4650a22cd29264f3f9f2ebbff546e072ea0ef"
+    },
+    "usb_submcu_host_probe.bin": {
+      "bytes": 43044,
+      "sha256": "a0dc60a9a92e9ffd49e9a14d87ac8e62f97ea7e09917ac6aa629aae7cc2b60c3"
+    },
+    "usb_submcu_host_probe.elf": {
+      "bytes": 980720,
+      "sha256": "595c56a013725a86e913ce18daafb010011a883a0518eac802df957dde1e9699"
+    }
+  },
+  "tests": {
+    "focused_native_and_qr": "33 passed",
+    "host_mock_full_suite": "exit 0",
+    "rp2350_build": "success"
+  },
+  "backup_bytes": 2097152,
+  "backup_sha256": "5e12b27fcdd9d3cc9c4569a19db553d52f76d3c3a47c12e70888b48ecb0073d9",
+  "load_verify": true,
+  "independent_verify": true,
+  "post_flash_uid_and_version_verified": true,
+  "normal_reboot_requested": true,
+  "post_update_qr_read_verified": false,
+  "test_payloads": [
+    {
+      "case": "ASCII dot",
+      "qr_input": "US250A-CGXE-009491-101A5.2601000001",
+      "expected_host_ascii": "US250A-CGXE-009491-101A5.2601000001",
+      "revision": "A5.",
+      "ss_candidate_ascii": "FFFFFFA5. 26010000010000000000000000000000000000FF",
+      "ss_candidate_hex": "46464646464641352E2032363031303030303031303030303030303030303030303030303030303030303030303030304646"
+    },
+    {
+      "case": "Unicode halfwidth middle dot U+FF65",
+      "qr_input": "US250A-CGXE-009491-101A5･2601000001",
+      "expected_host_ascii": "US250A-CGXE-009491-101A5.2601000001",
+      "revision": "A5.",
+      "ss_candidate_ascii": "FFFFFFA5. 26010000010000000000000000000000000000FF",
+      "ss_candidate_hex": "46464646464641352E2032363031303030303031303030303030303030303030303030303030303030303030303030304646"
+    }
+  ],
+  "initial_observation": "Before BOOTSEL confirmation, the requested UID was not discoverable; after user confirmed BOOTSEL, the target UID and previous firmware were verified and deployment completed."
+}

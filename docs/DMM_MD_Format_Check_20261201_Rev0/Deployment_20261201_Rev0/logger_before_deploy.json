@@ -1,0 +1,16 @@
+{
+  "drop_count": 6,
+  "last_test_sd_status": "WRITE_ERR",
+  "last_test_drop_count": 6,
+  "queue": [],
+  "history": [
+    {
+      "filename": "20261201_115036_T001512.csv",
+      "reason": "TEST_END",
+      "serial": null,
+      "sd_status": "WRITE_ERR",
+      "drop_count": 6,
+      "trial_id": "T001512"
+    }
+  ]
+}

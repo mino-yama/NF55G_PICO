@@ -1,0 +1,49 @@
+{
+  "status": "STOPPED",
+  "port": "COM14",
+  "uid": "2d35a1e11ac125e3",
+  "targets": {
+    "/src/logger.py": "5d517b604c3fe0ddf9d65ed023b42004bf889bdaa5f9454764542d3f168f910f",
+    "/src/qr_write_session.py": "89de1aafd7b0a46bdff578a1c86fc1a1afcf01303caa59de75c98f55c43ab944",
+    "/manufacturing_parameters.py": "8ed832160e8b47927a555556f41dfb13f2b4159153dc8e09359c8ef377e34644"
+  },
+  "config_written": false,
+  "product_commands_sent": false,
+  "nf55g_transactions_sent": false,
+  "before_runtime": {
+    "app_present": true,
+    "comm_busy": false,
+    "server_pending": 0,
+    "trial_id": "T001548",
+    "external_pending": false,
+    "calibration_pending": false,
+    "config_sha256": "516aa258cfa737338e7e56d37e1bbe485eb5c1430336584654c25119fc886dbf",
+    "test_running": false,
+    "server_tx": false,
+    "logger_active": false,
+    "logger_queue": 0
+  },
+  "before_hashes": {
+    "/src/logger.py": "3573a82ddf4ad19938f0d41c60ab7e4f26e3d0be56b508547d0ae68cfc541569",
+    "/src/qr_write_session.py": "a29f8211c0c75663e3e8bec1a8a260729ad4ddfece7483730ca39a0434c6748a",
+    "/manufacturing_parameters.py": null
+  },
+  "config_sha256_preserved": "516aa258cfa737338e7e56d37e1bbe485eb5c1430336584654c25119fc886dbf",
+  "soft_reset_for_ram": true,
+  "soft_reset_verified": {
+    "uid": "2d35a1e11ac125e3",
+    "config_sha256": "516aa258cfa737338e7e56d37e1bbe485eb5c1430336584654c25119fc886dbf",
+    "source_hashes": {
+      "/src/logger.py": "3573a82ddf4ad19938f0d41c60ab7e4f26e3d0be56b508547d0ae68cfc541569",
+      "/src/qr_write_session.py": "a29f8211c0c75663e3e8bec1a8a260729ad4ddfece7483730ca39a0434c6748a",
+      "/manufacturing_parameters.py": null
+    }
+  },
+  "readback_hashes": {
+    "/src/logger.py": "5d517b604c3fe0ddf9d65ed023b42004bf889bdaa5f9454764542d3f168f910f",
+    "/src/qr_write_session.py": "89de1aafd7b0a46bdff578a1c86fc1a1afcf01303caa59de75c98f55c43ab944",
+    "/manufacturing_parameters.py": "8ed832160e8b47927a555556f41dfb13f2b4159153dc8e09359c8ef377e34644"
+  },
+  "error": "RuntimeError(\"Normal fixture startup verification failed: {'sd_status': None, 'app_present': False, 'config_sha256': '516aa258cfa737338e7e56d37e1bbe485eb5c1430336584654c25119fc886dbf', 'idn': None, 'comm_busy': None, 'logger_active': None, 'test_running': None}\")",
+  "reboot_submitted": true
+}

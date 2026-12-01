@@ -1,0 +1,7 @@
+{
+  "source_sha256": "5b0c2408fac2e3135faac85ee3f09efb464ea2e4dd90f1233637ef84e838ac65",
+  "unchanged_from_verified_rev1": true,
+  "reused_host_mock_tests": 37,
+  "additional_ate_uart_tests": 2,
+  "additional_ate_uart_test_log": "../AR_ATE_Output_Trace_Rev0/UART_Test_Rev0.log"
+}

@@ -1,0 +1,56 @@
+{
+  "status": "ALREADY_APPLIED_VERIFIED",
+  "flash_rewritten": false,
+  "product_commands_sent": false,
+  "uid": "2d35a1e11ac125e3",
+  "files": {
+    "/src/config.py": "516aa258cfa737338e7e56d37e1bbe485eb5c1430336584654c25119fc886dbf",
+    "/src/calibration_write.py": "3aedf7fe0af38c3976d96e605340523b8883262319142005e780743d0f044c3a",
+    "/calibration_limits.py": "3f78922d31b2bc2dddb93c9d49bfe370ed338fd4adaea01c2283feb403e216f7"
+  },
+  "serial_check_enabled": false,
+  "serial_cases": [
+    [
+      "000000",
+      true
+    ],
+    [
+      "000001",
+      true
+    ],
+    [
+      "000832",
+      true
+    ],
+    [
+      "001000",
+      true
+    ],
+    [
+      "123456",
+      true
+    ],
+    [
+      "999999",
+      true
+    ],
+    [
+      "00000",
+      false
+    ],
+    [
+      "1000000",
+      false
+    ],
+    [
+      "ABC832",
+      false
+    ],
+    [
+      "１２３４５６",
+      false
+    ]
+  ],
+  "sd_status": "OK",
+  "app_resumed": true
+}

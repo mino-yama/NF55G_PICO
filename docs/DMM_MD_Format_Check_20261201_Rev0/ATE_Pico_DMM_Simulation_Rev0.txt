@@ -1,0 +1,76 @@
+ATE／Pico／DMM コマンドシミュレーション Rev.0
+作成日: 2026-12-01
+状態: ソース・仕様・実ログを根拠とする机上シミュレーション。実通信・FW変更・テスト実行なし。
+
+前提
+DMMはADCMT 7355、電流シャント50 A／50 mV、DCV・連続測定・即時トリガ・
+ヘッダなし・メモリ呼出解除が設定済み。R3のみ実ログの設定／読戻しを再掲。
+Pico→DMM列は測定器HOSTによる中継を含む論理的な機器本文。
+HOST内部の要求相関フレームをDMMに送る本文と混同しない。
+ATE要求にはCRLF、DMMコマンド／応答にはCRLFを付ける。表中は省略。
+Pico→ATE応答はソース既定CRを付ける。配置設定は別途確認する。
+CAL_MEASUREの総期限は4000ms。Picoの確認問い合わせは20ms間隔、
+ATEは前応答完了を待ち、送信開始間隔0.1秒以上を確保する。
+
+一覧（タブ区切り）
+順	起点	ATE→Pico コマンド	Pico→DMM 本文	DMM→Pico 本文	Pico→ATE 応答	根拠／処理
+1	ATE→Pico	TEST_START	なし	なし	OK	試行開始。旧Cache失効。現行仕様
+2	ATE→Pico	EXT_SEND 2500 R3	R3	データ応答不要	OK:EXT_TX	実ログ85～86行。送信受付であり設定成立の保証ではない
+3	ATE→Pico	EXT_QUERY 2500 R?	R?	R3	OK:EXT_RX:4:52330D0A	実ログ87～88行。R3の読戻し確認
+4	ATE→Pico	CAL_MEASURE_BATT_CHG A 4000 MD?	以下5～11をPicoが順次実行	―	この段階では返さない	実ログ89行。取得開始時に同点旧値失効
+5	Pico自動確認	―	F?	F01	まだ返さない	模擬応答。DCV確認
+6	Pico自動確認	―	INIC?	INIC1	まだ返さない	模擬応答。連続測定確認
+7	Pico自動確認	―	TRS?	TRS0	まだ返さない	模擬応答。即時トリガ確認
+8	Pico自動確認	―	RN?	RN0,00000	まだ返さない	模擬応答。メモリ呼出解除確認
+9	Pico自動確認	―	MSR?	00256	まだ返さない	模擬応答。初回フラグは読み捨て
+10	Pico自動確認	―	MSR?	00256	まだ返さない	模擬応答。新しいEOM(bit8)を確認。未完なら総期限内でMSR?反復
+11	Pico取得	―	MD?	-000.8033E-03	OK:CAL_MEASURE:00000004-00000003-BATT_CHG-A	原文と完了応答は実ログ90～91行。原文保持／mVへ正規化して保存
+12	ATE→Pico	CAL_MEASUREMENT_BATT_CHG? A	なし	なし	-0.8033	変更案。CacheのA換算値を指数・単位なしで返す
+13	ATE→Pico	CAL_MEASUREMENT_BATT_CHG? A	なし	なし	-0.8033	再照会例。新取得がなければ同じCache値
+14	ATE→Pico	TEST_END	なし	なし	OK	試行終了。測定Cache失効
+15	ATE→Pico	CAL_MEASUREMENT_BATT_CHG? A	なし	なし	ERR:CAL_MEASUREMENT_INVALID	失効後の照会例。0.0で代用しない
+
+ログとの対応
+F:/BANK_A/20261201_111906_T001510.csv の85～93行を参照。
+5～10の機器応答はCSVに直接記録されておらず、現行コードに沿った正常応答の模擬値。
+内部確認の成功を個々の実通信ログで立証したものではない。
+取得IDは実ログの例であり、今回のTEST_STARTで同一IDが再生成される保証はない。
+
+照会応答の変更点
+現行（実ログ93行）:
+OK:CAL_MEASUREMENT:00000004-00000003-BATT_CHG-A:BATT_CHG:A:-000.8033E+00:mV:-000.8033E+00:A:2D3030302E38303333452D30330D0A
+変更案: -0.8033（実際の送信は末尾CR付き、8byte）
+HEX: 2D 30 2E 38 30 33 33 0D（末尾CRを含め8byte）
+本文-0.8033は7文字、終端込み8byte。
+値: -000.8033E-03 V = -0.8033 mV = -0.8033 A。
+
+他回路の照会例（下記測定値を正常取得したと仮定）
+CAL_MEASUREMENT_DISCHG_I? A : DMM原文+044.0123E-03 V → 44.0123
+CAL_MEASUREMENT_BATT_CHG? B : DMM原文+001.8500E-03 V → 1.8500
+CAL_MEASUREMENT_BATT_V? A : DMM原文+08.1268E+00 V → 8.1268
+CAL_MEASUREMENT? <有効な取得ID> : 対象がBATT_CHGで上記実測値なら -0.8033
+数値単独の単位は回路で決まる（電流A／電圧V）。小数2桁への丸めなし。
+
+設定が未実施の場合の準備例（現行仕様。各送信後に対応Queryで読戻し）
+DCV: EXT_SEND 2500 F1 → EXT_QUERY 2500 F? → 原文F01
+連続: EXT_SEND 2500 INIC1 → EXT_QUERY 2500 INIC? → 原文INIC1
+即時: EXT_SEND 2500 TRS0 → EXT_QUERY 2500 TRS? → 原文TRS0
+ヘッダなし: EXT_SEND 2500 H0 → EXT_QUERY 2500 H? → 原文H0
+呼出解除: EXT_SEND 2500 RN0 → EXT_QUERY 2500 RN? → 原文RN0,00000など
+SLOW2: EXT_SEND 2500 PR4 → EXT_QUERY 2500 PR? → 原文PR4
+電流回路: EXT_SEND 2500 R3 → EXT_QUERY 2500 R? → 原文R3
+電圧回路: EXT_SEND 2500 R5 → EXT_QUERY 2500 R? → 原文R5
+EXT_QUERYのATE応答はOK:EXT_RX:<原文byte数>:<原文HEX>。
+今回の変更案はCAL_MEASUREMENT照会の正常応答を対象とし、EXT_QUERYは現行形式のまま。
+
+異常系の模擬例
+初回MSR?後に新EOMが総期限まで来ない: MD?を送らずERR:CAL_TIMEOUT。旧値復活なし。
+F?が非DCV: ERR:CAL_METER_FUNCTION。MD?を送らない。
+MD?原文が数値OL: ERR:CAL_MEASUREMENT_OVERRANGE。Cache不採用。
+未取得／失効後の照会: ERR:CAL_MEASUREMENT_INVALID。DMMへの問い合わせなし。
+
+留意点
+ATEは数値正常応答とERR:エラーを区別する必要がある。
+CAL_WRITE／AD／ARは本シミュレーションでは実行しない。測定値から自動書込みしない。
+根拠: src/calibration_acquisition.py、src/main.py、src/calibration_measurement.py、
+src/external_instrument_contract.py、docs/ATE_Command_List_for_Test_Program_Rev7_20261130.md。

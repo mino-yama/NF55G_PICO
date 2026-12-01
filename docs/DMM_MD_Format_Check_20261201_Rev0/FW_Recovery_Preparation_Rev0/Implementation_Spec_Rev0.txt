@@ -1,0 +1,72 @@
+HOST復旧 FW取り込み仕様 Rev.0
+日付: 2026-12-01
+案件: DMM_MD_Format_Check_20261201_Rev0
+ユーザー指示: 「早速、FWに取り込めるよう準備して下さい」
+
+目的と実装範囲
+親Picoのfault保持によりHOST再起動後もRECOVERY_REQUIREDが続く経路を修正する。
+親MicroPythonのソースを変更し、測定器HOSTの既存I/i・S/K・H/hを利用する。
+HOST側Cコード・UF2、USBドライバ、DMM設定、NF55G仕様は変更しない。
+
+ATEからの見え方
+異常になった要求へは従来どおりエラーを返す。失敗した要求を再送しない。
+次の明示EXT_SEND／EXT_QUERY／CAL_MEASUREの内部問い合わせ開始時、
+faultまたはRESET新起動待ちなら、以下の復旧を同じ要求の総期限内で一度行う。
+ATEが別途HOST_INFO／RESET／INFOを並べる必要を減らす。
+復旧後に送信する機器指令は、この新しいATE要求の本文だけ。
+
+状態遷移
+FAULT → 新ATE要求受付 → 管理INFOで同一HOSTを照合 → RESET送出1回 →
+ACKまたはRESET結果不明 → INFOによる新nonce確認 → READY確認 →
+通常HELLOで同一の新nonceを再照合 → 新ATE要求のQを一度だけ送る。
+既にRESET新nonce待ちの場合はRESETを重ねずINFOから進む。
+管理応答は内部で消費し、測定応答やATEの要求完了応答へ混ぜない。
+READY待ちのINFOは100ms以上の間隔で行う。機器コマンドQは再送しない。
+機器への*RST等のリセットコマンドは送らない。
+
+期限と失敗
+EXTの期限、CALの残り総期限を復旧にも適用し、無期限には待たない。
+復旧総期限切れ: ERR:EXT_RECOVERY_TIMEOUT:AMBIGUOUS=0
+その他の復旧失敗: ERR:EXT_RECOVERY_FAILED:AMBIGUOUS=0
+CAL経路ではERR:CAL_RECOVERY_TIMEOUT／ERR:CAL_RECOVERY_FAILEDとなる。
+AMBIGUOUS=0は新要求のQをまだ送っていないことを表す。
+前回失敗要求のambiguous=Trueを取り消す意味ではない。
+自動復旧失敗後はfaultを保持し、同一故障に対しRESETを反復しない。
+明示管理操作で復旧するか、物理接続等を確認する。故障している装置の無停止は保証しない。
+成功した通常通信の完了で、次の別故障に対する自動復旧を再び許可する。
+
+手動管理操作の修正
+HOST_RESET METERのACCEPTEDではfaultを解除しない。
+HOST_INFO? METERで同一個体の新nonceかつREADYを確認した時点で親faultを解除する。
+DONEがNOT_READYの場合は通常機器送信を許可する根拠にしない。
+後続INFOでその新nonceのREADYを確認した場合も解除できる。
+管理INFOは通常sessionをbindせず、後続機器要求でH/hを必要とする。
+新nonceの確認前や、通常HELLOでnonceが食い違う場合にQを送らない。
+
+設定と配置互換
+src/config.pyへEXTERNAL_AUTO_RECOVERY=Trueを追加。
+ハードウェア起動時のcreate_fixture_appがこの値をExternalInstrumentLinkへ渡す。
+既存実機configにこの項目がない場合も既定Trueとして動く。
+直接ExternalInstrumentLinkを生成する試験／他用途は引数auto_recovery=Trueで有効化する。
+コンストラクタ引数省略はFalseとし、既存の明示リンク利用に自動RSTを追加しない。
+
+ログ
+復旧のSTART、RESET_WAIT、READYまたは失敗理由を有界RAM列へ記録。
+main.service_onceがcategory=HOST、event=RECOVERYとしてLoggerへ渡す。
+ATEの要求完了結果は従来のATE TXログへ記録する。
+LoggerはRAM Queueを使用し、通信中のSD write／flushは禁止のまま。
+
+保全する条件
+CRC・個体ID・FW識別・起動世代・要求番号の照合を維持。
+遅着する旧h／R、旧session、誤個体を新測定値へ採用しない。
+新ATE要求の期限後は管理／機器フレームの残りを送らない。
+取得前のCache失効、失敗時の旧値復元禁止、明示測定と照会の分離を維持。
+製品PASS/FAIL判定、FU送信、自動AD書込みを追加しない。
+
+試験と配置
+Host Unit／Mock NF55G全回帰の結果はHost_Mock_Test_Rev0.logおよびResult_Rev0.txt参照。
+親Pythonと実HOST Cエンジンを接続し、自動復旧・旧Q非再送・ACK損失・
+READY未成立・新nonce不成立・期限・取消・UART異常・旧応答混入を確認する。
+実機Flash／ファイル配置、USB抜差し、実ATEの復旧時間・量産複合条件は未検証。
+既存のUSB関連Open Issuesを自動でCloseしない。
+数値だけのCAL_MEASUREMENT応答は別の検討案であり、本復旧変更には含まない。

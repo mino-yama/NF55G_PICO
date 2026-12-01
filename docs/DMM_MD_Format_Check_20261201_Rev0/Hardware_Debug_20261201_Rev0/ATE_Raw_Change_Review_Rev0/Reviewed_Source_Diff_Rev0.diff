@@ -1,0 +1,349 @@
+diff --git a/src/calibration_acquisition.py b/src/calibration_acquisition.py
+index 61f3071..59adfaf 100644
+--- a/src/calibration_acquisition.py
++++ b/src/calibration_acquisition.py
+@@ -3,11 +3,11 @@
+ import binascii
+ 
+ try:
+-    from .calibration_measurement import MeasurementError, CALIBRATION_TARGETS, CALIBRATION_POINTS
++    from .calibration_measurement import MeasurementError, CALIBRATION_TARGETS, CALIBRATION_POINTS, _decimal_text
+     from .external_instrument_contract import format_query_response
+     from .external_instrument_relay import RelayError
+ except ImportError:  # pragma: no cover
+-    from calibration_measurement import MeasurementError, CALIBRATION_TARGETS, CALIBRATION_POINTS
++    from calibration_measurement import MeasurementError, CALIBRATION_TARGETS, CALIBRATION_POINTS, _decimal_text
+     from external_instrument_contract import format_query_response
+     from external_instrument_relay import RelayError
+ 
+@@ -31,7 +31,39 @@ def parse_acquisition_id(text):
+         raise MeasurementError('ACQUISITION_ID')
+ 
+ 
++def decimal_response(text):
++    # 浮動小数点を使わず指数を展開する。符号と全小数桁を保ち、必ず小数点を付ける。
++    if not _decimal_text(text) or len(text) > 64:
++        raise MeasurementError('MEASUREMENT_VALUE')
++    parts = text.lower().split('e')
++    power = int(parts[1]) if len(parts) == 2 else 0
++    # 現行DMMの指数は-3～+3。異常なCacheから過大な文字列を作らない。
++    if not -192 <= power <= 192:
++        raise MeasurementError('MEASUREMENT_VALUE')
++    mantissa = parts[0]
++    sign = '-' if mantissa.startswith('-') else ''
++    if mantissa[:1] in ('+', '-'):
++        mantissa = mantissa[1:]
++    whole, _, fraction = mantissa.partition('.')
++    digits = whole + fraction
++    point = len(whole) + power
++    if point <= 0:
++        whole, fraction = '0', '0' * (-point) + digits
++    elif point >= len(digits):
++        whole, fraction = digits + '0' * (point - len(digits)), '0'
++    else:
++        whole, fraction = digits[:point], digits[point:]
++    return sign + (whole.lstrip('0') or '0') + '.' + (fraction or '0')
++
++
+ def measurement_reply(measurements, token):
++    # 取得完了・照会ともATEへは絶対値の十進数だけを返す。符号付き原文は内部に保持。
++    text = decimal_response(measurements.get_calibration(token)['value_text'])
++    return text[1:] if text.startswith('-') else text
++
++
++def measurement_detail(measurements, token):
++    # 診断ログ専用。詳細付き旧書式をATE応答に使用しない。
+     value = measurements.get_calibration(token)
+     return 'OK:CAL_MEASUREMENT:{}:{}:{}:{}:{}:{}:{}:{}'.format(
+         acquisition_id(token), value['target'], value['point'],
+diff --git a/src/calibration_write.py b/src/calibration_write.py
+index fc09c51..4dee620 100644
+--- a/src/calibration_write.py
++++ b/src/calibration_write.py
+@@ -1,4 +1,5 @@
+-# 確認済みサンプルで、Cache採用またはATE直接指定のADを書込み、別指令ARで読戻す。
++# 対応FWの製品へ実測値の絶対値をADで書き込み、別指令ARで値だけを読戻す。
++# ARの丸め・切捨てによる不一致をPicoで判定せず、最終照合はATEへ委ねる。
+ import binascii
+ import struct
+ 
+@@ -25,6 +26,13 @@ DIRECT_AD_TYPES = {'DISCHG_I': b'1', 'BATT_V': b'2', 'ACDC12V_V': b'3',
+ SAMPLE_T2_MS = 1000  # AD書込みの診断期限。ARは承認済みのconfig.T2_AR_MSを使用。
+ 
+ 
++def absolute_write_value(value_text):
++    # 指数部の符号は維持し、数値全体の負号だけを外す。float変換前なので丸めない。
++    if not _decimal_text(value_text):
++        raise MeasurementError('AD_VALUE')
++    return value_text[1:] if value_text.startswith('-') else value_text
++
++
+ def encode_ad_value(value_text):
+     # ATEのA/V値をfloat32へ変換する。書込み範囲は送信直前に共通検証する。
+     if not _decimal_text(value_text):
+@@ -43,6 +51,15 @@ def encode_ad_value(value_text):
+     return encoded
+ 
+ 
++def ar_reference_reply(raw_ref):
++    # AR REF整数HEX8を十進整数として返す。単位換算・float32再解釈・小数点付加はしない。
++    # 2026-12-01ユーザー確定：0も有効な読戻し値。書込み値との比較・補完は行わない。
++    if (not isinstance(raw_ref, str) or len(raw_ref) != 8
++            or any(c not in '0123456789ABCDEFabcdef' for c in raw_ref)):
++        raise ValueError('AR_REF')
++    return str(int(raw_ref, 16))
++
++
+ def parse_direct_ad(name, payload=None):
+     if payload is not None:
+         raise MeasurementError('AD_ARGUMENTS')
+@@ -82,11 +99,21 @@ class SampleCalibrationWrite:
+         return self.protocol.transact(command, data, t2_ms=t2_ms, expected_length=length,
+                                       allow_command_retry=False)
+ 
++    def _identity_allowed(self):
++        # 号機限定だけを暫定停止できる。INFO欠落・非対応FW・不正号機は許可しない。
++        info = self.cache.get('INFO') or {}
++        serial = info.get('UNIT_SERIAL')
++        if info.get('FW_REV') != 'S1.14B':
++            return False
++        if not isinstance(serial, str) or len(serial) != 6 or any(c not in '0123456789' for c in serial):
++            return False
++        return (getattr(config, 'CALIBRATION_SAMPLE_SERIAL_CHECK_ENABLED', True) is False
++                or serial == '000001')
++
+     def execute(self, name, payload):
+         if not self.logger.test_running or not self.logger.active:
+             return 'ERR:CAL_NO_ACTIVE_TRIAL'
+-        info = self.cache.get('INFO') or {}
+-        if (info.get('FW_REV'), info.get('UNIT_SERIAL')) != ('S1.14B', '000001'):
++        if not self._identity_allowed():
+             return 'ERR:CAL_SAMPLE_IDENTITY'
+         if name == 'AD_DIRECT':
+             target, point, value_text = payload
+@@ -120,7 +147,9 @@ class SampleCalibrationWrite:
+ 
+     def _write_value(self, target, point, value_text, token=None, report_raw=False, direct=False):
+         prefix = 'AD_WRITE' if direct else 'CAL_WRITE'
++        input_value_text = value_text
+         try:
++            value_text = absolute_write_value(value_text)
+             encoded = encode_ad_value(value_text)
+         except MeasurementError:
+             return 'ERR:' + prefix + '_VALUE'
+@@ -131,8 +160,8 @@ class SampleCalibrationWrite:
+             reply = 'ERR:' + prefix + '_' + guard_error
+             # 拒否は未送信。Cache・照会済み記録・直前の正常書込み記録を消費しない。
+             self.logger.log(category='CAL', event='REJECT', result=reply,
+-                            detail='target={};point={};value={};settings={}'.format(
+-                                target, point, value_text, self._settings_revision()))
++                            detail='target={};point={};input={};value={};settings={}'.format(
++                                target, point, input_value_text, value_text, self._settings_revision()))
+             return reply
+         value8 = binascii.hexlify(encoded).upper()
+         # 製品通信の点番号への変換はここに集約する。
+@@ -172,8 +201,8 @@ class SampleCalibrationWrite:
+             reply = 'ERR:' + prefix + '_RESPONSE:AMBIGUOUS=1'
+         else:
+             reply = 'ERR:{}_{}:AMBIGUOUS={}'.format(prefix, result.error, int(result.ambiguous))
+-        self._log('WRITE', reply, 'source={};target={};token={};point={};value={};VALUE8={};AD_DATA={};settings={}'.format(
+-            'ATE_DIRECT' if direct else 'MEASUREMENT_CACHE', target, token, point, value_text,
++        self._log('WRITE', reply, 'source={};target={};token={};point={};input={};value={};VALUE8={};AD_DATA={};settings={}'.format(
++            'ATE_DIRECT' if direct else 'MEASUREMENT_CACHE', target, token, point, input_value_text, value_text,
+             value8.decode(), (type_point + value8).decode(), self._settings_revision()), result)
+         return reply
+ 
+@@ -186,10 +215,10 @@ class SampleCalibrationWrite:
+         return getattr(settings, 'SETTINGS_REV', 'INVALID')
+ 
+     def readback(self, target, point):
++        # ATEへは選択点REFの数値だけを返す。原文/ADCはログに保持し、比較・小数復元はしない。
+         if not self.logger.test_running or not self.logger.active:
+             return 'ERR:CAL_NO_ACTIVE_TRIAL'
+-        info = self.cache.get('INFO') or {}
+-        if (info.get('FW_REV'), info.get('UNIT_SERIAL')) != ('S1.14B', '000001'):
++        if not self._identity_allowed():
+             return 'ERR:CAL_SAMPLE_IDENTITY'
+         if target not in DIRECT_AD_TYPES or point not in ('A', 'B'):
+             return 'ERR:AR_READ_TARGET'
+@@ -200,20 +229,22 @@ class SampleCalibrationWrite:
+         except OSError:
+             result = TransactionResult(False, 'AR', error='UART', ambiguous=True,
+                                        elapsed_ms=None, response_retry_count=None)
++        raw_detail = ''
+         if result.ok:
+             try:
+                 decoded = decode_ar(result.response_data)
+                 prefix = 'AR_{}_{}'.format(target, point)
+                 raw_ref = decoded[prefix + '_REF_RAW']
+                 read_adc = decoded[prefix + '_ADC']
+-                reply = 'OK:AR_READ:{}:{}:{}:{}'.format(target, point, read_adc, raw_ref)
++                raw_detail = ';ADC={};REF_RAW={}'.format(read_adc, raw_ref)
++                reply = ar_reference_reply(raw_ref)
+             except (KeyError, ValueError):
+                 reply = 'ERR:AR_READ_RESPONSE'
+         elif result.error in ('ACK_TIMEOUT', 'RESP_TIMEOUT'):
+             reply = 'ERR:AR_READ_TIMEOUT'
+         else:
+             reply = 'ERR:AR_READ_{}:AMBIGUOUS={}'.format(result.error, int(result.ambiguous))
+-        self._log('AR_READ', reply, '{};{};result={}'.format(target, point, reply), result)
++        self._log('AR_READ', reply, '{};{}{};result={}'.format(target, point, raw_detail, reply), result)
+         return reply
+ 
+     def _log(self, event, reply, detail, result):
+diff --git a/src/logger.py b/src/logger.py
+index b177920..f4ba8e4 100644
+--- a/src/logger.py
++++ b/src/logger.py
+@@ -50,6 +50,16 @@ def _raw_ascii(raw_hex):
+     )
+ 
+ 
++def _repl_mirror_row(row):
++    if len(row) != len(CSV_FIELDS):
++        return row
++    if row[1] == "NF55" and row[4] == "RAW":
++        return row[:5] + ("", "") + row[7:]
++    if row[1] == "CAL" and row[4] == "AR_READ":
++        return row[:5] + ("", "") + row[7:13] + ("raw response retained in SD log",)
++    return row
++
++
+ class LoggerError(RuntimeError):
+     pass
+ 
+@@ -406,7 +416,7 @@ class Logger:
+                 self.queue = []
+                 return written
+             if self.repl_sink is not None:
+-                self.repl_sink.write_record(row)
++                self.repl_sink.write_record(_repl_mirror_row(row))
+             self.queue.pop(0)
+             written += 1
+             self.records_since_flush += 1
+diff --git a/src/main.py b/src/main.py
+index 405b3a2..60d02f8 100644
+--- a/src/main.py
++++ b/src/main.py
+@@ -18,7 +18,7 @@ try:
+     from .ate_uart import create_ate_uart
+     from .cache_manager import CacheManager
+     from .calibration_measurement import CalibrationMeasurements, MeasurementError
+-    from .calibration_acquisition import CalibrationAcquisition, acquisition_id, measurement_reply
++    from .calibration_acquisition import CalibrationAcquisition, acquisition_id, measurement_reply, measurement_detail
+     from .calibration_write import SampleCalibrationWrite
+     from .command_dispatcher import CommandDispatcher
+     from .command_parser import ParseError, parse_ate_command
+@@ -42,7 +42,7 @@ except ImportError:  # pragma: no cover
+     from ate_uart import create_ate_uart
+     from cache_manager import CacheManager
+     from calibration_measurement import CalibrationMeasurements, MeasurementError
+-    from calibration_acquisition import CalibrationAcquisition, acquisition_id, measurement_reply
++    from calibration_acquisition import CalibrationAcquisition, acquisition_id, measurement_reply, measurement_detail
+     from calibration_write import SampleCalibrationWrite
+     from command_dispatcher import CommandDispatcher
+     from command_parser import ParseError, parse_ate_command
+@@ -166,10 +166,13 @@ class FixtureApp:
+             if self.logger.active or self.logger.test_running:
+                 detail = acquisition_id(result['token'])
+                 if reply.startswith('OK:'):
+-                    detail = measurement_reply(self.measurements, result['token'])
++                    detail = measurement_detail(self.measurements, result['token'])
+                 self.logger.log(category='CAL', event='ACQUIRED' if reply.startswith('OK:') else 'FAILED',
+                                 result=reply, detail=detail,
+                                 raw_hex=binascii.hexlify(result['raw'] or b'').decode('ascii'))
++            if reply.startswith('OK:'):
++                # 取得完了もATEには数値だけを返す。内部IDはログ・Cache専用。
++                reply = measurement_reply(self.measurements, result['token'])
+         else:
+             self.external_link.poll()
+             if not self._external_pending:
+@@ -204,6 +207,11 @@ class FixtureApp:
+         if self.protocol is not None:
+             self.protocol.service_idle()
+         self._service_external()
++        if self.external_link is not None:
++            events = getattr(self.external_link, "recovery_events", None)
++            while events:
++                state = events.pop(0)
++                self.logger.log(category="HOST", event="RECOVERY", result=state)
+         if self.server is not None:
+             try:
+                 if self.server.tx or self.server.pending:
+@@ -473,7 +481,8 @@ def create_fixture_app(enable_hardware=True):
+                 except ImportError:
+                     from external_instrument_pio import ExternalPioUART
+                 transport = ExternalPioUART()
+-                external_link = ExternalInstrumentLink(transport, clock, new_nonce(), config.EXTERNAL_HOST_CHIPID)
++                external_link = ExternalInstrumentLink(transport, clock, new_nonce(), config.EXTERNAL_HOST_CHIPID,
++                                                       auto_recovery=getattr(config, "EXTERNAL_AUTO_RECOVERY", True))
+             except (ImportError, ValueError, OSError, RuntimeError, AttributeError) as exc:
+                 external_error = str(exc)
+                 if transport is not None:
+diff --git a/src/nf55_decode.py b/src/nf55_decode.py
+index e49cb20..9d10dee 100644
+--- a/src/nf55_decode.py
++++ b/src/nf55_decode.py
+@@ -83,11 +83,11 @@ def decode_realtime(data):
+     _require_len(text, 50, "REALTIME")
+     return {
+         "VOUT12": _fixed(_slice(text, 0, 4), 1000),
+-        "IOUT12": _fixed(_slice(text, 4, 4), 1000),
++        "IOUT12": _num(_slice(text, 4, 4)),  # r1 13.4.1：mA整数を保持する。
+         "BATT_VOLT": _fixed(_slice(text, 8, 4), 1000),
+         "CHG_VOLT": _fixed(_slice(text, 12, 4), 1000),
+-        "CHG_CURR": _fixed(_slice(text, 16, 4), 1000),
+-        "BATT_CURR": _fixed(_slice(text, 20, 4), 1000),
++        "CHG_CURR": _num(_slice(text, 16, 4)),
++        "BATT_CURR": _num(_slice(text, 20, 4)),
+         "BATT_SOC_WH": _signed8(_slice(text, 24, 2)),
+         "BATT_SOC_MAH": _signed8(_slice(text, 26, 2)),
+         "BATT_TEMP": _signed8(_slice(text, 28, 2)),
+diff --git a/src/qr_write_session.py b/src/qr_write_session.py
+index 9e29477..dd16c8a 100644
+--- a/src/qr_write_session.py
++++ b/src/qr_write_session.py
+@@ -9,18 +9,41 @@ try:
+ except ImportError:  # pragma: no cover
+     from qr_reader import decode_nf55g_label
+ 
++try:
++    import manufacturing_parameters
++except Exception:  # 設定欠落・構文異常でも他のATE機能は起動し、QR書込みだけを拒否する。
++    manufacturing_parameters = None
++
+ 
+ class QRWriteError(ValueError):
+     pass
+ 
+ 
++def manufacturing_data():
++    # 28文字を一括検証し、不正値を補完・切詰め・変更なし指定へ置換しない。
++    settings = manufacturing_parameters
++    if settings is None or not isinstance(getattr(settings, 'SETTINGS_REV', None), str) or not settings.SETTINGS_REV.strip():
++        raise QRWriteError('MANUFACTURING_SETTINGS')
++    fields = []
++    for name, width in (('ADU_REV', 4), ('ADU_LOT', 4), ('ADU_SRL', 6),
++                        ('BBU_REV', 4), ('BBU_LOT', 4), ('BBU_SRL', 6)):
++        value = getattr(settings, name, None)
++        if (not isinstance(value, str) or len(value) != width
++                or any(ord(c) < 32 or ord(c) > 126 for c in value)
++                or not value.strip() or value == 'F' * width
++                or (width == 6 and any(c not in '0123456789' for c in value))):
++            raise QRWriteError('MANUFACTURING_SETTINGS:' + name)
++        fields.append(value)
++    return ''.join(fields)
++
++
+ def serial_data_from_qr(raw):
+     fields = decode_nf55g_label(raw)
+     # 2026-11-23承認：REV右空白、YYWW→LOT、号機→SERIAL。
+-    # r1の最大値指定でFW/ADU/BBU/予約を変更しない。
++    # UNIT3欄はQR、ADU/BBU6欄は設定から固定する。FW/予約はr1の変更なし指定。
+     data = ('F'*6 + fields['product_rev'] + ' ' +
+             fields['manufacture_year'] + fields['manufacture_week'] +
+-            fields['serial'] + 'F'*30).encode('ascii')
++            fields['serial'] + manufacturing_data() + 'FF').encode('ascii')
+     assert len(data) == 50
+     return data
+ 

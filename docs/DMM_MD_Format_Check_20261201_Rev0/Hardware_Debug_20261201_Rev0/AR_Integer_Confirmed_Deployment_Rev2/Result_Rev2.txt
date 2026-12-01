@@ -1,0 +1,28 @@
+AR_READ 整形FW再書込み結果 2026-12-01 Rev.2
+
+ユーザー指示「修正FW書き込み」に基づき、親COM14へ実際に再書込みした。
+対象UID: 2d35a1e11ac125e3、対象ファイル: /src/calibration_write.py。
+AR選択点REF_RAWを十進整数単独へ変換する。0も有効。
+単位・ID・指数・小数点・OK・ADCを正常応答へ付加しない。
+比較・補完・書込み値への置換は行わず、ADC/REF原文はログに保持する。
+CAL_WRITEの詳細付き応答はユーザー指定により変更していない。
+
+既存動作を変更する追加コードはなく、承認済みRev.1とのバイト一致を確認。
+同一SHAの関連Host/Mock37件成功を再利用し、送信UART通し2試験も成功済み。
+現在試行があればTEST_ENDでログを閉じ、旧ファイルをPC・実機へ退避。
+stage compile・置換・読戻しSHA照合・親再起動を完了した。
+実機退避: /_ar_integer_before_confirm_20261201_rev2.py。
+PC退避: before_calibration_write.py、配置候補: payload/calibration_write.py、
+読戻し: readback_calibration_write.py。
+対象SHA-256: 5b0c2408fac2e3135faac85ee3f09efb464ea2e4dd90f1233637ef84e838ac65。
+
+再起動後の全37件SHAが期待値と一致。非対象ファイル・個体設定を維持。
+実MicroPythonの独立RAM MockでAR_READ経路が0／1／42／1850を返すことを確認。
+これは製品UARTの実読戻し試験ではなく、製品AD/ARは自動送信していない。
+SD状態=OK、ログ欠落=0。
+校正有効=True、号機限定照合=Falseを維持。
+通常アプリ常駐を再開しCOM14を閉じた。監視は停止指示を維持。
+製品通信・量産Timing等の残Issueは継続し、最新版／量産承認は記録しない。
+
+証跡: Applied_Rev2.json、Verification_Rev2.json、Validation_Provenance_Rev2.json、
+operations.jsonl、verify_operations.jsonl、各退避・payload・読戻しファイル。

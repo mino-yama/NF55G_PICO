@@ -1,0 +1,10 @@
+{
+  "status": "PREPARED_NOT_DEPLOYED",
+  "files": {
+    "/manufacturing_parameters.py": "8ed832160e8b47927a555556f41dfb13f2b4159153dc8e09359c8ef377e34644",
+    "/src/qr_write_session.py": "89de1aafd7b0a46bdff578a1c86fc1a1afcf01303caa59de75c98f55c43ab944"
+  },
+  "host_mock_tests": 662,
+  "product_ss_sent": false,
+  "initial_values_user_approved": true
+}

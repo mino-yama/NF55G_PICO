@@ -1,0 +1,6 @@
+{
+  "candidate": "../AR_Decimal_Response_Rev0",
+  "status": "HOLD_REF_UNIT_CONFIRMATION",
+  "hardware_applied": false,
+  "reason": "AR integer HEX to base-unit scale not verified against the requested specification; do not deploy pending confirmation"
+}

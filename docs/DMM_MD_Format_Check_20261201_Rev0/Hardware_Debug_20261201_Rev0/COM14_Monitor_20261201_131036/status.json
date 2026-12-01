@@ -1,0 +1,19 @@
+{
+  "status": "stopped",
+  "port": "COM14",
+  "started_jst": "2026-12-01T13:10:48+09:00",
+  "bytes": 1567,
+  "lines": 22,
+  "ate_rx": 5,
+  "ate_tx": 4,
+  "cal_events": 0,
+  "errors": 0,
+  "last_received_jst": "2026-12-01T13:13:55+09:00",
+  "latest_ate": {
+    "direction": "TX",
+    "result": "1",
+    "command": "BURST?"
+  },
+  "serial_writes": 0,
+  "finished_jst": "2026-12-01T13:17:05+09:00"
+}

@@ -1,0 +1,16 @@
+{
+  "status": "APPLIED_READBACK_VERIFIED_RESET_SUBMITTED",
+  "uid": "2d35a1e11ac125e3",
+  "port": "COM14",
+  "hashes": {
+    "/src/main.py": "ffbc4b2d2ea9f835c90d18cc51e9c3db0ead50da921a9f9f951ede8e40bb9828",
+    "/src/external_instrument_link.py": "9efe3a7987eb385c953ac315884dc036cdf6ea0b9591a0dac46da16865e6d1e0",
+    "/src/calibration_acquisition.py": "9283e6ad726e001e5ef58a2e9b94d04ef866c69f5e15b8ae41e96fa90e70cdfe",
+    "/src/calibration_write.py": "f7cf2b1d905754e2092bb26f9921039d002034e21967a5810fbe6cf6e49fbaea",
+    "/src/config.py": "0c77fa5044c3da541465298e0807a9900c69a2a4781816ed7ca4f7a552ade4a1"
+  },
+  "config_sha256": "0c77fa5044c3da541465298e0807a9900c69a2a4781816ed7ca4f7a552ade4a1",
+  "device_backup": "/_fw_before_latest_20261201_rev1_a2",
+  "reset_submitted": true,
+  "sd_before_deploy": "See Before_Manifest_Rev0.json; no active test or open log"
+}

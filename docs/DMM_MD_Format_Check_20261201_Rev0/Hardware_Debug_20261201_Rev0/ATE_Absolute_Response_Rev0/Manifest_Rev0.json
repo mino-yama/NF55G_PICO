@@ -1,0 +1,9 @@
+{
+  "uid": "2d35a1e11ac125e3",
+  "port": "COM14",
+  "target": "/src/calibration_acquisition.py",
+  "before_sha256": "52749f327c863836ddc30da04431e06db420d553844e194e70463b9f65bd1f45",
+  "candidate_sha256": "9283e6ad726e001e5ef58a2e9b94d04ef866c69f5e15b8ae41e96fa90e70cdfe",
+  "tests": 648,
+  "result": "OK"
+}

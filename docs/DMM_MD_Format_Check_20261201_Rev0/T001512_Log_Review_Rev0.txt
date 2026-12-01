@@ -1,0 +1,50 @@
+T001512 ログ確認 Rev.0（2026-12-01）
+対象: F:/BANK_A/20261201_115036_T001512.csv
+
+結論
+取得・照会の指令は記録されているが、照会回路名に誤りがある。
+さらに今回は中継RECOVERY_REQUIREDにより測定自体が失敗しており、
+コマンド名の訂正だけでは値は返らない。
+
+確認できた事実
+85～86行 EXT_SEND 2500 R3 → ERR:EXT_RECOVERY_REQUIRED:AMBIGUOUS=0
+87～88行 EXT_QUERY 2500 R? → 同上。R3の設定・読戻し成立は確認できない。
+89～91行 CAL_MEASURE_BATT_CHG A 4000 MD? → ERR:CAL_RECOVERY_REQUIRED。
+CAL ACQUIRED／DMM測定原文なし。今回の要求に有効測定Cacheは生成されていない。
+92～93行 CAL_MEASUREMENT_BATT_CHG_I? A → ERR:CAL_MEASUREMENT_INVALID。
+正しい照会名はCAL_MEASUREMENT_BATT_CHG? A（_Iは不要）。
+src/command_parser.py:134～137は回路名を切り出すため、
+不正なBATT_CHG_IでもUNKNOWN_COMMANDではなくCache無効エラーへ至り得る。
+94～97行 CAL_WRITE_BATT_CHG A／AR_READ_BATT_CHG Aは
+CAL_WRITE_DISABLED／CAL_READBACK_DISABLED。指令不足ではなく機能無効の応答。
+本ログにはHOST_INFO? METER／HOST_RESET METER、
+F1／INIC1／TRS0／H0／RN0／PR4の設定・読戻し、TEST_ENDの記録がない。
+ログにないことだけで実機未設定・復旧未実施とは断定しない。
+ERP_SETはACK／RESP_TIMEOUT、QRはQR_HOST_ERRORが別途記録されている。
+DMM中継復旧要求との因果関係は未確認。
+
+不足・修正する確認手順
+1. HOST_INFO? METERで測定器HOSTの状態を確認する。
+2. 復旧が必要な場合は既存手順HOST_INFO? METER → HOST_RESET METER →
+   HOST_INFO? METERで、ACCEPTEDと新nonceのDONEを分けて確認する。
+   RESET結果不明時に無条件でRESETを重ねない。DONEだけでfault解除やUSB READYを保証しない。
+3. 中継復旧・READYと明示機器通信成立を確認し、R3を設定・読戻しする。
+   RECOVERY_REQUIREDが残る場合は通常要求を繰り返さず、復旧状態の診断が必要。
+4. 設定が不明ならDCV・連続・即時・ヘッダなし・メモリ呼出解除等を
+   既存設定コマンドと読戻しで確認する。CAL_MEASUREは自動設定を行わない。
+5. CAL_MEASURE_BATT_CHG A 4000 MD? がOK:CAL_MEASURE:<ID>になった後、
+   CAL_MEASUREMENT_BATT_CHG? Aを送る。失敗時は後続書込みへ進まない。
+6. 取得・照会だけの確認ではCAL_WRITE／AR_READは不要。今回は無効のまま変更しない。
+
+数値だけの応答について
+指数・単位なしで-0.8033等を返す形式は検討・シミュレーション段階。
+本作業ではコード／FWを変更・配置していない。今回ログでも変更済みとは確認できない。
+中継とコマンド名を修正しても、既存FWなら正常照会は従来の詳細付き指数形式となる。
+
+未確認事項
+RECOVERY_REQUIREDに至った先行事象、HOST状態・nonce、実配置FW、DMM設定、
+ATE側受信処理は本ログのみでは特定できない。
+
+作業範囲
+ログ・現行ソース・仕様の照合のみ。新規成果物は本ファイル。
+コード・FW・既存文書・原典ログ変更なし。実機操作／Host・Mock試験未実行。

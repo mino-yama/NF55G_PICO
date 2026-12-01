@@ -1,0 +1,26 @@
+6桁シリアル全域受付 書込み状態確認 2026-12-01 Rev.0
+
+指定の受付処理は直前の書込みで既に親COM14へ配置済み。
+今回、/src/config.py、/src/calibration_write.py、/calibration_limits.pyのSHAが
+直前の配置記録と一致することを実機読出しで確認した。
+同内容のためFlash再書込み・再起動は行っていない。
+
+実行中CALIBRATION_SAMPLE_SERIAL_CHECK_ENABLED=False、校正機能本体True。
+実装はシリアルが文字列・長さ6・全文字ASCII数字0～9であることを確認し、
+000001との一致比較は行わない。したがって000000～999999を受け入れ、先頭ゼロも保持する。
+実MicroPythonの同一クラスを独立RAM Cacheで確認:
+000000、000001、000832、001000、123456、999999は全て許可。
+5桁、7桁、英字混在、全角数字は拒否。
+全100万号機を実製品で順次検証したという意味ではない。
+
+有効INFO・FW S1.14B・現在試行・照会済みCache・書込み範囲保護は維持。
+設定Trueへ変更すると000001限定へ戻る。現在はFalseで6桁全域を受け入れる。
+校正精度、製品PASS/FAIL、他製品FW、量産複合Timingの承認とは区別する。
+製品AD/AR/FU送信なし、試行・測定Cacheを変更せず、再起動なし。
+確認後app.runを再開。SD_STATUS=OK。
+COM14監視は一時停止後、同フォルダ内COM14_Monitor_Rev0へ再開。
+
+証跡: Verification_Result_Rev0.json（3件SHA・実機判定結果・常駐再開）、
+operations.jsonl、verify.py、COM14_Monitor_Rev0/status.json。
+実書込み記録: ../Serial_Gate_Temporary_Off_Rev0/Result_Rev0.txt。
+既存の通信timeout課題・最新版確定保留は継続。

@@ -1,0 +1,36 @@
+充電電流B点 書込みとAR読戻しの照合 2026-12-01 Rev.0
+
+確認できた事実（監視原文20261201_154221～154224）
+CAL_MEASURE_BATT_CHG B → 0.8075、CAL_MEASUREMENT_BATT_CHG? B → 0.8075。
+CAL_WRITE_BATT_CHG BのAD送信本文は423F4EB852。
+TYPE4＝BATT_CHG、点2＝B、VALUE8=3F4EB852＝送信した0.8075のfloat32表現。
+AD正常応答の選択点ADCは977、経過58ms、ambiguous=0。
+続くAR正常応答は同じB点ADC977、REF_RAW=00000000、経過102ms、ambiguous=0。
+ATEへのAR_READ応答は0。これは受信REFの値をそのまま十進整数化した結果。
+今回ユーザー提示の20261201_154759のARもADC977、REF_RAW=00000000、ATE返却0。
+Picoが807や807.5を受信後に0へ変換したという記録ではない。
+
+Queryの役割
+CHG_CURR?は明示DATA_REFRESHで取得した運転中の充電電流をmA整数として返す。
+AR_READ_BATT_CHG Bは校正B点のREF読戻し。運転中電流に置き換えない。
+ADC977は校正時のADカウントで、mA値や校正基準値0.8075そのものとは別項目。
+
+参考製品ソースの確認事実
+reference/FW_Review_S1.15_r1_20261118/S1.15_r1/NF55G/src/NF55_eeprom.h
+correct_tはpoint1/point2をfloat、ad1/ad2をuint16_tで定義。
+同NF55_serial.cのAR送信部（2396～2403行付近）は、batt_chg.point1/point2を
+int_to_aschex(...,8)へ渡す。AD応答のfloat_to_aschexとは異なる。
+
+推測と未確認
+0.8075送信→AR REF整数0という実ログは、参考ソースのAR整数化と整合する。
+AR送信時の小数切捨てが疑われるが、接続中S1.14Bの内部保存値を直接観測していない。
+EEPROMの実保存値が0、校正書込み失敗、製品補正が無効とは断定しない。
+参考S1.15_r1ソースを現物S1.14Bと完全一致と扱わない。
+Pico側だけではAR原文に含まれない0.8075の小数情報を復元できない。
+直前に送った値をAR実読戻し値として代用しない。
+校正値を小数込みで確認するには製品側ARの返却仕様・実装確認が必要。
+13.4.1の通常電流mA定義をARへ転用しない。
+
+操作範囲
+本調査は既存ログと参考ソースの読取りのみ。
+新しいAD/AR、FW書込み、ポート接続、監視開始は実行していない。

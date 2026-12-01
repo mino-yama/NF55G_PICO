@@ -1,0 +1,76 @@
+{
+  "status": "ISSUES_WITH_RESULTS",
+  "port": "COM14",
+  "uid": "2d35a1e11ac125e3",
+  "started_jst": "2026-12-01T18:01:29.706556+09:00",
+  "product_write_sent": false,
+  "meter_settings_written": false,
+  "firmware_written": false,
+  "physical_ate_wire_tested": false,
+  "monitor_started": false,
+  "app_present_initially": true,
+  "runtime": {
+    "test_running": false,
+    "active": false,
+    "sd_status": "OK",
+    "trial": null
+  },
+  "self_check": "OK:ATE_UART=OK;NF55_UART=OK;RTC=OK;LOGGER=OK",
+  "nf55_info_response": "ERR:ACK_TIMEOUT",
+  "host_info": "OK:HOST_INFO:BFCF2EDB84B0B37F:meter-host-relay-20261125.2:85560BF5E416176D:READY",
+  "meter_range_raw": "R3\r\n",
+  "dmm_raw_hex": "2D3030302E30303137452D30330D0A",
+  "dmm_raw_ascii": "-000.0017E-03\r\n",
+  "dmm_numeric_text": "-0.0000017",
+  "dmm_volts": "-0.0000017",
+  "dmm_millivolts": "-0.0017000",
+  "comm_status": "OK:state=IDLE",
+  "sd_status": "OK",
+  "log_drop_count": "0",
+  "product_commands": [
+    "D5"
+  ],
+  "app_resumed": true,
+  "commands": [
+    {
+      "command": "*IDN?",
+      "response": "NF55G_PICO_FIXTURE,Rev.0"
+    },
+    {
+      "command": "PICO_SELF_CHECK?",
+      "response": "OK:ATE_UART=OK;NF55_UART=OK;RTC=OK;LOGGER=OK"
+    },
+    {
+      "command": "INFO_REFRESH",
+      "response": "ERR:ACK_TIMEOUT"
+    },
+    {
+      "command": "HOST_INFO? METER",
+      "response": "OK:HOST_INFO:BFCF2EDB84B0B37F:meter-host-relay-20261125.2:85560BF5E416176D:READY"
+    },
+    {
+      "command": "EXT_QUERY 2500 R?",
+      "response": "OK:EXT_RX:4:52330D0A"
+    },
+    {
+      "command": "EXT_QUERY 4000 MD?",
+      "response": "OK:EXT_RX:15:2D3030302E30303137452D30330D0A"
+    },
+    {
+      "command": "COMM_STATUS?",
+      "response": "OK:state=IDLE"
+    },
+    {
+      "command": "SD_STATUS?",
+      "response": "OK"
+    },
+    {
+      "command": "LOG_DROP_COUNT?",
+      "response": "0"
+    }
+  ],
+  "errors": [
+    "INFO_REFRESH: ERR:ACK_TIMEOUT"
+  ],
+  "port_closed": true
+}

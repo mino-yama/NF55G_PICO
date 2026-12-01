@@ -1,0 +1,169 @@
+{
+  "source_path": "F:\\BANK_A\\20261201_160151_T001544.csv",
+  "source_sha256": "64a85956b14ac52617a40b277403028a83ef41ba555c62da6128af7b3186cbae",
+  "records": 106,
+  "ate_responses": 24,
+  "ar_frames": [
+    {
+      "source_line": 104,
+      "timestamp": "20261201_160319",
+      "points": [
+        {
+          "circuit": "DISCHG_I",
+          "point": "A",
+          "adc": 2714,
+          "ref_hex": "0000002A",
+          "ref_integer": 42,
+          "requested": false
+        },
+        {
+          "circuit": "DISCHG_I",
+          "point": "B",
+          "adc": 21,
+          "ref_hex": "00000000",
+          "ref_integer": 0,
+          "requested": false
+        },
+        {
+          "circuit": "BATT_V",
+          "point": "A",
+          "adc": 2644,
+          "ref_hex": "00000007",
+          "ref_integer": 7,
+          "requested": false
+        },
+        {
+          "circuit": "BATT_V",
+          "point": "B",
+          "adc": 1649,
+          "ref_hex": "00000004",
+          "ref_integer": 4,
+          "requested": false
+        },
+        {
+          "circuit": "ACDC12V_V",
+          "point": "A",
+          "adc": 2786,
+          "ref_hex": "0000000B",
+          "ref_integer": 11,
+          "requested": false
+        },
+        {
+          "circuit": "ACDC12V_V",
+          "point": "B",
+          "adc": 1013,
+          "ref_hex": "00000004",
+          "ref_integer": 4,
+          "requested": false
+        },
+        {
+          "circuit": "BATT_CHG",
+          "point": "A",
+          "adc": 2291,
+          "ref_hex": "00000001",
+          "ref_integer": 1,
+          "requested": false
+        },
+        {
+          "circuit": "BATT_CHG",
+          "point": "B",
+          "adc": 977,
+          "ref_hex": "00000000",
+          "ref_integer": 0,
+          "requested": true
+        },
+        {
+          "circuit": "12VOUT_V",
+          "point": "A",
+          "adc": 2786,
+          "ref_hex": "0000000B",
+          "ref_integer": 11,
+          "requested": false
+        },
+        {
+          "circuit": "12VOUT_V",
+          "point": "B",
+          "adc": 1013,
+          "ref_hex": "00000004",
+          "ref_integer": 4,
+          "requested": false
+        }
+      ]
+    }
+  ],
+  "calibration_trace": [
+    {
+      "source_line": 91,
+      "timestamp": "20261201_160315",
+      "detail": "CAL_MEASURE_BATT_CHG B 4000 MD?",
+      "result": "0.8044"
+    },
+    {
+      "source_line": 93,
+      "timestamp": "20261201_160318",
+      "detail": "CAL_MEASUREMENT_BATT_CHG? B",
+      "result": "0.8044"
+    },
+    {
+      "source_line": 100,
+      "timestamp": "20261201_160319",
+      "detail": "CAL_WRITE_BATT_CHG B",
+      "result": "OK:CAL_WRITE:3F4DED29:977:3434343945434141"
+    },
+    {
+      "source_line": 107,
+      "timestamp": "20261201_160319",
+      "detail": "AR_READ_BATT_CHG B",
+      "result": "0"
+    }
+  ],
+  "ar_formatted_response_matches_selected_ref": true,
+  "ate_errors": [
+    {
+      "source_line": 11,
+      "timestamp": "20261201_160151",
+      "detail": "ERP_SET_1_0",
+      "result": "ERR:ACK_TIMEOUT"
+    },
+    {
+      "source_line": 18,
+      "timestamp": "20261201_160151",
+      "detail": "STATUS_REFRESH",
+      "result": "ERR:ACK_TIMEOUT"
+    },
+    {
+      "source_line": 28,
+      "timestamp": "20261201_160241",
+      "detail": "ERP_SET_0_0",
+      "result": "ERR:ACK_TIMEOUT"
+    },
+    {
+      "source_line": 34,
+      "timestamp": "20261201_160241",
+      "detail": "ERP_SET_0_0",
+      "result": "ERR:RESP_TIMEOUT"
+    },
+    {
+      "source_line": 67,
+      "timestamp": "20261201_160306",
+      "detail": "QR_GET?",
+      "result": "ERR:QR_ARMING"
+    },
+    {
+      "source_line": 69,
+      "timestamp": "20261201_160307",
+      "detail": "QR_DATA?",
+      "result": "ERR:QR_ARMING"
+    },
+    {
+      "source_line": 71,
+      "timestamp": "20261201_160308",
+      "detail": "QR_WRITE",
+      "result": "ERR:QR_ARMING"
+    }
+  ],
+  "physical_ate_wire_capture": false,
+  "cal_write_format_change_requested": false,
+  "firmware_changed": false,
+  "product_commands_sent": false
+}

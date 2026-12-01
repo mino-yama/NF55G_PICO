@@ -1,0 +1,31 @@
+COM14 ATE通信 監視記録 Rev.0
+監視開始: 2026-12-01T12:47:25+09:00
+ポート: COM14、USB serial=2D35A1E11AC125E3
+受信専用。シリアル送信0、REPL操作・Ctrl-C・リセット・FW変更なし。
+監視プロセスは継続中。COM14_raw.binとCOM14_received.logへ追記している。
+
+今回確認できた事実
+・TEST_STARTに対してOK。
+・ERP_SET_1_0／ERP_SET_0_0はPico↔NF55GのACK_TIMEOUT／RESP_TIMEOUT。
+・QR_GET?／QR_DATA?／QR_WRITEはQR_HOST_ERROR。
+・EXT_SEND 2500 R3は初回RECOVERY_REQUIREDで拒否。
+・次のEXT_QUERY 2500 R?でHOST RECOVERY START → RESET_WAIT → READY。
+  その後のATE応答OK:EXT_RX:4:52330D0Aを受信（R3\r\nの読戻し）。
+・CAL_MEASURE_BATT_CHG A 4000 MD?でCAL ACQUIREDが記録され、
+  ATE TXは-0.8032。指数・単位・ID・OK接頭辞なしの数値応答を確認。
+・CAL ACQUIREDの内部ログにはID／元原文等を保持。ATE TXの数値と区別する。
+・ATEがCAL_MEASUREMENT_BATT_CHG_I? Aを送信し、
+  ERR:CAL_MEASUREMENT_INVALIDとなった。正しい指令はCAL_MEASUREMENT_BATT_CHG? A。
+・CAL_WRITE_BATT_CHG AはCAL_WRITE_DISABLED、AR_READ_BATT_CHG AはCAL_READBACK_DISABLED。
+
+判断と限界
+新FWのHOST復旧と数値単独の取得完了応答を実通信ログで確認できた。
+ATEの照会名は修正が必要。正しい照会指令による値返却は、この記録作成時点では未確認。
+COM14はPicoのCSVミラー受信であり、ATE側UART受信バイトやATE内部の数値解釈を
+直接測定したものではない。DMM精度、製品校正成立、製品合否は判定しない。
+SD CSVの全件読戻しや無欠落照合は未実施。NF55G／QRの別異常をDMM復旧の失敗と混同しない。
+
+監視の継続と停止
+監視は受信専用で継続。停止時は同フォルダへstop.requestを作成すると、
+ログを閉じCOM14を解放する。起動スクリプトはmonitor_com14.py。
+status.jsonに受信状況を10秒ごとに保存。events.jsonlはATE／CAL／HOSTと異常行を記録。

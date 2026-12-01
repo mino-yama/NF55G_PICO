@@ -1,0 +1,14 @@
+AR_READ数値単独応答 修正結果 2026-12-01 Rev.0
+
+選択点REF8を整数HEXから小数点付き十進数へ変換し、ATE正常応答を数値一つに変更。
+例00000000→0.0、00000001→1.0、0000000A→10.0。
+ADC・REF原文・対象点・通信情報はCALログへ保持。
+書込み1.85／読戻しREF1でも返却は1.0。小数復元・Pico比較は行わない。
+エラー形式、AR T2=100ms、Command Retryなし、AR Cache非昇格を維持。
+全ソースHost/Mock667件成功（40.522秒）、実機設定込み配置候補の関連37件も成功。
+配置候補は既存実機37ファイルにcalibration_write.pyの変更1件のみを反映。
+別案件ADU/BBUの未配置変更は含めない。
+実機へは未書込み。変更後の実ATE受信・製品AR縦通し・量産Timingは未確認。
+COM14監視は継続し、今回はシリアル指令や製品書込みを行っていない。
+詳細Implementation_Rev0.txt、試験Host_Mock_Test_Rev0.log／Payload_Focused_Test_Rev0.log、
+全37件SHA Candidate_Manifest_Rev0.json、応答例Response_Simulation_Rev0.jsonを参照。

@@ -1,0 +1,13 @@
+{
+  "date_jst": "2026-12-01",
+  "uid": "2d35a1e11ac125e3",
+  "port": "COM14",
+  "target": "/src/calibration_write.py",
+  "before_sha256": "ddfd4cf66904e0cccd4875b64aac7b423491dbd01df5305315c8917b7d3a5332",
+  "candidate_sha256": "f7cf2b1d905754e2092bb26f9921039d002034e21967a5810fbe6cf6e49fbaea",
+  "config_sha256": "e8eff0cadb2992cff69933e2e138eca4244695aaaa6518977736e0061e125b02",
+  "test_count": 647,
+  "test_seconds": 15.15,
+  "tests": "OK",
+  "real_ad_ar_sent": false
+}

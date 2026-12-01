@@ -1,0 +1,50 @@
+COM14 最終校正ログ解析 2026-12-01 Rev.0
+対象: T001536、ログ最終校正区間20261201_144320～144325。
+原本はCOM14受信専用監視ログ。監視・実機設定・製品状態は変更していない。
+
+確認できた事実
+14:43:15 INFO_REFRESH OK（D5、Retry 0、77 ms）。
+14:43:18 UNIT_SERIAL? → 000832。D5のFW表記はS1.14B。
+14:43:20 EXT_SEND 2500 R3 → OK:EXT_TX。
+14:43:21 EXT_QUERY 2500 R? → OK:EXT_RX:4:52330D0A（R3 CR LF）。
+14:43:22 CAL_MEASURE_BATT_CHG A 4000 MD? → 0.8070。
+  DMM受信hex 2d3030302e38303730452d30330d0aは「-000.8070E-03 CR LF」。
+  VからmVへの換算で-0.8070 mV、治具定義の1 mV→1 A換算で-0.8070 A。
+  内部の符号付き値を保持し、ATE正常応答は絶対値・指数なし・単位なし・IDなし。
+14:43:24 CAL_MEASUREMENT_BATT_CHG? A → 0.8070（取得時と同じ）。
+14:43:25 CAL_WRITE_BATT_CHG A → ERR:CAL_SAMPLE_IDENTITY。
+14:43:25 AR_READ_BATT_CHG A → ERR:CAL_SAMPLE_IDENTITY。
+校正区間にはNF55へのAD送信・AR送信・各応答の記録なし。
+
+実装と照合した拒否理由
+src/calibration_write.pyのexecute／readback入口では、INFOのFW_REV／UNIT_SERIALが
+S1.14B／000001であることを要求する。今回のINFOはS1.14B／000832のため拒否する。
+個体チェックは測定候補の範囲検査より先。今回の実応答は範囲エラーではない。
+ユーザーの「制限を維持して確認可能な機能を検証」に従った挙動であり、
+DISABLEDやHOST復旧失敗を示す応答ではない。
+
+指定点と範囲の関係
+ATEの取得・照会・書込み・読戻しは全てBATT_CHG A。
+今回変更したBATT_CHG B点の0.4～0.9 A設定は、このA指定には適用されない。
+A点の許可範囲は従来どおり1.48～2.22 Aで、0.8070 Aは範囲外。
+仮に許可個体で同じA点候補を処理すれば、現在の範囲保護ではCAL_WRITE_RANGEになる。
+0.8070 AはB点範囲には入るが、入力条件・校正対象点がBであるという意味ではない。
+ログだけからA/B指定間違いとは断定せず、予定した校正点とATEのA指定の整合を確認する。
+
+前段の製品通信について
+14:42台のERP_SET／STATUS_REFRESHではACK_TIMEOUT、RESP_TIMEOUTがある。
+14:43:01 CLOCK_SYNC、14:43:02 DATA_REFRESH、14:43:05／15 INFO_REFRESHは成功。
+よってD5が常に失敗している状態ではない。ただし前段異常の原因解決・課題Closeではない。
+最後の校正拒否はこれらのtimeoutとは異なり、個体条件による同期エラー応答である。
+ATEが戻り値を待つことを原因とするtimeoutとは断定しない。
+
+結論・未確認事項
+測定取得とATE向け絶対値数値整形は、この実ATE通信ログ上で正常。
+校正書込みと読戻しは個体制限で止まり、製品内部の校正更新・読戻し結果は未確認。
+実行したATEコマンドにB点はなく、新B点範囲を使った実製品書込み試験にはなっていない。
+個体制限・範囲保護・FW・ATEプログラムは本解析で変更していない。
+
+保存物
+Log_Snapshot_Rev0.log: 解析時点のCOM14_received.logのコピー。
+Monitor_Status_Rev0.json: 解析時点の監視状態（継続監視、送信0）。
+Report_Rev0.txt: 本解析。

@@ -1,0 +1,34 @@
+{
+  "status": "ENABLED_VERIFIED",
+  "uid": "2d35a1e11ac125e3",
+  "port": "COM14",
+  "before": {
+    "runtime_enabled": false,
+    "sd_status": "OK",
+    "logger_active": true,
+    "test_running": true,
+    "measurement_count": 1,
+    "trial_id": "T001517",
+    "measurement_generation": 5,
+    "config_enabled": false
+  },
+  "after": {
+    "query_marks": 0,
+    "sd_status": "OK",
+    "trial_id": "T001517",
+    "measurement_count": 1,
+    "test_running": true,
+    "logger_active": true,
+    "measurement_generation": 5,
+    "config_enabled": true,
+    "runtime_enabled": true
+  },
+  "before_sha256": "c6dbca1d8ed97813afd2159e631b815df1739fec25f11f26ba647fc55599a035",
+  "after_sha256": "e8eff0cadb2992cff69933e2e138eca4244695aaaa6518977736e0061e125b02",
+  "changed_settings": [
+    "CALIBRATION_SAMPLE_ENABLED"
+  ],
+  "device_backup": "/_cal_config_before_20261201_rev0.py",
+  "reset_performed": false,
+  "ad_ar_commands_sent": false
+}
