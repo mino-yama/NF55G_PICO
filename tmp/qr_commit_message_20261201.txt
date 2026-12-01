@@ -1,0 +1,7 @@
+fix: normalize QR REV middle dots and preserve alphanumeric revisions
+
+Normalize Unicode Alt65381 and observed CP932 Alt165 only within the REV field. Keep ASCII periods and alphanumeric revisions such as A5A and A5B unchanged, with bounded HOST error context for diagnosis.
+
+Record verified QR HOST deployment, rollback backups, input evidence and 156 revision combinations. The user reports successful physical QR reading; detailed hardware results remain for December 2.
+
+Validation: 103 related tests passed against the staged snapshot with baseline parent firmware. Earlier working-tree regression: 684 tests passed. RP2350 build and independent flash verification succeeded.
