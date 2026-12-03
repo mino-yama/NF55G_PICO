@@ -1,0 +1,11 @@
+test_ad_calc_bytes_survive_in_ate_reply (__main__.CSVChecks.test_ad_calc_bytes_survive_in_ate_reply) ... ok
+test_all_six_dmm_values_reproduce_measurement_and_query (__main__.CSVChecks.test_all_six_dmm_values_reproduce_measurement_and_query) ... ok
+test_ar_success_matches_received_integer_and_timeout_is_not_replaced (__main__.CSVChecks.test_ar_success_matches_received_integer_and_timeout_is_not_replaced) ... ok
+test_dischg_b_rejected_before_ad (__main__.CSVChecks.test_dischg_b_rejected_before_ad) ... ok
+test_five_ad_writes_have_unscaled_value_and_valid_bcc (__main__.CSVChecks.test_five_ad_writes_have_unscaled_value_and_valid_bcc) ... ok
+test_timeout_frames_first_complete_observed_after_configured_deadline (__main__.CSVChecks.test_timeout_frames_first_complete_observed_after_configured_deadline) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+OK

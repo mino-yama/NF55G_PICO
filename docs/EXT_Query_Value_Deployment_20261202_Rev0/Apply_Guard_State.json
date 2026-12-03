@@ -1,0 +1,10 @@
+{
+  "app_present": false,
+  "active": null,
+  "server_pending": null,
+  "comm_busy": null,
+  "test_running": null,
+  "queue": null,
+  "server_tx": null,
+  "link_busy": null
+}

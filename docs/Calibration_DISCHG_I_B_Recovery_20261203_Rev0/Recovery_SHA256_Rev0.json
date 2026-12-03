@@ -1,0 +1,32 @@
+[
+  {
+    "file": "calibration_limits.py",
+    "before_sha256": "3f78922d31b2bc2dddb93c9d49bfe370ed338fd4adaea01c2283feb403e216f7",
+    "restored_sha256": "007560072291adbdb94c4f9536fd7720b522ef2c13d7f657681829818f1cc5e6",
+    "recovered_copy_sha256": "007560072291adbdb94c4f9536fd7720b522ef2c13d7f657681829818f1cc5e6"
+  },
+  {
+    "file": "tests/test_calibration_guard.py",
+    "before_sha256": "1af15e16fab619dcde84e02cf1022c8499eebe91731351978323ab00e7b0458b",
+    "restored_sha256": "b5bd8a5b8deec7647806e34a394a6499149d0029f9e14f5b6db15439efd039a4",
+    "recovered_copy_sha256": "b5bd8a5b8deec7647806e34a394a6499149d0029f9e14f5b6db15439efd039a4"
+  },
+  {
+    "file": "tests/test_ar_calc_reference.py",
+    "before_sha256": "96b20a7ac088269921dc0d0768a8f418339558461bea538c18ff1478b9708b76",
+    "restored_sha256": "fe783ae0d88b5ff6a95ed4853620764d861b423cc567eb3affcc1d488d8b18ba",
+    "recovered_copy_sha256": "fe783ae0d88b5ff6a95ed4853620764d861b423cc567eb3affcc1d488d8b18ba"
+  },
+  {
+    "file": "docs/Test_Specification.md",
+    "before_sha256": "b9d14bcf63f123ab69989c8522a6cf7db7cab6174b092f972ea0fd65b6cc8d4b",
+    "restored_sha256": "097e23fc7c80fab21aad3bd00c77e3263060b407b16a747d389428c017abbaff",
+    "recovered_copy_sha256": "097e23fc7c80fab21aad3bd00c77e3263060b407b16a747d389428c017abbaff"
+  },
+  {
+    "file": "docs/CHANGELOG.md",
+    "before_sha256": "f401d6e2c7149ad549d7f8d6e93ee86d37deddc5bebb0529845f59be20a3e485",
+    "restored_sha256": "69900232ad50869f14cf8faf8f5ac039daabc3f0266f6e5f09b5190910eeab04",
+    "recovered_copy_sha256": "69900232ad50869f14cf8faf8f5ac039daabc3f0266f6e5f09b5190910eeab04"
+  }
+]

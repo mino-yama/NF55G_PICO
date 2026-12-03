@@ -1,0 +1,21 @@
+{
+  "uid": "2d35a1e11ac125e3",
+  "port": "COM14",
+  "runtime": {
+    "config_sha": "516aa258cfa737338e7e56d37e1bbe485eb5c1430336584654c25119fc886dbf",
+    "active": false,
+    "server_tx": false,
+    "server_pending": 0,
+    "drop": 0,
+    "queue": 0,
+    "link_busy": false,
+    "app_present": true,
+    "uid": "2d35a1e11ac125e3",
+    "test_running": false,
+    "sd_status": "OK",
+    "comm_busy": false,
+    "trial": null
+  },
+  "files_written": false,
+  "product_commands_sent": false
+}

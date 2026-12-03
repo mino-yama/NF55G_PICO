@@ -29,8 +29,8 @@ class AteUnreadWriteReplyTests(unittest.TestCase):
         self.send(app,ate,'CAL_WRITE_BATT_CHG B')
         # ATEが読み取らないので送出済みデータを受信待ちバッファへ残したものとして扱う。
         write_reply=bytes(ate.tx)
-        self.assertTrue(write_reply.startswith(b'OK:CAL_WRITE:3F4E9100:977:'))
-        self.send(app,ate,'AR_READ_BATT_CHG B')
+        self.assertEqual(write_reply,b'807.6978759765625\r')
+        self.send(app,ate,'AR_NF_READ_BATT_CHG B')
         replies=bytes(ate.tx).split(b'\r')
         self.assertEqual(replies[0]+b'\r',write_reply)
         self.assertEqual(replies[1],b'0')
@@ -39,7 +39,7 @@ class AteUnreadWriteReplyTests(unittest.TestCase):
     def test_consuming_write_reply_before_ar_keeps_command_response_pairing(self):
         app,ate=self.fixture()
         self.send(app,ate,'CAL_WRITE_BATT_CHG B')
-        self.assertTrue(bytes(ate.tx).startswith(b'OK:CAL_WRITE:3F4E9100:977:'))
+        self.assertEqual(bytes(ate.tx),b'807.6978759765625\r')
         ate.tx.clear()  # ATEがCAL_WRITE応答を1行受信済み。
-        self.send(app,ate,'AR_READ_BATT_CHG B')
+        self.send(app,ate,'AR_NF_READ_BATT_CHG B')
         self.assertEqual(bytes(ate.tx),b'0\r')

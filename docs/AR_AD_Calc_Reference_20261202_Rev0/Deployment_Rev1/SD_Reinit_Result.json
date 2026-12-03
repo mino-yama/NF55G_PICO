@@ -1,0 +1,20 @@
+{
+  "before": {
+    "drop": 0,
+    "stage": "CARD_INIT",
+    "sd": "MOUNT_ERR",
+    "error": "\"OSError('CMD0 failed: -1',)\""
+  },
+  "startup_diagnostic": "{'error': \"OSError('CMD0 failed: -1',)\", 'status': 'MOUNT_ERR', 'mounted': False, 'cs_before_spi': False, 'elapsed_ms': 445, 'stage': 'CARD_INIT', 'startup_delay_ms': 0}",
+  "reply": "ERR:MOUNT_ERR",
+  "after": {
+    "drop": 0,
+    "stage": "CARD_INIT",
+    "sd": "MOUNT_ERR",
+    "error": "\"OSError('CMD0 failed: -1',)\""
+  },
+  "product_commands_sent": false,
+  "format_or_delete_performed": false,
+  "port_closed": true,
+  "app_resume_submitted": true
+}

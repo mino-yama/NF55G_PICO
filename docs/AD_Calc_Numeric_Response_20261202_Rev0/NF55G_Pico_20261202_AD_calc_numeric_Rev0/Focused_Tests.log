@@ -1,0 +1,16 @@
+test_csv_responses_through_cache_write_and_one_byte_ate_uart (tests.test_ad_calc_numeric_response.ADCalcNumericTests.test_csv_responses_through_cache_write_and_one_byte_ate_uart) ... ok
+test_finite_extremes_and_deterministic_binary32_samples (tests.test_ad_calc_numeric_response.ADCalcNumericTests.test_finite_extremes_and_deterministic_binary32_samples) ... ok
+test_five_real_csv_responses_keep_exact_value (tests.test_ad_calc_numeric_response.ADCalcNumericTests.test_five_real_csv_responses_keep_exact_value) ... ok
+test_invalid_calc_is_ambiguous_invalidates_and_keeps_raw_log (tests.test_ad_calc_numeric_response.ADCalcNumericTests.test_invalid_calc_is_ambiguous_invalidates_and_keeps_raw_log) ... ok
+test_invalid_response_target_and_adc_do_not_return_numeric_value (tests.test_ad_calc_numeric_response.ADCalcNumericTests.test_invalid_response_target_and_adc_do_not_return_numeric_value) ... ok
+test_legacy_id_and_direct_ad_return_same_received_calc (tests.test_ad_calc_numeric_response.ADCalcNumericTests.test_legacy_id_and_direct_ad_return_same_received_calc) ... ok
+test_malformed_nan_and_inf_are_rejected (tests.test_ad_calc_numeric_response.ADCalcNumericTests.test_malformed_nan_and_inf_are_rejected) ... ok
+test_photo_calc_responses_keep_exact_value (tests.test_ad_calc_numeric_response.ADCalcNumericTests.test_photo_calc_responses_keep_exact_value) ... ok
+test_signed_zero_and_negative_value_are_not_absolute_or_scaled (tests.test_ad_calc_numeric_response.ADCalcNumericTests.test_signed_zero_and_negative_value_are_not_absolute_or_scaled) ... ok
+test_valid_calc_keeps_adc_hex_and_input_in_log (tests.test_ad_calc_numeric_response.ADCalcNumericTests.test_valid_calc_keeps_adc_hex_and_input_in_log) ... ok
+test_zero_calc_is_a_numeric_success_even_with_nonzero_input (tests.test_ad_calc_numeric_response.ADCalcNumericTests.test_zero_calc_is_a_numeric_success_even_with_nonzero_input) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.097s
+
+OK

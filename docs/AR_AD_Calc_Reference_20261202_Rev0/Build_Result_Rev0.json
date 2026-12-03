@@ -1,0 +1,12 @@
+{
+  "revision": "NF55G_Pico_20261202_AR_calc_reference_Rev0",
+  "zip": "NF55G_Pico_20261202_AR_calc_reference_Rev0.zip",
+  "bytes": 272951,
+  "sha256": "9b32beb89da6f535db18b7b39390059ca7791d3454b85a51ebd48745d1811d0d",
+  "payload_files": 3,
+  "source_files": 38,
+  "host_mock_tests": 707,
+  "csv_replay_commands": 28,
+  "zip_all_hashes_verified": true,
+  "deployed": false
+}

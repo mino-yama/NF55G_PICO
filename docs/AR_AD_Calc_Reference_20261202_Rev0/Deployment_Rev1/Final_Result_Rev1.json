@@ -1,0 +1,42 @@
+{
+  "status": "DEPLOYED_RAM_VERIFIED_POWER_CYCLE_READY",
+  "release": "NF55G_Pico_20261202_AR_calc_reference_Rev0",
+  "uid": "2d35a1e11ac125e3",
+  "files_changed": [
+    "/src/command_parser.py",
+    "/src/main.py",
+    "/src/calibration_write.py"
+  ],
+  "whole_file_hashes_verified": 51,
+  "reference_source": "LAST_AD_RESPONSE",
+  "ram_reference_reads": "exact numeric values; no NF55G AR transaction",
+  "host_mock_tests": 707,
+  "csv_replay_commands": 28,
+  "pre_power_cycle_ram_results": [
+    "806.06219482421875",
+    "1889.3746337890625",
+    "7955.615234375",
+    "4937.45166015625",
+    "43748.1171875",
+    "-0.0"
+  ],
+  "post_power_cycle": {
+    "test_running": true,
+    "comm_busy": false,
+    "sd": "OK",
+    "trial": "T001572",
+    "new_reference_implementation": true,
+    "active": true,
+    "reference_values": {
+      "('BATT_CHG', 'B')": "804.11181640625"
+    },
+    "sd_stage": "READY",
+    "drop": 0,
+    "uid": "2d35a1e11ac125e3",
+    "product_commands_sent": false,
+    "port_closed": true,
+    "app_resume_submitted": true
+  },
+  "port_closed": true,
+  "remaining": "Reference only; not EEPROM readback. SD CMD0 intermittent cause unresolved."
+}

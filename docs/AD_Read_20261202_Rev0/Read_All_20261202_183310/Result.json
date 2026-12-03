@@ -1,0 +1,30 @@
+{
+  "results": {
+    "AD_READ_DISCHG_I A": "ERR:CAL_NO_ACTIVE_TRIAL",
+    "AD_READ_DISCHG_I B": "ERR:CAL_NO_ACTIVE_TRIAL",
+    "AD_READ_BATT_V A": "ERR:CAL_NO_ACTIVE_TRIAL",
+    "AD_READ_BATT_V B": "ERR:CAL_NO_ACTIVE_TRIAL",
+    "AD_READ_ACDC12V_V A": "ERR:CAL_NO_ACTIVE_TRIAL",
+    "AD_READ_ACDC12V_V B": "ERR:CAL_NO_ACTIVE_TRIAL",
+    "AD_READ_BATT_CHG A": "ERR:CAL_NO_ACTIVE_TRIAL",
+    "AD_READ_BATT_CHG B": "ERR:CAL_NO_ACTIVE_TRIAL",
+    "AD_READ_12VOUT_V A": "ERR:CAL_NO_ACTIVE_TRIAL",
+    "AD_READ_12VOUT_V B": "ERR:CAL_NO_ACTIVE_TRIAL"
+  },
+  "product_write_sent": false,
+  "trial_changed": false,
+  "soft_reset": false,
+  "state": {
+    "active": false,
+    "ate_pending": 0,
+    "references": {},
+    "busy": false,
+    "ate_tx": false,
+    "trial": null,
+    "test_running": false
+  },
+  "status": "completed",
+  "app_resume_submitted": true,
+  "resume_traceback": false,
+  "port_closed": true
+}

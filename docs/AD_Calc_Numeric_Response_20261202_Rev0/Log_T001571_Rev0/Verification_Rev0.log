@@ -1,0 +1,11 @@
+test_all_eight_measurements_keep_original_decimal_digits (__main__.LogChecks.test_all_eight_measurements_keep_original_decimal_digits) ... ok
+test_ar_success_equals_selected_received_ref_without_calc_substitution (__main__.LogChecks.test_ar_success_equals_selected_received_ref_without_calc_substitution) ... ok
+test_both_dischg_writes_are_rejected_by_current_ranges (__main__.LogChecks.test_both_dischg_writes_are_rejected_by_current_ranges) ... ok
+test_latest_dischg_a_measurement_is_used_instead_of_older_good_value (__main__.LogChecks.test_latest_dischg_a_measurement_is_used_instead_of_older_good_value) ... ok
+test_numeric_ad_firmware_is_observed_in_all_four_writes (__main__.LogChecks.test_numeric_ad_firmware_is_observed_in_all_four_writes) ... ok
+test_two_ar_timeouts_are_kept_as_errors (__main__.LogChecks.test_two_ar_timeouts_are_kept_as_errors) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.006s
+
+OK

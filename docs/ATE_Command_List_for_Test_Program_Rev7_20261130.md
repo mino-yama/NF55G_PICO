@@ -1049,6 +1049,8 @@ SLは条件によりOFF期間データをクリアするため、前後のD0 RAW
 
 ATEが試験条件に従って固定レンジまたはAUTOを決定し、EXT_SENDで設定、EXT_QUERYで設定を読戻し、明示測定へ進む。Pico／HOSTは本文や指定レンジを独自補正しない。本文に機器終端を含めず、ATE行にはCRLFを付ける。現行7355の機器本文MD?等をHEX化する必要はない。EXT_QUERYの応答HEXは復号して扱い、機器エラーと中継エラーを分ける。設定例は第14.16節。
 
+測定数値だけが必要な通常検査では`EXT_QUERY_VALUE <timeout_ms> <測定Query>`を使用できる。例：`EXT_QUERY_VALUE 2500 MD?`は符号付き十進数＋小数点のみを返す。単位・指数表記・OK/長さ情報は付かず、測定単位と有効桁を保持する。従来の`EXT_QUERY`は生応答HEX取得用として変更しない。校正Cache取得・照会は専用のCAL_MEASURE／CAL_MEASUREMENTコマンドを使い、返却値は絶対値。
+
 例: EXT_QUERY 2000 *IDN? → OK:EXT_RX:<byte数>:<原文HEX>。EXT_SENDのOK:EXT_TXだけで設定成立・測定成功を判定しない。中継は自動再送しない。timeout後は成否不明／faultを確認し、同じ測定や設定を無条件に繰り返さない。2026-11-25にADC・20 V・セット間1秒の400セット耐久を受入済み。過去のSCPI無応答原因、11月28日はR3（200 mVレンジ）・入力40 mVでも400セットと実SD CSV400件照合を完了した。入力200 mVではOLを観測して取得拒否。実シャント精度、他機種、量産複合条件は未確認。
 
 開発用RSTはHOST_INFO? METER → HOST_RESET METER → HOST_INFO? METERの順とする。各応答を待ち、ACCEPTEDとDONEを分ける。新nonce確認前は通常中継を再開しない。新nonce照合後も既存fault／ambiguousを自動解除したとは扱わず、明示通信でREADY・識別応答等を確認する。親Pico・NF55G・7355本体をリセットする指令ではない。

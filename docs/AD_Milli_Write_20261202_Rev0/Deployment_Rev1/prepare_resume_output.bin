@@ -1,0 +1,4 @@
+20261202_093608,ATE,RX,,REQUEST,,,,,,,,,TEST_END
+20261202_093608,FIXTURE,,,SELF_CHECK,,,,,,,,OK:ATE_UART=OK;NF55_UART=OK;RTC=OK;LOGGER=OK;TEST_LOGGER=OK;TEST_LOG_DROP=OK,before log flush/close; final result available via PICO_SELF_CHECK?
+20261202_093608,FIXTURE,,,TRIAL_END_REQUEST,,,,,,,,,trial_id=T001559;reason=TEST_END
+20261202_093608,ATE,,,END_REQUEST,,,,,,,,,TEST_END pending flush/close; final outcome via ATE and self-check

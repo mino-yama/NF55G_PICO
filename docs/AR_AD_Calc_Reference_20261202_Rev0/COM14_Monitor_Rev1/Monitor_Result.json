@@ -1,0 +1,16 @@
+{
+  "port": "COM14",
+  "uid": "2d35a1e11ac125e3",
+  "mode": "passive receive only, CDC DTR on",
+  "tx_bytes": 0,
+  "ctrl_c_sent": false,
+  "reset_requested": false,
+  "started_jst": "2026-12-02T17:40:06.312042+09:00",
+  "status": "error",
+  "error": "SerialException(\"ClearCommError failed (PermissionError(13, 'デバイスがコマンドを認識できません。', None, 22))\")",
+  "rx_bytes": 0,
+  "lines": 0,
+  "matched_lines": 0,
+  "elapsed_s": 0.5,
+  "port_closed": true
+}

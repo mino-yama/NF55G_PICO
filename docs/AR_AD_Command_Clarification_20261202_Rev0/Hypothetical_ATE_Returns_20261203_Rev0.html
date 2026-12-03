@@ -1,0 +1,41 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>CAL_WRITE後のATE戻り値 仮情報</title><style>body{font-family:"Yu Gothic","Meiryo",sans-serif;max-width:1300px;margin:24px auto;padding:0 24px;line-height:1.8}table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid #c9d2dd;padding:10px;text-align:left}th{background:#edf2f7}pre{background:#f3f5f8;padding:16px;white-space:pre-wrap}code,pre{font-family:Consolas,"Meiryo",monospace;overflow-wrap:anywhere}h1{font-size:25px}h2{font-size:20px;margin-top:30px}</style></head><body><h1>CAL_WRITE後のATE戻り値 仮情報</h1><p>2026年12月3日 Rev.0。<strong>すべて仮の応答値です。実測値・現品期待値・合否基準ではありません。</strong>実機接続・書込み・FW変更は行っていません。</p><p>同一試行・同一製品、INFO確認・診断有効、CAL_WRITE正常終了を仮定。仮DMM原文を現行アダプタで復号し、現行FWのATE UART処理へ照会・書込み・読出しコマンドを投入したMock結果です。AR REFは参考製品FWの整数化を仮定しています。calc値は説明用に任意設定した応答で、製品の補正式を再現した値ではありません。</p><p>以下はATEへ返す文字列。単位やOK接頭辞を付けず、CRで終端します。表ではCRを省略しています。</p><table><tr><th>回路・点</th><th>仮の書込み値（A/V）</th><th>CAL_WRITE戻り値</th><th>AD_READ戻り値</th><th>AR_READ戻り値</th></tr><tr><td><code>DISCHG_I A</code></td><td><code>44.0000 A</code></td><td><code>43980.125</code></td><td><code>43980.125</code></td><td><code>44.0</code></td></tr><tr><td><code>DISCHG_I B</code></td><td><code>0.3000 A</code></td><td><code>300.125</code></td><td><code>300.125</code></td><td><code>0.0</code></td></tr><tr><td><code>BATT_CHG A</code></td><td><code>1.8500 A</code></td><td><code>1849.875</code></td><td><code>1849.875</code></td><td><code>1.0</code></td></tr><tr><td><code>BATT_CHG B</code></td><td><code>0.8050 A</code></td><td><code>805.8504638671875</code></td><td><code>805.8504638671875</code></td><td><code>0.0</code></td></tr><tr><td><code>BATT_V A</code></td><td><code>8.0000 V</code></td><td><code>7999.875</code></td><td><code>7999.875</code></td><td><code>8.0</code></td></tr><tr><td><code>BATT_V B</code></td><td><code>5.0000 V</code></td><td><code>5000.125</code></td><td><code>5000.125</code></td><td><code>5.0</code></td></tr></table><h2>コマンドと返却の全文</h2><pre>CAL_WRITE成功後のATE戻り値一覧（仮情報）
+2026-12-03 Rev.0
+全て仮のDMM/製品応答。実測値・現品期待値・合否基準ではない。実機操作なし。
+同一試行・同一製品、INFO確認・校正診断有効、書込み正常終了を仮定。
+各応答は単位なしASCII数値＋CR。下記ではCRを省略表示。
+
+DISCHG_I A  仮書込み値=44.0000 A
+  CAL_WRITE_DISCHG_I A → 43980.125
+  AD_READ_DISCHG_I A → 43980.125
+  AR_READ_DISCHG_I A → 44.0
+
+DISCHG_I B  仮書込み値=0.3000 A
+  CAL_WRITE_DISCHG_I B → 300.125
+  AD_READ_DISCHG_I B → 300.125
+  AR_READ_DISCHG_I B → 0.0
+
+BATT_CHG A  仮書込み値=1.8500 A
+  CAL_WRITE_BATT_CHG A → 1849.875
+  AD_READ_BATT_CHG A → 1849.875
+  AR_READ_BATT_CHG A → 1.0
+
+BATT_CHG B  仮書込み値=0.8050 A
+  CAL_WRITE_BATT_CHG B → 805.8504638671875
+  AD_READ_BATT_CHG B → 805.8504638671875
+  AR_READ_BATT_CHG B → 0.0
+
+BATT_V A  仮書込み値=8.0000 V
+  CAL_WRITE_BATT_V A → 7999.875
+  AD_READ_BATT_V A → 7999.875
+  AR_READ_BATT_V A → 8.0
+
+BATT_V B  仮書込み値=5.0000 V
+  CAL_WRITE_BATT_V B → 5000.125
+  AD_READ_BATT_V B → 5000.125
+  AR_READ_BATT_V B → 5.0
+
+CAL_WRITEとAD_READは同一AD応答のcalc値を返す。AR_READは別の補正REF。
+ARの小数部.0は整数REFの表示形式であり、AD calcの小数を復元したものではない。
+ACDC12V_V/12VOUT_VのCAL_WRITEは現行未対応のため、成功後一覧の対象外。
+取得ID式CAL_WRITE &lt;ID&gt;はBATT_CHG Aのみ。上記は回路名式CAL_WRITE。
+TEST_END後はAD_READ/AR_READともERR:CAL_NO_ACTIVE_TRIAL。</pre><h2>違いと対象外</h2><ul><li>CAL_WRITEはADをMock送信して受け取ったcalcを返します。</li><li>AD_READは同じcalcの保存値を返します。追加のNF55G送信がないことを確認しました。</li><li>AR_READは別のMock ARを送信し補正REFを返します。calcと同値を期待しません。</li><li>ACDC12V_V/12VOUT_VのCAL_WRITEは未対応です。両回路は直接AD方式と読出し入口を持ちますが、今回のCAL_WRITE成功後例には含めません。</li><li>試行外、未取得、範囲外、通信失敗時は数値の代わりにエラーが返ります。例えば試行終了後は両READともERR:CAL_NO_ACTIVE_TRIALです。</li></ul><p>Mock NF55G要求はAD6件＋AR6件。AD_READによる送信は0件。全コマンドのATE送信バイト列HEX・仮応答HEX・対象ソースSHAは<a href="Hypothetical_ATE_Returns_20261203_Rev0.json">根拠JSON</a>に保存。</p></body></html>

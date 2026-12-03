@@ -34,14 +34,14 @@ class CalibrationWriteIntegrationTests(unittest.TestCase):
         self.assertEqual(self.ate(command), 'ERR:CAL_WRITE_NOT_QUERIED')
         self.assertEqual(self.ate('CAL_MEASUREMENT? ' + measure), '1.85')
         self.assertEqual(self.scenario.handled_command_count, 1)
-        self.assertEqual(self.ate(command), 'OK:CAL_WRITE')
+        self.assertEqual(self.ate(command), '1347.300048828125')
         self.assertIn(build_frame('AD', b'413FECCCCD'), self.uart.tx_log)
         self.assertEqual(self.ate(command), 'ERR:CAL_MEASUREMENT_INVALID')
         self.assertNotIn(build_frame('AR'), self.uart.tx_log)
-        self.assertEqual(self.ate('AR_READ_BATT_CHG A'), '1')
+        self.assertEqual(self.ate('AR_NF_READ_BATT_CHG A'), '1')
         self.assertEqual(self.scenario.handled_command_count, 3)
         self.assertEqual(self.ate('TEST_END'), 'OK')
-        self.assertEqual(self.ate('AR_READ_BATT_CHG A'), 'ERR:CAL_NO_ACTIVE_TRIAL')
+        self.assertEqual(self.ate('AR_NF_READ_BATT_CHG A'), 'ERR:CAL_NO_ACTIVE_TRIAL')
 
     def test_ambiguous_ad_is_not_retried_and_invalidates_cache(self):
         self.set_up_sample(ScenarioStep.resp_timeout(), ScenarioStep.ack_response('AD', AD_RESPONSE))
@@ -60,7 +60,7 @@ class CalibrationWriteIntegrationTests(unittest.TestCase):
 
     def test_disabled_and_unsupported_destination_send_no_ad_or_ar(self):
         self.set_up_sample(sample_enabled=False)
-        self.assertEqual(self.ate('AR_READ_BATT_CHG A'), 'ERR:CAL_READBACK_DISABLED')
+        self.assertEqual(self.ate('AR_NF_READ_BATT_CHG A'), 'ERR:CAL_READBACK_DISABLED')
         self.assertEqual(self.uart.tx_log, [])
         self.set_up_sample()
         self.assertEqual(self.ate('TEST_START'), 'OK')
@@ -71,7 +71,7 @@ class CalibrationWriteIntegrationTests(unittest.TestCase):
         self.assertEqual(self.scenario.handled_command_count, 1)
 
     def test_named_commands_use_current_cache_and_return_raw_readback_to_ate(self):
-        self.set_up_sample(ScenarioStep.ack_response('AD', b'410000014(*444-+'),
+        self.set_up_sample(ScenarioStep.ack_response('AD', b'4100000144A8699A'),
                            ScenarioStep.ack_response('AR', AR_RESPONSE))
         self.assertEqual(self.ate('TEST_START'), 'OK')
         self.assertEqual(self.ate('INFO_REFRESH'), 'OK')
@@ -82,9 +82,9 @@ class CalibrationWriteIntegrationTests(unittest.TestCase):
         self.assertEqual(self.ate(command), 'ERR:CAL_WRITE_NOT_QUERIED')
         self.assertEqual(self.ate('CAL_MEASUREMENT_BATT_CHG? A'), '1.974')
         value8 = struct.pack('>f', 1.974).hex().upper()
-        self.assertEqual(self.ate(command), 'OK:CAL_WRITE:' + value8 + ':1:34282A3434342D2B')
+        self.assertEqual(self.ate(command), '1347.300048828125')
         self.assertIn(build_frame('AD', ('41' + value8).encode()), self.uart.tx_log)
-        self.assertEqual(self.ate('AR_READ_BATT_CHG A'), '1')
+        self.assertEqual(self.ate('AR_NF_READ_BATT_CHG A'), '1')
         self.assertEqual(self.ate('CAL_MEASUREMENT_BATT_CHG? A'), 'ERR:CAL_MEASUREMENT_INVALID')
 
     def test_three_circuits_use_explicit_product_points_and_keep_separate_records(self):
@@ -100,12 +100,12 @@ class CalibrationWriteIntegrationTests(unittest.TestCase):
             token = self.app.measurements.begin(target, measurement_point)
             self.app.measurements.complete(token, b'original\r\n', value, unit)
             self.assertEqual(self.ate(f'CAL_MEASUREMENT_{target}? {measurement_point}'), value.lstrip('+'))
-            self.assertTrue(self.ate(f'CAL_WRITE_{target} {measurement_point}').startswith('OK:CAL_WRITE:'))
+            self.assertEqual(self.ate(f'CAL_WRITE_{target} {measurement_point}'), '1347.300048828125')
             value8 = struct.pack('>f', float(value)).hex().upper()
             self.assertIn(build_frame('AD', (type_point + value8).encode()), self.uart.tx_log)
         for target, _, product_point, _, _, value in cases:
             value8 = struct.pack('>f', float(value)).hex().upper()
-            self.assertEqual(self.ate(f'AR_READ_{target} {product_point}'),
+            self.assertEqual(self.ate(f'AR_NF_READ_{target} {product_point}'),
                              '1')
         self.assertEqual(self.scenario.handled_command_count, 7)
 
@@ -115,8 +115,8 @@ class CalibrationWriteIntegrationTests(unittest.TestCase):
                            ScenarioStep.ack_response('AR', AR_RESPONSE))
         self.assertEqual(self.ate('TEST_START'), 'OK')
         self.assertEqual(self.ate('INFO_REFRESH'), 'OK')
-        self.assertEqual(self.ate('AR_READ_BATT_CHG A'), '2')
-        self.assertEqual(self.ate('AR_READ_BATT_CHG A'), '1')
+        self.assertEqual(self.ate('AR_NF_READ_BATT_CHG A'), '2')
+        self.assertEqual(self.ate('AR_NF_READ_BATT_CHG A'), '1')
 
     def test_verify_commands_are_disabled_without_nf55g_transmission(self):
         self.set_up_sample()

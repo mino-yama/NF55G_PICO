@@ -1,0 +1,6 @@
+{
+  "command": "python -B -m unittest discover -s tests -v",
+  "returncode": 0,
+  "hardware_test": false,
+  "pico_deployed": false
+}

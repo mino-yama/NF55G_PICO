@@ -390,6 +390,10 @@ class FixtureApp:
                 return 'ERR:CAL_READBACK_DISABLED'
             if self._comm_busy():
                 return 'ERR:BUSY'
+            if parsed.name == 'AR_NF_READ':
+                return self.calibration_write.readback_nf55(*parsed.payload)
+            if parsed.name == 'AD_READ':
+                return self.calibration_write.read_calculated(*parsed.payload)
             return self.calibration_write.readback(*parsed.payload)
         if parsed.category == "REFRESH":
             return self._record_result(self.dispatcher.execute_refresh(parsed.name, parsed.payload))

@@ -1,0 +1,138 @@
+"""AD mA/mV改版の親Pico段階配置。製品UART指令は送信しない。"""
+import argparse, hashlib, json, time, zipfile
+from pathlib import Path
+from mpremote.transport_serial import SerialTransport
+
+BASE=Path(__file__).resolve().parent
+ROOT=BASE.parents[1]
+OUT=BASE/'Deployment_Rev2'
+UID='2d35a1e11ac125e3'
+REV='NF55G_Pico_20261202_AD_milli_Rev0'
+STAGE='/_ad_milli_stage_20261202_rev0'
+BACKUP='/_ad_milli_before_20261202_rev0'
+TARGETS=['/src/calibration_write.py','/src/calibration_guard.py']
+HEADER="""import os,sys,machine,binascii,json,hashlib,gc
+assert binascii.hexlify(machine.unique_id()).decode()=='2d35a1e11ac125e3'
+def digest(path):
+ h=hashlib.sha256()
+ with open(path,'rb') as f:
+  while True:
+   b=f.read(512)
+   if not b:break
+   h.update(b)
+ return binascii.hexlify(h.digest()).decode()
+def exists(path):
+ try:os.stat(path);return True
+ except OSError as e:
+  if e.args[0]==2:return False
+  raise
+"""
+sha=lambda b:hashlib.sha256(b).hexdigest()
+def save(name,obj):
+ (OUT/name).write_text(json.dumps(obj,ensure_ascii=False,indent=2),encoding='utf-8')
+
+def main():
+ action=argparse.ArgumentParser();action.add_argument('action',choices=['prepare','apply','verify']);args=action.parse_args()
+ if args.action=='prepare':OUT.mkdir(exist_ok=False)
+ assert OUT.is_dir()
+ archive=BASE/(REV+'.zip')
+ assert sha(archive.read_bytes())=='3510566580d9f23768f60cfe8a29141fd5fee4d73a7911b138ec06c33a14e02c'
+ with zipfile.ZipFile(archive) as z:
+  assert z.testzip() is None
+  manifest=json.loads(z.read('manifest.json'))
+  payload={p:z.read('payload'+p) for p in TARGETS}
+  snapshot={'/'+e['path']:e['sha256'] for e in manifest['files']}
+ for p,data in payload.items():assert sha(data)==snapshot[p]
+ t=SerialTransport('COM14',timeout=2)
+ resume=False
+ def run(code):
+  out,err=t.exec_raw(code,timeout=45)
+  with (OUT/(args.action+'_operations.jsonl')).open('a',encoding='utf-8') as log:
+   log.write(json.dumps({'code':code,'stdout':out.decode('utf-8','replace'),'stderr':err.decode('utf-8','replace')},ensure_ascii=False)+'\n')
+  if err:raise RuntimeError(err.decode('utf-8','replace'))
+  return out.decode('utf-8','replace')
+ def get(expr):
+  s=run("print('__JSON__'+json.dumps("+expr+")+'__END__')")
+  return json.loads(s.rsplit('__JSON__',1)[1].split('__END__')[0])
+ try:
+  t.enter_raw_repl(soft_reset=False)
+  run(HEADER+"\napp=getattr(sys.modules.get('src.main'),'active_app',None)")
+  resume=get('app is not None')
+  if args.action=='prepare':
+   state=get("{'app_present':app is not None,'trial':app.logger.trial_id if app else None,'active':app.logger.active if app else None,'test_running':app.logger.test_running if app else None,'queue':len(app.logger.queue) if app else None,'comm_busy':app._comm_busy() if app else None,'sd_status':app.logger.sd_status if app else None,'drop':app.logger.drop_count if app else None,'server_tx':bool(app.server.tx) if app and app.server else None,'server_pending':len(app.server.pending) if app and app.server else None}")
+   save('Before_Runtime.json',state)
+   run("assert app is not None and not app._comm_busy()\nassert not app.server.tx and not app.server.pending\nif app.logger.active or app.logger.test_running:\n assert app.execute_ate_line('TEST_END')=='OK'\nassert not app.logger.active and not app.logger.test_running\nassert app.logger.sd_sink.file is None")
+   save('Trial_Close.json',{'trial':state['trial'],'closed_for_update':state['active'] or state['test_running'],'response':'OK' if state['active'] or state['test_running'] else 'already idle','product_commands_sent':False})
+   run('assert app is not None\nassert not app._comm_busy() and not app.logger.active and not app.logger.test_running\nassert not app.logger.queue\nassert not app.server.tx and not app.server.pending')
+   paths=get("['/src/'+n for n in os.listdir('/src') if n.endswith(('.py','.mpy'))]+['/'+n for n in os.listdir('/') if n.endswith(('.py','.mpy')) and not os.stat('/'+n)[0]&0x4000]")
+   before=get('{p:digest(p) for p in '+repr(paths)+'}')
+   for p in paths:
+    data=t.fs_readfile(p);assert sha(data)==before[p]
+    dest=OUT/'backup'/p.lstrip('/');dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(data)
+   assert before==get('{p:digest(p) for p in '+repr(paths)+'}')
+   expected=dict(before)
+   for p,data in payload.items():
+    dest=OUT/'payload'/p.lstrip('/');dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(data);expected[p]=sha(data)
+   diffs={p:{'device':h,'snapshot':snapshot.get(p)} for p,h in before.items() if snapshot.get(p)!=h and p not in TARGETS and p!='/src/config.py'}
+   record={'uid':UID,'port':'COM14','release':REV,'before':before,'expected':expected,'state':state,'dependency_differences':diffs,'config_preserved':True,'product_commands_sent':False}
+   save('Preparation.json',record)
+   print(json.dumps({'prepared':True,'files':len(before),'state':state,'dependency_differences':diffs},ensure_ascii=False,indent=2),flush=True)
+   return
+  prep=json.loads((OUT/'Preparation.json').read_text(encoding='utf-8'))
+  if args.action=='apply':
+   assert not (OUT/'Applied.json').exists()
+   assert set(snapshot).issubset(prep['before']), 'Missing application files'
+   assert all(info['snapshot'] is None and not p.startswith('/src/') for p,info in prep['dependency_differences'].items()), 'Changed application dependency'
+   save('Dependency_Review.json',{'application_files_matched_except_config_and_two_update_targets':True,'preserved_extra_root_files':list(prep['dependency_differences']),'preserved_total_files':len(prep['before'])})
+   run('assert app is not None\nassert not app._comm_busy() and not app.logger.active and not app.logger.test_running\nassert not app.logger.queue\nassert not app.server.tx and not app.server.pending')
+   assert get('{p:digest(p) for p in '+repr(list(prep['before']))+'}')==prep['before']
+   t.enter_raw_repl(soft_reset=True);resume=False;run(HEADER)
+   assert get('{p:digest(p) for p in '+repr(list(prep['before']))+'}')==prep['before']
+   run('assert not exists('+repr(STAGE)+') and not exists('+repr(BACKUP)+')\nos.mkdir('+repr(STAGE)+');os.mkdir('+repr(STAGE+'/src')+')\nos.mkdir('+repr(BACKUP)+');os.mkdir('+repr(BACKUP+'/src')+')')
+   for p,data in payload.items():
+    t.fs_writefile(STAGE+p,data)
+    run('assert digest('+repr(STAGE+p)+')=='+repr(sha(data))+'\ngc.collect()\nwith open('+repr(STAGE+p)+',"rb") as f: compile(f.read(),'+repr(p)+',"exec")')
+   swap='before='+repr(prep['before'])+'\nafter='+repr({p:sha(b) for p,b in payload.items()})+'\nstage='+repr(STAGE)+'\nbackup='+repr(BACKUP)+"""
+for p in before:assert digest(p)==before[p]
+saved=[];installed=[]
+try:
+ for p in after:
+  os.rename(p,backup+p);saved.append(p)
+  os.rename(stage+p,p);installed.append(p)
+  assert digest(p)==after[p]
+except Exception:
+ for p in reversed(installed):os.rename(p,stage+p)
+ for p in reversed(saved):os.rename(backup+p,p)
+ raise
+if hasattr(os,'sync'):os.sync()
+"""
+   run(swap)
+   for p,data in payload.items():
+    b=t.fs_readfile(p);assert b==data
+    dest=OUT/'readback'/p.lstrip('/');dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(b)
+   hashes=get('{p:digest(p) for p in '+repr(list(prep['expected']))+'}')
+   assert hashes==prep['expected']
+   save('Applied.json',{'status':'WRITTEN_READBACK_VERIFIED','hashes':hashes,'device_backup':BACKUP,'files_written':TARGETS,'config_preserved':True,'product_commands_sent':False})
+   t.exec_raw_no_follow('import machine;machine.reset()')
+   print('TWO_FILES_WRITTEN_AND_ALL_HASHES_VERIFIED; RESET_SUBMITTED',flush=True)
+   return
+  if args.action=='verify':
+   assert (OUT/'Applied.json').exists()
+   assert resume,'Normal startup did not create active_app'
+   run('assert not app._comm_busy() and not app.logger.active and not app.logger.test_running')
+   hashes=get('{p:digest(p) for p in '+repr(list(prep['expected']))+'}')
+   assert hashes==prep['expected']
+   run("from src.calibration_write import encode_ad_value,ar_reference_reply\nfrom src.calibration_acquisition import measurement_reply\nfrom src.calibration_measurement import CalibrationMeasurements\nfrom src.calibration_guard import check_value\nfrom src import config\nassert binascii.hexlify(encode_ad_value('0.8075',scale=1000))==b'4449e000'\nassert binascii.hexlify(encode_ad_value('1.85',scale=1000))==b'44e74000'\nassert check_value('BATT_CHG','B','0.8075',encode_ad_value('0.8075',scale=1000),scale=1000) is None\nassert check_value('BATT_CHG','B','0.9000000001',encode_ad_value('0.9000000001',scale=1000),scale=1000)=='RANGE'\nprobe=CalibrationMeasurements();probe.start_trial();token=probe.begin('BATT_CHG','B');probe.complete(token,b'raw','-0.8075','mV')\nassert measurement_reply(probe,token)=='0.8075'\nassert probe.get(token)['value_text']=='-0.8075'\nassert ar_reference_reply('00000000')=='0'\ndel probe;gc.collect()")
+   state=get("{'uid':binascii.hexlify(machine.unique_id()).decode(),'idn':app.execute_ate_line('*IDN?'),'sd_status':app.logger.sd_status,'drop':app.logger.drop_count,'active':app.logger.active,'test_running':app.logger.test_running,'comm_busy':app._comm_busy(),'calibration_enabled':config.CALIBRATION_SAMPLE_ENABLED,'serial_check_enabled':config.CALIBRATION_SAMPLE_SERIAL_CHECK_ENABLED,'terminator':config.ATE_RESPONSE_TERMINATOR}")
+   record={'status':'REBOOT_HASH_AND_RAM_CHECK_VERIFIED','uid':UID,'port':'COM14','release':REV,'hashes':hashes,'state':state,'config_preserved':True,'ram_checks_passed':True,'product_commands_sent':False}
+   save('Verification.json',record);print(json.dumps({k:v for k,v in record.items() if k!='hashes'},ensure_ascii=False,indent=2),flush=True)
+ finally:
+  if resume:
+   t.exec_raw_no_follow('app.run()')
+   time.sleep(1)
+   data=t.serial.read(t.serial.in_waiting)
+   (OUT/(args.action+'_resume_output.bin')).write_bytes(data)
+   if b'Traceback' in data:raise RuntimeError(data.decode('utf-8','replace'))
+  t.close()
+  save(args.action+'_Session_Closed.json',{'app_resume_submitted':resume,'port_closed':True})
+if __name__=='__main__':main()

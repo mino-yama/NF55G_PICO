@@ -1,0 +1,11 @@
+test_ad_input_is_unscaled_and_calc_is_encoded_as_ascii_hex (__main__.SimulationChecks.test_ad_input_is_unscaled_and_calc_is_encoded_as_ascii_hex) ... ok
+test_ar_model_loses_fraction_before_pico (__main__.SimulationChecks.test_ar_model_loses_fraction_before_pico) ... ok
+test_measurement_and_query_keep_all_decimal_places (__main__.SimulationChecks.test_measurement_and_query_keep_all_decimal_places) ... ok
+test_photo_replay_returns_exact_calc_bytes_without_numeric_decode (__main__.SimulationChecks.test_photo_replay_returns_exact_calc_bytes_without_numeric_decode) ... ok
+test_query_is_silent_and_every_ate_reply_is_cr_terminated (__main__.SimulationChecks.test_query_is_silent_and_every_ate_reply_is_cr_terminated) ... ok
+test_six_points_complete_entire_program (__main__.SimulationChecks.test_six_points_complete_entire_program) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+OK

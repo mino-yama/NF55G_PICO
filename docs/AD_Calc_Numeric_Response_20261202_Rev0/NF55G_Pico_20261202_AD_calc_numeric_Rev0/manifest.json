@@ -1,0 +1,448 @@
+{
+  "revision": "NF55G_Pico_20261202_AD_calc_numeric_Rev0",
+  "date": "2026-12-02",
+  "status": "development output; not deployed",
+  "payload": [
+    {
+      "target": "/src/calibration_write.py",
+      "bytes": 13525,
+      "sha256": "50fd9f53021282835c233590e3c00d30f73422eb4fe3e8871144fb218b335582",
+      "expected_before_sha256": "5b0c2408fac2e3135faac85ee3f09efb464ea2e4dd90f1233637ef84e838ac65"
+    }
+  ],
+  "source_snapshot": [
+    {
+      "path": "src/__init__.py",
+      "bytes": 173,
+      "sha256": "e24338d23aacaf2264623fd733a269d8cfcf5b0cb3c0c20d44a27526b03565e3"
+    },
+    {
+      "path": "src/ate_server.py",
+      "bytes": 2729,
+      "sha256": "2baab034e84f39f1a4bdebf207545fd27659548098393d2060a0682b11646564"
+    },
+    {
+      "path": "src/ate_uart.py",
+      "bytes": 1542,
+      "sha256": "06ff03efce6b4414b062390a05d890d1f9830e1fb72d5d0c623b58456bc970d9"
+    },
+    {
+      "path": "src/cache_manager.py",
+      "bytes": 2456,
+      "sha256": "316894ed9608d7c50625752b536db7c4c057d6330298ac457cd1c1a775da4cea"
+    },
+    {
+      "path": "src/calibration_acquisition.py",
+      "bytes": 13671,
+      "sha256": "9283e6ad726e001e5ef58a2e9b94d04ef866c69f5e15b8ae41e96fa90e70cdfe"
+    },
+    {
+      "path": "src/calibration_guard.py",
+      "bytes": 3090,
+      "sha256": "7241038651656a57c545c9a8d144183f7fe878ab95c3abfbd1be52da46ffa07e"
+    },
+    {
+      "path": "src/calibration_measurement.py",
+      "bytes": 6238,
+      "sha256": "96c6fc6f5f427ad17d4ab648d35602962527580069aa3a3918686639b9da8728"
+    },
+    {
+      "path": "src/calibration_write.py",
+      "bytes": 13525,
+      "sha256": "50fd9f53021282835c233590e3c00d30f73422eb4fe3e8871144fb218b335582"
+    },
+    {
+      "path": "src/command_dispatcher.py",
+      "bytes": 14890,
+      "sha256": "b76f66a52d98a9e1bd432079f2b8fa63987ac256beada8e58b7beff5dca80704"
+    },
+    {
+      "path": "src/command_parser.py",
+      "bytes": 8854,
+      "sha256": "4b400146ddbb41c7fc081e11f9626c72f94977aff94f979e7f3b8f703c7932df"
+    },
+    {
+      "path": "src/config.py",
+      "bytes": 3538,
+      "sha256": "7ce080658bc7442e2fdbaa773d0f44efdd9edb2e1c32403b8f91af8866bc5ed5"
+    },
+    {
+      "path": "src/diagnostic.py",
+      "bytes": 3231,
+      "sha256": "79f68255eb028de5505c066946a46c235851cd1612e70d3a9e1c93f1e27e01b6"
+    },
+    {
+      "path": "src/external_instrument_contract.py",
+      "bytes": 5302,
+      "sha256": "13e449ab5a00190d4c2e36cd16eb2324d50f2f11547dc4a1fa364d921377b2ac"
+    },
+    {
+      "path": "src/external_instrument_link.py",
+      "bytes": 22954,
+      "sha256": "9efe3a7987eb385c953ac315884dc036cdf6ea0b9591a0dac46da16865e6d1e0"
+    },
+    {
+      "path": "src/external_instrument_pio.py",
+      "bytes": 3500,
+      "sha256": "dbb3e54e81d38177bd04052dde8f0633d530bfc42a4b1abc13487afe1ef4010d"
+    },
+    {
+      "path": "src/external_instrument_relay.py",
+      "bytes": 7360,
+      "sha256": "a1dcb864f87696847f48917cdbdf052cfcd4f53c765a095872b422143a285042"
+    },
+    {
+      "path": "src/frame.py",
+      "bytes": 2467,
+      "sha256": "1d5beff86867c79c8fffe6054f349ba471fab7474b7ea5cd4b8959e99792790a"
+    },
+    {
+      "path": "src/log_filename.py",
+      "bytes": 1028,
+      "sha256": "7f81072fed893463f32fd3a8f64e9af6b69842a875b6d41c8b23a290955673be"
+    },
+    {
+      "path": "src/logger.py",
+      "bytes": 18742,
+      "sha256": "5d517b604c3fe0ddf9d65ed023b42004bf889bdaa5f9454764542d3f168f910f"
+    },
+    {
+      "path": "src/main.py",
+      "bytes": 25727,
+      "sha256": "ffbc4b2d2ea9f835c90d18cc51e9c3db0ead50da921a9f9f951ede8e40bb9828"
+    },
+    {
+      "path": "src/mock_nf55g.py",
+      "bytes": 6911,
+      "sha256": "8194d5580d93c7f67c8206fe9c684e7a2fd111da4294f1a093f25a719f50f5e5"
+    },
+    {
+      "path": "src/models.py",
+      "bytes": 2512,
+      "sha256": "abbc80b2cc065a3d96236e458b61e29bcbd7a732f3e2081dbc0bfb37a21a96b6"
+    },
+    {
+      "path": "src/nf55_command.py",
+      "bytes": 14156,
+      "sha256": "c46b352573f0efbe9a93fbe180031ecb459b9f1f3e43dbb0a43d0f5c406d7579"
+    },
+    {
+      "path": "src/nf55_decode.py",
+      "bytes": 12295,
+      "sha256": "44667f2a0639349c002ea5843db8c1ac846654d12cd0d9a8fd16b2be1e284cc2"
+    },
+    {
+      "path": "src/nf55_event.py",
+      "bytes": 916,
+      "sha256": "affc06a1f8ee27a9459f95cb25cf59ad4bb2b4aedd0481fda8bd113352bce3d0"
+    },
+    {
+      "path": "src/nf55_protocol.py",
+      "bytes": 15843,
+      "sha256": "92f025976a0edbd6046f37be658c7fa24060b564a6cf4f18f6deac4332b7de1b"
+    },
+    {
+      "path": "src/nf55_uart.py",
+      "bytes": 1846,
+      "sha256": "1aa7ece4beef1dae726b31ff000d0ad05680a6857732ebd9f0eee024b86f0b6b"
+    },
+    {
+      "path": "src/pico_clock.py",
+      "bytes": 956,
+      "sha256": "f8bc5096c18871d8e6a5ddffde8e8b27bd9a248f32b027438664737ee3c7278d"
+    },
+    {
+      "path": "src/qr_pio_rx.py",
+      "bytes": 4252,
+      "sha256": "e406026a591d9be4b85d63c2116205259c5539ccf922961df531f3e81aeffeba"
+    },
+    {
+      "path": "src/qr_reader.py",
+      "bytes": 5176,
+      "sha256": "ccf7386376daf709589caa78a3c52f729ec72c7af47ed56ba72dd8c21c55693f"
+    },
+    {
+      "path": "src/qr_write_session.py",
+      "bytes": 9217,
+      "sha256": "89de1aafd7b0a46bdff578a1c86fc1a1afcf01303caa59de75c98f55c43ab944"
+    },
+    {
+      "path": "src/repl_sink.py",
+      "bytes": 3660,
+      "sha256": "5908bfed7d78bf2bfd18cd59e96b53885a34b93e2c5730246eaed521ab29186d"
+    },
+    {
+      "path": "src/rtc_driver.py",
+      "bytes": 6792,
+      "sha256": "7fe2ab36e054a07bb0ae5d77240d1810995c60accf328129f5e97ae6c6026254"
+    },
+    {
+      "path": "src/sd_card.py",
+      "bytes": 8607,
+      "sha256": "d2b87a15f89ca40c28de2ebf8cbcbae4a24a388671641d6b988aee94b1ce9f56"
+    },
+    {
+      "path": "src/sd_sink.py",
+      "bytes": 14013,
+      "sha256": "73831a90e834d06a0ff3ab1fdf28ea8a4d7d0ff01311f830a0cb1ba2b382ed2c"
+    },
+    {
+      "path": "main.py",
+      "bytes": 230,
+      "sha256": "b0b2a60bdabebe7f7f576039755b6e135be3731f9a2470d991b95ca540a21b93"
+    },
+    {
+      "path": "calibration_limits.py",
+      "bytes": 1896,
+      "sha256": "3f78922d31b2bc2dddb93c9d49bfe370ed338fd4adaea01c2283feb403e216f7"
+    },
+    {
+      "path": "manufacturing_parameters.py",
+      "bytes": 1264,
+      "sha256": "8ed832160e8b47927a555556f41dfb13f2b4159153dc8e09359c8ef377e34644"
+    }
+  ],
+  "test_sources": [
+    {
+      "path": "tests/test_ad_calc_numeric_response.py",
+      "sha256": "2635c27a815dea1a0575947f5d43da00046bed84caef76c251eddf6949b2f999"
+    },
+    {
+      "path": "tests/test_ar_ate_uart_output.py",
+      "sha256": "d84ee54a2fc7958b2c63f4fe92b7d56604c91339c81b196b058711140a5864d7"
+    },
+    {
+      "path": "tests/test_ar_decimal_response.py",
+      "sha256": "19fa971cc714168a8029d3a13aac362a58ad83376c2e14adff3acf6edab87a97"
+    },
+    {
+      "path": "tests/test_ar_timing.py",
+      "sha256": "b5a00e3093cf2606acf92f42192cf810c775bffc31e3f98be18ea9737c70089b"
+    },
+    {
+      "path": "tests/test_ate_line_endings.py",
+      "sha256": "9318b9b8ea1cb1f4be3cb851b3147f80a1e4be030e1090a9f1a4715584bf6f51"
+    },
+    {
+      "path": "tests/test_ate_response_terminator.py",
+      "sha256": "2e43a0ec426cb8cc02da3ea467d5be29b476b7845960efb3e69421618b42fa51"
+    },
+    {
+      "path": "tests/test_ate_unread_write_reply.py",
+      "sha256": "4c7eb971054d783cb2df1de3d8ff11cd33e4baadcaa23040fb79b6acd7d84a71"
+    },
+    {
+      "path": "tests/test_battery_check_commands.py",
+      "sha256": "dc7c7bd8d8a6d0b717994ff2ade7ffe59a2f82d5824cbdc514c7a62f4b7c76c4"
+    },
+    {
+      "path": "tests/test_calibration_absolute_write.py",
+      "sha256": "0ec76e255bccbec7e836bcd30c6105a1085b83534e15d63138ae7953c697d488"
+    },
+    {
+      "path": "tests/test_calibration_acquisition.py",
+      "sha256": "2a8dee6c6e7760dc8cc52d0aea4a828a481f670bf913f65d10e79f102d2d25ea"
+    },
+    {
+      "path": "tests/test_calibration_decimal_response.py",
+      "sha256": "dd4222806850dda45a32d2712983df0f74aedbe03d499958e50f9a3be8b38f3d"
+    },
+    {
+      "path": "tests/test_calibration_guard.py",
+      "sha256": "1af15e16fab619dcde84e02cf1022c8499eebe91731351978323ab00e7b0458b"
+    },
+    {
+      "path": "tests/test_calibration_measurement.py",
+      "sha256": "8129ffc6e4bb803d776a47ed783fd3cf7936c53c72c82eca3feda1774ead8a5b"
+    },
+    {
+      "path": "tests/test_calibration_serial_gate.py",
+      "sha256": "df6ec207e34c6a24f89c61d239abdec701895c9fa4eb326db27e662b5be8ce87"
+    },
+    {
+      "path": "tests/test_calibration_write.py",
+      "sha256": "e882a14ee8f91fb8a1b1fa3a2e2d07f86a57f8c4cc8fdb00427207a591506ed3"
+    },
+    {
+      "path": "tests/test_clear_commands.py",
+      "sha256": "7d592b5836acee1b0ee154f72b16d55eca6f6b8ac8ed5ed7bfa7e758d7bf7399"
+    },
+    {
+      "path": "tests/test_control_cache_integration.py",
+      "sha256": "210e98492b6fca3dc56c5a38f8ba56c31242550c40975962fd7015440c843bb0"
+    },
+    {
+      "path": "tests/test_decoder_complete.py",
+      "sha256": "229e0ad42d4bfd269234229e5e9b21d3a90f7564ba6e5cc630b5cd08e0f01d19"
+    },
+    {
+      "path": "tests/test_direct_ad.py",
+      "sha256": "e71e43a9e4a70d31339154f155968279a1881c5fd70ed6ec6d1261837fe369e2"
+    },
+    {
+      "path": "tests/test_erp_commands.py",
+      "sha256": "2d71c98ee872425da12e9eeba331178a55530e1320a0ff528338419d6a8efcdc"
+    },
+    {
+      "path": "tests/test_external_auto_recovery.py",
+      "sha256": "7680efa600f974ec243a68332d8ab3cd1605912337a436d95b54af9836fe9b9c"
+    },
+    {
+      "path": "tests/test_external_instrument_contract.py",
+      "sha256": "472fff7497de715b0313b0fb0bd7be5a87455ad116d7db7732554bac3a79e17e"
+    },
+    {
+      "path": "tests/test_external_instrument_link.py",
+      "sha256": "28e17e1adbb3a4a89b8e0c5dd4bd167d71b13e7da23b046367b822db74669b0e"
+    },
+    {
+      "path": "tests/test_external_instrument_pio.py",
+      "sha256": "f711ab4988c7189163a266bb9ba3024da548dfa1e1ca58519ad494992732b66b"
+    },
+    {
+      "path": "tests/test_external_instrument_relay.py",
+      "sha256": "235f80f6bbdba9e1317720eff0f9e8b8580d78f371ba8b1296a4f79e80de4916"
+    },
+    {
+      "path": "tests/test_external_meter_cdc_fifo.py",
+      "sha256": "e86bfff9f3845f9e44542b29cf8bb4ea23f964f742362279b355a44f05ace09b"
+    },
+    {
+      "path": "tests/test_external_meter_rx_service.py",
+      "sha256": "53a6a82cb448dc7281dd13d00686581539134aa645104db793e8ba96d26ea348"
+    },
+    {
+      "path": "tests/test_external_meter_scpi_validation.py",
+      "sha256": "044c9b7736473f2137fad012f2fba61570e8afaa58c7143b591038565ac709cd"
+    },
+    {
+      "path": "tests/test_external_startup_recovery.py",
+      "sha256": "d02f0357680ecf7e0ddcfb851f3d6a7fc00f4d8470fc9595548381eaa3662ea3"
+    },
+    {
+      "path": "tests/test_frame_cache_decode.py",
+      "sha256": "f89870f95bd65c2aae09adbacd5d32d71742b9b55d9485ef8687550705425ede"
+    },
+    {
+      "path": "tests/test_hardware_layer.py",
+      "sha256": "8cb329ccd5defea46686a732884e22ca66abd9d4f3c45523acf186a88af9f511"
+    },
+    {
+      "path": "tests/test_life_set_commands.py",
+      "sha256": "236b7e319f9e8c0d13c9adbe30b596810dfa1d9b0f61d1b6bf0cbca1ce33acf8"
+    },
+    {
+      "path": "tests/test_log_fd_read_commands.py",
+      "sha256": "b3dd11696c3f267d0f8b50dc74400b6484691974b41fbf6efde51fe5345686e2"
+    },
+    {
+      "path": "tests/test_logger_sd.py",
+      "sha256": "d1de18223820e3c4492799d5c9d0eb63957eef95bf5c2978e200df081bbfa7ff"
+    },
+    {
+      "path": "tests/test_manufacturing_parameters.py",
+      "sha256": "cec068d7c707bbc9d81cf869f6c00fbc16eb84caa09ef4b25348525e5a8da508"
+    },
+    {
+      "path": "tests/test_mock_nf55g.py",
+      "sha256": "5963c77ad2c9f8838764e66d841c276d929319f2a2dd9a59774b1f3c8c86db38"
+    },
+    {
+      "path": "tests/test_nf55_protocol.py",
+      "sha256": "b755ad2594d4e94e3a5a5a0f822734c7ac7954ff8f94d0d4f03707e2bab1957f"
+    },
+    {
+      "path": "tests/test_parameter_item_commands.py",
+      "sha256": "187c9523c7e32d618b1ec9d8a26fb594ea3cae88bac2c9d91aaaa886828131db"
+    },
+    {
+      "path": "tests/test_qr_arm_ate.py",
+      "sha256": "6881d2fd95e77e9ef656fc7e164b5239dc6846a05310384332d62801a4f35a99"
+    },
+    {
+      "path": "tests/test_qr_error_detail.py",
+      "sha256": "2acf343ec5f497f2d89e13eb461b808b7fd3e3a41ef3355c672e1be295d88842"
+    },
+    {
+      "path": "tests/test_qr_integration_capture.py",
+      "sha256": "021fe5dd2ce294d23ea0317ea4da3bb8758d0652c879986bbd2eb63e6b170d35"
+    },
+    {
+      "path": "tests/test_qr_label_profile.py",
+      "sha256": "367bb80705e0075f4a3551a1c34a22abf5f7a2907d34f333685028c7eea9526c"
+    },
+    {
+      "path": "tests/test_qr_latest_ate.py",
+      "sha256": "c86799457240ade237cd3ded375131ca5a312123a8a958d609ae456a4594e06d"
+    },
+    {
+      "path": "tests/test_qr_pio_rx.py",
+      "sha256": "02d44c75d60f64d46d6573b143ff2a011ae906dd1f1a03f8b0d68541221a61ce"
+    },
+    {
+      "path": "tests/test_qr_reader.py",
+      "sha256": "d672eeb969dd0d21156cae529e94f000b41042cf2f3c7c8b7f01f000b6d417f9"
+    },
+    {
+      "path": "tests/test_qr_ss_workflow.py",
+      "sha256": "ff646a4731198438fd4f395a53c683f47303e7f8f97a4b5f34ca12186dbdca51"
+    },
+    {
+      "path": "tests/test_read_cache_integration.py",
+      "sha256": "fe921117e03948d978c7cf9fe7c6be2bd765eb44c7332464d0dd32a9f609a4ef"
+    },
+    {
+      "path": "tests/test_realtime_current_integer.py",
+      "sha256": "c3d8b48040d7da91c6801aacc06297933783d844e4715ba709119c475d46fb02"
+    },
+    {
+      "path": "tests/test_repl_sink.py",
+      "sha256": "47c005cfb327cd7660fb8d754e33f3e03f986f2df24c2916a39e5ebe046b2228"
+    },
+    {
+      "path": "tests/test_rtc_driver.py",
+      "sha256": "15f6277b2f0935275945022cb027a6176ea33ace3626e689fdf7447272905b87"
+    },
+    {
+      "path": "tests/test_rtc_fallback_logging.py",
+      "sha256": "0b1438a295595f4162eba8df855ae64f7b46b0fc102e02b7f08391c9c50d836c"
+    },
+    {
+      "path": "tests/test_runtime_integration.py",
+      "sha256": "71d13eeddcd5b83f0b471f3dcd3d5d7a0d60f6d8bd86ec83a8a409375726fb44"
+    },
+    {
+      "path": "tests/test_sd_cmd0_diagnostics.py",
+      "sha256": "8ad833cdac875a74f409d92eb0c2429b46c18b1141b52723bf9dea307298cc96"
+    },
+    {
+      "path": "tests/test_sd_startup_diagnostic.py",
+      "sha256": "133db684c82897911759c2e37aaded60b6e94729e6fb97e0bbd4a7c81805dd82"
+    },
+    {
+      "path": "tests/test_trial_restart.py",
+      "sha256": "b9fc71fed57c1ad680911f52c905bc3817d47e70dad5511e977455bcec7dda81"
+    },
+    {
+      "path": "tests/test_usb_submcu_probe_log.py",
+      "sha256": "6c05af1e97fbe914dd6602e382ea0304d39949d9c4c550ba3c31565037609ef1"
+    },
+    {
+      "path": "tests/test_usb_submcu_qr_alt_decoder.py",
+      "sha256": "365d6c386c4402207d88d42829574e59ba6a28d1a2e6c4b510a0d43bc311488c"
+    },
+    {
+      "path": "tests/test_usb_submcu_stream.py",
+      "sha256": "c9736e754d52ce6ed71735ee721b252cfb33e9664ddfbbefe4b1e138bb0a746e"
+    }
+  ],
+  "host_mock_tests": 696,
+  "new_tests": 11,
+  "csv_replay_points": 6,
+  "csv_replay_commands": 26,
+  "config_policy": "Preserve deployed /src/config.py and calibration/manufacturing settings. source_snapshot contains repository defaults.",
+  "hardware_tests": "not performed",
+  "nf55g_commands_sent": false,
+  "normal_success_reply": "exact finite float32 as fixed decimal only; configured terminator",
+  "previous_reply_compatibility": "CAL_WRITE and direct AD OK-prefixed success replies replaced by numeric text"
+}

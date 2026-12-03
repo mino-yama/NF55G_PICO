@@ -1,0 +1,18 @@
+{
+  "as_of": "2026-12-02",
+  "monitoring_result": "No COM14 application output captured",
+  "initial_rx_bytes": 0,
+  "initial_dtr": false,
+  "dtr_approval": "User explicitly authorized after stopping trial",
+  "dtr_enabled_attempt": "Opened, then ClearCommError/WinError22 within 0.5s; closed",
+  "latest_inventory": "No serial port or matching/failed Pico USB PnP device observed",
+  "known_offline_responses": {
+    "AD_READ_DISCHG_I_B": "ERR:AD_ARGUMENTS",
+    "AR_READ_without_successful_AD": "ERR:AR_CALC_UNAVAILABLE",
+    "DISCHG_I_B_0_4024": "CAL_WRITE_RANGE then AR_CALC_UNAVAILABLE"
+  },
+  "actual_error_root_cause": "Not established without actual event log",
+  "control_characters_or_commands_sent_to_pico": 0,
+  "firmware_changes": false,
+  "bootselect_identification_pending": true
+}

@@ -18,3 +18,15 @@
 # Preserve picotool's original CR-based progress and device-info output.
 /docs/QR_HOST_ERROR_20261201_Rev0/**/*.log -whitespace
 /docs/QR_HOST_ERROR_20261201_Rev0/REV_Normalization_Candidate_Rev0/Image_Info_Rev0.txt -whitespace
+
+# Preserve Dec 2 deployment evidence and Dec 3 recovery SHA-256 records.
+/docs/AD_Calc_Numeric_Response_20261202_Rev0/** -text
+/docs/AD_Milli_Write_20261202_Rev0/** -text
+/docs/AD_Read_20261202_Rev0/** -text
+/docs/AD_Scale_Rollback_20261202_Rev0/** -text
+/docs/AR_AD_Calc_Reference_20261202_Rev0/** -text
+/docs/AR_AD_Command_Clarification_20261202_Rev0/** -text
+/docs/AR_Calc_Value_Investigation_20261202_Rev0/** -text
+/docs/AR_NF_Read_20261202_Rev0/** -text
+/docs/Calibration_DISCHG_I_B_Recovery_20261203_Rev0/** -text
+/docs/EXT_Query_Value_Deployment_20261202_Rev0/** -text

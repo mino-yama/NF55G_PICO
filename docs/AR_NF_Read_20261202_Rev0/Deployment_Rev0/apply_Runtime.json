@@ -1,0 +1,11 @@
+{
+  "sd": "MOUNT_ERR",
+  "ate_pending": 0,
+  "ate_tx": false,
+  "drop": 0,
+  "test_running": false,
+  "trial": null,
+  "active": false,
+  "busy": false,
+  "queue": 0
+}

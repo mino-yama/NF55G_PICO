@@ -36,7 +36,7 @@ class AbsoluteWriteTests(unittest.TestCase):
                 self.assertEqual(h.app.measurements.get(token)['value_text'],value)
                 reply=h.ate(f'CAL_WRITE_{target} {point}')
                 expected=struct.pack('>f',float(abs(Decimal(value)))).hex().upper()
-                self.assertTrue(reply.startswith('OK:CAL_WRITE:'+expected+':'),reply)
+                self.assertEqual(reply, '1347.300048828125')
                 self.assertIn(build_frame('AD',(type_point+expected).encode()),h.uart.tx_log)
                 self.assertNotIn(build_frame('AR'),h.uart.tx_log)
                 self.assertIn('input='+value,str(h.app.logger.queue))
@@ -46,7 +46,7 @@ class AbsoluteWriteTests(unittest.TestCase):
     def test_negative_direct_current_is_encoded_as_positive_float32(self):
         h=self.sample(ScenarioStep.ack_response('AD',b'4100000144A8699A'))
         value8=struct.pack('>f',1.85).hex().upper()
-        self.assertTrue(h.ate('AD_4_A_-1.85').startswith('OK:AD_WRITE:4:A:'+value8+':'))
+        self.assertEqual(h.ate('AD_4_A_-1.85'), '1347.300048828125')
         self.assertIn(build_frame('AD',('41'+value8).encode()),h.uart.tx_log)
         self.assertNotIn(build_frame('AR'),h.uart.tx_log)
 
@@ -56,7 +56,7 @@ class AbsoluteWriteTests(unittest.TestCase):
         h.app.measurements.complete(token,b'raw','-1.85','mV')
         text=acquisition_id(token)
         self.assertEqual(h.ate('CAL_MEASUREMENT? '+text),'1.85')
-        self.assertEqual(h.ate('CAL_WRITE '+text),'OK:CAL_WRITE')
+        self.assertEqual(h.ate('CAL_WRITE '+text),'1347.300048828125')
         self.assertIn(build_frame('AD',b'413FECCCCD'),h.uart.tx_log)
 
     def test_magnitude_outside_limit_is_not_rounded_into_permission_or_consumed(self):
@@ -78,9 +78,9 @@ class AbsoluteWriteTests(unittest.TestCase):
             ar=AR_RESPONSE[:84]+b'000001'+ref+AR_RESPONSE[98:]
             h=self.sample(ScenarioStep.ack_response('AD',b'4100000144A8699A'),
                           ScenarioStep.ack_response('AR',ar))
-            self.assertTrue(h.ate('AD_4_A_-1.85').startswith('OK:AD_WRITE:'))
+            self.assertEqual(h.ate('AD_4_A_-1.85'), '1347.300048828125')
             self.assertEqual(h.scenario.handled_command_count,2)
-            self.assertEqual(h.ate('AR_READ_BATT_CHG A'),str(int(ref,16)))
+            self.assertEqual(h.ate('AR_NF_READ_BATT_CHG A'),str(int(ref,16)))
             self.assertEqual(h.scenario.handled_command_count,3)
             self.assertIsNone(h.app.cache.get('AR'))
             self.assertEqual(h.ate('AD_VERIFY_BATT_CHG A'),'ERR:VERIFY_DISABLED')

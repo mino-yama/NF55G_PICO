@@ -1,0 +1,38 @@
+AD calc_value 数値単独返却 FW配置結果 / 2026-12-02
+
+状態: 書込み・再起動・全件照合・実MicroPython RAM検証完了。通常常駐再開要求後にTracebackなし、ポート開放済み。
+配布ID: NF55G_Pico_20261202_AD_calc_numeric_Rev0
+対象: COM14 / UID 2d35a1e11ac125e3
+更新対象: /src/calibration_write.py 1件。
+配置後SHA-256: 50fd9f53021282835c233590e3c00d30f73422eb4fe3e8871144fb218b335582
+個体設定/src/config.py保持SHA-256: 516aa258cfa737338e7e56d37e1bbe485eb5c1430336584654c25119fc886dbf
+
+確認できた事実
+- 親PicoをUSB UIDとmachine.unique_idで一致確認。
+- 書込み前51個のPythonファイルをPCへ退避・SHA照合。試行T001575のTEST_END応答OKと試行・ログファイル終了を確認。ただし書込み前SDはMOUNT_ERR/drop563で、ログ完全性は未確認。
+- 配布ZIPのSHA-256/CRCを確認し、ZIP内payloadを使用。通常アプリの依存ファイルは対象・個体設定を除いてsnapshotと一致。既存rootの退避・診断ファイルも保持。
+- StageでSHA・実MicroPython構文・数値変換を確認後、1ファイルを切替え。読戻し一致・全51件SHA照合後にリセット。
+- 再起動後も全51件が期待値と一致。更新対象以外は書込み前から不変。校正有効True／号機照合False／ATE終端CR／AR T2=100msを保持。
+- 実機RAMに隔離した疑似Protocol・Cache・Logger・ATE UARTを作成。AD入力0.8170→423F5126E9（1000倍なし）を確認し、実NF55G UARTへのAD/AR送信なし。
+- 疑似AD成功5件＋負ゼロを実FW共通処理へ通し、1バイト分割ATE出力が数値だけ＋CRとなることを確認：
+  803.5341796875<CR>
+  1890.510986328125<CR>
+  7943.52734375<CR>
+  4950.0<CR>
+  43748.1171875<CR>
+  -0.0<CR>
+- NaN・Inf・不正HEXの3件はERR:AD_WRITE_RESPONSE:AMBIGUOUS=1、ログもambiguous=1。隔離Mock Transactionは計9件。ADC/HEX/受信フレームのログ保持、DMM照会0.8170維持、AR整数7返却を確認。
+- 初回RAM検証で検証用ProbeMeasurementsのdiscardメソッド不足を検出。Mockを補い再実行で上記検証完了。実FWは変更していない。初回ログも保持。
+- 検証用一時データを解放後にapp.run()を再開。直後の受信にTracebackなし、COM14開放済み。
+
+再起動後状態
+IDN=NF55G_PICO_FIXTURE,Rev.0、SD=OK、drop=0、試行なし・通信待機。
+
+SD未解決事項
+書込み前MOUNT_ERR/drop563を記録。再起動後SD OK/drop0は過去の563件の回復・原因解消を意味しない。SDフォーマット・削除・ログ修復は行っていない。
+
+検証範囲・残課題
+同一配布物のHost Unit/Mock NF55G696件、新規11試験、実CSV6点26コマンド再生成功に加え、今回実機MicroPythonの構文・SHA・隔離Mock/ATEバイト検証を完了。実製品AD/AR、実ATEでの受信・採用、校正精度・保持・量産複合Timingは未確認。既存AR timeout・小数仕様・製品停止原因等は継続。製品PASS判定は行わない。
+
+証跡
+Preparation.json / Applied.json / Verification.json / verify_Session_Closed.json / Trial_Close.json / Dependency_Review.json / 各operations.jsonl / backup/ / payload/ / readback/。

@@ -1,0 +1,38 @@
+{
+  "src/calibration_write.py": {
+    "before": "d6d36f38a99c58da73500b994e12cdc236dfa69c98d42f198591e0fb51aae278",
+    "restored": "5b0c2408fac2e3135faac85ee3f09efb464ea2e4dd90f1233637ef84e838ac65"
+  },
+  "src/calibration_guard.py": {
+    "before": "09e1177e63090804eea6dcce70d2c3c9bae29f7659cc2b9e9ca5bee1b39abf76",
+    "restored": "7241038651656a57c545c9a8d144183f7fe878ab95c3abfbd1be52da46ffa07e"
+  },
+  "tests/test_calibration_absolute_write.py": {
+    "before": "ee1501b72bb661de01f1a40dc44937d659e7ea264fadea50df7f093e301b3194",
+    "restored": "6785936f998386ca463c590bbb2e237cb29326a960e8b045761886e5dc45dc65"
+  },
+  "tests/test_direct_ad.py": {
+    "before": "b7b6c4d1d46ba004e08dfca4b381708c21f97540d91e46be1a6e818b01c2a0e5",
+    "restored": "6cea39f3484e348b5ef5c0b68b7c4776978d3c14c4d222bf57a1c9893badf668"
+  },
+  "tests/test_calibration_write.py": {
+    "before": "ae1dd9cee5e3109da252fba96b7ec4ee07367de5fcd3077ecefd33b11158d747",
+    "restored": "4412d4fc0ff6667217286fc80053e998a52bb5b6951768ce1bd8c2672a76ecee"
+  },
+  "tests/test_calibration_guard.py": {
+    "before": "72d936801c6ccbe3e4c763cfe75c4ac5c49277056e69694b9993fe21326701ef",
+    "restored": "d90461207d9da70d53fafeef87820479cb272b9be112a28123cc85c900a2c3ec"
+  },
+  "tests/test_calibration_serial_gate.py": {
+    "before": "3e7b6dc7be136f545874992ff60d4bec45defb76339ef76a52c8c1ad05aacb5d",
+    "restored": "2547bdcfd826b0be511a6513d0b8d8fe789b60350cb12622ff0a78072d6df986"
+  },
+  "tests/test_ate_unread_write_reply.py": {
+    "before": "067687edb949e81fd810f26acb582091f8cb58d43b84cb1c9b1024a445cc7e3c",
+    "restored": "c6aff379aa627b18ea266326a23e8d193134d5f02d29d557a40b6f72fafb5f70"
+  },
+  "tests/test_external_instrument_link.py": {
+    "before": "4cd176369c8019134c14165d972813c4cd5da94e4c555c21648226fe99b7d87a",
+    "restored": "df6fc73c7930586f2946e9fa1caec28a57ea48f658053db42fd81d333f272aee"
+  }
+}

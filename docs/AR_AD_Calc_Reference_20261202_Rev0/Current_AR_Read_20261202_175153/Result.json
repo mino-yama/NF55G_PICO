@@ -1,0 +1,28 @@
+{
+  "started_jst": "2026-12-02T17:51:53.258092+09:00",
+  "results": {
+    "AR_READ_DISCHG_I B": "ERR:CAL_NO_ACTIVE_TRIAL",
+    "AR_READ_DISCHG_I A": "ERR:CAL_NO_ACTIVE_TRIAL",
+    "AR_READ_BATT_CHG B": "ERR:CAL_NO_ACTIVE_TRIAL",
+    "AR_READ_BATT_CHG A": "ERR:CAL_NO_ACTIVE_TRIAL",
+    "AR_READ_BATT_V A": "ERR:CAL_NO_ACTIVE_TRIAL",
+    "AR_READ_BATT_V B": "ERR:CAL_NO_ACTIVE_TRIAL"
+  },
+  "soft_reset": false,
+  "firmware_changed": false,
+  "implementation_sha256": "5068a50486fe5d2a818624270308f52e00c3bd1f132c8330c2f010494a13e653",
+  "state": {
+    "active": false,
+    "ate_pending": 0,
+    "references": {},
+    "ate_tx": false,
+    "comm_busy": false,
+    "trial": null,
+    "test_running": false
+  },
+  "status": "completed",
+  "nf55g_commands_sent": 0,
+  "resume_traceback": false,
+  "app_resume_submitted": true,
+  "port_closed": true
+}

@@ -1,0 +1,42 @@
+{
+  "trial": "T001575",
+  "unit_serial": "000832",
+  "fw_rev": "S1.14B",
+  "results": {
+    "AR_READ_DISCHG_I A": "43.0",
+    "AR_READ_DISCHG_I B": "0.0",
+    "AR_READ_BATT_V A": "7.0",
+    "AR_READ_BATT_V B": "4.0",
+    "AR_READ_ACDC12V_V A": "11.0",
+    "AR_READ_ACDC12V_V B": "4.0",
+    "AR_READ_BATT_CHG A": "1.0",
+    "AR_READ_BATT_CHG B": "0.0",
+    "AR_READ_12VOUT_V A": "11.0",
+    "AR_READ_12VOUT_V B": "4.0"
+  },
+  "initial_errors": {
+    "AR_READ_BATT_CHG A": "ERR:AR_READ_TIMEOUT",
+    "AR_READ_BATT_CHG B": "ERR:BUSY",
+    "AR_READ_12VOUT_V A": "ERR:BUSY",
+    "AR_READ_12VOUT_V B": "ERR:BUSY"
+  },
+  "retry_results": {
+    "AR_READ_BATT_CHG A": "1.0",
+    "AR_READ_BATT_CHG B": "0.0",
+    "AR_READ_12VOUT_V A": "11.0",
+    "AR_READ_12VOUT_V B": "4.0"
+  },
+  "state_after": {
+    "drop": 0,
+    "test_running": false,
+    "trial": "T001575",
+    "active": false,
+    "busy": false,
+    "sd": "OK"
+  },
+  "product_write_sent": false,
+  "test_end": "OK",
+  "app_resume_submitted": true,
+  "port_closed": true,
+  "method": "Pico execute_ate_line; actual NF55G AR transactions; physical ATE wire reception not tested"
+}

@@ -11,7 +11,7 @@ class ARAteUARTOutputTests(unittest.TestCase):
         clock=FakeClock()
         scenario=MockNF55GScenario([step])
         nf=MockUART(clock=clock,scenario=scenario)
-        ate=BytePort(b'AR_READ_BATT_CHG B\r',max_write=1)
+        ate=BytePort(b'AR_NF_READ_BATT_CHG B\r',max_write=1)
         app=FixtureApp(ate_uart=ate,nf55_uart=nf,clock=clock,calibration_sample_enabled=True)
         self.assertEqual(app.execute_ate_line('TEST_START'),'OK')
         app.cache.validate('INFO',{'FW_REV':'S1.14B','UNIT_SERIAL':'000001'},'D5')
@@ -33,5 +33,5 @@ class ARAteUARTOutputTests(unittest.TestCase):
     def test_invalid_ref_sends_error_without_raw_frame_or_numeric_zero(self):
         app,ate,nf,scenario=self.fixture(ScenarioStep.ack_response('AR',b'0003D100000G00'*10))
         for _ in range(100):app.service_once()
-        self.assertEqual(bytes(ate.tx),b'ERR:AR_READ_RESPONSE\r')
+        self.assertEqual(bytes(ate.tx),b'ERR:AR_NF_READ_RESPONSE\r')
         self.assertEqual(scenario.handled_command_count,1)

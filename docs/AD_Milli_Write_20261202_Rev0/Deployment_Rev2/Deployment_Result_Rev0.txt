@@ -1,0 +1,28 @@
+Pico AD単位変換改版 配置結果 / 2026-12-02
+
+結果: 書込み・再起動・照合・実機RAM確認完了。通常常駐再開要求後にTracebackなし、COM14開放済み。
+配布ID: NF55G_Pico_20261202_AD_milli_Rev0
+対象: COM14 / UID 2d35a1e11ac125e3
+
+変更: /src/calibration_write.py、/src/calibration_guard.pyの2件。NF55G AD書込み時だけA/Vの絶対値を1000倍し、mA/mVのfloat32 HEX8へ変換する。ATE取得・照会値の倍率は維持。
+
+確認できた事実
+- 配布ZIPのSHA-256とCRCを確認し、ZIP内payloadを使用して書込み。
+- 書込み前に本体の全51個のPythonファイルをPCへ退避し、SHA-256一致を確認。通常アプリ38件の依存ファイルは、更新2件・個体設定を除いて配布snapshotと一致。既存の退避・診断用rootファイル13件は保持。
+- 開いていた試行T001559をTEST_END=OKで正常終了。SDファイルclose済み。終了証跡は../Deployment_Rev1/Trial_Close.json、prepare_operations.jsonlを参照。
+- 2件をstageへ転送・実機MicroPython構文検査後に切替え、実ファイル読戻し一致。変更前2件は本体/_ad_milli_before_20261202_rev0へも退避。
+- 再起動後、全51件のSHA-256が期待値と一致。変更対象以外は変更なし。
+- /src/config.pyのSHA-256保持: 516aa258cfa737338e7e56d37e1bbe485eb5c1430336584654c25119fc886dbf
+- 実行中の校正機能=True、号機限定照合=False、ATE終端=CRを保持。
+- 実機RAMで0.8075→807.5mA（4449E000）、1.85→1850mA（44E74000）、B点0.8075許可・0.9000000001拒否、ATE照会0.8075維持、符号付き内部Cache保持、ARゼロ返却を確認。製品UARTへAD/AR等の指令は送信していない。
+- 起動IDN=NF55G_PICO_FIXTURE,Rev.0（既存の応答版表示を維持）、SD=OK、ログ欠落=0、試行終了・通信待機を確認。
+- 実機RAM確認後app.run()で通常常駐を再開し、直後の受信にTracebackなし。監視プロセスは起動せず、COM14を開放。
+
+テスト
+配布ソースのHost Unit Test/Mock NF55G全690件成功（配布時のPackage_Host_Mock_Tests_Rev0.log）。今回は同じ配布物を配置し、実機で追加の構文・SHA・RAM検証を実施。
+
+残Issue・未確認
+実製品AD/AR通信、内部保存、再投入保持、校正精度・量産Timingは未確認。既存D5 ACK_TIMEOUT等は継続。現時点のSD OKは過去のMOUNT_ERR/WRITE_ERR原因解消の証明とは扱わない。量産承認ではない。
+
+証跡
+Preparation.json / Applied.json / Verification.json / Dependency_Review.json / verify_Session_Closed.json / 各operations.jsonl / backup/ / payload/ / readback/

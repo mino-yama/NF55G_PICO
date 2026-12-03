@@ -1,0 +1,213 @@
+NEC Confidential                               18 
+ コマンドとエラーレスポンス送信 
+(1) シーケンスエラーとパラメータエラーが返る可能性があるコマンドは○ 
+(2) PS_ON 時にはシーケンスおよびパラメータエラーを返すことはない 
+コマンド 
+シーケンスエラー 
+パラメータ
+エラー 
+PS_OFF 
+バックアップ
+中 
+バッテリ異
+常時 
+RESTART
+中 
+SC 受信前 
+充電中/禁
+止中 
+SET PARAMETER 
+ 
+○ 
+ 
+ 
+ 
+ 
+○ 
+RESET PARAMETER 
+ 
+○ 
+ 
+ 
+ 
+ 
+ 
+SET ERP 
+ 
+○ 
+ 
+ 
+ 
+ 
+○ 
+SET CLOCK 
+ 
+ 
+ 
+ 
+ 
+ 
+○ 
+SET SERIAL 
+ 
+○ 
+ 
+ 
+ 
+ 
+ 
+SET LIFE 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+BATT CHECK 
+ 
+○ 
+○ 
+ 
+ 
+○ 
+○ 
+CHARGE ON 
+ 
+○ 
+○ 
+ 
+ 
+○ 
+○ 
+CHARGE OFF 
+ 
+○ 
+ 
+ 
+ 
+ 
+○ 
+BACKUP ENABLE 
+○ 
+ 
+ 
+○ 
+ 
+ 
+ 
+BACKUP OFF 
+○ 
+ 
+ 
+○ 
+ 
+ 
+ 
+OUTPUT RESTART 
+○ 
+ 
+ 
+○ 
+ 
+ 
+ 
+GET DATA0 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+GET DATA1 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+GET DATA2 
+○ 
+ 
+ 
+○ 
+○ 
+ 
+ 
+GET DATA3 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+GET DATA4 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+GET DATA5 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ERROR LOG 
+ 
+ 
+ 
+ 
+ 
+ 
+○ 
+OPERATE LOG 
+ 
+ 
+ 
+ 
+ 
+ 
+○ 
+CLEAR DATA 
+ 
+○ 
+ 
+ 
+ 
+ 
+○ 
+CLEAR LOG 
+ 
+○ 
+ 
+ 
+ 
+ 
+○ 
+FW UPDATE 
+ 
+○ 
+ 
+ 
+ 
+ 
+ 
+FW DATA 
+ 
+○ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 

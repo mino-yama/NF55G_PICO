@@ -1,0 +1,1 @@
+COM14 passive monitor initial DTR=False, RX=0 observed. Only own host monitoring process stopped to re-open with DTR=True. No Pico bytes / Ctrl-C / reset sent. Original captures retained.

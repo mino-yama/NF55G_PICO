@@ -1,0 +1,43 @@
+AR_READ 直近AD計算値参考表示 配置結果 / 2026-12-02
+
+完了: 親Picoへ3ファイル配置、再起動後全51件SHA一致、実MicroPython隔離Mockと数値/CR検証、電源再投入後のSD READYと新実装起動を確認。
+対象: COM14 / UID 2d35a1e11ac125e3
+開発配布ID: NF55G_Pico_20261202_AR_calc_reference_Rev0
+
+新しい動作
+CAL_WRITE/直接ADで正常受信したcalc_valueを、同じ試行・INFO製品識別・回路・A/B点に結び付けて保持。
+AR_READ_<回路> <A/B>はこの直近AD応答を小数付き数値だけで参考表示し、NF55GへARを送信しない。
+NF55Gの実読戻し・再計算・EEPROM保存証明と扱わず、ログにCALC_REFERENCE / LAST_AD_RESPONSE / NF55G_TX=0と原AD応答を記録。
+未成功や有効形式の書込み要求の失敗時はERR:AR_CALC_UNAVAILABLE、試行終了・新試行・再起動等で失効。古い値・0で補完しない。
+実NF55G AR診断はAR_NF_READ_<回路> <A/B>へ分離し、従来の待ち時間・整数REF処理を保持。
+
+配置した変更ファイル
+/src/command_parser.py SHA-256=504c35bbb38c27d6f318866c8dd73d3ff55adfeef021c6f533e2fa60807f62e9
+/src/main.py SHA-256=b17e6afdb4541cf534816d3723f86078aa61d61b9595d927cb3ae0bd85e9f400
+/src/calibration_write.py SHA-256=5068a50486fe5d2a818624270308f52e00c3bd1f132c8330c2f010494a13e653
+
+個体設定/src/config.py、校正・製造設定、root/main.pyを保持。変更前51件をPCへ退避し、3件は本体/_ar_calc_reference_before_20261202_rev0にも保持。
+試行T001571は配置前にTEST_END=OKで終了。
+
+確認できた事実
+- 配布ZIP（SHA-256 9b32beb89da6f535db18b7b39390059ca7791d3454b85a51ebd48745d1811d0d）を検証し、ZIP payloadをstageへ配置。各構文検査・stage SHA・数値検査後に切替え、読戻し一致・再起動後全51件SHA一致。
+- 実MicroPythonで隔離Mock AD成功6件を処理後、AR_READと同じreadbackが各値を返し、NF55G送信を増やさないことを確認。ATE出力は数値＋CRのみ。NaN/Inf/不正HEX3件のエラー後は参考値なし。reset後も参考値なし。ログ出所と両ATEコマンドのparserを確認。実NF55Gへの指令は送信していない。
+  806.06219482421875<CR>
+  1889.3746337890625<CR>
+  7955.615234375<CR>
+  4937.45166015625<CR>
+  43748.1171875<CR>
+  -0.0<CR>
+- Host Unit/Mock NF55G全707件成功、新規11試験。直近CSVの28コマンド再生で、AR_READ参考表示4件と、放電A/Bの範囲拒否後unavailableを確認。
+
+SDと電源再投入
+配置前SD OK/drop0。ソフト再起動後CARD_INIT/CMD0 failed:-1でMOUNT_ERR。既存SD_REINITをidle中に1回行ったが同じ結果。フォーマット・削除なし。ユーザーが親Pico/SDの電源を再投入した後、SD OK/READY/drop0を確認。原因解消を断定せず、再投入で復帰した事実として記録。
+電源再投入後の再検証は、新試行が既にactiveのためidle前提で止めた。試行を終了させず、読取り専用の状態確認へ切替えた。
+確認時の試行T001572はactive/test_running=True・comm_busy=False、BATT_CHG Bの参考値804.11181640625をRAMに保持していた。検証終了時は通常常駐再開・COM14開放。
+
+残課題・範囲
+直近AD値の参考表示であり、保存書込み値・小数EEPROM読戻し・再投入保持・実校正精度を保証しない。実ATEの受信/表示はATE側記録との照合が必要。NF55G AR小数形式・旧timeout・SD CMD0と過去欠落の原因は別課題として継続。
+新試行T001572は中止していない。今回エージェントからNF55G製品へのAD/ARは送信していない（実試行中のATEによる指令とは区別）。
+
+証跡
+Preparation.json / Applied.json / Before_PowerCycle_Verification.json / PowerCycle_State.json / SD_Reinit_Result.json / Final_Result_Rev1.json / 各operations.jsonl / backup/ / payload/ / readback/。

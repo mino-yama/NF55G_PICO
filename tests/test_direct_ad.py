@@ -24,14 +24,13 @@ class DirectADTests(unittest.TestCase):
             for point in ('A', 'B'):
                 with self.subTest(target=target, point=point):
                     wire_point = b'1' if point == 'A' else b'2'
-                    response = type_byte + wire_point + b'0000014(*444-+'
+                    response = type_byte + wire_point + b'00000144A8699A'
                     self.sample(ScenarioStep.ack_response('AD', response))
                     self.assertIsNone(self.app.external_link)
                     value = {'DISCHG_I': {'A': 44, 'B': 0.3}, 'BATT_CHG': {'A': 1.85, 'B': 0.5}, 'BATT_V': {'A': 8, 'B': 5}}.get(target, {'A': -1.85, 'B': -1.85})[point]
                     expected = struct.pack('>f', abs(value)).hex().upper()
                     cmd = 'AD_{}_{}_{}'.format(type_byte.decode(), point, value)
-                    self.assertEqual(self.ate(cmd), 'OK:AD_WRITE:{}:{}:{}:1:34282A3434342D2B'.format(
-                        type_byte.decode(), point, expected))
+                    self.assertEqual(self.ate(cmd), '1347.300048828125')
                     self.assertIn(build_frame('AD', type_byte + wire_point + expected.encode()), self.uart.tx_log)
                     self.assertNotIn(build_frame('AR'), self.uart.tx_log)
                     self.assertEqual(self.scenario.handled_command_count, 2)
@@ -65,7 +64,7 @@ class DirectADTests(unittest.TestCase):
             self.ate('CAL_MEASUREMENT_BATT_CHG? ' + point)
         for cache in ('DATA', 'AR', 'STATUS'):
             self.app.cache.refresh_succeeded(cache, {'sentinel': 1}, 'test')
-        self.assertTrue(self.ate('AD_4_A_1.85').startswith('OK:AD_WRITE:'))
+        self.assertEqual(self.ate('AD_4_A_1.85'), '1347.300048828125')
         for cache in ('DATA', 'AR'):
             self.assertIsNone(self.app.cache.get(cache))
         self.assertIsNotNone(self.app.cache.get('STATUS'))
@@ -76,20 +75,20 @@ class DirectADTests(unittest.TestCase):
     def test_manual_write_and_ar_readback_are_separate_ate_operations(self):
         self.sample(ScenarioStep.ack_response('AD', b'4100000144A8699A'),
                     ScenarioStep.ack_response('AR', AR_RESPONSE))
-        self.assertTrue(self.ate('AD_4_A_1.85').startswith('OK:AD_WRITE:'))
+        self.assertEqual(self.ate('AD_4_A_1.85'), '1347.300048828125')
         self.assertEqual(self.scenario.handled_command_count, 2)
-        self.assertEqual(self.ate('AR_READ_BATT_CHG A'),
+        self.assertEqual(self.ate('AR_NF_READ_BATT_CHG A'),
                  '1')
         self.assertIsNone(self.app.cache.get('AR'))
         self.assertEqual(self.ate('TEST_END'), 'OK')
-        self.assertEqual(self.ate('AR_READ_BATT_CHG A'), 'ERR:CAL_NO_ACTIVE_TRIAL')
+        self.assertEqual(self.ate('AR_NF_READ_BATT_CHG A'), 'ERR:CAL_NO_ACTIVE_TRIAL')
 
     def test_ad_timeout_does_not_retry_and_clears_previous_write_record(self):
         self.sample(ScenarioStep.ack_response('AD', b'4100000144A8699A'), ScenarioStep.resp_timeout())
         self.ate('AD_4_A_1.5')
         self.assertEqual(self.ate('AD_4_A_1.85'), 'ERR:AD_WRITE_RESP_TIMEOUT:AMBIGUOUS=1')
         self.assertEqual(self.scenario.handled_command_count, 3)
-        self.assertEqual(self.ate('AR_READ_BATT_CHG A'), 'ERR:AR_READ_TIMEOUT')
+        self.assertEqual(self.ate('AR_NF_READ_BATT_CHG A'), 'ERR:AR_NF_READ_TIMEOUT')
 
     def test_disabled_identity_and_no_trial_gates_send_nothing(self):
         app = FixtureApp()
@@ -111,7 +110,7 @@ class DirectADTests(unittest.TestCase):
         self.sample(ScenarioStep.ack_response('AD', b'4200000144A8699A'),
                     ScenarioStep.ack_response('AR', AR_RESPONSE))
         self.assertEqual(self.ate('AD_4_A_1.85'), 'ERR:AD_WRITE_RESPONSE:AMBIGUOUS=1')
-        self.assertEqual(self.ate('AR_READ_BATT_CHG A'), '1')
+        self.assertEqual(self.ate('AR_NF_READ_BATT_CHG A'), '1')
 
     def test_uart_exception_is_ambiguous_and_never_retried(self):
         self.sample()
@@ -123,7 +122,7 @@ class DirectADTests(unittest.TestCase):
         self.assertEqual(self.ate('AD_4_A_1.85'), 'ERR:AD_WRITE_UART:AMBIGUOUS=1')
         self.assertEqual(len(calls), 1)
         self.assertFalse(calls[0][1]['allow_command_retry'])
-        self.assertEqual(self.ate('AR_READ_BATT_CHG A'), 'ERR:AR_READ_UART:AMBIGUOUS=1')
+        self.assertEqual(self.ate('AR_NF_READ_BATT_CHG A'), 'ERR:AR_NF_READ_UART:AMBIGUOUS=1')
 
 
 if __name__ == '__main__':

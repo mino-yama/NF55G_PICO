@@ -18,8 +18,8 @@ class CalibrationSerialGateTests(unittest.TestCase):
         with patch.object(config, 'CALIBRATION_SAMPLE_SERIAL_CHECK_ENABLED', False):
             h = self.fixture(ScenarioStep.ack_response('AD', AD_RESPONSE),
                              ScenarioStep.ack_response('AR', AR_RESPONSE))
-            self.assertTrue(h.ate('AD_4_A_-1.85').startswith('OK:AD_WRITE:4:A:3FECCCCD:'))
-            self.assertEqual(h.ate('AR_READ_BATT_CHG A'), '1')
+            self.assertEqual(h.ate('AD_4_A_-1.85'), '1347.300048828125')
+            self.assertEqual(h.ate('AR_NF_READ_BATT_CHG A'), '1')
             self.assertEqual(h.scenario.handled_command_count, 3)
 
     def test_false_permits_queried_cache_write_for_other_serial(self):
@@ -28,19 +28,19 @@ class CalibrationSerialGateTests(unittest.TestCase):
             token = h.app.measurements.begin('BATT_CHG', 'A')
             h.app.measurements.complete(token, b'raw', '-1.85', 'mV')
             self.assertEqual(h.ate('CAL_MEASUREMENT_BATT_CHG? A'), '1.85')
-            self.assertTrue(h.ate('CAL_WRITE_BATT_CHG A').startswith('OK:CAL_WRITE:3FECCCCD:'))
+            self.assertEqual(h.ate('CAL_WRITE_BATT_CHG A'), '1347.300048828125')
 
     def test_true_rejects_other_serial_on_write_and_read(self):
         with patch.object(config, 'CALIBRATION_SAMPLE_SERIAL_CHECK_ENABLED', True):
             h = self.fixture()
-            for command in ('AD_4_A_1.85', 'CAL_WRITE_BATT_CHG A', 'AR_READ_BATT_CHG A'):
+            for command in ('AD_4_A_1.85', 'CAL_WRITE_BATT_CHG A', 'AR_NF_READ_BATT_CHG A'):
                 self.assertEqual(h.ate(command), 'ERR:CAL_SAMPLE_IDENTITY')
             self.assertEqual(h.scenario.handled_command_count, 1)
 
     def test_true_still_permits_original_serial(self):
         with patch.object(config, 'CALIBRATION_SAMPLE_SERIAL_CHECK_ENABLED', True):
             h = self.fixture(ScenarioStep.ack_response('AR', AR_RESPONSE), serial='000001')
-            self.assertEqual(h.ate('AR_READ_BATT_CHG A'), '1')
+            self.assertEqual(h.ate('AR_NF_READ_BATT_CHG A'), '1')
 
     def test_false_does_not_bypass_firmware_info_or_serial_validity(self):
         with patch.object(config, 'CALIBRATION_SAMPLE_SERIAL_CHECK_ENABLED', False):
@@ -48,10 +48,10 @@ class CalibrationSerialGateTests(unittest.TestCase):
                                ('S1.14B', '832'), ('S1.14B', 'ABC832')):
                 h = self.fixture(fw=fw, serial=serial)
                 self.assertEqual(h.ate('AD_4_A_1.85'), 'ERR:CAL_SAMPLE_IDENTITY')
-                self.assertEqual(h.ate('AR_READ_BATT_CHG A'), 'ERR:CAL_SAMPLE_IDENTITY')
+                self.assertEqual(h.ate('AR_NF_READ_BATT_CHG A'), 'ERR:CAL_SAMPLE_IDENTITY')
                 self.assertEqual(h.scenario.handled_command_count, 1)
             h.app.cache.invalidate_many(('INFO',))
-            self.assertEqual(h.ate('AR_READ_BATT_CHG A'), 'ERR:CAL_SAMPLE_IDENTITY')
+            self.assertEqual(h.ate('AR_NF_READ_BATT_CHG A'), 'ERR:CAL_SAMPLE_IDENTITY')
 
     def test_false_preserves_a_point_range_rejection(self):
         with patch.object(config, 'CALIBRATION_SAMPLE_SERIAL_CHECK_ENABLED', False):
@@ -63,4 +63,4 @@ class CalibrationSerialGateTests(unittest.TestCase):
         with patch.object(config, 'CALIBRATION_SAMPLE_SERIAL_CHECK_ENABLED', True):
             del config.CALIBRATION_SAMPLE_SERIAL_CHECK_ENABLED
             h = self.fixture()
-            self.assertEqual(h.ate('AR_READ_BATT_CHG A'), 'ERR:CAL_SAMPLE_IDENTITY')
+            self.assertEqual(h.ate('AR_NF_READ_BATT_CHG A'), 'ERR:CAL_SAMPLE_IDENTITY')

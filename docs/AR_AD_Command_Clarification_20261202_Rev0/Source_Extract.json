@@ -1,0 +1,237 @@
+{
+  "NF55192-G_S2.docx": {
+    "sha256": "33dc15addca7006d4268b7dbe782ec5de36c4258c519f36e4f3d190a1f9fddc7",
+    "hits": [
+      {
+        "paragraph": 14,
+        "context": [
+          "前試験の基板の取り扱いに注意すること、特にNF54911-G基板は、製品を裏返して置くとNF54911-G基板にストレスがかかる為置き方に注意すること。",
+          "NF54Gとの違いは、NF55921-G基板を追加してバッテリバックアップ機能を有している点と、マイコンによる通信を行います。",
+          "通信によってモードの変更や、電源内部の情報の変更、補正、内部情報の出力を行いますので、自動試験については、専用のアプリを使用して試験を行って下さい。",
+          "",
+          "部品受入検査",
+          "規格部品受入"
+        ]
+      },
+      {
+        "paragraph": 1041,
+        "context": [
+          "",
+          "",
+          "　7.3電流/電圧の補正",
+          "　　バッテリ充電電流、バッテリ放電電流、バッテリ電圧の3点の補正を行う。",
+          "　　補正は、2点間補正とし、以下の電流/電圧で設定を行う。",
+          "　　※各電流/電圧を実測し実測値を【A】or【B】に入力した後、「SET」で記録する。"
+        ]
+      },
+      {
+        "paragraph": 1042,
+        "context": [
+          "",
+          "　7.3電流/電圧の補正",
+          "　　バッテリ充電電流、バッテリ放電電流、バッテリ電圧の3点の補正を行う。",
+          "　　補正は、2点間補正とし、以下の電流/電圧で設定を行う。",
+          "　　※各電流/電圧を実測し実測値を【A】or【B】に入力した後、「SET」で記録する。",
+          "バッテリ放電電流(DISCHG_I) バッテリ充電"
+        ]
+      },
+      {
+        "paragraph": 1043,
+        "context": [
+          "　7.3電流/電圧の補正",
+          "　　バッテリ充電電流、バッテリ放電電流、バッテリ電圧の3点の補正を行う。",
+          "　　補正は、2点間補正とし、以下の電流/電圧で設定を行う。",
+          "　　※各電流/電圧を実測し実測値を【A】or【B】に入力した後、「SET」で記録する。",
+          "バッテリ放電電流(DISCHG_I) バッテリ充電",
+          "【A】44A付近　（DC5.2V　12V:15A近傍）"
+        ]
+      }
+    ]
+  },
+  "NF54191-G_S1.docx": {
+    "sha256": "697e096bf1f76d2b4b9188618b26dab51c30726fcb889dc0d01b9a0f80c2d519",
+    "hits": []
+  },
+  "NF55G_試験治具仕様書_Rev0_正本.docx": {
+    "sha256": "853badabd8aaef27089383aa5cb45e332d76b4b28b4c64eacfd4aff7d95ccd01",
+    "hits": [
+      {
+        "paragraph": 108,
+        "context": [
+          "電源",
+          "5V 外部電源",
+          "Pico 常時動作。候補 AD-K50P300 5V/3A",
+          "ケース",
+          "タカチ PFG20-4-20DD",
+          "採用候補 / 実装確認継続"
+        ]
+      },
+      {
+        "paragraph": 322,
+        "context": [
+          "AC_FAIL_COUNT clear",
+          "AR_REFRESH",
+          "AR",
+          "Open Issue",
+          "AR",
+          "FW独自 140 chars"
+        ]
+      },
+      {
+        "paragraph": 324,
+        "context": [
+          "AR",
+          "Open Issue",
+          "AR",
+          "FW独自 140 chars",
+          "FD_READ_xxxxxx",
+          "FD"
+        ]
+      },
+      {
+        "paragraph": 406,
+        "context": [
+          "EL/OL_REFRESH",
+          "AD_<TYPE>_<POINT>_<VALUE>",
+          "AD",
+          "DATA/AR",
+          "AR_REFRESH",
+          "FW_UPDATE"
+        ]
+      },
+      {
+        "paragraph": 407,
+        "context": [
+          "AD_<TYPE>_<POINT>_<VALUE>",
+          "AD",
+          "DATA/AR",
+          "AR_REFRESH",
+          "FW_UPDATE",
+          "FU"
+        ]
+      },
+      {
+        "paragraph": 615,
+        "context": [
+          "-",
+          "",
+          "8.5 BC / AR / EL / OL / FD",
+          "BC: 30 chars = MODE1 + V1 4 + V2 4 + I1 4 + I2 4 + TEMP2 + SOC2 + IR3 + Reserve6。電圧/電流は V/A へ Scale。",
+          "AR: 140 chars = 5 systems x 2 points x (ADC6 + REF8)。REF の最終 wire format は Open Issue。raw8 を保持し decoder を交換可能とする。",
+          "EL/OL: 82 chars = START_NO2 + 8 x record10。record = YY MM DD HH ID。No log は DATEHOUR=00000000, ID=255。"
+        ]
+      },
+      {
+        "paragraph": 617,
+        "context": [
+          "8.5 BC / AR / EL / OL / FD",
+          "BC: 30 chars = MODE1 + V1 4 + V2 4 + I1 4 + I2 4 + TEMP2 + SOC2 + IR3 + Reserve6。電圧/電流は V/A へ Scale。",
+          "AR: 140 chars = 5 systems x 2 points x (ADC6 + REF8)。REF の最終 wire format は Open Issue。raw8 を保持し decoder を交換可能とする。",
+          "EL/OL: 82 chars = START_NO2 + 8 x record10。record = YY MM DD HH ID。No log は DATEHOUR=00000000, ID=255。",
+          "FD: logical 32 bytes -> wire 64 ASCII HEX。ATE へは変換せず 64 ASCII HEX を一括返却。",
+          ""
+        ]
+      },
+      {
+        "paragraph": 633,
+        "context": [
+          "BC",
+          "BATT_CHECK_START result",
+          "AR",
+          "AR_REFRESH",
+          "EL/OL",
+          "対応 block refresh"
+        ]
+      },
+      {
+        "paragraph": 794,
+        "context": [
+          "Response BCC NG -> Pico plain NAK -> Response Retry",
+          "CME/PME/SQE/HWE/MCM/FUE",
+          "D0 327 / D1 15 / D5 100 / BC 30 / AR 140 / EL/OL 82 / FD 64",
+          "Cache invalidation matrix",
+          "Invalid Cache Query で NF55G TX count = 0",
+          "FW_UPDATE で NF55G TX count = 0"
+        ]
+      },
+      {
+        "paragraph": 874,
+        "context": [
+          "D6の非破壊 D0 を正としFW確認",
+          "OI-04",
+          "AR REF 8文字 wire format",
+          "raw8保持 + decoder交換可能",
+          "OI-05",
+          "AD後補正係数の即時反映/再起動"
+        ]
+      },
+      {
+        "paragraph": 877,
+        "context": [
+          "raw8保持 + decoder交換可能",
+          "OI-05",
+          "AD後補正係数の即時反映/再起動",
+          "自動再起動せず確認",
+          "OI-06",
+          "BC=0 STOP 暫定FW動作"
+        ]
+      },
+      {
+        "paragraph": 898,
+        "context": [
+          "元 deadline 維持、HIL確認",
+          "OI-12",
+          "AR T2",
+          "最終確認",
+          "OI-13",
+          "RTC HAT pin mapping"
+        ]
+      },
+      {
+        "paragraph": 1009,
+        "context": [
+          "",
+          "",
+          "A.3 INFO / BC / AR / Log Query",
+          "INFO: FW_REV?, UNIT_REV?, UNIT_LOT?, UNIT_SERIAL?, ADU_REV?, ADU_LOT?, ADU_SERIAL?, BBU_REV?, BBU_LOT?, BBU_SERIAL?, PS_ON_BACKUP?, AC_LINK?, AUTO_CHARGE?, EVENT_ENABLE?, MAX_BACKUP_TIME?, MIN_BACKUP_TIME?, RESTART_TIME?, BATT_LOW_THD?, BATT_CAP_MAH?, BATT_CAP_WH?, CHG_IR_THD?, BATT_WNG_THD?, BATT_ALM_THD?, ADU_TEMP_THD?, BBU_TEMP_THD?, FAN_WNG_THD?",
+          "BC: BC_MODE?, BC_V1?, BC_V2?, BC_I1?, BC_I2?, BC_TEMP?, BC_SOC?, BC_IR?",
+          "AR: AR_<TYPE>_P1_ADC?, AR_<TYPE>_P1_REF?, AR_<TYPE>_P2_ADC?, AR_<TYPE>_P2_REF? / TYPE = DISCHG_I, BATT_V, ACDC12V_V, BATT_CHG, 12VOUT_V"
+        ]
+      },
+      {
+        "paragraph": 1012,
+        "context": [
+          "INFO: FW_REV?, UNIT_REV?, UNIT_LOT?, UNIT_SERIAL?, ADU_REV?, ADU_LOT?, ADU_SERIAL?, BBU_REV?, BBU_LOT?, BBU_SERIAL?, PS_ON_BACKUP?, AC_LINK?, AUTO_CHARGE?, EVENT_ENABLE?, MAX_BACKUP_TIME?, MIN_BACKUP_TIME?, RESTART_TIME?, BATT_LOW_THD?, BATT_CAP_MAH?, BATT_CAP_WH?, CHG_IR_THD?, BATT_WNG_THD?, BATT_ALM_THD?, ADU_TEMP_THD?, BBU_TEMP_THD?, FAN_WNG_THD?",
+          "BC: BC_MODE?, BC_V1?, BC_V2?, BC_I1?, BC_I2?, BC_TEMP?, BC_SOC?, BC_IR?",
+          "AR: AR_<TYPE>_P1_ADC?, AR_<TYPE>_P1_REF?, AR_<TYPE>_P2_ADC?, AR_<TYPE>_P2_REF? / TYPE = DISCHG_I, BATT_V, ACDC12V_V, BATT_CHG, 12VOUT_V",
+          "EL: EL_<NN>_DATEHOUR? / EL_<NN>_ID?, NN=01..32",
+          "OL: OL_<NN>_DATEHOUR? / OL_<NN>_ID?, NN=01..64",
+          ""
+        ]
+      },
+      {
+        "paragraph": 1047,
+        "context": [
+          "NF55_serial.c / NF55_define.h / NF55_tbl.c / NF55_eeprom.h 等",
+          "暫定NF55G FW source",
+          "D6との差異、AD/AR、FD等の実装確認",
+          "NF54191-G_S1.docx",
+          "NF54G検査仕様書",
+          "NF54GをNF55G上流AC-DC部の参照資料として使用"
+        ]
+      }
+    ]
+  },
+  "RW11用電源通信仕様書r1.pdf": {
+    "sha256": "47e7f2eebae819829bf4fc5a12ea39379663e6cf882698e8a829c2146e804884",
+    "pages": 43,
+    "AD_AR_ADJUST_ASCII_hits": [],
+    "note": "Japanese text extraction is garbled; no conclusion from Japanese keyword absence"
+  },
+  "RW11用電源通信仕様書r2事前確認.pdf": {
+    "sha256": "b9bd8cbbf5645659097a23552efab673552db1f2531afa01137b06b304788a84",
+    "pages": 43,
+    "AD_AR_ADJUST_ASCII_hits": [],
+    "note": "Japanese text extraction is garbled; no conclusion from Japanese keyword absence"
+  }
+}

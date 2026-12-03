@@ -1,0 +1,11 @@
+test_ad_0_805_request_has_no_1000_scale (__main__.InvestigationTests.test_ad_0_805_request_has_no_1000_scale) ... ok
+test_all_ten_selected_ar_fields_reach_ate_without_float_rounding (__main__.InvestigationTests.test_all_ten_selected_ar_fields_reach_ate_without_float_rounding) ... ok
+test_ar_image_transcript_length_bcc_and_chg_fields (__main__.InvestigationTests.test_ar_image_transcript_length_bcc_and_chg_fields) ... ok
+test_four_ad_frames_bcc_adc_and_exact_float (__main__.InvestigationTests.test_four_ad_frames_bcc_adc_and_exact_float) ... ok
+test_relabeling_ar_float_without_protocol_change_would_be_wrong (__main__.InvestigationTests.test_relabeling_ar_float_without_protocol_change_would_be_wrong) ... ok
+test_screen_tiny_numbers_match_integer_bits_reinterpreted_as_float (__main__.InvestigationTests.test_screen_tiny_numbers_match_integer_bits_reinterpreted_as_float) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.025s
+
+OK

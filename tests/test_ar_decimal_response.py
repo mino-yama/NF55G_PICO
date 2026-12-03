@@ -15,7 +15,7 @@ class ARDecimalResponseTests(unittest.TestCase):
                 with self.subTest(circuit=circuit, point=point):
                     h = test_direct_ad.DirectADTests()
                     h.sample(ScenarioStep.ack_response('AR', data))
-                    reply = h.ate('AR_READ_{} {}'.format(circuit, point))
+                    reply = h.ate('AR_NF_READ_{} {}'.format(circuit, point))
                     self.assertEqual(reply, str(10+i*2+j))
                     self.assertRegex(reply, r'^\d+$')
                     self.assertEqual(h.scenario.handled_command_count, 2)
@@ -32,7 +32,7 @@ class ARDecimalResponseTests(unittest.TestCase):
         for raw in (b'00000G01', b' 0000001', b'0001.000', b'-0000001'):
             h = test_direct_ad.DirectADTests()
             h.sample(ScenarioStep.ack_response('AR', b'000001' + raw + b'00000100000001'*9))
-            self.assertEqual(h.ate('AR_READ_DISCHG_I A'), 'ERR:AR_READ_RESPONSE')
+            self.assertEqual(h.ate('AR_NF_READ_DISCHG_I A'), 'ERR:AR_NF_READ_RESPONSE')
         for raw in ('0000000', '000000001', None, '０'*8):
             with self.assertRaises(ValueError):
                 ar_reference_reply(raw)
@@ -40,15 +40,15 @@ class ARDecimalResponseTests(unittest.TestCase):
     def test_numeric_response_keeps_selected_adc_and_raw_ref_in_log(self):
         h = test_direct_ad.DirectADTests()
         h.sample(ScenarioStep.ack_response('AR', b'0003CD0000002A'*10))
-        self.assertEqual(h.ate('AR_READ_BATT_CHG B'), '42')
+        self.assertEqual(h.ate('AR_NF_READ_BATT_CHG B'), '42')
         rows = str(h.app.logger.queue)
         self.assertIn('ADC=973;REF_RAW=0000002A', rows)
-        self.assertIn('AR_READ', rows)
+        self.assertIn('AR_NF_READ', rows)
 
     def test_readback_does_not_restore_written_fraction_or_judge_match(self):
         h = test_direct_ad.DirectADTests()
         h.sample(ScenarioStep.ack_response('AD', AD_RESPONSE),
                  ScenarioStep.ack_response('AR', b'00000100000001'*10))
-        self.assertTrue(h.ate('AD_4_A_1.85').startswith('OK:AD_WRITE:'))
-        self.assertEqual(h.ate('AR_READ_BATT_CHG A'), '1')
+        self.assertEqual(h.ate('AD_4_A_1.85'), '1347.300048828125')
+        self.assertEqual(h.ate('AR_NF_READ_BATT_CHG A'), '1')
         self.assertEqual(h.scenario.handled_command_count, 3)

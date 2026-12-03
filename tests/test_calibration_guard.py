@@ -34,7 +34,7 @@ class CalibrationGuardTests(unittest.TestCase):
                                 h.ate('CAL_MEASUREMENT_{}? {}'.format(target, point))
                                 command = 'CAL_WRITE_{} {}'.format(target, point)
                             reply = h.ate(command)
-                            self.assertTrue(reply.startswith('OK:'), reply)
+                            self.assertEqual(reply, '1347.300048828125')
                             self.assertIn(build_frame('AD', wire + struct.pack('>f', float(value)).hex().upper().encode()), h.uart.tx_log)
 
     def test_just_outside_limits_is_rejected_even_when_float32_rounds_inside(self):
@@ -101,15 +101,45 @@ class CalibrationGuardTests(unittest.TestCase):
                         before = list(h.uart.tx_log)
                         reply = h.ate(command)
                         if allowed:
-                            self.assertTrue(reply.startswith('OK:'), reply)
+                            self.assertEqual(reply, '1347.300048828125')
                             payload = struct.pack('>f', float(value)).hex().upper().encode()
                             self.assertIn(build_frame('AD', wire + payload), h.uart.tx_log)
                         else:
                             self.assertEqual(reply, error)
                             self.assertEqual(h.uart.tx_log, before)
+    def test_discharge_b_expanded_range_accepts_new_values_without_relaxing_a(self):
+        # B点の拡張域と厳密な新上限を両入口で確認し、A点の保護も維持する。
+        for point, value, allowed in (('B', '0.4050', True), ('B', '0.50', True),
+                                      ('B', '0.5000000001', False),
+                                      ('B', '0.2399999999', False),
+                                      ('A', '0.4050', False)):
+            for sign in ('', '-'):
+                for direct in (True, False):
+                    candidate = sign + value
+                    with self.subTest(point=point, value=candidate, direct=direct):
+                        h, wire = self.fixture('DISCHG_I', point)
+                        if direct:
+                            command = 'AD_DISCHG_I_{}_{}'.format(point, candidate)
+                            error = 'ERR:AD_WRITE_RANGE'
+                        else:
+                            token = h.app.measurements.begin('DISCHG_I', point)
+                            h.app.measurements.complete(token, b'raw', candidate, 'mV')
+                            h.ate('CAL_MEASUREMENT_DISCHG_I? ' + point)
+                            command = 'CAL_WRITE_DISCHG_I ' + point
+                            error = 'ERR:CAL_WRITE_RANGE'
+                        before = list(h.uart.tx_log)
+                        reply = h.ate(command)
+                        if allowed:
+                            self.assertEqual(reply, '1347.300048828125')
+                            payload = struct.pack('>f', float(value)).hex().upper().encode()
+                            self.assertIn(build_frame('AD', wire + payload), h.uart.tx_log)
+                        else:
+                            self.assertEqual(reply, error)
+                            self.assertEqual(h.uart.tx_log, before)
+
     def test_rejected_candidate_preserves_caches_and_query_record(self):
         h, _ = self.fixture('BATT_CHG', 'A')
-        self.assertTrue(h.ate('AD_4_A_1.85').startswith('OK:'))
+        self.assertEqual(h.ate('AD_4_A_1.85'), '1347.300048828125')
         token = h.app.measurements.begin('DISCHG_I', 'A')
         h.app.measurements.complete(token, b'0V', '0', 'mV')
         h.ate('CAL_MEASUREMENT_DISCHG_I? A')
@@ -137,7 +167,7 @@ class CalibrationGuardTests(unittest.TestCase):
             h, _ = self.fixture('BATT_CHG', 'A')
             self.assertEqual(h.ate('AD_4_A_1.85'), 'ERR:AD_WRITE_RANGE')
             self.assertIn('settings=' + guard.settings.SETTINGS_REV, str(h.app.logger.queue))
-            self.assertTrue(h.ate('AD_4_A_3.5').startswith('OK:'))
+            self.assertEqual(h.ate('AD_4_A_3.5'), '1347.300048828125')
 
 
 if __name__ == '__main__':

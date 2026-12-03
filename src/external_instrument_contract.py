@@ -34,7 +34,7 @@ def parse_monitor_request(line):
     elif line.endswith((b"\r", b"\n")):
         line = line[:-1]
     parts = line.split(b" ", 2)
-    if len(parts) != 3 or parts[0] not in (b"EXT_QUERY", b"EXT_SEND"):
+    if len(parts) != 3 or parts[0] not in (b"EXT_QUERY", b"EXT_QUERY_VALUE", b"EXT_SEND"):
         raise ContractError("REQUEST_FORMAT")
     name, timeout, command = parts
     if not timeout or any(c < 48 or c > 57 for c in timeout) or len(timeout) > 5:
@@ -46,9 +46,10 @@ def parse_monitor_request(line):
         raise ContractError("COMMAND_LENGTH")
     if any(c < 32 or c > 126 for c in command):
         raise ContractError("COMMAND_ASCII")
-    query = name == b"EXT_QUERY"
+    query = name in (b"EXT_QUERY", b"EXT_QUERY_VALUE")
     return {"command": command, "expects_response": query, "timeout_ms": timeout_ms,
-            "response_ending": DEVICE_ENDING if query else None}
+            "response_ending": DEVICE_ENDING if query else None,
+            "numeric_response": name == b"EXT_QUERY_VALUE"}
 
 
 def encode_frame(session, request, kind, mode, timeout_ms, payload):

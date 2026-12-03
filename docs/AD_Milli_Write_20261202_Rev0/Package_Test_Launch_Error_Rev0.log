@@ -1,0 +1,6 @@
+TESTED_SRC=C:\Users\m_yamada\OneDrive\My Document\NF55G\NF55G_Pico\docs\AD_Milli_Write_20261202_Rev0\NF55G_Pico_20261202_AD_milli_Rev0\source_snapshot\src\__init__.py
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\m_yamada\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 307, in discover
+    raise ImportError('Start directory is not importable: %r' % start_dir)
+ImportError: Start directory is not importable: 'C:\\Users\\m_yamada\\OneDrive\\My Document\\NF55G\\NF55G_Pico\\tests'

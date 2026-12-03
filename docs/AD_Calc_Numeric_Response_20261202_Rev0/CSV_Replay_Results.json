@@ -1,0 +1,185 @@
+{
+  "scope": "Offline only; primary AD/AR results replay; no devices",
+  "points": [
+    {
+      "target": "BATT_CHG",
+      "point": "B",
+      "measure": "0.8170",
+      "old_write_reply": "OK:CAL_WRITE:3F5126E9:977:3434343845323330",
+      "new_write_reply": "803.5341796875",
+      "ar_reply": "ERR:AR_READ_TIMEOUT"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "A",
+      "measure": "1.9013",
+      "old_write_reply": "OK:CAL_WRITE:3FF35DCC:2291:3434454335303541",
+      "new_write_reply": "1890.510986328125",
+      "ar_reply": "ERR:AR_READ_TIMEOUT"
+    },
+    {
+      "target": "BATT_V",
+      "point": "A",
+      "measure": "7.93973",
+      "old_write_reply": "OK:CAL_WRITE:40FE1245:2647:3435463833433338",
+      "new_write_reply": "7943.52734375",
+      "ar_reply": "7"
+    },
+    {
+      "target": "BATT_V",
+      "point": "B",
+      "measure": "4.95354",
+      "old_write_reply": "OK:CAL_WRITE:409E8366:1651:3435394142303030",
+      "new_write_reply": "4950.0",
+      "ar_reply": "4"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "B",
+      "measure": "0.4050",
+      "old_write_reply": "ERR:CAL_WRITE_RANGE",
+      "new_write_reply": "ERR:CAL_WRITE_RANGE",
+      "ar_reply": "0"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "A",
+      "measure": "43.8016",
+      "old_write_reply": "OK:CAL_WRITE:422F34D7:2626:3437324145343145",
+      "new_write_reply": "43748.1171875",
+      "ar_reply": "43"
+    }
+  ],
+  "operations": [
+    {
+      "command": "TEST_START",
+      "reply": "OK",
+      "wire_hex": "4F4B0D"
+    },
+    {
+      "command": "CAL_MEASURE_BATT_CHG B 4000 MD?",
+      "reply": "0.8170",
+      "wire_hex": "302E383137300D"
+    },
+    {
+      "command": "CAL_MEASUREMENT_BATT_CHG? B",
+      "reply": "0.8170",
+      "wire_hex": "302E383137300D"
+    },
+    {
+      "command": "CAL_WRITE_BATT_CHG B",
+      "reply": "803.5341796875",
+      "wire_hex": "3830332E353334313739363837350D"
+    },
+    {
+      "command": "AR_READ_BATT_CHG B",
+      "reply": "ERR:AR_READ_TIMEOUT",
+      "wire_hex": "4552523A41525F524541445F54494D454F55540D"
+    },
+    {
+      "command": "CAL_MEASURE_BATT_CHG A 4000 MD?",
+      "reply": "1.9013",
+      "wire_hex": "312E393031330D"
+    },
+    {
+      "command": "CAL_MEASUREMENT_BATT_CHG? A",
+      "reply": "1.9013",
+      "wire_hex": "312E393031330D"
+    },
+    {
+      "command": "CAL_WRITE_BATT_CHG A",
+      "reply": "1890.510986328125",
+      "wire_hex": "313839302E3531303938363332383132350D"
+    },
+    {
+      "command": "AR_READ_BATT_CHG A",
+      "reply": "ERR:AR_READ_TIMEOUT",
+      "wire_hex": "4552523A41525F524541445F54494D454F55540D"
+    },
+    {
+      "command": "CAL_MEASURE_BATT_V A 4000 MD?",
+      "reply": "7.93973",
+      "wire_hex": "372E39333937330D"
+    },
+    {
+      "command": "CAL_MEASUREMENT_BATT_V? A",
+      "reply": "7.93973",
+      "wire_hex": "372E39333937330D"
+    },
+    {
+      "command": "CAL_WRITE_BATT_V A",
+      "reply": "7943.52734375",
+      "wire_hex": "373934332E35323733343337350D"
+    },
+    {
+      "command": "AR_READ_BATT_V A",
+      "reply": "7",
+      "wire_hex": "370D"
+    },
+    {
+      "command": "CAL_MEASURE_BATT_V B 4000 MD?",
+      "reply": "4.95354",
+      "wire_hex": "342E39353335340D"
+    },
+    {
+      "command": "CAL_MEASUREMENT_BATT_V? B",
+      "reply": "4.95354",
+      "wire_hex": "342E39353335340D"
+    },
+    {
+      "command": "CAL_WRITE_BATT_V B",
+      "reply": "4950.0",
+      "wire_hex": "343935302E300D"
+    },
+    {
+      "command": "AR_READ_BATT_V B",
+      "reply": "4",
+      "wire_hex": "340D"
+    },
+    {
+      "command": "CAL_MEASURE_DISCHG_I B 4000 MD?",
+      "reply": "0.4050",
+      "wire_hex": "302E343035300D"
+    },
+    {
+      "command": "CAL_MEASUREMENT_DISCHG_I? B",
+      "reply": "0.4050",
+      "wire_hex": "302E343035300D"
+    },
+    {
+      "command": "CAL_WRITE_DISCHG_I B",
+      "reply": "ERR:CAL_WRITE_RANGE",
+      "wire_hex": "4552523A43414C5F57524954455F52414E47450D"
+    },
+    {
+      "command": "AR_READ_DISCHG_I B",
+      "reply": "0",
+      "wire_hex": "300D"
+    },
+    {
+      "command": "CAL_MEASURE_DISCHG_I A 4000 MD?",
+      "reply": "43.8016",
+      "wire_hex": "34332E383031360D"
+    },
+    {
+      "command": "CAL_MEASUREMENT_DISCHG_I? A",
+      "reply": "43.8016",
+      "wire_hex": "34332E383031360D"
+    },
+    {
+      "command": "CAL_WRITE_DISCHG_I A",
+      "reply": "43748.1171875",
+      "wire_hex": "34333734382E313137313837350D"
+    },
+    {
+      "command": "AR_READ_DISCHG_I A",
+      "reply": "43",
+      "wire_hex": "34330D"
+    },
+    {
+      "command": "TEST_END",
+      "reply": "OK",
+      "wire_hex": "4F4B0D"
+    }
+  ]
+}

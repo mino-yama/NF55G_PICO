@@ -93,7 +93,7 @@ def parse_ate_command(line):
         except MeasurementError as exc:
             raise ParseError('CAL_' + str(exc))
         return ParsedCommand(raw.decode('ascii'), head.decode('ascii'), payload=request, category='CALIBRATION_ACQUIRE')
-    if isinstance(raw, bytes) and raw.split(b' ', 1)[0].rstrip(b'\r\n') in (b'EXT_QUERY', b'EXT_SEND'):
+    if isinstance(raw, bytes) and raw.split(b' ', 1)[0].rstrip(b'\r\n') in (b'EXT_QUERY', b'EXT_QUERY_VALUE', b'EXT_SEND'):
         try:
             request = parse_monitor_request(raw)
         except ContractError as exc:
@@ -145,6 +145,18 @@ def parse_ate_command(line):
 
     if name == 'AD_VERIFY' or name.startswith('AD_VERIFY_'):
         raise ParseError('VERIFY_DISABLED')
+
+    if name.startswith('AD_READ_'):
+        if payload not in ('A', 'B'):
+            raise ParseError('AD_READ_ARGUMENTS')
+        return ParsedCommand(text, 'AD_READ', payload=(name[8:], payload),
+                             category='CALIBRATION_READBACK')
+
+    if name.startswith('AR_NF_READ_'):
+        if payload not in ('A', 'B'):
+            raise ParseError('AR_NF_READ_ARGUMENTS')
+        return ParsedCommand(text, 'AR_NF_READ', payload=(name[11:], payload),
+                             category='CALIBRATION_READBACK')
 
     if name.startswith('AR_READ_'):
         if payload not in ('A', 'B'):

@@ -1,0 +1,113 @@
+{
+  "started_jst": "2026-12-02T18:10:46.150504+09:00",
+  "mode": "native_AR_all_10_points",
+  "soft_reset": false,
+  "firmware_changed": false,
+  "calibration_write_sent": false,
+  "trial_start_or_end_sent": false,
+  "port": "COM14",
+  "installed_calibration_sha256": "5068a50486fe5d2a818624270308f52e00c3bd1f132c8330c2f010494a13e653",
+  "state_before": {
+    "drop": 0,
+    "active": false,
+    "sd": "MOUNT_ERR",
+    "test_running": false,
+    "comm_busy": false,
+    "ate_pending": 0,
+    "ate_tx": false,
+    "trial": null
+  },
+  "transaction": {
+    "error": null,
+    "elapsed_ms": 99,
+    "cmd": "AR",
+    "ambiguous": false,
+    "command_retry": 0,
+    "response_retry": 0,
+    "raw_hex": "0241523030304133383030303030303242303030303134303030303030303030303041353930303030303030373030303637363030303030303034303030414532303030303030304230303033463530303030303030343030303846323030303030303031303030334430303030303030303030303041453230303030303030423030303346353030303030303034033643",
+    "ok": true,
+    "data_hex": "3030304133383030303030303242303030303134303030303030303030303041353930303030303030373030303637363030303030303034303030414532303030303030304230303033463530303030303030343030303846323030303030303031303030334430303030303030303030303041453230303030303030423030303346353030303030303034"
+  },
+  "points": [
+    {
+      "target": "DISCHG_I",
+      "point": "A",
+      "adc": 2616,
+      "ref_raw": "0000002B",
+      "decimal_text": "43.0"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "B",
+      "adc": 20,
+      "ref_raw": "00000000",
+      "decimal_text": "0.0"
+    },
+    {
+      "target": "BATT_V",
+      "point": "A",
+      "adc": 2649,
+      "ref_raw": "00000007",
+      "decimal_text": "7.0"
+    },
+    {
+      "target": "BATT_V",
+      "point": "B",
+      "adc": 1654,
+      "ref_raw": "00000004",
+      "decimal_text": "4.0"
+    },
+    {
+      "target": "ACDC12V_V",
+      "point": "A",
+      "adc": 2786,
+      "ref_raw": "0000000B",
+      "decimal_text": "11.0"
+    },
+    {
+      "target": "ACDC12V_V",
+      "point": "B",
+      "adc": 1013,
+      "ref_raw": "00000004",
+      "decimal_text": "4.0"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "A",
+      "adc": 2290,
+      "ref_raw": "00000001",
+      "decimal_text": "1.0"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "B",
+      "adc": 976,
+      "ref_raw": "00000000",
+      "decimal_text": "0.0"
+    },
+    {
+      "target": "12VOUT_V",
+      "point": "A",
+      "adc": 2786,
+      "ref_raw": "0000000B",
+      "decimal_text": "11.0"
+    },
+    {
+      "target": "12VOUT_V",
+      "point": "B",
+      "adc": 1013,
+      "ref_raw": "00000004",
+      "decimal_text": "4.0"
+    }
+  ],
+  "status": "all_10_decoded",
+  "state_after": {
+    "trial": null,
+    "active": false,
+    "comm_busy": false,
+    "test_running": false
+  },
+  "app_resume_submitted": true,
+  "resume_traceback": false,
+  "port_closed": true
+}

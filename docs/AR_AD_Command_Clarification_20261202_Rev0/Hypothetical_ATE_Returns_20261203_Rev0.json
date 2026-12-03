@@ -1,0 +1,276 @@
+{
+  "kind": "hypothetical Mock data; not measured or expected production values",
+  "date": "2026-12-03",
+  "assumptions": [
+    "Valid same trial and INFO S1.14B/000001, calibration diagnostic enabled.",
+    "Six arbitrary successful AD calc responses; not a product correction formula simulation.",
+    "AR REF assumes integer conversion of saved calibration input as in reference FW.",
+    "DMM raw decoded by current adapter, then injected into measurement cache. No HOST/DMM I/O."
+  ],
+  "rows": [
+    {
+      "target": "DISCHG_I",
+      "point": "A",
+      "write_input": "44.0000",
+      "input_unit": "A",
+      "assumed_dmm_raw": "+044.0000E-03\r\n",
+      "assumed_adc": 2600,
+      "assumed_ad_calc_hex": "472BCC20",
+      "assumed_ar_ref_hex": "0000002C",
+      "expected_calc": "43980.125",
+      "measurement_query": "44.0000",
+      "cal_write_command": "CAL_WRITE_DISCHG_I A",
+      "cal_write_return": "43980.125",
+      "ad_read_command": "AD_READ_DISCHG_I A",
+      "ad_read_return": "43980.125",
+      "ar_read_command": "AR_READ_DISCHG_I A",
+      "ar_read_return": "44.0"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "B",
+      "write_input": "0.3000",
+      "input_unit": "A",
+      "assumed_dmm_raw": "+000.3000E-03\r\n",
+      "assumed_adc": 60,
+      "assumed_ad_calc_hex": "43961000",
+      "assumed_ar_ref_hex": "00000000",
+      "expected_calc": "300.125",
+      "measurement_query": "0.3000",
+      "cal_write_command": "CAL_WRITE_DISCHG_I B",
+      "cal_write_return": "300.125",
+      "ad_read_command": "AD_READ_DISCHG_I B",
+      "ad_read_return": "300.125",
+      "ar_read_command": "AR_READ_DISCHG_I B",
+      "ar_read_return": "0.0"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "A",
+      "write_input": "1.8500",
+      "input_unit": "A",
+      "assumed_dmm_raw": "+001.8500E-03\r\n",
+      "assumed_adc": 2290,
+      "assumed_ad_calc_hex": "44E73C00",
+      "assumed_ar_ref_hex": "00000001",
+      "expected_calc": "1849.875",
+      "measurement_query": "1.8500",
+      "cal_write_command": "CAL_WRITE_BATT_CHG A",
+      "cal_write_return": "1849.875",
+      "ad_read_command": "AD_READ_BATT_CHG A",
+      "ad_read_return": "1849.875",
+      "ar_read_command": "AR_READ_BATT_CHG A",
+      "ar_read_return": "1.0"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "B",
+      "write_input": "0.8050",
+      "input_unit": "A",
+      "assumed_dmm_raw": "+000.8050E-03\r\n",
+      "assumed_adc": 976,
+      "assumed_ad_calc_hex": "4449766E",
+      "assumed_ar_ref_hex": "00000000",
+      "expected_calc": "805.8504638671875",
+      "measurement_query": "0.8050",
+      "cal_write_command": "CAL_WRITE_BATT_CHG B",
+      "cal_write_return": "805.8504638671875",
+      "ad_read_command": "AD_READ_BATT_CHG B",
+      "ad_read_return": "805.8504638671875",
+      "ar_read_command": "AR_READ_BATT_CHG B",
+      "ar_read_return": "0.0"
+    },
+    {
+      "target": "BATT_V",
+      "point": "A",
+      "write_input": "8.0000",
+      "input_unit": "V",
+      "assumed_dmm_raw": "+008.0000E+00\r\n",
+      "assumed_adc": 2649,
+      "assumed_ad_calc_hex": "45F9FF00",
+      "assumed_ar_ref_hex": "00000008",
+      "expected_calc": "7999.875",
+      "measurement_query": "8.0000",
+      "cal_write_command": "CAL_WRITE_BATT_V A",
+      "cal_write_return": "7999.875",
+      "ad_read_command": "AD_READ_BATT_V A",
+      "ad_read_return": "7999.875",
+      "ar_read_command": "AR_READ_BATT_V A",
+      "ar_read_return": "8.0"
+    },
+    {
+      "target": "BATT_V",
+      "point": "B",
+      "write_input": "5.0000",
+      "input_unit": "V",
+      "assumed_dmm_raw": "+005.0000E+00\r\n",
+      "assumed_adc": 1654,
+      "assumed_ad_calc_hex": "459C4100",
+      "assumed_ar_ref_hex": "00000005",
+      "expected_calc": "5000.125",
+      "measurement_query": "5.0000",
+      "cal_write_command": "CAL_WRITE_BATT_V B",
+      "cal_write_return": "5000.125",
+      "ad_read_command": "AD_READ_BATT_V B",
+      "ad_read_return": "5000.125",
+      "ar_read_command": "AR_READ_BATT_V B",
+      "ar_read_return": "5.0"
+    }
+  ],
+  "ate_log": [
+    {
+      "command": "TEST_START",
+      "ate_return": "OK",
+      "ate_wire_hex": "4F4B0D"
+    },
+    {
+      "command": "CAL_MEASUREMENT_DISCHG_I? A",
+      "ate_return": "44.0000",
+      "ate_wire_hex": "34342E303030300D"
+    },
+    {
+      "command": "CAL_WRITE_DISCHG_I A",
+      "ate_return": "43980.125",
+      "ate_wire_hex": "34333938302E3132350D"
+    },
+    {
+      "command": "AD_READ_DISCHG_I A",
+      "ate_return": "43980.125",
+      "ate_wire_hex": "34333938302E3132350D"
+    },
+    {
+      "command": "AR_READ_DISCHG_I A",
+      "ate_return": "44.0",
+      "ate_wire_hex": "34342E300D"
+    },
+    {
+      "command": "CAL_MEASUREMENT_DISCHG_I? B",
+      "ate_return": "0.3000",
+      "ate_wire_hex": "302E333030300D"
+    },
+    {
+      "command": "CAL_WRITE_DISCHG_I B",
+      "ate_return": "300.125",
+      "ate_wire_hex": "3330302E3132350D"
+    },
+    {
+      "command": "AD_READ_DISCHG_I B",
+      "ate_return": "300.125",
+      "ate_wire_hex": "3330302E3132350D"
+    },
+    {
+      "command": "AR_READ_DISCHG_I B",
+      "ate_return": "0.0",
+      "ate_wire_hex": "302E300D"
+    },
+    {
+      "command": "CAL_MEASUREMENT_BATT_CHG? A",
+      "ate_return": "1.8500",
+      "ate_wire_hex": "312E383530300D"
+    },
+    {
+      "command": "CAL_WRITE_BATT_CHG A",
+      "ate_return": "1849.875",
+      "ate_wire_hex": "313834392E3837350D"
+    },
+    {
+      "command": "AD_READ_BATT_CHG A",
+      "ate_return": "1849.875",
+      "ate_wire_hex": "313834392E3837350D"
+    },
+    {
+      "command": "AR_READ_BATT_CHG A",
+      "ate_return": "1.0",
+      "ate_wire_hex": "312E300D"
+    },
+    {
+      "command": "CAL_MEASUREMENT_BATT_CHG? B",
+      "ate_return": "0.8050",
+      "ate_wire_hex": "302E383035300D"
+    },
+    {
+      "command": "CAL_WRITE_BATT_CHG B",
+      "ate_return": "805.8504638671875",
+      "ate_wire_hex": "3830352E383530343633383637313837350D"
+    },
+    {
+      "command": "AD_READ_BATT_CHG B",
+      "ate_return": "805.8504638671875",
+      "ate_wire_hex": "3830352E383530343633383637313837350D"
+    },
+    {
+      "command": "AR_READ_BATT_CHG B",
+      "ate_return": "0.0",
+      "ate_wire_hex": "302E300D"
+    },
+    {
+      "command": "CAL_MEASUREMENT_BATT_V? A",
+      "ate_return": "8.0000",
+      "ate_wire_hex": "382E303030300D"
+    },
+    {
+      "command": "CAL_WRITE_BATT_V A",
+      "ate_return": "7999.875",
+      "ate_wire_hex": "373939392E3837350D"
+    },
+    {
+      "command": "AD_READ_BATT_V A",
+      "ate_return": "7999.875",
+      "ate_wire_hex": "373939392E3837350D"
+    },
+    {
+      "command": "AR_READ_BATT_V A",
+      "ate_return": "8.0",
+      "ate_wire_hex": "382E300D"
+    },
+    {
+      "command": "CAL_MEASUREMENT_BATT_V? B",
+      "ate_return": "5.0000",
+      "ate_wire_hex": "352E303030300D"
+    },
+    {
+      "command": "CAL_WRITE_BATT_V B",
+      "ate_return": "5000.125",
+      "ate_wire_hex": "353030302E3132350D"
+    },
+    {
+      "command": "AD_READ_BATT_V B",
+      "ate_return": "5000.125",
+      "ate_wire_hex": "353030302E3132350D"
+    },
+    {
+      "command": "AR_READ_BATT_V B",
+      "ate_return": "5.0",
+      "ate_wire_hex": "352E300D"
+    },
+    {
+      "command": "TEST_END",
+      "ate_return": "OK",
+      "ate_wire_hex": "4F4B0D"
+    },
+    {
+      "command": "AD_READ_BATT_CHG B",
+      "ate_return": "ERR:CAL_NO_ACTIVE_TRIAL",
+      "ate_wire_hex": "4552523A43414C5F4E4F5F4143544956455F545249414C0D"
+    },
+    {
+      "command": "AR_READ_BATT_CHG B",
+      "ate_return": "ERR:CAL_NO_ACTIVE_TRIAL",
+      "ate_wire_hex": "4552523A43414C5F4E4F5F4143544956455F545249414C0D"
+    }
+  ],
+  "after_test_end": {
+    "AD_READ_BATT_CHG B": "ERR:CAL_NO_ACTIVE_TRIAL",
+    "AR_READ_BATT_CHG B": "ERR:CAL_NO_ACTIVE_TRIAL"
+  },
+  "mock_nf55_command_count": 12,
+  "physical_device_access": false,
+  "firmware_changed": false,
+  "source_sha256": {
+    "src/calibration_write.py": "50537234d2b29ab1b15cc06fd55baf96dbdbe3a75a36c11f7ef829708fe333bf",
+    "src/command_parser.py": "43507f13b2e956199cedb266bdb494540737aa48958013db48ece860b0c61bd6",
+    "src/main.py": "bed3b35448db4f7182900b33e728c00f2f25c791e280a149544d59af984c46b0",
+    "src/calibration_acquisition.py": "f33f21c050e9c4dab32cfb1d481017799953c25faacafa4e681702b7db67c55a",
+    "calibration_limits.py": "3f78922d31b2bc2dddb93c9d49bfe370ed338fd4adaea01c2283feb403e216f7"
+  }
+}

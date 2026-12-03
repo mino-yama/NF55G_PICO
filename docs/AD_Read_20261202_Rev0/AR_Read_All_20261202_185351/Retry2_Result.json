@@ -1,0 +1,24 @@
+{
+  "results": {
+    "AR_READ_BATT_CHG A": "1.0",
+    "AR_READ_BATT_CHG B": "0.0",
+    "AR_READ_12VOUT_V A": "11.0",
+    "AR_READ_12VOUT_V B": "4.0"
+  },
+  "product_write_sent": false,
+  "soft_reset": false,
+  "log_path": "/sd/BANK_A/20261202_185351_T001575.csv",
+  "TEST_END": "OK",
+  "state_after": {
+    "drop": 0,
+    "test_running": false,
+    "trial": "T001575",
+    "active": false,
+    "busy": false,
+    "sd": "OK"
+  },
+  "status": "completed",
+  "app_resume_submitted": true,
+  "resume_traceback": false,
+  "port_closed": true
+}

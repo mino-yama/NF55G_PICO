@@ -1,0 +1,15 @@
+{
+  "revision": "NF55G_Pico_20261202_AD_calc_numeric_Rev0",
+  "archive": "NF55G_Pico_20261202_AD_calc_numeric_Rev0.zip",
+  "archive_bytes": 260971,
+  "sha256": "26e9ac203bf51c4f986ce2b49709811d57f17b39a3e833b2c12f9be5bf993a12",
+  "source_files": 38,
+  "payload_files": 1,
+  "host_mock_tests": 696,
+  "new_tests": 11,
+  "csv_replay_points": 6,
+  "csv_replay_commands": 26,
+  "zip_crc_and_all_hashes_verified": true,
+  "deployed": false,
+  "actual_micropython_tested": false
+}

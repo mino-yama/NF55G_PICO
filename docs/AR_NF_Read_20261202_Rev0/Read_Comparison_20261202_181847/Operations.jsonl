@@ -1,0 +1,24 @@
+{"code": "import sys,machine,binascii,json,hashlib\nassert binascii.hexlify(machine.unique_id()).decode()=='2d35a1e11ac125e3'\napp=getattr(sys.modules.get('src.main'),'active_app',None)\nassert app is not None", "stdout": "", "stderr": ""}
+{"code": "print('__JSON__'+json.dumps(binascii.hexlify(hashlib.sha256(open('/src/calibration_write.py','rb').read()).digest()).decode())+'__END__')", "stdout": "__JSON__\"150dc090b65d422159d10d83a07cda682b7d2293e29379532e3c507a7320e979\"__END__\r\n", "stderr": ""}
+{"code": "print('__JSON__'+json.dumps({'trial':app.logger.trial_id,'active':app.logger.active,'test_running':app.logger.test_running,'busy':app._comm_busy(),'ate_tx':bool(app.server.tx),'ate_pending':len(app.server.pending)})+'__END__')", "stdout": "__JSON__{\"ate_pending\": 0, \"trial\": null, \"test_running\": false, \"active\": false, \"busy\": false, \"ate_tx\": false}__END__\r\n", "stderr": ""}
+{"code": "from src.command_parser import parse_ate_command,ParseError\ntry:\n parse_ate_command('AD_READ_BATT_CHG A')\n raise RuntimeError('Unexpected AD_READ parser; abort')\nexcept ParseError as e:\n assert str(e)=='AD_ARGUMENTS'", "stdout": "", "stderr": ""}
+{"code": "print('__JSON__'+json.dumps(app.execute_ate_line('AR_READ_DISCHG_I A'))+'__END__')", "stdout": "__JSON__\"ERR:CAL_NO_ACTIVE_TRIAL\"__END__\r\n", "stderr": ""}
+{"code": "print('__JSON__'+json.dumps(app.execute_ate_line('AD_READ_DISCHG_I A'))+'__END__')", "stdout": "__JSON__\"ERR:AD_ARGUMENTS\"__END__\r\n", "stderr": ""}
+{"code": "print('__JSON__'+json.dumps(app.execute_ate_line('AR_READ_DISCHG_I B'))+'__END__')", "stdout": "__JSON__\"ERR:CAL_NO_ACTIVE_TRIAL\"__END__\r\n", "stderr": ""}
+{"code": "print('__JSON__'+json.dumps(app.execute_ate_line('AD_READ_DISCHG_I B'))+'__END__')", "stdout": "__JSON__\"ERR:AD_ARGUMENTS\"__END__\r\n", "stderr": ""}
+{"code": "print('__JSON__'+json.dumps(app.execute_ate_line('AR_READ_BATT_V A'))+'__END__')", "stdout": "__JSON__\"ERR:CAL_NO_ACTIVE_TRIAL\"__END__\r\n", "stderr": ""}
+{"code": "print('__JSON__'+json.dumps(app.execute_ate_line('AD_READ_BATT_V A'))+'__END__')", "stdout": "__JSON__\"ERR:AD_ARGUMENTS\"__END__\r\n", "stderr": ""}
+{"code": "print('__JSON__'+json.dumps(app.execute_ate_line('AR_READ_BATT_V B'))+'__END__')", "stdout": "__JSON__\"ERR:CAL_NO_ACTIVE_TRIAL\"__END__\r\n", "stderr": ""}
+{"code": "print('__JSON__'+json.dumps(app.execute_ate_line('AD_READ_BATT_V B'))+'__END__')", "stdout": "__JSON__\"ERR:AD_ARGUMENTS\"__END__\r\n", "stderr": ""}
+{"code": "print('__JSON__'+json.dumps(app.execute_ate_line('AR_READ_ACDC12V_V A'))+'__END__')", "stdout": "__JSON__\"ERR:CAL_NO_ACTIVE_TRIAL\"__END__\r\n", "stderr": ""}
+{"code": "print('__JSON__'+json.dumps(app.execute_ate_line('AD_READ_ACDC12V_V A'))+'__END__')", "stdout": "__JSON__\"ERR:AD_ARGUMENTS\"__END__\r\n", "stderr": ""}
+{"code": "print('__JSON__'+json.dumps(app.execute_ate_line('AR_READ_ACDC12V_V B'))+'__END__')", "stdout": "__JSON__\"ERR:CAL_NO_ACTIVE_TRIAL\"__END__\r\n", "stderr": ""}
+{"code": "print('__JSON__'+json.dumps(app.execute_ate_line('AD_READ_ACDC12V_V B'))+'__END__')", "stdout": "__JSON__\"ERR:AD_ARGUMENTS\"__END__\r\n", "stderr": ""}
+{"code": "print('__JSON__'+json.dumps(app.execute_ate_line('AR_READ_BATT_CHG A'))+'__END__')", "stdout": "__JSON__\"ERR:CAL_NO_ACTIVE_TRIAL\"__END__\r\n", "stderr": ""}
+{"code": "print('__JSON__'+json.dumps(app.execute_ate_line('AD_READ_BATT_CHG A'))+'__END__')", "stdout": "__JSON__\"ERR:AD_ARGUMENTS\"__END__\r\n", "stderr": ""}
+{"code": "print('__JSON__'+json.dumps(app.execute_ate_line('AR_READ_BATT_CHG B'))+'__END__')", "stdout": "__JSON__\"ERR:CAL_NO_ACTIVE_TRIAL\"__END__\r\n", "stderr": ""}
+{"code": "print('__JSON__'+json.dumps(app.execute_ate_line('AD_READ_BATT_CHG B'))+'__END__')", "stdout": "__JSON__\"ERR:AD_ARGUMENTS\"__END__\r\n", "stderr": ""}
+{"code": "print('__JSON__'+json.dumps(app.execute_ate_line('AR_READ_12VOUT_V A'))+'__END__')", "stdout": "__JSON__\"ERR:CAL_NO_ACTIVE_TRIAL\"__END__\r\n", "stderr": ""}
+{"code": "print('__JSON__'+json.dumps(app.execute_ate_line('AD_READ_12VOUT_V A'))+'__END__')", "stdout": "__JSON__\"ERR:AD_ARGUMENTS\"__END__\r\n", "stderr": ""}
+{"code": "print('__JSON__'+json.dumps(app.execute_ate_line('AR_READ_12VOUT_V B'))+'__END__')", "stdout": "__JSON__\"ERR:CAL_NO_ACTIVE_TRIAL\"__END__\r\n", "stderr": ""}
+{"code": "print('__JSON__'+json.dumps(app.execute_ate_line('AD_READ_12VOUT_V B'))+'__END__')", "stdout": "__JSON__\"ERR:AD_ARGUMENTS\"__END__\r\n", "stderr": ""}

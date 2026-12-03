@@ -1,0 +1,24 @@
+[
+  {
+    "file": "calibration_limits.py",
+    "sha256": "007560072291adbdb94c4f9536fd7720b522ef2c13d7f657681829818f1cc5e6"
+  },
+  {
+    "file": "tests/test_calibration_guard.py",
+    "sha256": "b5bd8a5b8deec7647806e34a394a6499149d0029f9e14f5b6db15439efd039a4"
+  },
+  {
+    "file": "tests/test_ar_calc_reference.py",
+    "sha256": "fe783ae0d88b5ff6a95ed4853620764d861b423cc567eb3affcc1d488d8b18ba"
+  },
+  {
+    "file": "docs/Test_Specification.md",
+    "sha256": "9bee96469a34be5b9a01518377777e9f5d28a5468350d251207643be8a27d971",
+    "hasRecoveryNote": true
+  },
+  {
+    "file": "docs/CHANGELOG.md",
+    "sha256": "cf20fdf97fa0b0a36d5a596f5b47d9cb2356560dc9153172f639f3aef4dd5be7",
+    "hasRecoveryNote": true
+  }
+]

@@ -1,0 +1,28 @@
+Pico FW改版出力結果 Rev.0 / 2026-12-02
+
+開発配布ID: NF55G_Pico_20261202_AD_milli_Rev0
+配布物: NF55G_Pico_20261202_AD_milli_Rev0.zip
+SHA-256: 3510566580d9f23768f60cfe8a29141fd5fee4d73a7911b138ec06c33a14e02c
+
+変更理由・内容
+ユーザー指示に従い、ATE返却値の倍率を維持し、AD書込み時のみ1000倍してmA/mVのfloat32 HEX8へ変換。直接指定全5TYPE・DMM Cache全6点・旧取得ID式を共通処理とした。設定はA/Vのまま厳密範囲検証し、送信値と境界を同じ倍率で比較。単位・倍率をログに記録。
+
+変更ファイル
+src/calibration_write.py: ADの送信前1000倍変換、直接入力の換算後検証、単位ログ。
+src/calibration_guard.py: A/V原入力の厳密検査と、1000倍float32境界・設定異常検証。
+tests/test_calibration_milli_write.py: 追加5試験（0.8075のATE返却/807.5mA送信、電圧、小数保持、換算後overflow/underflow、設定異常）。
+既存7テストファイル: 直接・Cache・旧ID・号機条件・範囲・ATE UART通しの送信期待値を更新。
+docs/ATE_Command_Master.md、Data_Decode_Master.md、Test_Specification.md、Open_Issues.md、CHANGELOG.md、FW_Release_Version_Register_Rev0_20261111.md: 現行指示と改版記録を追記。
+
+検証済みの事実
+配布source_snapshotを優先importしてHost Unit Test/Mock NF55G全690件成功（50.055秒、Package_Host_Mock_Tests_Rev0.log）。未変更USBサブMCUのnative C回帰も正本内依存を参照して実行。ソース38ファイル構文確認、ZIP CRC、manifestの全SHA-256、差分2ファイルとsnapshot一致を検証。git diff --check成功。
+初回全回帰の失敗8件は旧倍率の期待値を更新し最終全回帰で解消。検出設定の起動エラーと初回ログは履歴として保持。
+
+配布構成
+payload/src/: 更新対象calibration_write.pyとcalibration_guard.pyの2件。
+source_snapshot/: 親Picoソース38件。個体設定を上書きする用途ではない。
+manifest.json / README.txt / tests / 最終回帰ログ / 仕様を同梱。
+実機src/config.pyと校正・製造設定を保持し、差分2件を対で更新する。
+
+未確認・残Issue
+実機配置・実製品AD/AR通信・内部保存・校正精度・再投入保持・量産Timingは未確認。既存D5 ACK_TIMEOUT、ARの内部保存/単位/精度等のOpen Issueは継続。推測で原因を断定せず、量産承認・最新版への昇格はしていない。

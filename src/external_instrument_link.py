@@ -7,10 +7,12 @@ try:
     from .external_instrument_contract import (ContractError, encode_frame, decode_frame,
         format_query_response, format_error, SEND_COMPLETE_REPLY)
     from .external_instrument_relay import ExternalInstrumentRelay, RelayError
+    from .numeric_response import measurement_response, NumericResponseError
 except ImportError:  # pragma: no cover
     from external_instrument_contract import (ContractError, encode_frame, decode_frame,
         format_query_response, format_error, SEND_COMPLETE_REPLY)
     from external_instrument_relay import ExternalInstrumentRelay, RelayError
+    from numeric_response import measurement_response, NumericResponseError
 
 
 class FrameReader:
@@ -476,6 +478,7 @@ class ExternalInstrumentLink:
         if self._immediate is not None:
             reply, self._immediate = self._immediate, None
             return reply
+        request = self._active
         result = self.core.take_result()
         if result is None:
             return None
@@ -485,6 +488,11 @@ class ExternalInstrumentLink:
         if result['status'] in ('RESPONSE_COMPLETE', 'TX_COMPLETE'):
             self._recovery_attempted = False
         if result['status'] == 'RESPONSE_COMPLETE':
+            if request and request.get('numeric_response'):
+                try:
+                    return measurement_response(result['raw'])
+                except NumericResponseError:
+                    return format_error('VALUE', False)
             return format_query_response(result['raw'])
         if result['status'] == 'TX_COMPLETE':
             return SEND_COMPLETE_REPLY

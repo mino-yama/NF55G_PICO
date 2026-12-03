@@ -1,0 +1,24 @@
+AD 1000倍変換取消・今朝の変更前への復元結果 / 2026-12-02
+
+ユーザー指示: 「1000倍を取り止め、今朝の最初に戻して下さい」。
+復元完了: ソース正本と親Picoのcalibration_write.py / calibration_guard.pyを、今朝1000倍変更前に実機から退避したバイト列へ戻した。
+対象: 親Pico COM14 / UID 2d35a1e11ac125e3
+
+確認できた事実
+- NF55G書込み時の1000倍変換を取消し、従来のA/V絶対値float32 HEX8送信へ復元。ATE取得・照会・AR整数返却も変更前のまま。
+- 復元前の試行T001562をTEST_END=OKで正常終了し、SDファイルを閉じた。復元直前の全51件を別途backup/へ保持。
+- 2ファイルをstageへ転送・MicroPython構文検査・切替え・読戻し後に再起動。
+- 再起動後の全51件SHA-256が、今朝の1000倍変更前のPreparation.jsonのbefore全件と完全一致。個体設定、校正範囲、号機照合OFF、QR等の機能は保持。
+- 実機RAMで1.85の符号化=3FECCCCD、0.8075=3F4EB852を確認（1000倍なし）。ATE返却0.8075、内部負号保持、範囲境界・ARゼロ返却も確認。
+- SD OK / drop0 / 試行終了 / 通信待機。通常常駐再開要求後、直後の受信にTracebackなし。COM14開放済み。
+- Host Unit Test / Mock NF55G全685件成功（Host_Mock_Restored_Rerun.log）。初回の全回帰ではMock ACK/AR timeoutが2件あり、ソースを変更せず再実行で全件成功。初回ログも保持。これを実製品通信の成功証拠とは扱わない。
+- 関連7テストファイルをGitの変更前へ戻し、1000倍専用追加テストは履歴へ移動。元の1000倍配布ZIP・配置記録は履歴として保持し、現行版へ再適用しない。
+
+未確認・残課題
+NF55G停止の原因は未確定。校正値の制御範囲超過はユーザーから示された可能性であり、断定しない。
+今回復元したのはPico FWであり、NF55Gに既に保存された校正値は復元していない。NF55GへのAD/AR等の製品指令は送信していない。
+NF55Gの復旧、保存校正値・制御状態・実校正精度、既存D5 timeout等の確認は継続する。
+
+証跡
+Deployment/Preparation.json、Applied.json、Verification.json、Trial_Close.json、verify_Session_Closed.json、各operations.jsonl、backup/、payload/、readback/。
+Source_Restore.json、Host_Mock_Restored_Rerun.log。

@@ -1,0 +1,25 @@
+{
+  "policy_decider": "山田",
+  "instruction_correction_confirmed_by_user": true,
+  "code_matches_deployment_record": {
+    "calibration_write.py": {
+      "local_sha256": "50537234d2b29ab1b15cc06fd55baf96dbdbe3a75a36c11f7ef829708fe333bf",
+      "deployed_record_sha256": "50537234d2b29ab1b15cc06fd55baf96dbdbe3a75a36c11f7ef829708fe333bf",
+      "matches": true
+    },
+    "command_parser.py": {
+      "local_sha256": "43507f13b2e956199cedb266bdb494540737aa48958013db48ece860b0c61bd6",
+      "deployed_record_sha256": "43507f13b2e956199cedb266bdb494540737aa48958013db48ece860b0c61bd6",
+      "matches": true
+    },
+    "main.py": {
+      "local_sha256": "bed3b35448db4f7182900b33e728c00f2f25c791e280a149544d59af984c46b0",
+      "deployed_record_sha256": "bed3b35448db4f7182900b33e728c00f2f25c791e280a149544d59af984c46b0",
+      "matches": true
+    }
+  },
+  "test_returncode": 0,
+  "live_device_recheck": false,
+  "firmware_changed": false,
+  "product_commands_sent": false
+}

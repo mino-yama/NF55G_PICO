@@ -1,0 +1,101 @@
+[
+  {
+    "source": "reference\\FW_Review_S1.15_r1_20261118\\S1.15_r1\\NF55G\\src\\NF55_tbl.c",
+    "version": "S1.15_r1",
+    "start_line": 30,
+    "end_line": 34,
+    "reason": "コマンド表：AD DATA10 / AR DATA0",
+    "sha256": "c363c53d64b0459cf0deafae9b48af7128eef6fe2d92cebf3edf2858263c71f5",
+    "excerpt": "30:     {'F','U', 0},  // 22  FW アップデート (FW UPDATE)\n31:     {'F','D', 6},  // 23  FW データ取得 (FW DATA)\n32:     {'A','D',10},  // 24  バッテリ電圧補正機能 (ADJUST)\n33:     {'A','R', 0}   // 25  バッテリ電圧補正機能_読み出し用 (ADJUST READ)\n34: };"
+  },
+  {
+    "source": "reference\\FW_Review_S1.15_r1_20261118\\S1.15_r1\\NF55G\\src\\NF55_define.h",
+    "version": "S1.15_r1",
+    "start_line": 302,
+    "end_line": 306,
+    "reason": "ADJUST / ADJUST READの定義",
+    "sha256": "ff21a1aa8b4ba093944fdc50803939f541084f081692cc7ad0981d99db166cf5",
+    "excerpt": "302: #define CMD_ID_FU  22   // FW アップデート (FW UPDATE)\n303: #define CMD_ID_FD  23   // FW データ取得 (FW DATA)\n304: #define CMD_ID_AD  24   // バッテリ電圧補正機能(ADJUST)\n305: #define CMD_ID_AR  25   // バッテリ電圧補正機能_読み出し用 (ADJUST READ)\n306: #define CMD_ID_FF  0xFF // 未定義"
+  },
+  {
+    "source": "reference\\FW_Review_S1.15_r1_20261118\\S1.15_r1\\NF55G\\src\\NF55_eeprom.h",
+    "version": "S1.15_r1",
+    "start_line": 136,
+    "end_line": 147,
+    "reason": "補正データ型：point float、ADC uint16_t",
+    "sha256": "3f3e5f07ea0834b848cdddcb3cda91b6e5f064afbeddacbe15e7be1ce808efbf",
+    "excerpt": "136: } set_clock_t;\n137: \n138: // 補正データ\n139: typedef struct {\n140:     float    point1;  // 補正1位置\n141:     uint16_t ad1;     // 補正1AD値\n142:     uint16_t dummy1;\n143:     float    point2;  // 補正2位置\n144:     uint16_t ad2;     // 補正2AD値\n145:     uint16_t dummy2;\n146: } correct_t;\n147: "
+  },
+  {
+    "source": "reference\\FW_Review_S1.15_r1_20261118\\S1.15_r1\\NF55G\\src\\NF55_serial.c",
+    "version": "S1.15_r1",
+    "start_line": 1219,
+    "end_line": 1229,
+    "reason": "ADはcmd_ad_proc、ARは読出し応答へ",
+    "sha256": "2f7081fde02683294f7e870ca639ade251311a99529f77b2a51f973ee1ba02f0",
+    "excerpt": "1219:         break;\n1220: \n1221:     case CMD_ID_AD:\n1222:         ret = cmd_ad_proc( d_recvbuf, num, response );\n1223:         break;\n1224: \n1225:     case CMD_ID_AR:\n1226:         ret = _DONE_;\n1227:         break;\n1228: \n1229:     case CMD_ID_FF:    // 未定義"
+  },
+  {
+    "source": "reference\\FW_Review_S1.15_r1_20261118\\S1.15_r1\\NF55G\\src\\NF55_serial.c",
+    "version": "S1.15_r1",
+    "start_line": 1761,
+    "end_line": 1806,
+    "reason": "AD入力float値とADCの設定・EEPROM書込み要求",
+    "sha256": "2f7081fde02683294f7e870ca639ade251311a99529f77b2a51f973ee1ba02f0",
+    "excerpt": "1761:  * Function Name: cmd_ad_proc()\n1762:  * Description  : バッテリ電圧補正機能\n1763:  * Arguments    :\n1764:  * Return Value : 完了=_DONE_\n1765:  *******************************************************************************/\n1766: uint8_t cmd_ad_proc(uint8_t *d_recvbuf, uint8_t num, uint8_t *response )\n1767: {\n1768:     //static uint8_t stage = 0;\n1769:     static uint8_t pos;\n1770:     uint8_t ret = _CONTINUE_;\n1771: \n1772: #ifndef _S114_DEBUG_\n1773:     switch( gu8_cmd_ad_proc_stage )\n1774:     {\n1775:         case 0:\n1776:             gu8_cmd_ad_type = aschex_to_int( &d_recvbuf[3], 1 );\n1777:             gu8_cmd_ad_position = aschex_to_int( &d_recvbuf[4], 1 );\n1778:             gf_cmd_ad_val = aschex_to_float(&d_recvbuf[5], 8);\n1779: \n1780:             switch(gu8_cmd_ad_type)    // 補正対象種類により保存先を変更\n1781:             {\n1782:                 case 1:    // dischg_i\n1783:                     if( gf_cmd_ad_val > 67.5 )    //上側範囲処理\n1784:                     {\n1785:                         gf_cmd_ad_val = 67.5;\n1786:                     }\n1787:                     else if( gf_cmd_ad_val < 0.0 )    // 下側範囲処理\n1788:                     {\n1789:                         gf_cmd_ad_val = 0.0;\n1790:                     }\n1791: \n1792:                     if( gu8_cmd_ad_position == 1 )\n1793:                     {\n1794:                         g_eeprom_data.dischg_i.point1 = gf_cmd_ad_val;\n1795:                         g_eeprom_data.dischg_i.ad1 = gu16_ADC1_Sens[0];\n1796:                     }\n1797:                     else if( gu8_cmd_ad_position == 2 )\n1798:                     {\n1799:                         g_eeprom_data.dischg_i.point2 = gf_cmd_ad_val;\n1800:                         g_eeprom_data.dischg_i.ad2 = gu16_ADC1_Sens[0];\n1801:                     }\n1802:                     gu16_cmd_ad_set_ad_val = gu16_ADC1_Sens[0];    // レスポンス用\n1803: \n1804:                     pos = eeprom_write_request( EEPROM_DISCHG_I_POS, sizeof(correct_t), 0 ); // EEPROM書込みリクエスト\n1805:                     break;\n1806: "
+  },
+  {
+    "source": "reference\\FW_Review_S1.15_r1_20261118\\S1.15_r1\\NF55G\\src\\NF55_serial.c",
+    "version": "S1.15_r1",
+    "start_line": 1918,
+    "end_line": 1942,
+    "reason": "書込み完了後のcalc係数生成（DISCHG_I/BATT_V例）",
+    "sha256": "2f7081fde02683294f7e870ca639ade251311a99529f77b2a51f973ee1ba02f0",
+    "excerpt": "1918:                 {\n1919:                     *response = CMD_NORMAL;   // CMD_NORMAL;\n1920: \n1921:                     switch(gu8_cmd_ad_type)    // 計算値(V,I)を算出\n1922:                     {\n1923:                         case 1:\n1924:                             if( (g_eeprom_data.dischg_i.ad1 - g_eeprom_data.dischg_i.ad2) > 0 )\n1925:                             {\n1926:                                 gf_cmd_ad_after_correction_slope = ((g_eeprom_data.dischg_i.point1 - g_eeprom_data.dischg_i.point2) /\n1927:                                                              (g_eeprom_data.dischg_i.ad1 - g_eeprom_data.dischg_i.ad2))*1000;     // DISCHG_I AD(1)値係数(mA単位)\n1928:                             }\n1929:                             else\n1930:                             {\n1931:                                 gf_cmd_ad_after_correction_slope = ((g_eeprom_data.dischg_i.point1 - g_eeprom_data.dischg_i.point2) / 1 )*1000;     // DISCHG_I AD(1)値係数(mA単位)\n1932:                             }\n1933:                             break;\n1934: \n1935:                         case 2:\n1936:                             if( (g_eeprom_data.batt_v.ad1 - g_eeprom_data.batt_v.ad2) > 0 )\n1937:                             {\n1938:                                 gf_cmd_ad_after_correction_slope = ((g_eeprom_data.batt_v.point1 - g_eeprom_data.batt_v.point2) /\n1939:                                                              (g_eeprom_data.batt_v.ad1 - g_eeprom_data.batt_v.ad2))*1000;         // BATT_V AD(1)値係数(mV単位)\n1940:                             }\n1941:                             else\n1942:                             {"
+  },
+  {
+    "source": "reference\\FW_Review_S1.15_r1_20261118\\S1.15_r1\\NF55G\\src\\NF55_serial.c",
+    "version": "S1.15_r1",
+    "start_line": 1972,
+    "end_line": 1988,
+    "reason": "calc値の生成",
+    "sha256": "2f7081fde02683294f7e870ca639ade251311a99529f77b2a51f973ee1ba02f0",
+    "excerpt": "1972:                             if( (g_eeprom_data._12vout_v.ad1 - g_eeprom_data._12vout_v.ad2) > 0 )\n1973:                             {\n1974:                                 gf_cmd_ad_after_correction_slope = ((g_eeprom_data._12vout_v.point1 - g_eeprom_data._12vout_v.point2) /\n1975:                                                              (g_eeprom_data._12vout_v.ad1 - g_eeprom_data._12vout_v.ad2))*1000;   // 12VOUT_V AD(1)値係数(mV単位)\n1976:                             }\n1977:                             else\n1978:                             {\n1979:                                 gf_cmd_ad_after_correction_slope = ((g_eeprom_data._12vout_v.point1 - g_eeprom_data._12vout_v.point2) / 1)*1000;   // 12VOUT_V AD(1)値係数(mV単位)\n1980:                             }\n1981:                             break;\n1982: \n1983:                         default:\n1984:                             break;\n1985:                     }\n1986:                     gf_cmd_ad_calculated_value = gf_cmd_ad_after_correction_slope  * gu16_cmd_ad_set_ad_val;\n1987: \n1988:                 }"
+  },
+  {
+    "source": "reference\\FW_Review_S1.15_r1_20261118\\S1.15_r1\\NF55G\\src\\NF55_serial.c",
+    "version": "S1.15_r1",
+    "start_line": 2350,
+    "end_line": 2365,
+    "reason": "AD応答：ADC6とfloat_to_aschexのcalc8",
+    "sha256": "2f7081fde02683294f7e870ca639ade251311a99529f77b2a51f973ee1ba02f0",
+    "excerpt": "2350:         gu8_d_sendbuf[0] = STX;                                 // STX\n2351:         gu8_d_sendbuf[1] = d_recvbuf[1];                        // 受信CMD ID\n2352:         gu8_d_sendbuf[2] = d_recvbuf[2];\n2353:         int_to_aschex(gu8_cmd_ad_type, data, 1);              // ADコマンド対象種類\n2354:         memcpy(&gu8_d_sendbuf[3], data, 1);\n2355:         int_to_aschex(gu8_cmd_ad_position, data, 1);                // ADコマンド補正位置\n2356:         memcpy(&gu8_d_sendbuf[4], data, 1);\n2357:         int_to_aschex(gu16_cmd_ad_set_ad_val, data, 6);         // AD値\n2358:         memcpy(&gu8_d_sendbuf[5], data, 6);\n2359:         float_to_aschex( gf_cmd_ad_calculated_value, data, 8 );    // 計算値\n2360:         memcpy(&gu8_d_sendbuf[11], data, 8);\n2361:         gu8_d_sendbuf[19] = ETX;                                // ETX\n2362:         bcc = calc_bcc(gu8_d_sendbuf, 22 - 2);                  // BCC\n2363:         gu8_d_sendbuf[20] = bcc >> 8;\n2364:         gu8_d_sendbuf[21] = bcc & 0xff;\n2365:         ret = 22;                                               // 送信数"
+  },
+  {
+    "source": "reference\\FW_Review_S1.15_r1_20261118\\S1.15_r1\\NF55G\\src\\NF55_serial.c",
+    "version": "S1.15_r1",
+    "start_line": 2368,
+    "end_line": 2417,
+    "reason": "AR応答：全点の保存ADCとpointを送信",
+    "sha256": "2f7081fde02683294f7e870ca639ade251311a99529f77b2a51f973ee1ba02f0",
+    "excerpt": "2368:     case CMD_ID_AR:    // バッテリ電圧補正機能_読み出し用 (ADJUST READ)\n2369:         gu8_d_sendbuf[0] = STX;             // STX\n2370:         gu8_d_sendbuf[1] = d_recvbuf[1];    // 受信CMD ID\n2371:         gu8_d_sendbuf[2] = d_recvbuf[2];\n2372:         int_to_aschex(g_eeprom_data.dischg_i.ad1, data, 6);          // AD値(DISCHG_I, A)\n2373:         memcpy(&gu8_d_sendbuf[3], data, 6);\n2374:         int_to_aschex( g_eeprom_data.dischg_i.point1, data, 8 );     // 計算値(DISCHG_I, A)\n2375:         memcpy(&gu8_d_sendbuf[9], data, 8);\n2376:         int_to_aschex(g_eeprom_data.dischg_i.ad2, data, 6);          // AD値(DISCHG_I, B)\n2377:         memcpy(&gu8_d_sendbuf[17], data, 6);\n2378:         int_to_aschex( g_eeprom_data.dischg_i.point2, data, 8 );     // 計算値(DISCHG_I, B)\n2379:         memcpy(&gu8_d_sendbuf[23], data, 8);\n2380:         int_to_aschex(g_eeprom_data.batt_v.ad1, data, 6);            // AD値(BATT_V, A)\n2381:         memcpy(&gu8_d_sendbuf[31], data, 6);\n2382:         int_to_aschex( g_eeprom_data.batt_v.point1, data, 8 );       // 計算値(BATT_V, A)\n2383:         memcpy(&gu8_d_sendbuf[37], data, 8);\n2384:         int_to_aschex(g_eeprom_data.batt_v.ad2, data, 6);            // AD値(BATT_V, B)\n2385:         memcpy(&gu8_d_sendbuf[45], data, 6);\n2386:         int_to_aschex( g_eeprom_data.batt_v.point2, data, 8 );       // 計算値(BATT_V, B)\n2387:         memcpy(&gu8_d_sendbuf[51], data, 8);\n2388:         int_to_aschex( g_eeprom_data.acdc12v_v.ad1, data, 6);        // AD値(AC/DC12V_V, A)\n2389:         memcpy(&gu8_d_sendbuf[59], data, 6);\n2390:         int_to_aschex( g_eeprom_data.acdc12v_v.point1, data, 8 );    // 計算値(AC/DC12V_V, A)\n2391:         memcpy(&gu8_d_sendbuf[65], data, 8);\n2392:         int_to_aschex(g_eeprom_data.acdc12v_v.ad2, data, 6);         // AD値(AC/DC12V_V, B)\n2393:         memcpy(&gu8_d_sendbuf[73], data, 6);\n2394:         int_to_aschex( g_eeprom_data.acdc12v_v.point2, data, 8 );    // 計算値(AC/DC12V_V, B)\n2395:         memcpy(&gu8_d_sendbuf[79], data, 8);\n2396:         int_to_aschex(g_eeprom_data.batt_chg.ad1, data, 6);          // AD値(BATT_CHG, A)\n2397:         memcpy(&gu8_d_sendbuf[87], data, 6);\n2398:         int_to_aschex( g_eeprom_data.batt_chg.point1, data, 8 );     // 計算値(BATT_CHG, A)\n2399:         memcpy(&gu8_d_sendbuf[93], data, 8);\n2400:         int_to_aschex(g_eeprom_data.batt_chg.ad2, data, 6);          // AD値(BATT_CHG, B)\n2401:         memcpy(&gu8_d_sendbuf[101], data, 6);\n2402:         int_to_aschex( g_eeprom_data.batt_chg.point2, data, 8 );     // 計算値(BATT_CHG, B)\n2403:         memcpy(&gu8_d_sendbuf[107], data, 8);\n2404:         int_to_aschex(g_eeprom_data._12vout_v.ad1, data, 6);         // AD値(12V_OUT_V, A)\n2405:         memcpy(&gu8_d_sendbuf[115], data, 6);\n2406:         int_to_aschex( g_eeprom_data._12vout_v.point1, data, 8 );    // 計算値(12V_OUT_V, A)\n2407:         memcpy(&gu8_d_sendbuf[121], data, 8);\n2408:         int_to_aschex( g_eeprom_data._12vout_v.ad2, data, 6);        // AD値(12V_OUT_V, B)\n2409:         memcpy(&gu8_d_sendbuf[129], data, 6);\n2410:         int_to_aschex( g_eeprom_data._12vout_v.point2, data, 8 );    // 計算値(12V_OUT_V, B)\n2411:         memcpy(&gu8_d_sendbuf[135], data, 8);\n2412:         gu8_d_sendbuf[143] = ETX;                 // ETX\n2413:         bcc = calc_bcc(gu8_d_sendbuf, 146 - 2);    // BCC\n2414:         gu8_d_sendbuf[144] = bcc >> 8;\n2415:         gu8_d_sendbuf[145] = bcc & 0xff;\n2416:         ret = 146;                                      // 送信数\n2417:         break;"
+  },
+  {
+    "source": "reference\\FW_Review_S1.15_r1_20261118\\S1.15_r1\\NF55G\\src\\NF55_serial.c",
+    "version": "S1.15_r1",
+    "start_line": 3301,
+    "end_line": 3314,
+    "reason": "int_to_aschexの引数型int32_t",
+    "sha256": "2f7081fde02683294f7e870ca639ade251311a99529f77b2a51f973ee1ba02f0",
+    "excerpt": "3301:  * Function Name: int_to_aschex()\n3302:  * Description  : ルール2 数値->ASCII\n3303:  * Arguments    : value :\n3304:  *                *asc_data :\n3305:  *                n :バイト数\n3306:  * Return Value : hex\n3307:  *******************************************************************************/\n3308: void int_to_aschex(int32_t value, uint8_t *asc_data, uint8_t n)\n3309: {\n3310:     uint8_t i, j;\n3311:     uint32_t mask = 0;\n3312: \n3313:     for (i = 0; i < n; i++)\n3314:     {"
+  },
+  {
+    "source": "reference\\FW_Review_S1.15_r1_20261118\\S1.13\\NF55G\\src\\NF55_tbl.c",
+    "version": "S1.13",
+    "start_line": 30,
+    "end_line": 34,
+    "reason": "旧版にも同じAD/AR定義",
+    "sha256": "1a6c571c25378730702159f3ad3f039233cf4f641b5600c8828800d4d605b78e",
+    "excerpt": "30:     {'F','U', 0},  // 22  FW アップデート (FW UPDATE)\n31:     {'F','D', 6},  // 23  FW データ取得 (FW DATA)\n32:     {'A','D',10},  // 24  バッテリ電圧補正機能 (ADJUST)\n33:     {'A','R', 0}   // 25  バッテリ電圧補正機能_読み出し用 (ADJUST READ)\n34: };"
+  }
+]

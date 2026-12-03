@@ -3,13 +3,15 @@
 import binascii
 
 try:
-    from .calibration_measurement import MeasurementError, CALIBRATION_TARGETS, CALIBRATION_POINTS, _decimal_text
+    from .calibration_measurement import MeasurementError, CALIBRATION_TARGETS, CALIBRATION_POINTS
     from .external_instrument_contract import format_query_response
     from .external_instrument_relay import RelayError
+    from .numeric_response import decimal_response as _format_decimal_response, NumericResponseError
 except ImportError:  # pragma: no cover
-    from calibration_measurement import MeasurementError, CALIBRATION_TARGETS, CALIBRATION_POINTS, _decimal_text
+    from calibration_measurement import MeasurementError, CALIBRATION_TARGETS, CALIBRATION_POINTS
     from external_instrument_contract import format_query_response
     from external_instrument_relay import RelayError
+    from numeric_response import decimal_response as _format_decimal_response, NumericResponseError
 
 
 def acquisition_id(token):
@@ -32,32 +34,14 @@ def parse_acquisition_id(text):
 
 
 def decimal_response(text):
-    # 浮動小数点を使わず指数を展開する。符号と全小数桁を保ち、必ず小数点を付ける。
-    if not _decimal_text(text) or len(text) > 64:
+    try:
+        return _format_decimal_response(text)
+    except NumericResponseError:
         raise MeasurementError('MEASUREMENT_VALUE')
-    parts = text.lower().split('e')
-    power = int(parts[1]) if len(parts) == 2 else 0
-    # 現行DMMの指数は-3～+3。異常なCacheから過大な文字列を作らない。
-    if not -192 <= power <= 192:
-        raise MeasurementError('MEASUREMENT_VALUE')
-    mantissa = parts[0]
-    sign = '-' if mantissa.startswith('-') else ''
-    if mantissa[:1] in ('+', '-'):
-        mantissa = mantissa[1:]
-    whole, _, fraction = mantissa.partition('.')
-    digits = whole + fraction
-    point = len(whole) + power
-    if point <= 0:
-        whole, fraction = '0', '0' * (-point) + digits
-    elif point >= len(digits):
-        whole, fraction = digits + '0' * (point - len(digits)), '0'
-    else:
-        whole, fraction = digits[:point], digits[point:]
-    return sign + (whole.lstrip('0') or '0') + '.' + (fraction or '0')
 
 
 def measurement_reply(measurements, token):
-    # 取得完了・照会ともATEへは絶対値の十進数だけを返す。符号付き原文は内部に保持。
+    # 校正用取得・照会は単位を維持した絶対値十進数だけをATEへ返す。
     text = decimal_response(measurements.get_calibration(token)['value_text'])
     return text[1:] if text.startswith('-') else text
 

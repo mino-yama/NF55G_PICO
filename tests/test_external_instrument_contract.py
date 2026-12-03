@@ -22,7 +22,14 @@ class ExternalInstrumentContractTests(unittest.TestCase):
     def test_monitor_query_matches_approved_example(self):
         request = parse_monitor_request(b'EXT_QUERY 2000 *IDN?\r\n')
         self.assertEqual(request, {'command': b'*IDN?', 'expects_response': True,
-                                  'timeout_ms': 2000, 'response_ending': b'\r\n'})
+                                  'timeout_ms': 2000, 'response_ending': b'\r\n',
+                                  'numeric_response': False})
+
+    def test_numeric_query_uses_same_transport_contract_with_numeric_mode(self):
+        request = parse_monitor_request(b'EXT_QUERY_VALUE 2500 MD?\r\n')
+        self.assertEqual(request, {'command': b'MD?', 'expects_response': True,
+                                  'timeout_ms': 2500, 'response_ending': b'\r\n',
+                                  'numeric_response': True})
 
     def test_monitor_preserves_body_and_explicit_mode(self):
         body = b' :sens:func "VOLT:DC" , 1 '

@@ -294,6 +294,38 @@ class NativeRelayLinkTests(unittest.TestCase):
         self.assertEqual(self.transport.commands, [b':READ?\r\n', b':READ?\r\n'])
         self.assertFalse(self.lib.test_fault(self.transport.memory))
 
+    def test_numeric_query_returns_signed_decimal_without_changing_raw_query(self):
+        cases = ((b'+1.188200E+01\r\n', '11.88200'),
+                 (b'+8.050000E-01\r\n', '0.8050000'),
+                 (b'-1.250000E-02\r\n', '-0.01250000'),
+                 (b'+0.000000E+00\r\n', '0.000000'))
+        for raw, expected in cases:
+            with self.subTest(raw=raw):
+                self.transport.responses = [raw]
+                self.assertEqual(self.request(b'EXT_QUERY_VALUE 2500 MD?'), expected)
+        self.transport.responses = [b'-0.8033\r\n']
+        raw_reply = self.request(b'EXT_QUERY 2500 MD?')
+        self.assertEqual(raw_reply, 'OK:EXT_RX:9:2D302E383033330D0A')
+
+    def test_numeric_query_rejects_non_numeric_and_malformed_responses(self):
+        for raw in (b'OL\r\n', b'NaN\r\n', b'Inf\r\n', b'1.2 V\r\n',
+                    b'1.0\r\n2.0\r\n', b'\xff1.0\r\n'):
+            with self.subTest(raw=raw):
+                self.setUp()
+                self.transport.responses = [raw]
+                reply = self.request(b'EXT_QUERY_VALUE 2500 MD?')
+                self.assertTrue(reply.startswith('ERR:EXT_'))
+                self.assertNotRegex(reply, r'^-?[0-9]+[.][0-9]+$')
+                if raw in (b'OL\r\n', b'NaN\r\n', b'Inf\r\n', b'1.2 V\r\n', b'\xff1.0\r\n'):
+                    self.assertEqual(reply, 'ERR:EXT_VALUE:AMBIGUOUS=0')
+
+    def test_parser_exposes_numeric_response_as_external_query(self):
+        from src.command_parser import parse_ate_command
+        parsed = parse_ate_command(b'EXT_QUERY_VALUE 2500 MD?')
+        self.assertEqual(parsed.category, 'EXTERNAL')
+        self.assertTrue(parsed.payload['numeric_response'])
+        self.assertEqual(parsed.payload['command'], b'MD?')
+
     def test_host_finds_header_after_noise_truncation_and_overflow(self):
         hello = encode_frame(b'PARENT01' + bytes(8), 0, 'H', 0, 0, b'')
         for prefix in (b'noise', b'\x00'*600, b'@X1,incomplete',
@@ -604,12 +636,11 @@ class NativeRelayLinkTests(unittest.TestCase):
                 self.assertEqual(scenario.handled_command_count, before)
                 scenario.add(ScenarioStep.ack_response('AD', type_point.encode() + b'00012344A8699A'))
                 value8 = struct.pack('>f', value).hex().upper()
-                self.assertTrue(exchange(f'CAL_WRITE_{circuit} {point}').startswith(
-                    f'OK:CAL_WRITE:{value8}:291:'))
+                self.assertEqual(exchange(f'CAL_WRITE_{circuit} {point}'), '1347.300048828125')
                 self.assertEqual(scenario.handled_command_count, before + 1)
                 self.assertIn(build_frame('AD', (type_point + value8).encode()), nf.tx_log)
                 scenario.add(ScenarioStep.ack_response('AR', b'00012300000001' * 10))
-                self.assertEqual(exchange(f'AR_READ_{circuit} {destination}'),
+                self.assertEqual(exchange(f'AR_NF_READ_{circuit} {destination}'),
                                  '1')
                 self.assertEqual(exchange(f'CAL_MEASUREMENT_{circuit}? {point}'), 'ERR:CAL_MEASUREMENT_INVALID')
                 self.assertEqual(scenario.handled_command_count, before + 2)

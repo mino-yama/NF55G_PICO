@@ -1,0 +1,10 @@
+{
+  "results": {},
+  "product_write_sent": false,
+  "soft_reset": false,
+  "status": "error",
+  "error": "RuntimeError('Traceback (most recent call last):\\r\\n  File \"<stdin>\", line 1, in <module>\\r\\n  File \"<stdin>\", line 10, in ar_wait_quiet\\r\\nAttributeError: \\'SystemClock\\' object has no attribute \\'diff_ms\\'\\r\\n')",
+  "app_resume_submitted": true,
+  "resume_traceback": false,
+  "port_closed": true
+}

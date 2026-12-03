@@ -106,7 +106,7 @@ class DecimalResponseTests(unittest.TestCase):
         app = FixtureApp()
         app.execute_ate_line('TEST_START')
         for source, expected in (('-000.0000E+00', '0.0000'), ('-001.8500E+00', '1.8500'),
-                                 ('-1.8500E-03', '0.0018500'), ('+12', '12.0')):
+                     ('-1.8500E-03', '0.0018500'), ('+12', '12.0')):
             token=app.measurements.begin('BATT_CHG','A')
             app.measurements.complete(token,b'signed raw',source,'mV')
             before=app.measurements.get(token)

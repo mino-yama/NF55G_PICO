@@ -1,0 +1,12 @@
+{
+  "drop": 563,
+  "comm_busy": false,
+  "server_tx": false,
+  "trial": "T001575",
+  "server_pending": 0,
+  "active": false,
+  "app_present": true,
+  "sd_status": "MOUNT_ERR",
+  "queue": 0,
+  "test_running": true
+}

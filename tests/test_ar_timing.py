@@ -24,13 +24,13 @@ class ARTimingTests(unittest.TestCase):
         self.ate = self.app.execute_ate_line
         self.assertEqual(self.ate("TEST_START"), "OK")
         self.assertEqual(self.ate("INFO_REFRESH"), "OK")
-        self.assertTrue(self.ate("AD_4_A_2.0").startswith("OK:AD_WRITE:"))
+        self.assertEqual(self.ate("AD_4_A_2.0"), '1347.300048828125')
 
     def test_ar_read_within_100ms_after_ack_returns_raw_result(self):
         self.assertEqual(config.T2_AR_MS, 100)
         # 送信から119msでも、ACKから99msなら受理する。
         self.sample(119)
-        reply = self.ate('AR_READ_BATT_CHG A')
+        reply = self.ate('AR_NF_READ_BATT_CHG A')
         self.assertEqual(reply, '2')
         self.assertEqual(self.scenario.handled_command_count, 3)
         self.assertIsNone(self.app.cache.get("AR"))
@@ -38,7 +38,7 @@ class ARTimingTests(unittest.TestCase):
     def test_ar_after_100ms_times_out_without_retry_or_cache_promotion(self):
         self.sample(121)
         started = self.clock.ticks_ms()
-        self.assertEqual(self.ate('AR_READ_BATT_CHG A'), 'ERR:AR_READ_TIMEOUT')
+        self.assertEqual(self.ate('AR_NF_READ_BATT_CHG A'), 'ERR:AR_NF_READ_TIMEOUT')
         self.assertLessEqual(self.clock.ticks_ms() - started, 121)
         self.assertEqual(self.scenario.handled_command_count, 3)
         self.assertEqual(self.uart.tx_log.count(build_frame("AR")), 1)

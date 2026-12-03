@@ -1,0 +1,519 @@
+{
+  "review_date": "2026-12-03",
+  "basis": "current source + 2026-12-02 deployment records; no live device access",
+  "release": "NF55G_Pico_20261202_AD_read_Rev0",
+  "source_hashes": {
+    "src/command_parser.py": "43507f13b2e956199cedb266bdb494540737aa48958013db48ece860b0c61bd6",
+    "src/main.py": "bed3b35448db4f7182900b33e728c00f2f25c791e280a149544d59af984c46b0",
+    "src/calibration_write.py": "50537234d2b29ab1b15cc06fd55baf96dbdbe3a75a36c11f7ef829708fe333bf",
+    "src/calibration_acquisition.py": "f33f21c050e9c4dab32cfb1d481017799953c25faacafa4e681702b7db67c55a",
+    "src/calibration_measurement.py": "96c6fc6f5f427ad17d4ab648d35602962527580069aa3a3918686639b9da8728",
+    "src/calibration_guard.py": "7241038651656a57c545c9a8d144183f7fe878ab95c3abfbd1be52da46ffa07e",
+    "src/numeric_response.py": "3365834d8422d0b4c72d93f4443b36160f3451e7e66dcfd456c772bc38926501",
+    "src/nf55_command.py": "c46b352573f0efbe9a93fbe180031ecb459b9f1f3e43dbb0a43d0f5c406d7579",
+    "src/nf55_decode.py": "44667f2a0639349c002ea5843db8c1ac846654d12cd0d9a8fd16b2be1e284cc2",
+    "src/command_dispatcher.py": "b76f66a52d98a9e1bd432079f2b8fa63987ac256beada8e58b7beff5dca80704",
+    "src/config.py": "7ce080658bc7442e2fdbaa773d0f44efdd9edb2e1c32403b8f91af8866bc5ed5",
+    "calibration_limits.py": "3f78922d31b2bc2dddb93c9d49bfe370ed338fd4adaea01c2283feb403e216f7",
+    "src/external_instrument_contract.py": "5cfb3c80f086dce14676380ccc492eb3756c0a63a4b0cd053c18279575c99aa5",
+    "src/external_instrument_link.py": "6b78139393a4baa883919c410e79024163191e8cb3d27990fe70c66097b80de0",
+    "docs/AD_Read_20261202_Rev0/Deployment_Rev0/Verification.json": "4ad45a69a6c870c1b2d02b0230e7d92f1098c7f73db353176e304a349c7ddaae",
+    "docs/AD_Read_20261202_Rev0/AR_Read_All_20261202_185351/Final_Result.json": "441572c223f72580517420fce6484a9c65fee364a8f840334cf94f65e0da0713",
+    "docs/AR_AD_Command_Clarification_20261202_Rev0/Decision_Rev1.md": "8f03a349ec486324ae541828c047b63a0df0bace89553fbde5e91d8572c92243"
+  },
+  "deployment_hash_checks": {
+    "src/command_parser.py": {
+      "current": "43507f13b2e956199cedb266bdb494540737aa48958013db48ece860b0c61bd6",
+      "deployment_record": "43507f13b2e956199cedb266bdb494540737aa48958013db48ece860b0c61bd6",
+      "matches": true
+    },
+    "src/main.py": {
+      "current": "bed3b35448db4f7182900b33e728c00f2f25c791e280a149544d59af984c46b0",
+      "deployment_record": "bed3b35448db4f7182900b33e728c00f2f25c791e280a149544d59af984c46b0",
+      "matches": true
+    },
+    "src/calibration_write.py": {
+      "current": "50537234d2b29ab1b15cc06fd55baf96dbdbe3a75a36c11f7ef829708fe333bf",
+      "deployment_record": "50537234d2b29ab1b15cc06fd55baf96dbdbe3a75a36c11f7ef829708fe333bf",
+      "matches": true
+    },
+    "src/calibration_acquisition.py": {
+      "current": "f33f21c050e9c4dab32cfb1d481017799953c25faacafa4e681702b7db67c55a",
+      "deployment_record": "f33f21c050e9c4dab32cfb1d481017799953c25faacafa4e681702b7db67c55a",
+      "matches": true
+    },
+    "src/calibration_measurement.py": {
+      "current": "96c6fc6f5f427ad17d4ab648d35602962527580069aa3a3918686639b9da8728",
+      "deployment_record": "96c6fc6f5f427ad17d4ab648d35602962527580069aa3a3918686639b9da8728",
+      "matches": true
+    },
+    "src/calibration_guard.py": {
+      "current": "7241038651656a57c545c9a8d144183f7fe878ab95c3abfbd1be52da46ffa07e",
+      "deployment_record": "7241038651656a57c545c9a8d144183f7fe878ab95c3abfbd1be52da46ffa07e",
+      "matches": true
+    },
+    "src/numeric_response.py": {
+      "current": "3365834d8422d0b4c72d93f4443b36160f3451e7e66dcfd456c772bc38926501",
+      "deployment_record": "3365834d8422d0b4c72d93f4443b36160f3451e7e66dcfd456c772bc38926501",
+      "matches": true
+    },
+    "src/nf55_command.py": {
+      "current": "c46b352573f0efbe9a93fbe180031ecb459b9f1f3e43dbb0a43d0f5c406d7579",
+      "deployment_record": "c46b352573f0efbe9a93fbe180031ecb459b9f1f3e43dbb0a43d0f5c406d7579",
+      "matches": true
+    },
+    "src/nf55_decode.py": {
+      "current": "44667f2a0639349c002ea5843db8c1ac846654d12cd0d9a8fd16b2be1e284cc2",
+      "deployment_record": "44667f2a0639349c002ea5843db8c1ac846654d12cd0d9a8fd16b2be1e284cc2",
+      "matches": true
+    },
+    "src/command_dispatcher.py": {
+      "current": "b76f66a52d98a9e1bd432079f2b8fa63987ac256beada8e58b7beff5dca80704",
+      "deployment_record": "b76f66a52d98a9e1bd432079f2b8fa63987ac256beada8e58b7beff5dca80704",
+      "matches": true
+    },
+    "src/config.py": {
+      "current": "7ce080658bc7442e2fdbaa773d0f44efdd9edb2e1c32403b8f91af8866bc5ed5",
+      "deployment_record": "516aa258cfa737338e7e56d37e1bbe485eb5c1430336584654c25119fc886dbf",
+      "matches": false
+    },
+    "calibration_limits.py": {
+      "current": "3f78922d31b2bc2dddb93c9d49bfe370ed338fd4adaea01c2283feb403e216f7",
+      "deployment_record": "3f78922d31b2bc2dddb93c9d49bfe370ed338fd4adaea01c2283feb403e216f7",
+      "matches": true
+    },
+    "src/external_instrument_contract.py": {
+      "current": "5cfb3c80f086dce14676380ccc492eb3756c0a63a4b0cd053c18279575c99aa5",
+      "deployment_record": "5cfb3c80f086dce14676380ccc492eb3756c0a63a4b0cd053c18279575c99aa5",
+      "matches": true
+    },
+    "src/external_instrument_link.py": {
+      "current": "6b78139393a4baa883919c410e79024163191e8cb3d27990fe70c66097b80de0",
+      "deployment_record": "6b78139393a4baa883919c410e79024163191e8cb3d27990fe70c66097b80de0",
+      "matches": true
+    }
+  },
+  "deployed_config_backup_sha256": "516aa258cfa737338e7e56d37e1bbe485eb5c1430336584654c25119fc886dbf",
+  "parser_checks": [
+    {
+      "command": "AR_READ_DISCHG_I A",
+      "name": "AR_READ",
+      "category": "CALIBRATION_READBACK"
+    },
+    {
+      "command": "AD_READ_DISCHG_I A",
+      "name": "AD_READ",
+      "category": "CALIBRATION_READBACK"
+    },
+    {
+      "command": "AR_NF_READ_DISCHG_I A",
+      "name": "AR_NF_READ",
+      "category": "CALIBRATION_READBACK"
+    },
+    {
+      "command": "AR_READ_DISCHG_I B",
+      "name": "AR_READ",
+      "category": "CALIBRATION_READBACK"
+    },
+    {
+      "command": "AD_READ_DISCHG_I B",
+      "name": "AD_READ",
+      "category": "CALIBRATION_READBACK"
+    },
+    {
+      "command": "AR_NF_READ_DISCHG_I B",
+      "name": "AR_NF_READ",
+      "category": "CALIBRATION_READBACK"
+    },
+    {
+      "command": "AR_READ_BATT_V A",
+      "name": "AR_READ",
+      "category": "CALIBRATION_READBACK"
+    },
+    {
+      "command": "AD_READ_BATT_V A",
+      "name": "AD_READ",
+      "category": "CALIBRATION_READBACK"
+    },
+    {
+      "command": "AR_NF_READ_BATT_V A",
+      "name": "AR_NF_READ",
+      "category": "CALIBRATION_READBACK"
+    },
+    {
+      "command": "AR_READ_BATT_V B",
+      "name": "AR_READ",
+      "category": "CALIBRATION_READBACK"
+    },
+    {
+      "command": "AD_READ_BATT_V B",
+      "name": "AD_READ",
+      "category": "CALIBRATION_READBACK"
+    },
+    {
+      "command": "AR_NF_READ_BATT_V B",
+      "name": "AR_NF_READ",
+      "category": "CALIBRATION_READBACK"
+    },
+    {
+      "command": "AR_READ_ACDC12V_V A",
+      "name": "AR_READ",
+      "category": "CALIBRATION_READBACK"
+    },
+    {
+      "command": "AD_READ_ACDC12V_V A",
+      "name": "AD_READ",
+      "category": "CALIBRATION_READBACK"
+    },
+    {
+      "command": "AR_NF_READ_ACDC12V_V A",
+      "name": "AR_NF_READ",
+      "category": "CALIBRATION_READBACK"
+    },
+    {
+      "command": "AR_READ_ACDC12V_V B",
+      "name": "AR_READ",
+      "category": "CALIBRATION_READBACK"
+    },
+    {
+      "command": "AD_READ_ACDC12V_V B",
+      "name": "AD_READ",
+      "category": "CALIBRATION_READBACK"
+    },
+    {
+      "command": "AR_NF_READ_ACDC12V_V B",
+      "name": "AR_NF_READ",
+      "category": "CALIBRATION_READBACK"
+    },
+    {
+      "command": "AR_READ_BATT_CHG A",
+      "name": "AR_READ",
+      "category": "CALIBRATION_READBACK"
+    },
+    {
+      "command": "AD_READ_BATT_CHG A",
+      "name": "AD_READ",
+      "category": "CALIBRATION_READBACK"
+    },
+    {
+      "command": "AR_NF_READ_BATT_CHG A",
+      "name": "AR_NF_READ",
+      "category": "CALIBRATION_READBACK"
+    },
+    {
+      "command": "AR_READ_BATT_CHG B",
+      "name": "AR_READ",
+      "category": "CALIBRATION_READBACK"
+    },
+    {
+      "command": "AD_READ_BATT_CHG B",
+      "name": "AD_READ",
+      "category": "CALIBRATION_READBACK"
+    },
+    {
+      "command": "AR_NF_READ_BATT_CHG B",
+      "name": "AR_NF_READ",
+      "category": "CALIBRATION_READBACK"
+    },
+    {
+      "command": "AR_READ_12VOUT_V A",
+      "name": "AR_READ",
+      "category": "CALIBRATION_READBACK"
+    },
+    {
+      "command": "AD_READ_12VOUT_V A",
+      "name": "AD_READ",
+      "category": "CALIBRATION_READBACK"
+    },
+    {
+      "command": "AR_NF_READ_12VOUT_V A",
+      "name": "AR_NF_READ",
+      "category": "CALIBRATION_READBACK"
+    },
+    {
+      "command": "AR_READ_12VOUT_V B",
+      "name": "AR_READ",
+      "category": "CALIBRATION_READBACK"
+    },
+    {
+      "command": "AD_READ_12VOUT_V B",
+      "name": "AD_READ",
+      "category": "CALIBRATION_READBACK"
+    },
+    {
+      "command": "AR_NF_READ_12VOUT_V B",
+      "name": "AR_NF_READ",
+      "category": "CALIBRATION_READBACK"
+    },
+    {
+      "command": "CAL_MEASURE_DISCHG_I A 4000 MD?",
+      "name": "CAL_MEASURE_DISCHG_I",
+      "category": "CALIBRATION_ACQUIRE"
+    },
+    {
+      "command": "CAL_MEASUREMENT_DISCHG_I? A",
+      "name": "CAL_MEASUREMENT_DISCHG_I?",
+      "category": "CALIBRATION_LATEST"
+    },
+    {
+      "command": "CAL_WRITE_DISCHG_I A",
+      "name": "CAL_WRITE_LATEST",
+      "category": "CALIBRATION_WRITE"
+    },
+    {
+      "command": "CAL_MEASURE_DISCHG_I B 4000 MD?",
+      "name": "CAL_MEASURE_DISCHG_I",
+      "category": "CALIBRATION_ACQUIRE"
+    },
+    {
+      "command": "CAL_MEASUREMENT_DISCHG_I? B",
+      "name": "CAL_MEASUREMENT_DISCHG_I?",
+      "category": "CALIBRATION_LATEST"
+    },
+    {
+      "command": "CAL_WRITE_DISCHG_I B",
+      "name": "CAL_WRITE_LATEST",
+      "category": "CALIBRATION_WRITE"
+    },
+    {
+      "command": "CAL_MEASURE_BATT_CHG A 4000 MD?",
+      "name": "CAL_MEASURE_BATT_CHG",
+      "category": "CALIBRATION_ACQUIRE"
+    },
+    {
+      "command": "CAL_MEASUREMENT_BATT_CHG? A",
+      "name": "CAL_MEASUREMENT_BATT_CHG?",
+      "category": "CALIBRATION_LATEST"
+    },
+    {
+      "command": "CAL_WRITE_BATT_CHG A",
+      "name": "CAL_WRITE_LATEST",
+      "category": "CALIBRATION_WRITE"
+    },
+    {
+      "command": "CAL_MEASURE_BATT_CHG B 4000 MD?",
+      "name": "CAL_MEASURE_BATT_CHG",
+      "category": "CALIBRATION_ACQUIRE"
+    },
+    {
+      "command": "CAL_MEASUREMENT_BATT_CHG? B",
+      "name": "CAL_MEASUREMENT_BATT_CHG?",
+      "category": "CALIBRATION_LATEST"
+    },
+    {
+      "command": "CAL_WRITE_BATT_CHG B",
+      "name": "CAL_WRITE_LATEST",
+      "category": "CALIBRATION_WRITE"
+    },
+    {
+      "command": "CAL_MEASURE_BATT_V A 4000 MD?",
+      "name": "CAL_MEASURE_BATT_V",
+      "category": "CALIBRATION_ACQUIRE"
+    },
+    {
+      "command": "CAL_MEASUREMENT_BATT_V? A",
+      "name": "CAL_MEASUREMENT_BATT_V?",
+      "category": "CALIBRATION_LATEST"
+    },
+    {
+      "command": "CAL_WRITE_BATT_V A",
+      "name": "CAL_WRITE_LATEST",
+      "category": "CALIBRATION_WRITE"
+    },
+    {
+      "command": "CAL_MEASURE_BATT_V B 4000 MD?",
+      "name": "CAL_MEASURE_BATT_V",
+      "category": "CALIBRATION_ACQUIRE"
+    },
+    {
+      "command": "CAL_MEASUREMENT_BATT_V? B",
+      "name": "CAL_MEASUREMENT_BATT_V?",
+      "category": "CALIBRATION_LATEST"
+    },
+    {
+      "command": "CAL_WRITE_BATT_V B",
+      "name": "CAL_WRITE_LATEST",
+      "category": "CALIBRATION_WRITE"
+    },
+    {
+      "command": "CAL_MEASURE BATT_CHG B 4000 MD?",
+      "name": "CAL_MEASURE",
+      "category": "CALIBRATION_ACQUIRE"
+    },
+    {
+      "command": "CAL_MEASUREMENT? 00000001-00000001-BATT_CHG-A",
+      "name": "CAL_MEASUREMENT?",
+      "category": "CALIBRATION_QUERY"
+    },
+    {
+      "command": "CAL_WRITE 00000001-00000001-BATT_CHG-A",
+      "name": "CAL_WRITE",
+      "category": "CALIBRATION_WRITE"
+    },
+    {
+      "command": "AD_4_B_0.805",
+      "name": "AD_DIRECT",
+      "category": "CALIBRATION_WRITE"
+    },
+    {
+      "command": "AD_BATT_CHG_B_0.805",
+      "name": "AD_DIRECT",
+      "category": "CALIBRATION_WRITE"
+    },
+    {
+      "command": "AD_VERIFY",
+      "error": "VERIFY_DISABLED"
+    },
+    {
+      "command": "AD_VERIFY_BATT_CHG A",
+      "error": "VERIFY_DISABLED"
+    },
+    {
+      "command": "AR_REFRESH",
+      "name": "AR_REFRESH",
+      "category": "UNKNOWN"
+    },
+    {
+      "command": "AR_BATT_CHG_P1_REF?",
+      "name": "AR_BATT_CHG_P1_REF?",
+      "category": "UNKNOWN"
+    },
+    {
+      "command": "AD",
+      "name": "AD",
+      "category": "UNKNOWN"
+    },
+    {
+      "command": "AR",
+      "name": "AR",
+      "category": "UNKNOWN"
+    },
+    {
+      "command": "AD_READ",
+      "error": "AD_ARGUMENTS"
+    },
+    {
+      "command": "AR_READ",
+      "name": "AR_READ",
+      "category": "UNKNOWN"
+    },
+    {
+      "command": "EXT_QUERY 2500 MD?",
+      "name": "EXT_QUERY",
+      "category": "EXTERNAL"
+    },
+    {
+      "command": "EXT_QUERY_VALUE 2500 MD?",
+      "name": "EXT_QUERY_VALUE",
+      "category": "EXTERNAL"
+    },
+    {
+      "command": "EXT_SEND 2500 R3",
+      "name": "EXT_SEND",
+      "category": "EXTERNAL"
+    },
+    {
+      "command": "HOST_INFO? METER",
+      "name": "HOST_INFO?",
+      "category": "HOST_MANAGEMENT"
+    },
+    {
+      "command": "HOST_RESET METER",
+      "name": "HOST_RESET",
+      "category": "HOST_MANAGEMENT"
+    },
+    {
+      "command": "TEST_START",
+      "name": "TEST_START",
+      "category": "LOGGER"
+    },
+    {
+      "command": "TEST_END",
+      "name": "TEST_END",
+      "category": "LOGGER"
+    },
+    {
+      "command": "INFO_REFRESH",
+      "name": "INFO_REFRESH",
+      "category": "REFRESH"
+    },
+    {
+      "command": "FW_REV?",
+      "name": "FW_REV?",
+      "category": "QUERY"
+    },
+    {
+      "command": "UNIT_SERIAL?",
+      "name": "UNIT_SERIAL?",
+      "category": "QUERY"
+    },
+    {
+      "command": "DATA_REFRESH",
+      "name": "DATA_REFRESH",
+      "category": "REFRESH"
+    },
+    {
+      "command": "BATT_VOLT?",
+      "name": "BATT_VOLT?",
+      "category": "QUERY"
+    },
+    {
+      "command": "CHG_CURR?",
+      "name": "CHG_CURR?",
+      "category": "QUERY"
+    },
+    {
+      "command": "BATT_CURR?",
+      "name": "BATT_CURR?",
+      "category": "QUERY"
+    },
+    {
+      "command": "VOUT12?",
+      "name": "VOUT12?",
+      "category": "QUERY"
+    },
+    {
+      "command": "SD_STATUS?",
+      "name": "SD_STATUS?",
+      "category": "LOGGER"
+    },
+    {
+      "command": "SD_USAGE?",
+      "name": "SD_USAGE?",
+      "category": "LOGGER"
+    },
+    {
+      "command": "LOG_DROP_COUNT?",
+      "name": "LOG_DROP_COUNT?",
+      "category": "LOGGER"
+    },
+    {
+      "command": "SD_REINIT",
+      "name": "SD_REINIT",
+      "category": "LOGGER"
+    },
+    {
+      "command": "COMM_STATUS?",
+      "name": "COMM_STATUS?",
+      "category": "DIAGNOSTIC"
+    },
+    {
+      "command": "RETRY_COUNT?",
+      "name": "RETRY_COUNT?",
+      "category": "DIAGNOSTIC"
+    },
+    {
+      "command": "PICO_SELF_CHECK?",
+      "name": "PICO_SELF_CHECK?",
+      "category": "DIAGNOSTIC"
+    },
+    {
+      "command": "NF_COMM_CHECK?",
+      "name": "NF_COMM_CHECK?",
+      "category": "DIAGNOSTIC"
+    }
+  ],
+  "parser_check_count": 84,
+  "firmware_changed": false,
+  "product_commands_sent": false
+}

@@ -1,0 +1,19 @@
+{
+  "application_files_matched_except_config_and_two_update_targets": true,
+  "preserved_extra_root_files": [
+    "/pico_usb_host_debug.py",
+    "/_ar_integer_before_confirm_20261201_rev1.py",
+    "/_dmm_config_before_20261130_175126.py",
+    "/_dmm_startup_before_20261130_183747.py",
+    "/pico_qr_receive_test.py",
+    "/_cal_config_before_20261201_rev0.py",
+    "/qr_pio_rx.py",
+    "/_absolute_write_before_20261201_rev0.py",
+    "/qr_reader.py",
+    "/_ate_abs_response_before_20261201_rev0.py",
+    "/sd_cmd0_probe.py",
+    "/_ar_integer_before_confirm_20261201_rev2.py",
+    "/_cal_limits_before_20261201_rev0.py"
+  ],
+  "preserved_total_files": 51
+}

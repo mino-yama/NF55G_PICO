@@ -1,0 +1,1019 @@
+[
+  {
+    "source": "reference\\NF54191-G_S1.docx",
+    "sha256": "697e096bf1f76d2b4b9188618b26dab51c30726fcb889dc0d01b9a0f80c2d519",
+    "paragraph_count": 823,
+    "table_count": 28,
+    "paragraph_hits": [],
+    "table_hits": [],
+    "images": []
+  },
+  {
+    "source": "reference\\NF55192-G_S2.docx",
+    "sha256": "33dc15addca7006d4268b7dbe782ec5de36c4258c519f36e4f3d190a1f9fddc7",
+    "paragraph_count": 1067,
+    "table_count": 35,
+    "paragraph_hits": [
+      {
+        "paragraph": 14,
+        "text": "通信によってモードの変更や、電源内部の情報の変更、補正、内部情報の出力を行いますので、自動試験については、専用のアプリを使用して試験を行って下さい。",
+        "context": [
+          {
+            "paragraph": 12,
+            "text": "前試験の基板の取り扱いに注意すること、特にNF54911-G基板は、製品を裏返して置くとNF54911-G基板にストレスがかかる為置き方に注意すること。"
+          },
+          {
+            "paragraph": 13,
+            "text": "NF54Gとの違いは、NF55921-G基板を追加してバッテリバックアップ機能を有している点と、マイコンによる通信を行います。"
+          },
+          {
+            "paragraph": 14,
+            "text": "通信によってモードの変更や、電源内部の情報の変更、補正、内部情報の出力を行いますので、自動試験については、専用のアプリを使用して試験を行って下さい。"
+          },
+          {
+            "paragraph": 15,
+            "text": ""
+          },
+          {
+            "paragraph": 16,
+            "text": "部品受入検査"
+          },
+          {
+            "paragraph": 17,
+            "text": "規格部品受入"
+          }
+        ]
+      },
+      {
+        "paragraph": 1041,
+        "text": "　7.3電流/電圧の補正",
+        "context": [
+          {
+            "paragraph": 1039,
+            "text": ""
+          },
+          {
+            "paragraph": 1040,
+            "text": ""
+          },
+          {
+            "paragraph": 1041,
+            "text": "　7.3電流/電圧の補正"
+          },
+          {
+            "paragraph": 1042,
+            "text": "　　バッテリ充電電流、バッテリ放電電流、バッテリ電圧の3点の補正を行う。"
+          },
+          {
+            "paragraph": 1043,
+            "text": "　　補正は、2点間補正とし、以下の電流/電圧で設定を行う。"
+          },
+          {
+            "paragraph": 1044,
+            "text": "　　※各電流/電圧を実測し実測値を【A】or【B】に入力した後、「SET」で記録する。"
+          }
+        ]
+      },
+      {
+        "paragraph": 1042,
+        "text": "　　バッテリ充電電流、バッテリ放電電流、バッテリ電圧の3点の補正を行う。",
+        "context": [
+          {
+            "paragraph": 1040,
+            "text": ""
+          },
+          {
+            "paragraph": 1041,
+            "text": "　7.3電流/電圧の補正"
+          },
+          {
+            "paragraph": 1042,
+            "text": "　　バッテリ充電電流、バッテリ放電電流、バッテリ電圧の3点の補正を行う。"
+          },
+          {
+            "paragraph": 1043,
+            "text": "　　補正は、2点間補正とし、以下の電流/電圧で設定を行う。"
+          },
+          {
+            "paragraph": 1044,
+            "text": "　　※各電流/電圧を実測し実測値を【A】or【B】に入力した後、「SET」で記録する。"
+          },
+          {
+            "paragraph": 1045,
+            "text": "バッテリ放電電流(DISCHG_I) バッテリ充電"
+          }
+        ]
+      },
+      {
+        "paragraph": 1043,
+        "text": "　　補正は、2点間補正とし、以下の電流/電圧で設定を行う。",
+        "context": [
+          {
+            "paragraph": 1041,
+            "text": "　7.3電流/電圧の補正"
+          },
+          {
+            "paragraph": 1042,
+            "text": "　　バッテリ充電電流、バッテリ放電電流、バッテリ電圧の3点の補正を行う。"
+          },
+          {
+            "paragraph": 1043,
+            "text": "　　補正は、2点間補正とし、以下の電流/電圧で設定を行う。"
+          },
+          {
+            "paragraph": 1044,
+            "text": "　　※各電流/電圧を実測し実測値を【A】or【B】に入力した後、「SET」で記録する。"
+          },
+          {
+            "paragraph": 1045,
+            "text": "バッテリ放電電流(DISCHG_I) バッテリ充電"
+          },
+          {
+            "paragraph": 1046,
+            "text": "【A】44A付近　（DC5.2V　12V:15A近傍）"
+          }
+        ]
+      }
+    ],
+    "table_hits": [],
+    "images": [
+      {
+        "paragraph": 1054,
+        "relationship": "rId13",
+        "package_member": "word/media/image5.png",
+        "file": "NF55192_7_3_1054_image5.png"
+      }
+    ]
+  },
+  {
+    "source": "reference\\NF55G_試験治具仕様書_Rev0_正本.docx",
+    "sha256": "853badabd8aaef27089383aa5cb45e332d76b4b28b4c64eacfd4aff7d95ccd01",
+    "paragraph_count": 1052,
+    "table_count": 34,
+    "paragraph_hits": [
+      {
+        "paragraph": 321,
+        "text": "AR_REFRESH",
+        "context": [
+          {
+            "paragraph": 319,
+            "text": "D4"
+          },
+          {
+            "paragraph": 320,
+            "text": "AC_FAIL_COUNT clear"
+          },
+          {
+            "paragraph": 321,
+            "text": "AR_REFRESH"
+          },
+          {
+            "paragraph": 322,
+            "text": "AR"
+          },
+          {
+            "paragraph": 323,
+            "text": "Open Issue"
+          },
+          {
+            "paragraph": 324,
+            "text": "AR"
+          }
+        ]
+      },
+      {
+        "paragraph": 322,
+        "text": "AR",
+        "context": [
+          {
+            "paragraph": 320,
+            "text": "AC_FAIL_COUNT clear"
+          },
+          {
+            "paragraph": 321,
+            "text": "AR_REFRESH"
+          },
+          {
+            "paragraph": 322,
+            "text": "AR"
+          },
+          {
+            "paragraph": 323,
+            "text": "Open Issue"
+          },
+          {
+            "paragraph": 324,
+            "text": "AR"
+          },
+          {
+            "paragraph": 325,
+            "text": "FW独自 140 chars"
+          }
+        ]
+      },
+      {
+        "paragraph": 324,
+        "text": "AR",
+        "context": [
+          {
+            "paragraph": 322,
+            "text": "AR"
+          },
+          {
+            "paragraph": 323,
+            "text": "Open Issue"
+          },
+          {
+            "paragraph": 324,
+            "text": "AR"
+          },
+          {
+            "paragraph": 325,
+            "text": "FW独自 140 chars"
+          },
+          {
+            "paragraph": 326,
+            "text": "FD_READ_xxxxxx"
+          },
+          {
+            "paragraph": 327,
+            "text": "FD"
+          }
+        ]
+      },
+      {
+        "paragraph": 405,
+        "text": "AD_<TYPE>_<POINT>_<VALUE>",
+        "context": [
+          {
+            "paragraph": 403,
+            "text": "全 EL/OL"
+          },
+          {
+            "paragraph": 404,
+            "text": "EL/OL_REFRESH"
+          },
+          {
+            "paragraph": 405,
+            "text": "AD_<TYPE>_<POINT>_<VALUE>"
+          },
+          {
+            "paragraph": 406,
+            "text": "AD"
+          },
+          {
+            "paragraph": 407,
+            "text": "DATA/AR"
+          },
+          {
+            "paragraph": 408,
+            "text": "AR_REFRESH"
+          }
+        ]
+      },
+      {
+        "paragraph": 406,
+        "text": "AD",
+        "context": [
+          {
+            "paragraph": 404,
+            "text": "EL/OL_REFRESH"
+          },
+          {
+            "paragraph": 405,
+            "text": "AD_<TYPE>_<POINT>_<VALUE>"
+          },
+          {
+            "paragraph": 406,
+            "text": "AD"
+          },
+          {
+            "paragraph": 407,
+            "text": "DATA/AR"
+          },
+          {
+            "paragraph": 408,
+            "text": "AR_REFRESH"
+          },
+          {
+            "paragraph": 409,
+            "text": "FW_UPDATE"
+          }
+        ]
+      },
+      {
+        "paragraph": 407,
+        "text": "DATA/AR",
+        "context": [
+          {
+            "paragraph": 405,
+            "text": "AD_<TYPE>_<POINT>_<VALUE>"
+          },
+          {
+            "paragraph": 406,
+            "text": "AD"
+          },
+          {
+            "paragraph": 407,
+            "text": "DATA/AR"
+          },
+          {
+            "paragraph": 408,
+            "text": "AR_REFRESH"
+          },
+          {
+            "paragraph": 409,
+            "text": "FW_UPDATE"
+          },
+          {
+            "paragraph": 410,
+            "text": "FU"
+          }
+        ]
+      },
+      {
+        "paragraph": 408,
+        "text": "AR_REFRESH",
+        "context": [
+          {
+            "paragraph": 406,
+            "text": "AD"
+          },
+          {
+            "paragraph": 407,
+            "text": "DATA/AR"
+          },
+          {
+            "paragraph": 408,
+            "text": "AR_REFRESH"
+          },
+          {
+            "paragraph": 409,
+            "text": "FW_UPDATE"
+          },
+          {
+            "paragraph": 410,
+            "text": "FU"
+          },
+          {
+            "paragraph": 411,
+            "text": "変更なし"
+          }
+        ]
+      },
+      {
+        "paragraph": 615,
+        "text": "8.5 BC / AR / EL / OL / FD",
+        "context": [
+          {
+            "paragraph": 613,
+            "text": "-"
+          },
+          {
+            "paragraph": 614,
+            "text": ""
+          },
+          {
+            "paragraph": 615,
+            "text": "8.5 BC / AR / EL / OL / FD"
+          },
+          {
+            "paragraph": 616,
+            "text": "BC: 30 chars = MODE1 + V1 4 + V2 4 + I1 4 + I2 4 + TEMP2 + SOC2 + IR3 + Reserve6。電圧/電流は V/A へ Scale。"
+          },
+          {
+            "paragraph": 617,
+            "text": "AR: 140 chars = 5 systems x 2 points x (ADC6 + REF8)。REF の最終 wire format は Open Issue。raw8 を保持し decoder を交換可能とする。"
+          },
+          {
+            "paragraph": 618,
+            "text": "EL/OL: 82 chars = START_NO2 + 8 x record10。record = YY MM DD HH ID。No log は DATEHOUR=00000000, ID=255。"
+          }
+        ]
+      },
+      {
+        "paragraph": 617,
+        "text": "AR: 140 chars = 5 systems x 2 points x (ADC6 + REF8)。REF の最終 wire format は Open Issue。raw8 を保持し decoder を交換可能とする。",
+        "context": [
+          {
+            "paragraph": 615,
+            "text": "8.5 BC / AR / EL / OL / FD"
+          },
+          {
+            "paragraph": 616,
+            "text": "BC: 30 chars = MODE1 + V1 4 + V2 4 + I1 4 + I2 4 + TEMP2 + SOC2 + IR3 + Reserve6。電圧/電流は V/A へ Scale。"
+          },
+          {
+            "paragraph": 617,
+            "text": "AR: 140 chars = 5 systems x 2 points x (ADC6 + REF8)。REF の最終 wire format は Open Issue。raw8 を保持し decoder を交換可能とする。"
+          },
+          {
+            "paragraph": 618,
+            "text": "EL/OL: 82 chars = START_NO2 + 8 x record10。record = YY MM DD HH ID。No log は DATEHOUR=00000000, ID=255。"
+          },
+          {
+            "paragraph": 619,
+            "text": "FD: logical 32 bytes -> wire 64 ASCII HEX。ATE へは変換せず 64 ASCII HEX を一括返却。"
+          },
+          {
+            "paragraph": 620,
+            "text": ""
+          }
+        ]
+      },
+      {
+        "paragraph": 633,
+        "text": "AR",
+        "context": [
+          {
+            "paragraph": 631,
+            "text": "BC"
+          },
+          {
+            "paragraph": 632,
+            "text": "BATT_CHECK_START result"
+          },
+          {
+            "paragraph": 633,
+            "text": "AR"
+          },
+          {
+            "paragraph": 634,
+            "text": "AR_REFRESH"
+          },
+          {
+            "paragraph": 635,
+            "text": "EL/OL"
+          },
+          {
+            "paragraph": 636,
+            "text": "対応 block refresh"
+          }
+        ]
+      },
+      {
+        "paragraph": 634,
+        "text": "AR_REFRESH",
+        "context": [
+          {
+            "paragraph": 632,
+            "text": "BATT_CHECK_START result"
+          },
+          {
+            "paragraph": 633,
+            "text": "AR"
+          },
+          {
+            "paragraph": 634,
+            "text": "AR_REFRESH"
+          },
+          {
+            "paragraph": 635,
+            "text": "EL/OL"
+          },
+          {
+            "paragraph": 636,
+            "text": "対応 block refresh"
+          },
+          {
+            "paragraph": 637,
+            "text": "FD"
+          }
+        ]
+      },
+      {
+        "paragraph": 794,
+        "text": "D0 327 / D1 15 / D5 100 / BC 30 / AR 140 / EL/OL 82 / FD 64",
+        "context": [
+          {
+            "paragraph": 792,
+            "text": "Response BCC NG -> Pico plain NAK -> Response Retry"
+          },
+          {
+            "paragraph": 793,
+            "text": "CME/PME/SQE/HWE/MCM/FUE"
+          },
+          {
+            "paragraph": 794,
+            "text": "D0 327 / D1 15 / D5 100 / BC 30 / AR 140 / EL/OL 82 / FD 64"
+          },
+          {
+            "paragraph": 795,
+            "text": "Cache invalidation matrix"
+          },
+          {
+            "paragraph": 796,
+            "text": "Invalid Cache Query で NF55G TX count = 0"
+          },
+          {
+            "paragraph": 797,
+            "text": "FW_UPDATE で NF55G TX count = 0"
+          }
+        ]
+      },
+      {
+        "paragraph": 874,
+        "text": "AR REF 8文字 wire format",
+        "context": [
+          {
+            "paragraph": 872,
+            "text": "D6の非破壊 D0 を正としFW確認"
+          },
+          {
+            "paragraph": 873,
+            "text": "OI-04"
+          },
+          {
+            "paragraph": 874,
+            "text": "AR REF 8文字 wire format"
+          },
+          {
+            "paragraph": 875,
+            "text": "raw8保持 + decoder交換可能"
+          },
+          {
+            "paragraph": 876,
+            "text": "OI-05"
+          },
+          {
+            "paragraph": 877,
+            "text": "AD後補正係数の即時反映/再起動"
+          }
+        ]
+      },
+      {
+        "paragraph": 877,
+        "text": "AD後補正係数の即時反映/再起動",
+        "context": [
+          {
+            "paragraph": 875,
+            "text": "raw8保持 + decoder交換可能"
+          },
+          {
+            "paragraph": 876,
+            "text": "OI-05"
+          },
+          {
+            "paragraph": 877,
+            "text": "AD後補正係数の即時反映/再起動"
+          },
+          {
+            "paragraph": 878,
+            "text": "自動再起動せず確認"
+          },
+          {
+            "paragraph": 879,
+            "text": "OI-06"
+          },
+          {
+            "paragraph": 880,
+            "text": "BC=0 STOP 暫定FW動作"
+          }
+        ]
+      },
+      {
+        "paragraph": 898,
+        "text": "AR T2",
+        "context": [
+          {
+            "paragraph": 896,
+            "text": "元 deadline 維持、HIL確認"
+          },
+          {
+            "paragraph": 897,
+            "text": "OI-12"
+          },
+          {
+            "paragraph": 898,
+            "text": "AR T2"
+          },
+          {
+            "paragraph": 899,
+            "text": "最終確認"
+          },
+          {
+            "paragraph": 900,
+            "text": "OI-13"
+          },
+          {
+            "paragraph": 901,
+            "text": "RTC HAT pin mapping"
+          }
+        ]
+      },
+      {
+        "paragraph": 1009,
+        "text": "A.3 INFO / BC / AR / Log Query",
+        "context": [
+          {
+            "paragraph": 1007,
+            "text": ""
+          },
+          {
+            "paragraph": 1008,
+            "text": ""
+          },
+          {
+            "paragraph": 1009,
+            "text": "A.3 INFO / BC / AR / Log Query"
+          },
+          {
+            "paragraph": 1010,
+            "text": "INFO: FW_REV?, UNIT_REV?, UNIT_LOT?, UNIT_SERIAL?, ADU_REV?, ADU_LOT?, ADU_SERIAL?, BBU_REV?, BBU_LOT?, BBU_SERIAL?, PS_ON_BACKUP?, AC_LINK?, AUTO_CHARGE?, EVENT_ENABLE?, MAX_BACKUP_TIME?, MIN_BACKUP_TIME?, RESTART_TIME?, BATT_LOW_THD?, BATT_CAP_MAH?, BATT_CAP_WH?, CHG_IR_THD?, BATT_WNG_THD?, BATT_ALM_THD?, ADU_TEMP_THD?, BBU_TEMP_THD?, FAN_WNG_THD?"
+          },
+          {
+            "paragraph": 1011,
+            "text": "BC: BC_MODE?, BC_V1?, BC_V2?, BC_I1?, BC_I2?, BC_TEMP?, BC_SOC?, BC_IR?"
+          },
+          {
+            "paragraph": 1012,
+            "text": "AR: AR_<TYPE>_P1_ADC?, AR_<TYPE>_P1_REF?, AR_<TYPE>_P2_ADC?, AR_<TYPE>_P2_REF? / TYPE = DISCHG_I, BATT_V, ACDC12V_V, BATT_CHG, 12VOUT_V"
+          }
+        ]
+      },
+      {
+        "paragraph": 1012,
+        "text": "AR: AR_<TYPE>_P1_ADC?, AR_<TYPE>_P1_REF?, AR_<TYPE>_P2_ADC?, AR_<TYPE>_P2_REF? / TYPE = DISCHG_I, BATT_V, ACDC12V_V, BATT_CHG, 12VOUT_V",
+        "context": [
+          {
+            "paragraph": 1010,
+            "text": "INFO: FW_REV?, UNIT_REV?, UNIT_LOT?, UNIT_SERIAL?, ADU_REV?, ADU_LOT?, ADU_SERIAL?, BBU_REV?, BBU_LOT?, BBU_SERIAL?, PS_ON_BACKUP?, AC_LINK?, AUTO_CHARGE?, EVENT_ENABLE?, MAX_BACKUP_TIME?, MIN_BACKUP_TIME?, RESTART_TIME?, BATT_LOW_THD?, BATT_CAP_MAH?, BATT_CAP_WH?, CHG_IR_THD?, BATT_WNG_THD?, BATT_ALM_THD?, ADU_TEMP_THD?, BBU_TEMP_THD?, FAN_WNG_THD?"
+          },
+          {
+            "paragraph": 1011,
+            "text": "BC: BC_MODE?, BC_V1?, BC_V2?, BC_I1?, BC_I2?, BC_TEMP?, BC_SOC?, BC_IR?"
+          },
+          {
+            "paragraph": 1012,
+            "text": "AR: AR_<TYPE>_P1_ADC?, AR_<TYPE>_P1_REF?, AR_<TYPE>_P2_ADC?, AR_<TYPE>_P2_REF? / TYPE = DISCHG_I, BATT_V, ACDC12V_V, BATT_CHG, 12VOUT_V"
+          },
+          {
+            "paragraph": 1013,
+            "text": "EL: EL_<NN>_DATEHOUR? / EL_<NN>_ID?, NN=01..32"
+          },
+          {
+            "paragraph": 1014,
+            "text": "OL: OL_<NN>_DATEHOUR? / OL_<NN>_ID?, NN=01..64"
+          },
+          {
+            "paragraph": 1015,
+            "text": ""
+          }
+        ]
+      },
+      {
+        "paragraph": 1047,
+        "text": "D6との差異、AD/AR、FD等の実装確認",
+        "context": [
+          {
+            "paragraph": 1045,
+            "text": "NF55_serial.c / NF55_define.h / NF55_tbl.c / NF55_eeprom.h 等"
+          },
+          {
+            "paragraph": 1046,
+            "text": "暫定NF55G FW source"
+          },
+          {
+            "paragraph": 1047,
+            "text": "D6との差異、AD/AR、FD等の実装確認"
+          },
+          {
+            "paragraph": 1048,
+            "text": "NF54191-G_S1.docx"
+          },
+          {
+            "paragraph": 1049,
+            "text": "NF54G検査仕様書"
+          },
+          {
+            "paragraph": 1050,
+            "text": "NF54GをNF55G上流AC-DC部の参照資料として使用"
+          }
+        ]
+      }
+    ],
+    "table_hits": [
+      {
+        "table": 14,
+        "row": 8,
+        "cells": [
+          "AR_REFRESH",
+          "AR",
+          "Open Issue",
+          "AR",
+          "FW独自 140 chars"
+        ],
+        "table_header": [
+          [
+            "ATE",
+            "NF CMD",
+            "T2",
+            "Cache",
+            "備考"
+          ],
+          [
+            "DATA_REFRESH",
+            "D0",
+            "600 ms*",
+            "DATA",
+            "327 chars"
+          ]
+        ]
+      },
+      {
+        "table": 15,
+        "row": 19,
+        "cells": [
+          "AD_<TYPE>_<POINT>_<VALUE>",
+          "AD",
+          "DATA/AR",
+          "AR_REFRESH"
+        ],
+        "table_header": [
+          [
+            "ATE",
+            "NF55",
+            "Success INVALID",
+            "Post Check"
+          ],
+          [
+            "PARAM_<ITEM>_<VALUE>",
+            "SP",
+            "DATA/STATUS/INFO",
+            "INFO_REFRESH"
+          ]
+        ]
+      },
+      {
+        "table": 20,
+        "row": 6,
+        "cells": [
+          "AR",
+          "AR_REFRESH"
+        ],
+        "table_header": [
+          [
+            "Cache",
+            "正式な更新元"
+          ],
+          [
+            "DATA",
+            "DATA_REFRESH / D0"
+          ]
+        ]
+      },
+      {
+        "table": 29,
+        "row": 5,
+        "cells": [
+          "OI-04",
+          "AR REF 8文字 wire format",
+          "raw8保持 + decoder交換可能"
+        ],
+        "table_header": [
+          [
+            "ID",
+            "項目",
+            "Rev.0対応"
+          ],
+          [
+            "OI-01",
+            "Pico側 T1 正式値",
+            "200 ms 暫定"
+          ]
+        ]
+      },
+      {
+        "table": 29,
+        "row": 6,
+        "cells": [
+          "OI-05",
+          "AD後補正係数の即時反映/再起動",
+          "自動再起動せず確認"
+        ],
+        "table_header": [
+          [
+            "ID",
+            "項目",
+            "Rev.0対応"
+          ],
+          [
+            "OI-01",
+            "Pico側 T1 正式値",
+            "200 ms 暫定"
+          ]
+        ]
+      },
+      {
+        "table": 29,
+        "row": 13,
+        "cells": [
+          "OI-12",
+          "AR T2",
+          "最終確認"
+        ],
+        "table_header": [
+          [
+            "ID",
+            "項目",
+            "Rev.0対応"
+          ],
+          [
+            "OI-01",
+            "Pico側 T1 正式値",
+            "200 ms 暫定"
+          ]
+        ]
+      },
+      {
+        "table": 34,
+        "row": 4,
+        "cells": [
+          "NF55_serial.c / NF55_define.h / NF55_tbl.c / NF55_eeprom.h 等",
+          "暫定NF55G FW source",
+          "D6との差異、AD/AR、FD等の実装確認"
+        ],
+        "table_header": [
+          [
+            "資料",
+            "版/日付",
+            "用途"
+          ],
+          [
+            "RW11用電源通信仕様書d6.pdf",
+            "GVT-****-001 D6版 2026/8/6",
+            "NF55G wire protocol、Command、Data、Error、Timing"
+          ]
+        ]
+      }
+    ],
+    "images": []
+  },
+  {
+    "source": "reference\\NF55G_試験治具仕様書_添付資料_CN24通信ハーネス結線表.docx",
+    "sha256": "93ffb472474969b051eeac47a586a5ec4c1b3723e5edc920aea24343065f2f11",
+    "paragraph_count": 85,
+    "table_count": 5,
+    "paragraph_hits": [],
+    "table_hits": [],
+    "images": []
+  },
+  {
+    "source": "reference\\開発手順(ChatGPT→Codex引き渡し).docx",
+    "sha256": "f6b95a067c270784646f1305d15581a86310de7118fe3aac0316454d0a0664c3",
+    "paragraph_count": 347,
+    "table_count": 0,
+    "paragraph_hits": [
+      {
+        "paragraph": 126,
+        "text": "AR 140文字",
+        "context": [
+          {
+            "paragraph": 124,
+            "text": "D5 100文字"
+          },
+          {
+            "paragraph": 125,
+            "text": "BC 30文字"
+          },
+          {
+            "paragraph": 126,
+            "text": "AR 140文字"
+          },
+          {
+            "paragraph": 127,
+            "text": "EL/OL 82文字"
+          },
+          {
+            "paragraph": 128,
+            "text": "FD 64文字"
+          },
+          {
+            "paragraph": 129,
+            "text": "を先にUnit Testします。"
+          }
+        ]
+      },
+      {
+        "paragraph": 273,
+        "text": "AD",
+        "context": [
+          {
+            "paragraph": 271,
+            "text": "CLEAR"
+          },
+          {
+            "paragraph": 272,
+            "text": "PARAM_RESET"
+          },
+          {
+            "paragraph": 273,
+            "text": "AD"
+          },
+          {
+            "paragraph": 274,
+            "text": "から試さない方が安全です。"
+          },
+          {
+            "paragraph": 275,
+            "text": ""
+          },
+          {
+            "paragraph": 276,
+            "text": "16. 実機でOpen Issuesを潰す"
+          }
+        ]
+      },
+      {
+        "paragraph": 280,
+        "text": "AR REF",
+        "context": [
+          {
+            "paragraph": 278,
+            "text": "Pico T1"
+          },
+          {
+            "paragraph": 279,
+            "text": "D0 T2"
+          },
+          {
+            "paragraph": 280,
+            "text": "AR REF"
+          },
+          {
+            "paragraph": 281,
+            "text": "AD反映タイミング"
+          },
+          {
+            "paragraph": 282,
+            "text": "BC STOP"
+          },
+          {
+            "paragraph": 283,
+            "text": "OR SQE"
+          }
+        ]
+      },
+      {
+        "paragraph": 281,
+        "text": "AD反映タイミング",
+        "context": [
+          {
+            "paragraph": 279,
+            "text": "D0 T2"
+          },
+          {
+            "paragraph": 280,
+            "text": "AR REF"
+          },
+          {
+            "paragraph": 281,
+            "text": "AD反映タイミング"
+          },
+          {
+            "paragraph": 282,
+            "text": "BC STOP"
+          },
+          {
+            "paragraph": 283,
+            "text": "OR SQE"
+          },
+          {
+            "paragraph": 284,
+            "text": "FD範囲外"
+          }
+        ]
+      }
+    ],
+    "table_hits": [],
+    "images": []
+  },
+  {
+    "source": "reference\\NF55G_VSC_Codex_Migration_Guide.md",
+    "sha256": "c4c5f32abe15eeec67493fc25bc6833c8895a903eda7ac1160c832dec519dbb7",
+    "line_hits": [
+      {
+        "line": 225,
+        "text": "4. D0/D1/D5/BC/AR/EL/OL/FD 読み出し確認",
+        "context": [
+          "2. read-only query/refresh",
+          "3. raw frame logging",
+          "4. D0/D1/D5/BC/AR/EL/OL/FD 読み出し確認",
+          "5. EB timing observation",
+          "6. logger/SD と protocol timing の同時確認"
+        ]
+      },
+      {
+        "line": 232,
+        "text": "- 仕様未確定項目を Pico 側で補正しない。",
+        "context": [
+          "禁止:",
+          "- 最初から control command を実行しない。",
+          "- 仕様未確定項目を Pico 側で補正しない。",
+          "- Protocol SUCCESS を製品 PASS と扱わない。",
+          "- Query から自動 Refresh しない。"
+        ]
+      }
+    ]
+  }
+]

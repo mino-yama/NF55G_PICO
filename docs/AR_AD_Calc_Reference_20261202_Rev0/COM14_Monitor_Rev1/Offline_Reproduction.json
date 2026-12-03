@@ -1,0 +1,33 @@
+{
+  "scope": "Offline candidates only, not observed COM14 failure",
+  "cases": [
+    {
+      "condition": "未登録コマンド名",
+      "command": "AD_READ_DISCHG_I B",
+      "reply": "ERR:AD_ARGUMENTS",
+      "nf_commands": 0
+    },
+    {
+      "condition": "AD未成功",
+      "command": "AR_READ_DISCHG_I B",
+      "reply": "ERR:AR_CALC_UNAVAILABLE",
+      "nf_commands": 0
+    },
+    {
+      "condition": "疑似DMM値=0.4024 A",
+      "query": "0.4024",
+      "write": "ERR:CAL_WRITE_RANGE",
+      "command": "AR_READ_DISCHG_I B",
+      "reply": "ERR:AR_CALC_UNAVAILABLE",
+      "nf_commands": 0
+    },
+    {
+      "condition": "疑似DMM値=0.3000 A",
+      "query": "0.3000",
+      "write": "0.300000011920928955078125",
+      "command": "AR_READ_DISCHG_I B",
+      "reply": "0.300000011920928955078125",
+      "nf_commands": 1
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+COM14監視・途中経過
+
+確認できた事実
+- 最初のDTR=False受信監視では0バイトを観測。
+- DTR=Trueで開く操作は、再起動・割込みリスクを理由に自動承認レビューが一度拒否。
+- ユーザーが試行停止済み・DTR有効化許可を明示後、同操作を再申請して実行。
+- COM14を開いた直後0.5秒でClearCommError / WinError22となり閉じた。以後ポート列挙は0件。DTRとの因果関係は未確定。文字/制御文字・製品指令は送信していない。
+
+現行コードのオフライン再現
+AD_READ_DISCHG_I B -> ERR:AD_ARGUMENTS
+AR_READ_DISCHG_I B（AD未成功）-> ERR:AR_CALC_UNAVAILABLE
+DISCHG_I B疑似値0.4024 A -> CAL_WRITE_RANGE、後続ARは参考値なし。
+0.3000 Aで疑似AD成功 -> AR_READは受信calcの小数を返す。
+
+今回の実エラーとしては未確認。USB再接続待ち。

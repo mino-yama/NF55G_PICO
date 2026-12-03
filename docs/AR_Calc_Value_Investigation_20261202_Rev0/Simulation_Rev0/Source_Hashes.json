@@ -1,0 +1,9 @@
+{
+  "src/main.py": "ffbc4b2d2ea9f835c90d18cc51e9c3db0ead50da921a9f9f951ede8e40bb9828",
+  "src/calibration_acquisition.py": "9283e6ad726e001e5ef58a2e9b94d04ef866c69f5e15b8ae41e96fa90e70cdfe",
+  "src/calibration_measurement.py": "96c6fc6f5f427ad17d4ab648d35602962527580069aa3a3918686639b9da8728",
+  "src/calibration_write.py": "5b0c2408fac2e3135faac85ee3f09efb464ea2e4dd90f1233637ef84e838ac65",
+  "src/calibration_guard.py": "7241038651656a57c545c9a8d144183f7fe878ab95c3abfbd1be52da46ffa07e",
+  "src/nf55_decode.py": "44667f2a0639349c002ea5843db8c1ac846654d12cd0d9a8fd16b2be1e284cc2",
+  "calibration_limits.py": "3f78922d31b2bc2dddb93c9d49bfe370ed338fd4adaea01c2283feb403e216f7"
+}

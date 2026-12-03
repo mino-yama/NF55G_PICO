@@ -1,0 +1,160 @@
+{
+  "scope": "Offline only; no device/serial access; no FW changes",
+  "ad_request_hex": "3F4E147B",
+  "ad_request_float32": 0.8050000071525574,
+  "ar_image_manual_transcription": "0241523030303731433030303030303145303030303344303030303030303130303041353830303030303030373030303637343030303030303034303030414532303030303030304230303033463530303030303030343030303846313030303030303031303030334430303030303030303030303041453230303030303030423030303346353030303030303034033134",
+  "ar_data_ascii": "00071C0000001E00003D00000001000A580000000700067400000004000AE20000000B0003F5000000040008F1000000010003D000000000000AE20000000B0003F500000004",
+  "ar_data_length": 140,
+  "ar_bcc": "14",
+  "ad": [
+    {
+      "target": "BATT_CHG",
+      "point": "A",
+      "input_decimal": "1.8894",
+      "adc": 2290,
+      "calc_hex": "44EC3B84",
+      "calc_float32": 1889.85986328125,
+      "unit_as_user_supplied": "mA",
+      "bcc": "04",
+      "bcc_verified": true,
+      "ratio_calc_to_adc": 0.8252663158433406,
+      "ascii_field_hex": "3434454333423834"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "B",
+      "input_decimal": "0.805",
+      "adc": 976,
+      "calc_hex": "4449766E",
+      "calc_float32": 805.8504638671875,
+      "unit_as_user_supplied": "mA",
+      "bcc": "08",
+      "bcc_verified": true,
+      "ratio_calc_to_adc": 0.8256664588803151,
+      "ascii_field_hex": "3434343937363645"
+    },
+    {
+      "target": "BATT_V",
+      "point": "A",
+      "input_decimal": "7.94",
+      "adc": 2649,
+      "calc_hex": "45F7E6EB",
+      "calc_float32": 7932.86474609375,
+      "unit_as_user_supplied": "mV",
+      "bcc": "7C",
+      "bcc_verified": true,
+      "ratio_calc_to_adc": 2.9946639283102114,
+      "ascii_field_hex": "3435463745364542"
+    },
+    {
+      "target": "BATT_V",
+      "point": "B",
+      "input_decimal": "4.95",
+      "adc": 1654,
+      "calc_hex": "459B527F",
+      "calc_float32": 4970.31201171875,
+      "unit_as_user_supplied": "mV",
+      "bcc": "0D",
+      "bcc_verified": true,
+      "ratio_calc_to_adc": 3.0050254000717955,
+      "ascii_field_hex": "3435394235323746"
+    }
+  ],
+  "ar": [
+    {
+      "target": "DISCHG_I",
+      "point": "A",
+      "adc": 1820,
+      "ref_hex": "0000001E",
+      "integer": 30,
+      "wrong_float_interpretation": 4.203895392974451e-44,
+      "current_ate": "30\r"
+    },
+    {
+      "target": "DISCHG_I",
+      "point": "B",
+      "adc": 61,
+      "ref_hex": "00000001",
+      "integer": 1,
+      "wrong_float_interpretation": 1.401298464324817e-45,
+      "current_ate": "1\r"
+    },
+    {
+      "target": "BATT_V",
+      "point": "A",
+      "adc": 2648,
+      "ref_hex": "00000007",
+      "integer": 7,
+      "wrong_float_interpretation": 9.80908925027372e-45,
+      "current_ate": "7\r"
+    },
+    {
+      "target": "BATT_V",
+      "point": "B",
+      "adc": 1652,
+      "ref_hex": "00000004",
+      "integer": 4,
+      "wrong_float_interpretation": 5.605193857299268e-45,
+      "current_ate": "4\r"
+    },
+    {
+      "target": "ACDC12V_V",
+      "point": "A",
+      "adc": 2786,
+      "ref_hex": "0000000B",
+      "integer": 11,
+      "wrong_float_interpretation": 1.5414283107572988e-44,
+      "current_ate": "11\r"
+    },
+    {
+      "target": "ACDC12V_V",
+      "point": "B",
+      "adc": 1013,
+      "ref_hex": "00000004",
+      "integer": 4,
+      "wrong_float_interpretation": 5.605193857299268e-45,
+      "current_ate": "4\r"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "A",
+      "adc": 2289,
+      "ref_hex": "00000001",
+      "integer": 1,
+      "wrong_float_interpretation": 1.401298464324817e-45,
+      "current_ate": "1\r"
+    },
+    {
+      "target": "BATT_CHG",
+      "point": "B",
+      "adc": 976,
+      "ref_hex": "00000000",
+      "integer": 0,
+      "wrong_float_interpretation": 0.0,
+      "current_ate": "0\r"
+    },
+    {
+      "target": "12VOUT_V",
+      "point": "A",
+      "adc": 2786,
+      "ref_hex": "0000000B",
+      "integer": 11,
+      "wrong_float_interpretation": 1.5414283107572988e-44,
+      "current_ate": "11\r"
+    },
+    {
+      "target": "12VOUT_V",
+      "point": "B",
+      "adc": 1013,
+      "ref_hex": "00000004",
+      "integer": 4,
+      "wrong_float_interpretation": 5.605193857299268e-45,
+      "current_ate": "4\r"
+    }
+  ],
+  "images_sha256": {
+    "IMG_4996.JPEG": "50582773b041552d8926d47c01f42e422b88d5ab7f1c2f04a06f43c143dd5781",
+    "IMG_4997.JPEG": "3500931ada2105644684a1e3ce61b6e8ad522ce569be87255cfb6523c25785dc",
+    "IMG_4998.JPEG": "25af512cd3b88b62681bcacb86ab176d76a28a73b88884a4b03402da59398507"
+  }
+}

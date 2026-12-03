@@ -1,0 +1,11 @@
+{
+  "revision": "NF55G_Pico_20261202_AD_scale_rollback_Rev0",
+  "restored_from": "AD_Milli_Write_20261202_Rev0/Deployment_Rev2/backup",
+  "device_uid": "2d35a1e11ac125e3",
+  "whole_51_files_equal_morning_baseline": true,
+  "host_mock_tests": 685,
+  "files": {
+    "/src/calibration_write.py": "5b0c2408fac2e3135faac85ee3f09efb464ea2e4dd90f1233637ef84e838ac65",
+    "/src/calibration_guard.py": "7241038651656a57c545c9a8d144183f7fe878ab95c3abfbd1be52da46ffa07e"
+  }
+}
