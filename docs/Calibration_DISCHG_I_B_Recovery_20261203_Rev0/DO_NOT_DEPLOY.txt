@@ -1,0 +1,10 @@
+量産FWへの配置禁止：競合コピー・復元調査資料専用
+2026-12-03 山田指定
+
+このフォルダ全体（before/、conflict_copies/、各検証記録）は調査証跡であり、Picoへの配置・量産FWのpayloadに含めない。
+競合コピー5件はconflict_copies/へ移動し、元の拡張子に.excludedを付加して保管。元パス・SHA256はConflict_Archive_Manifest_Rev0.json参照。
+正規ソースと承認済み設定DISCHG_I B=0.24～0.50 A、SETTINGS_REV=20261203-Rev0は維持する。
+Git archiveからは本フォルダ全体をexport-ignoreで除外する。
+配布時は明示された正規src/*.py、firmware/main.pyと必要な正規ルート設定だけを使用し、リポジトリ全体をPicoへ再帰コピーしない。
+次回実機更新前はユーザー先行変更済みの実機設定を読み戻し・退避・差分確認する。
+本作業で実機操作・FW実行コード変更は行わない。

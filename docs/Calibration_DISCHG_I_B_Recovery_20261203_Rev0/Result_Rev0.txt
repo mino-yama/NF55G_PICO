@@ -38,3 +38,6 @@ docs/CHANGELOG.md
 
 最終確認: テスト終了後も正規5ファイルのSHA256がFinal_SHA256_Rev0.jsonと全件一致。
 残事項: 上書き原因・同期状態、現在の実機設定全体は未確認。既存Open IssueのCloseなし。
+
+2026-12-03 競合資料分離（山田指定）:
+競合コピー5件はconflict_copies/へ移動し、各ファイル名に.excludedを付けて量産FWから分離した。元パスとSHA256はConflict_Archive_Manifest_Rev0.json参照。調査フォルダ全体はGit archiveのexport-ignore対象。正規FWの0.50 A設定は維持。今回の分離確認はIsolation_Result_Rev0.json参照。

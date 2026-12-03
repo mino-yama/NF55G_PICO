@@ -1,5 +1,7 @@
 # NF55G試験治具 FW版数管理表
 
+2026-12-03 配布対象外：`Calibration_DISCHG_I_B_Recovery_20261203_Rev0/` 内のbefore/、conflict_copies/、全調査記録はPicoへ配置しない。競合コピー5件は.excludedで別保管し、Git配布アーカイブからも除外する。正規FWのDISCHG_I B上限0.50 Aは維持する。[分離方針](Calibration_DISCHG_I_B_Recovery_20261203_Rev0/DO_NOT_DEPLOY.txt)。
+
 2026-12-02 方針決定者・山田の明示確認：先のAR=書込み/AD=計算値専用読出しという指示は、両コマンドの理解違いによる指示誤りとして訂正。製品AD=EEPROM書込み＋calc応答、AR=保存補正情報読出し、Pico AR_READ=実AR指定点REF、AD_READ=同一試行の直近正常AD応答calc保存値照会で確定。ATEは単位なし・丸めなし・小数点付き10進数/CRを維持。現行3ファイルは配置済み改版のSHAと一致、追加FW修正/配置なし。名称認識差は人間確認により解消、他の精度/形式/受入Issueは継続。[方針決定・指示訂正記録](AR_AD_Command_Clarification_20261202_Rev0/Decision_Rev1.md)。
 
 

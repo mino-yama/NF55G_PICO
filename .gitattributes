@@ -29,4 +29,8 @@
 /docs/AR_Calc_Value_Investigation_20261202_Rev0/** -text
 /docs/AR_NF_Read_20261202_Rev0/** -text
 /docs/Calibration_DISCHG_I_B_Recovery_20261203_Rev0/** -text
+/docs/Calibration_DISCHG_I_B_Recovery_20261203_Rev0 export-ignore
+/docs/Calibration_DISCHG_I_B_Recovery_20261203_Rev0/** export-ignore
+# Exclude regenerated synchronization-conflict copies from distribution archives.
+*-U23002-B55* export-ignore
 /docs/EXT_Query_Value_Deployment_20261202_Rev0/** -text

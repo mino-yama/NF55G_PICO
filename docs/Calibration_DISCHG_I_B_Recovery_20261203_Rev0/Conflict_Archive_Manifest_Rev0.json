@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-03",
+  "purpose": "NON_RELEASE_CONFLICT_AND_RECOVERY_EVIDENCE",
+  "approved_by": "山田（ユーザー指定：競合コピー・調査資料だけ分離する）",
+  "entries": [
+    {
+      "original_path": "calibration_limits-U23002-B55.py",
+      "archive_path": "docs/Calibration_DISCHG_I_B_Recovery_20261203_Rev0/conflict_copies/calibration_limits-U23002-B55.py.excluded",
+      "sha256": "007560072291adbdb94c4f9536fd7720b522ef2c13d7f657681829818f1cc5e6",
+      "bytes": 1947,
+      "release_payload": false
+    },
+    {
+      "original_path": "docs/CHANGELOG-U23002-B55.md",
+      "archive_path": "docs/Calibration_DISCHG_I_B_Recovery_20261203_Rev0/conflict_copies/docs__CHANGELOG-U23002-B55.md.excluded",
+      "sha256": "69900232ad50869f14cf8faf8f5ac039daabc3f0266f6e5f09b5190910eeab04",
+      "bytes": 253643,
+      "release_payload": false
+    },
+    {
+      "original_path": "docs/Test_Specification-U23002-B55.md",
+      "archive_path": "docs/Calibration_DISCHG_I_B_Recovery_20261203_Rev0/conflict_copies/docs__Test_Specification-U23002-B55.md.excluded",
+      "sha256": "097e23fc7c80fab21aad3bd00c77e3263060b407b16a747d389428c017abbaff",
+      "bytes": 126119,
+      "release_payload": false
+    },
+    {
+      "original_path": "tests/test_ar_calc_reference-U23002-B55.py",
+      "archive_path": "docs/Calibration_DISCHG_I_B_Recovery_20261203_Rev0/conflict_copies/tests__test_ar_calc_reference-U23002-B55.py.excluded",
+      "sha256": "fe783ae0d88b5ff6a95ed4853620764d861b423cc567eb3affcc1d488d8b18ba",
+      "bytes": 6385,
+      "release_payload": false
+    },
+    {
+      "original_path": "tests/test_calibration_guard-U23002-B55.py",
+      "archive_path": "docs/Calibration_DISCHG_I_B_Recovery_20261203_Rev0/conflict_copies/tests__test_calibration_guard-U23002-B55.py.excluded",
+      "sha256": "b5bd8a5b8deec7647806e34a394a6499149d0029f9e14f5b6db15439efd039a4",
+      "bytes": 10347,
+      "release_payload": false
+    }
+  ]
+}
