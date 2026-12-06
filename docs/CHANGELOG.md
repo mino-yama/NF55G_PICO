@@ -1,5 +1,7 @@
 # CHANGELOG
 
+2026-12-03 山田報告：放電A/Bの再確認に関し、実機・治具で改善しDMM電流値とも合致。測定値に対するガード範囲設定が製品特性に合っていなかったとの判断を記録。ATEログは再取得予定で、点別AD成功とAR対応の独立照合は未実施。FW・実機設定の変更なし。次回FW配置前の実機設定読戻し・退避を維持。[実機確認のユーザー報告](Calibration_DISCHG_I_B_Recovery_20261203_Rev0/Hardware_User_Report_20261203_Rev0.txt)。
+
 2026-12-03 山田指定：競合コピー5件を復元案件フォルダのconflict_copies/へ移動し、拡張子.excludedで保管。元パス・SHA256を記録し、復元調査フォルダ全体を量産FWのpayload対象外・Git archiveのexport-ignoreとする。正規ソースとDISCHG_I B上限0.50 Aは維持。実機操作なし。[配置禁止・保管先](Calibration_DISCHG_I_B_Recovery_20261203_Rev0/DO_NOT_DEPLOY.txt)。
 
 2026-12-03 再復元：正規5ファイルが本日の変更前内容であることを確認。末尾-U23002-B55のコピーに本日承認内容が残っていたため、変更前正規ファイルを退避し、コピーとバイト単位で一致する状態へ復元した。前回配置記録に対するプログラム35ファイルのSHA256は全件一致。同期競合の可能性はあるが原因は未確定。実機操作なし。検証結果・退避先は[復元記録](Calibration_DISCHG_I_B_Recovery_20261203_Rev0/Result_Rev0.txt)を参照。

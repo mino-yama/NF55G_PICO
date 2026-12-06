@@ -1,5 +1,7 @@
 # Open Issues
 
+2026-12-03 山田実機確認報告：実機・治具の改善とDMM電流値との合致を報告。原因は測定値に対するガード範囲設定であり製品特性によるものとの山田判断を記録する。再取得ATEログは今回未受領のため、放電A/B別のAD送信・成功応答と後続AR読戻しの対応はログ照合待ち。AR受信だけでは直前AD成功と扱わない。今回の記録をもって既存の校正精度・AR形式等のIssueを一括Closeしない。[報告の範囲と未確認事項](Calibration_DISCHG_I_B_Recovery_20261203_Rev0/Hardware_User_Report_20261203_Rev0.txt)。
+
 2026-12-02 方針決定者・山田の明示確認：先のAR=書込み/AD=計算値専用読出しという指示は、両コマンドの理解違いによる指示誤りとして訂正。製品AD=EEPROM書込み＋calc応答、AR=保存補正情報読出し、Pico AR_READ=実AR指定点REF、AD_READ=同一試行の直近正常AD応答calc保存値照会で確定。ATEは単位なし・丸めなし・小数点付き10進数/CRを維持。現行3ファイルは配置済み改版のSHAと一致、追加FW修正/配置なし。名称認識差は人間確認により解消、他の精度/形式/受入Issueは継続。[方針決定・指示訂正記録](AR_AD_Command_Clarification_20261202_Rev0/Decision_Rev1.md)。
 
 
@@ -4011,3 +4013,11 @@ COM14実機RAM診断で要求ID一致のkind16受付ACK後、READING中にkind13
 
 
 
+
+
+## PROD-LOG-20261203-T001586（Open）
+
+2026-12-03 量産試験通しログT001586を受領。ユーザー報告は「Errがあっても試験はリトライで合格」。ATE RESULTはACK_TIMEOUT 2件（ERP_SET_0_0、各Pico command retry 1回）とQR_READING 3件（QR_GET?/QR_DATA?/QR_WRITE）。2回目ERPは初回ACK後104msで再送、遅着SE応答を受信し最終ACK_TIMEOUT。製品送信遅延か治具処理遅延か未確定。今回CSVにはERP_SET_0_0成功・QR_WRITE成功・最終PASSの記録がなく、合格報告とログ照合を分ける。CALのAD書込み6点は正常応答、AD_READは保存calcと一致。DISCHG_I B入力0.4139 Aに対しcalc生値332.26287841796875で、入力×1000比-19.723876%の参考差があるが、独立AR読戻し・最終精度・判定規格は未確認。ATEのQR完了待ち、曖昧SET再試行、最終自己診断・最終PASSとの照合を継続確認する。既存IssueはCloseせず、FW・ATE・実機は変更しない。原本は解析後F:ドライブ消失によりコピー保留。[精査記録](Production_Through_Test_20261203_T001586_Rev0/Review_Rev0.txt)。
+
+
+2026-12-03 PROD-LOG-20261203-T001586進捗: Downloadsから再送された同名CSVを指定案件フォルダに保存し、再送元と保存コピーのSHA-256一致を確認。22735 byte・231データ行、ATE Err5件（ACK_TIMEOUT2/QR_READING3）、完全フレーム42個のBCC正常、校正6点の送信値/ADC/calc/保存照会の機械照合成功。原本コピー保留は解消。初回F:側のハッシュは未取得で再送前後のバイト一致までは証明せず。調整・精度・最終PASS照合等はOpen継続。[再送保存・再検証記録Rev1](Production_Through_Test_20261203_T001586_Rev0/Review_Rev1.txt)。

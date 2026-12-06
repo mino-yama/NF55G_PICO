@@ -1,0 +1,27 @@
+{
+  "uid": "69f7d45962cfdfad",
+  "checks": {
+    "COMM_STATUS?": "OK:state=IDLE",
+    "FW_UPDATE": "ERR:FU_DISABLED",
+    "*IDN?": "NF55G_PICO_FIXTURE,Rev.0",
+    "LOG_DROP_COUNT?": "0",
+    "PICO_SELF_CHECK?": "NG:ATE_UART=OK;NF55_UART=OK;RTC=OK;LOGGER=MOUNT_ERR",
+    "SD_STATUS?": "MOUNT_ERR",
+    "RTC_CHECK?": "OK"
+  },
+  "version": "3.4.0; MicroPython v1.27.0 on 2025-12-09",
+  "manufacturing_parameters": "MISSING_FAIL_CLOSED",
+  "sd_files_modified": false,
+  "nf55g_transaction": false,
+  "hashes_verified": 38,
+  "settings": {
+    "EXTERNAL_INSTRUMENT_ENABLED": true,
+    "EXTERNAL_HOST_CHIPID": "73AD3A60D10514E9",
+    "QR_HOST_ARM_ENABLED": true,
+    "QR_HOST_ENABLED": true,
+    "REPL_LOG_ENABLED": true,
+    "CALIBRATION_SAMPLE_ENABLED": true,
+    "ATE_RESPONSE_TERMINATOR": "CR"
+  },
+  "limits_revision": "20261203-Rev0"
+}
