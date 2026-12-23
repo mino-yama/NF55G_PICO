@@ -1,0 +1,2234 @@
+[
+  {
+    "path": "calibration_limits.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/main.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/sd_startup_probe.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_acceptance/CMakeLists.txt",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_acceptance/README.md",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_acceptance/boards/waveshare_rp2350_usb_c_acceptance.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_acceptance/main.cpp",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_acceptance/releases/dev-20261111.1/manifest.json",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_acceptance/releases/dev-20261111.1/source/firmware/usb_submcu_acceptance/CMakeLists.txt",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_acceptance/releases/dev-20261111.1/source/firmware/usb_submcu_acceptance/boards/waveshare_rp2350_usb_c_acceptance.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_acceptance/releases/dev-20261111.1/source/firmware/usb_submcu_acceptance/main.cpp",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_acceptance/releases/dev-20261111.1/source/firmware/usb_submcu_acceptance/requirements-build.txt",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_acceptance/releases/dev-20261111.1/source/scripts/build_usb_submcu_acceptance.ps1",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_acceptance/releases/dev-20261111.1/source/scripts/usb_submcu_acceptance_hil.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_acceptance/releases/dev-20261111.1/usb_submcu_acceptance.bin",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_acceptance/releases/dev-20261111.1/usb_submcu_acceptance.elf",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_acceptance/releases/dev-20261111.1/usb_submcu_acceptance.uf2",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_acceptance/requirements-build.txt",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_external_meter_host/CMakeLists.txt",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_external_meter_host/README.md",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_external_meter_host/boards/waveshare_rp2350_usb_a_host_eval.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_external_meter_host/build_manifest.json",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_external_meter_host/main.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_external_meter_host/newlib_malloc_lock.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_external_meter_host/relay_cdc_guard.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_external_meter_host/relay_cdc_guard.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_external_meter_host/relay_cdc_rx.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_external_meter_host/relay_cdc_rx.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_external_meter_host/relay_host.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_external_meter_host/relay_host.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_external_meter_host/relay_main.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_external_meter_host/relay_usb_diag.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_external_meter_host/relay_usb_diag.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_external_meter_host/relay_wire.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_external_meter_host/relay_wire.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_external_meter_host/scpi_response_validation.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_external_meter_host/scpi_response_validation.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_external_meter_host/tusb_config.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/CMakeLists.txt",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/README.md",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/boards/waveshare_rp2350_usb_c_acceptance.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/build_initial.log",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/main.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/newlib_malloc_lock.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/probe_stream.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/probe_stream.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/qr_alt_decoder.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/qr_alt_decoder.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/qr_arm_gate.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/qr_arm_gate.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/qr_error_detail.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/manifest.json",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/CMakeLists.txt",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/README.md",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/boards/waveshare_rp2350_usb_c_acceptance.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/main.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/newlib_malloc_lock.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/probe_stream.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/probe_stream.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/qr_alt_decoder.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/qr_alt_decoder.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/tusb_config.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/SDK_2_2_0_Compatibility.md",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/CMakeLists.txt",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/LICENSE",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/README.md",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/manifest.json",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb_configuration.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb_device.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb_host.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb_ll.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/usb_crc.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/usb_crc.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/usb_definitions.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/usb_rx.pio",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/usb_tx.pio",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/CMakeLists.txt",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/LICENSE",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/README.md",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/manifest.json",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb_configuration.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb_device.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb_host.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb_ll.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/usb_crc.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/usb_crc.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/usb_definitions.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/usb_rx.pio",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/usb_tx.pio",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/scripts/build_usb_submcu_host_probe.ps1",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/scripts/usb_submcu_probe_capture.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/scripts/usb_submcu_probe_log.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/tests/fixtures/usb_submcu_qr_alt/manifest.json",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/tests/fixtures/usb_submcu_qr_alt/orientation_a.bin",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/tests/fixtures/usb_submcu_qr_alt/orientation_b.bin",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/tests/test_usb_submcu_probe_log.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/tests/test_usb_submcu_qr_alt_decoder.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/tests/test_usb_submcu_stream.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/usb_submcu_qr_uart_probe.bin",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/usb_submcu_qr_uart_probe.elf",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/usb_submcu_qr_uart_probe.uf2",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/UF2_Info.txt",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/manifest.json",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/CMakeLists.txt",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/boards/waveshare_rp2350_usb_c_acceptance.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/main.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/newlib_malloc_lock.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/probe_stream.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/probe_stream.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/qr_alt_decoder.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/qr_alt_decoder.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/tusb_config.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/SDK_2_2_0_Compatibility.md",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/CMakeLists.txt",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/LICENSE",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/README.md",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/manifest.json",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb_configuration.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb_device.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb_host.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb_ll.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/usb_crc.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/usb_crc.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/usb_definitions.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/usb_rx.pio",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/usb_tx.pio",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/CMakeLists.txt",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/LICENSE",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/README.md",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/manifest.json",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb_configuration.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb_device.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb_host.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb_ll.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/usb_crc.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/usb_crc.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/usb_definitions.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/usb_rx.pio",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/usb_tx.pio",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/scripts/build_usb_submcu_host_probe.ps1",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/scripts/usb_submcu_probe_log.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/src/qr_reader.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/tests/test_qr_integration_capture.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/tests/test_qr_label_profile.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/tests/test_usb_submcu_qr_alt_decoder.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/usb_submcu_qr_uart_probe.bin",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/usb_submcu_qr_uart_probe.elf",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/usb_submcu_qr_uart_probe.uf2",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/manifest.json",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/CMakeLists.txt",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/README.md",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/boards/waveshare_rp2350_usb_c_acceptance.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/build_usb_submcu_host_probe.ps1",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/main.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/newlib_malloc_lock.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/tusb_config.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/usb_submcu_probe_capture.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/usb_submcu_probe_log.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/SDK_2_2_0_Compatibility.md",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/pico-pio-usb/CMakeLists.txt",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/pico-pio-usb/LICENSE",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/pico-pio-usb/README.md",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/pico-pio-usb/manifest.json",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/pico-pio-usb/src/pio_usb.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/pico-pio-usb/src/pio_usb.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/pico-pio-usb/src/pio_usb_configuration.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/pico-pio-usb/src/pio_usb_device.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/pico-pio-usb/src/pio_usb_host.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/pico-pio-usb/src/pio_usb_ll.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/pico-pio-usb/src/usb_crc.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/pico-pio-usb/src/usb_crc.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/pico-pio-usb/src/usb_definitions.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/pico-pio-usb/src/usb_rx.pio",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/pico-pio-usb/src/usb_tx.pio",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/upstream-774cbb1/CMakeLists.txt",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/upstream-774cbb1/LICENSE",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/upstream-774cbb1/README.md",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/upstream-774cbb1/manifest.json",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/upstream-774cbb1/src/pio_usb.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/upstream-774cbb1/src/pio_usb.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/upstream-774cbb1/src/pio_usb_configuration.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/upstream-774cbb1/src/pio_usb_device.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/upstream-774cbb1/src/pio_usb_host.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/upstream-774cbb1/src/pio_usb_ll.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/upstream-774cbb1/src/usb_crc.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/upstream-774cbb1/src/usb_crc.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/upstream-774cbb1/src/usb_definitions.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/upstream-774cbb1/src/usb_rx.pio",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/upstream-774cbb1/src/usb_tx.pio",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/usb_submcu_host_probe.bin",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/usb_submcu_host_probe.elf",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/usb_submcu_host_probe.uf2",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/README.md",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/manifest.json",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/CMakeLists.txt",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/README.md",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/boards/waveshare_rp2350_usb_c_acceptance.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/build_usb_submcu_host_probe.ps1",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/main.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/newlib_malloc_lock.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/test_usb_submcu_probe_log.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/tusb_config.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/usb_submcu_probe_capture.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/usb_submcu_probe_log.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/SDK_2_2_0_Compatibility.md",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/pico-pio-usb/CMakeLists.txt",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/pico-pio-usb/LICENSE",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/pico-pio-usb/README.md",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/pico-pio-usb/manifest.json",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/pico-pio-usb/src/pio_usb.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/pico-pio-usb/src/pio_usb.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/pico-pio-usb/src/pio_usb_configuration.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/pico-pio-usb/src/pio_usb_device.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/pico-pio-usb/src/pio_usb_host.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/pico-pio-usb/src/pio_usb_ll.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/pico-pio-usb/src/usb_crc.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/pico-pio-usb/src/usb_crc.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/pico-pio-usb/src/usb_definitions.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/pico-pio-usb/src/usb_rx.pio",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/pico-pio-usb/src/usb_tx.pio",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/upstream-774cbb1/CMakeLists.txt",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/upstream-774cbb1/LICENSE",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/upstream-774cbb1/README.md",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/upstream-774cbb1/manifest.json",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/upstream-774cbb1/src/pio_usb.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/upstream-774cbb1/src/pio_usb.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/upstream-774cbb1/src/pio_usb_configuration.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/upstream-774cbb1/src/pio_usb_device.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/upstream-774cbb1/src/pio_usb_host.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/upstream-774cbb1/src/pio_usb_ll.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/upstream-774cbb1/src/usb_crc.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/upstream-774cbb1/src/usb_crc.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/upstream-774cbb1/src/usb_definitions.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/upstream-774cbb1/src/usb_rx.pio",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/upstream-774cbb1/src/usb_tx.pio",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/usb_submcu_qr_uart_probe.bin",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/usb_submcu_qr_uart_probe.elf",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/usb_submcu_qr_uart_probe.uf2",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/manifest.json",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/CMakeLists.txt",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/README.md",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/boards/waveshare_rp2350_usb_c_acceptance.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/build_usb_submcu_host_probe.ps1",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/main.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/newlib_malloc_lock.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/test_usb_submcu_probe_log.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/tusb_config.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/usb_submcu_probe_capture.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/usb_submcu_probe_log.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/SDK_2_2_0_Compatibility.md",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/pico-pio-usb/CMakeLists.txt",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/pico-pio-usb/LICENSE",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/pico-pio-usb/README.md",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/pico-pio-usb/manifest.json",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/pico-pio-usb/src/pio_usb.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/pico-pio-usb/src/pio_usb.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/pico-pio-usb/src/pio_usb_configuration.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/pico-pio-usb/src/pio_usb_device.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/pico-pio-usb/src/pio_usb_host.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/pico-pio-usb/src/pio_usb_ll.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/pico-pio-usb/src/usb_crc.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/pico-pio-usb/src/usb_crc.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/pico-pio-usb/src/usb_definitions.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/pico-pio-usb/src/usb_rx.pio",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/pico-pio-usb/src/usb_tx.pio",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/upstream-774cbb1/CMakeLists.txt",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/upstream-774cbb1/LICENSE",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/upstream-774cbb1/README.md",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/upstream-774cbb1/manifest.json",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/upstream-774cbb1/src/pio_usb.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/upstream-774cbb1/src/pio_usb.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/upstream-774cbb1/src/pio_usb_configuration.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/upstream-774cbb1/src/pio_usb_device.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/upstream-774cbb1/src/pio_usb_host.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/upstream-774cbb1/src/pio_usb_ll.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/upstream-774cbb1/src/usb_crc.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/upstream-774cbb1/src/usb_crc.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/upstream-774cbb1/src/usb_definitions.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/upstream-774cbb1/src/usb_rx.pio",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/upstream-774cbb1/src/usb_tx.pio",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/usb_submcu_qr_uart_probe.bin",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/usb_submcu_qr_uart_probe.elf",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/usb_submcu_qr_uart_probe.uf2",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/manifest.json",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/CMakeLists.txt",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/README.md",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/boards/waveshare_rp2350_usb_c_acceptance.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/main.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/newlib_malloc_lock.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/qr_alt_decoder.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/qr_alt_decoder.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/tusb_config.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/SDK_2_2_0_Compatibility.md",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/CMakeLists.txt",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/LICENSE",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/README.md",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/manifest.json",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb_configuration.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb_device.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb_host.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb_ll.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/usb_crc.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/usb_crc.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/usb_definitions.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/usb_rx.pio",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/usb_tx.pio",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/CMakeLists.txt",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/LICENSE",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/README.md",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/manifest.json",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb_configuration.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb_device.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb_host.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb_ll.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/usb_crc.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/usb_crc.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/usb_definitions.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/usb_rx.pio",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/usb_tx.pio",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/scripts/build_usb_submcu_host_probe.ps1",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/scripts/usb_submcu_probe_capture.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/scripts/usb_submcu_probe_log.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/tests/fixtures/usb_submcu_qr_alt/manifest.json",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/tests/fixtures/usb_submcu_qr_alt/orientation_a.bin",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/tests/fixtures/usb_submcu_qr_alt/orientation_b.bin",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/tests/test_usb_submcu_probe_log.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/tests/test_usb_submcu_qr_alt_decoder.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/usb_submcu_qr_uart_probe.bin",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/usb_submcu_qr_uart_probe.elf",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/usb_submcu_qr_uart_probe.uf2",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/tusb_config.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/SDK_2_2_0_Compatibility.md",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/pico-pio-usb/CMakeLists.txt",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/pico-pio-usb/LICENSE",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/pico-pio-usb/README.md",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/pico-pio-usb/manifest.json",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb_configuration.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb_device.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb_host.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb_ll.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/usb_crc.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/usb_crc.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/usb_definitions.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/usb_rx.pio",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/usb_tx.pio",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/CMakeLists.txt",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/LICENSE",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/README.md",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/manifest.json",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb_configuration.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb_device.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb_host.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb_ll.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/usb_crc.c",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/usb_crc.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/usb_definitions.h",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/usb_rx.pio",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/usb_tx.pio",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "manufacturing_parameters.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "requirements-dev.txt",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/analyze_7355_r3_endurance_20261128.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/backup_meter_r3_20261128.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/boot_meter_r3_20261128.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/build_ate_command_list_docx.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/build_ate_command_list_rev3_docx.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/build_fixture_connection_drawing.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/build_fixture_connection_drawing_rev4.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/build_meter_uart_diag_20261128.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/build_rp2350_usb_a_pinout_20261116.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/build_usb_submcu_acceptance.ps1",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/build_usb_submcu_external_meter_host.ps1",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/build_usb_submcu_host_probe.ps1",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/capture_external_meter_host_uart.ps1",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/capture_meter_diag_v2_20261128.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/capture_meter_uart_diag_20261128.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/check_ate_after_scope_20261128.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/check_meter_pin_drive_20261128.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/check_new_host_no_meter_20261128.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/check_parent_meter_config_20261128.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/check_replacement_parent_20261128.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/collect_rp2350_usb_a_references_20261116.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/deploy_calibration_ab_20261127.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/deploy_qr_init_recovery_20261130.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/deploy_rtc_fallback_20261128.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/enable_qr_arm_parent_20261128.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/export_7355_r3_csv_20261128.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/export_qr_production_20261128.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/export_qr_ss_product_20261128.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/flash_meter_diag_v2_20261128.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/flash_meter_uart_diag_20261128.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/flash_qr_integration_20261128.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/integration_qr_sim_ram.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/integration_retry_ram_v3.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/measure_host_rx_levels_20261128.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/pico_cmd0_diagnostic_smoke.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/pico_cmd0_retry_only_smoke.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/pico_inventory.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/pico_qr_receive_test.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/pico_rtc_hil.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/pico_runtime_smoke.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/pico_sd_hil.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/pico_uart_hil.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/pico_usb_host_debug.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/precheck_7355_r3_20261128.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/precheck_qr_integration_20261128.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/prepare_7355_r3_runner_20261128.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/prepare_meter_diag_v2_20261128.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/probe_meter_hardware_uart_20261128.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/pulse_parent_meter_20261128.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/rebind_corrected_meter_20261128.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/recover_qr_ss_product_20261128.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/replace_meter_host_20261128.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/run_7355_r3_calibration_20261128.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/run_7355_r3_endurance_20261128.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/run_integration_endurance_20261128.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/run_integration_expanded_20261128.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/run_integration_sequence.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/run_integration_sequence_v2.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/run_integration_sequence_v3.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/run_integration_terminal_50.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/scope_host_info_burst_20261128.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/scope_repeat_host_info_20261128.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/start_integration_50_terminal.cmd",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/start_meter_scope_pattern_20261128.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/test_integration_sequence_v2.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/test_integration_sequence_v3.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/test_qr_production_20261128.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/test_qr_ss_product_20261128.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/test_rtc_fallback_extended_20261128.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/test_run_7355_r3_endurance_20261128.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/test_run_integration_endurance_20261128.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/test_run_integration_expanded_20261128.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/test_run_integration_sequence.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/trace_meter_link_20261128.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/usb_submcu_acceptance_hil.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/usb_submcu_identity_20261110.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/usb_submcu_passive_acceptance_20261110.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/usb_submcu_probe_capture.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/usb_submcu_probe_log.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/verify_r3_acceptance_final_20261128.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "scripts/verify_replacement_meter_20261128.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "src/.gitkeep",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "src/__init__.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "src/ate_server.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "src/ate_uart.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "src/cache_manager.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "src/calibration_acquisition.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "src/calibration_guard.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "src/calibration_measurement.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "src/calibration_write.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "src/command_dispatcher.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "src/command_parser.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "src/config.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "src/diagnostic.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "src/external_instrument_contract.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "src/external_instrument_link.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "src/external_instrument_pio.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "src/external_instrument_relay.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "src/frame.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "src/log_filename.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "src/logger.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "src/main.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "src/mock_nf55g.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "src/models.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "src/nf55_command.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "src/nf55_decode.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "src/nf55_event.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "src/nf55_protocol.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "src/nf55_uart.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "src/numeric_response.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "src/pico_clock.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "src/qr_pio_rx.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "src/qr_reader.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "src/qr_write_session.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "src/repl_sink.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "src/rtc_driver.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "src/sd_card.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "src/sd_sink.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/.gitkeep",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/fixtures/usb_submcu_qr_alt/manifest.json",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/fixtures/usb_submcu_qr_alt/orientation_a.bin",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/fixtures/usb_submcu_qr_alt/orientation_b.bin",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_ad_calc_numeric_response.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_ad_read_calc.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_ar_ate_uart_output.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_ar_calc_reference.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_ar_decimal_response.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_ar_timing.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_ate_line_endings.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_ate_response_terminator.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_ate_unread_write_reply.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_battery_check_commands.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_calibration_absolute_write.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_calibration_acquisition.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_calibration_decimal_response.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_calibration_guard.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_calibration_measurement.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_calibration_serial_gate.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_calibration_write.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_clear_commands.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_control_cache_integration.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_decoder_complete.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_direct_ad.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_erp_commands.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_external_auto_recovery.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_external_instrument_contract.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_external_instrument_link.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_external_instrument_pio.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_external_instrument_relay.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_external_meter_cdc_fifo.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_external_meter_rx_service.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_external_meter_scpi_validation.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_external_startup_recovery.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_frame_cache_decode.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_hardware_layer.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_life_set_commands.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_log_fd_read_commands.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_logger_sd.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_manufacturing_parameters.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_mock_nf55g.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_nf55_protocol.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_parameter_item_commands.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_qr_arm_ate.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_qr_error_detail.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_qr_integration_capture.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_qr_label_profile.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_qr_latest_ate.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_qr_pio_rx.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_qr_reader.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_qr_ss_workflow.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_read_cache_integration.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_realtime_current_integer.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_repl_sink.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_rtc_driver.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_rtc_fallback_logging.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_runtime_integration.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_sd_cmd0_diagnostics.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_sd_startup_diagnostic.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_trial_restart.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_usb_submcu_probe_log.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_usb_submcu_qr_alt_decoder.py",
+    "unchangedSinceStart": true
+  },
+  {
+    "path": "tests/test_usb_submcu_stream.py",
+    "unchangedSinceStart": true
+  }
+]

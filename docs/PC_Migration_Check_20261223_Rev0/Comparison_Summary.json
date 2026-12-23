@@ -1,0 +1,40 @@
+{
+  "date_jst": "2026-12-23",
+  "head": "56c0116a9e83a69b289e87ca3e1f43ffa9225578",
+  "source_index_files": 560,
+  "raw_matches": 525,
+  "crlf_to_lf_matches": 35,
+  "previous_20261207_hashes": 37,
+  "previous_hash_matches": 37,
+  "staged_additions_at_start": 107,
+  "historical_crlf_only_files": 20,
+  "origin_comparison": "ローカル保存済みorigin/mainに対しahead 0 / behind 0。ネットワークによる最新照会は未実施",
+  "source_modified_by_agent": false,
+  "git_index_modified_by_agent": false,
+  "untracked_at_start": [
+    "docs/Integration_Sequence/V2/runs/run_20261128_235552_837263/ate-U23002-B55.jsonl",
+    "docs/Production_Release_Check_20261207_Rev0/"
+  ],
+  "pending_user_decision": "過去調査記録20件をGit登録時のLFバイトへ復元するか。現時点では未変更。",
+  "configuration_files_changed": [
+    ".vscode/settings.json",
+    ".vscode/tasks.json",
+    ".vscode/test.env",
+    ".vscode/run_host_tests.py"
+  ],
+  "original_source_files_rechecked": 558,
+  "original_source_files_changed": 0,
+  "venv": "既存パッケージを保持し、有効化スクリプトとconsole_scriptsの旧絶対パスを更新。pip/mpremote/pyserial/CMake/Ninja起動確認済み。",
+  "test_execution": "元ファイルとSHA-256一致を確認したコピーをASCIIの一時パスで実行。製品ソースと既存テスト本文は変更しない。",
+  "final_tests": {
+    "run": 724,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 21.524,
+    "exit_code": 0,
+    "log": "ASCII_Run_Rev1/Host_Mock_Tests.log"
+  },
+  "git_local_autocrlf": "input",
+  "staged_entries_preserved": true,
+  "environment_setup": "完了。改行差20件の復元のみユーザー回答待ち。"
+}

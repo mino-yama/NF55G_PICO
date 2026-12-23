@@ -1,0 +1,122 @@
+[
+  {
+    "path": "docs/USB_SubMCU_Host_Preparation_20261111/ELF_Symbols.txt",
+    "before": "96364248d52083d024ebf4fe2309884b1d6cdf4a",
+    "after": "5bd730270458d7b9fa9a7e71e84ab8a975447973",
+    "git_match": true
+  },
+  {
+    "path": "docs/USB_SubMCU_Host_Preparation_20261111/Host_Mock.txt",
+    "before": "80e2ffaf92c9349296ba4ef620382640d6dbf4e5",
+    "after": "fcfd6bf713aa2d370f4a974ad9505cc72f727bac",
+    "git_match": true
+  },
+  {
+    "path": "docs/USB_SubMCU_Host_Preparation_20261111/Probe_Log_Tests_Final.txt",
+    "before": "1991bdaf21844aa9207e62dbd8c8bd81f61b0d8d",
+    "after": "570bb7b9fbff852d04d715c270b7da448d0e6a53",
+    "git_match": true
+  },
+  {
+    "path": "docs/USB_SubMCU_Host_Preparation_20261111/SH_U05A_Loopback_20261111/run01/Loopback_Result.json",
+    "before": "e2253cb6bc068dbae665ff98f627a56e820eb0a7",
+    "after": "de78ddc100b51ecd64ce88c4106a1d884d912860",
+    "git_match": true
+  },
+  {
+    "path": "docs/USB_SubMCU_Host_Preparation_20261111/SH_U05A_Loopback_20261111/run02/Loopback_Result.json",
+    "before": "cffd5c48139b82d8773f83de5cbf6b9c408ebbb7",
+    "after": "22c304bd0e0dcb9faa3d24e5a2db617676c443ea",
+    "git_match": true
+  },
+  {
+    "path": "docs/USB_SubMCU_Host_Preparation_20261111/SH_U05A_Single_Check_20261111/COM22_Open_Check.json",
+    "before": "af1844363563bfb332e2b1091fa18d61903b2481",
+    "after": "7adfb317e1049774427edc6bc76b2785fe4268a9",
+    "git_match": true
+  },
+  {
+    "path": "docs/USB_SubMCU_Host_Preparation_20261111/SH_U05A_Single_Check_20261111/Final_Device_Status.json",
+    "before": "353ffa09de8db3c3df697321ee9aefdf77af38ff",
+    "after": "85f65e211f508503e4a613576da7bb1bff12c876",
+    "git_match": true
+  },
+  {
+    "path": "docs/USB_SubMCU_Host_Preparation_20261111/UART_FW_20261111/Build.txt",
+    "before": "b20e787fddc1d4fd19a4f6fc5eaa79c0c1e2579f",
+    "after": "b61b30dd3ae93372086e6c1f9eada0e88c506ee5",
+    "git_match": true
+  },
+  {
+    "path": "docs/USB_SubMCU_Host_Preparation_20261111/UART_FW_20261111/ELF_Symbols.txt",
+    "before": "9afc3f353e5bd2c36614af94548f7ab509aaec7b",
+    "after": "7abddf59e0900d2bcdad2542d5c394746e5f83ea",
+    "git_match": true
+  },
+  {
+    "path": "docs/USB_SubMCU_Host_Preparation_20261111/UART_FW_20261111/Host_Mock.txt",
+    "before": "22706016653b40b0a6000ae439e88a9a3958fdc9",
+    "after": "4b909a5979c57d29c9d50539cdc5096ff52df551",
+    "git_match": true
+  },
+  {
+    "path": "docs/USB_SubMCU_Host_Preparation_20261111/UART_FW_20261111/Main_Disassembly.txt",
+    "before": "980932e3d3b0877145cbf7d6401b58cb1497be43",
+    "after": "baa312111b1f38412f8bcd4c744fd7792b8a2154",
+    "git_match": true
+  },
+  {
+    "path": "docs/USB_SubMCU_Host_Preparation_20261111/UART_FW_20261111/UF2_Info.txt",
+    "before": "c3ea2d75c1afd99f6d6075dd014254dbb64a71ed",
+    "after": "cc31915ba95c9490c24315b2a1177823f2620c89",
+    "git_match": true
+  },
+  {
+    "path": "docs/USB_SubMCU_Host_Preparation_20261111/UART_Syntax_Check.txt",
+    "before": "31d314a898c6f2cc8006776b7b0136dbb9094f5e",
+    "after": "329a63105751e60ff9e7b7ed114b7ec1ee5f1292",
+    "git_match": true
+  },
+  {
+    "path": "docs/USB_SubMCU_Host_Preparation_20261111/UF2_Info.txt",
+    "before": "7b846630f28159b90eaf93ce0fa2698dce20b386",
+    "after": "a169f7a5ee6be9e1c0df6bc41d23649a24fc5cca",
+    "git_match": true
+  },
+  {
+    "path": "docs/USB_SubMCU_Host_Preparation_20261111/build_ram.txt",
+    "before": "954dc941f1e00a4a29789343b603ec668c917203",
+    "after": "8a71ff6cb78538fb94d591435ca9c9397ceace95",
+    "git_match": true
+  },
+  {
+    "path": "docs/USB_SubMCU_Host_Preparation_20261111/build_ram_compat_failure.txt",
+    "before": "954dc941f1e00a4a29789343b603ec668c917203",
+    "after": "8a71ff6cb78538fb94d591435ca9c9397ceace95",
+    "git_match": true
+  },
+  {
+    "path": "docs/USB_SubMCU_Host_Preparation_20261111/build_ram_final.txt",
+    "before": "23b5af6f35cf9a5df33d2c7651612da8071cf15b",
+    "after": "a83381e2b9fdace351176cdb537870b3256bd1bd",
+    "git_match": true
+  },
+  {
+    "path": "docs/USB_SubMCU_Host_Preparation_20261111/build_ram_newlib_failure.txt",
+    "before": "23b5af6f35cf9a5df33d2c7651612da8071cf15b",
+    "after": "a83381e2b9fdace351176cdb537870b3256bd1bd",
+    "git_match": true
+  },
+  {
+    "path": "docs/USB_SubMCU_Host_Preparation_20261111/build_ram_verified.txt",
+    "before": "2387745f9e7bde2789378d62eeb089d857e9bad4",
+    "after": "392094810acbcd70f4eb2a8c305b5b42ce00a553",
+    "git_match": true
+  },
+  {
+    "path": "docs/USB_SubMCU_Host_Preparation_20261111/main_compile_command.txt",
+    "before": "890cdc2793f81f34bde4b738798ac45a422f832f",
+    "after": "e17778c24fe6c7c7ca7fef1cad962f9d5ed659e1",
+    "git_match": true
+  }
+]

@@ -1,0 +1,534 @@
+[
+  {
+    "path": "docs/Calibration_DISCHG_I_B_Recovery_20261203_Rev0/Hardware_User_Report_20261203_Rev0.txt",
+    "bytes": 2107,
+    "lines": 31
+  },
+  {
+    "path": "docs/Production_Through_Test_20261203_T001586_Rev0/20261203_165312_T001586.csv",
+    "bytes": 22735,
+    "lines": 233
+  },
+  {
+    "path": "docs/Production_Through_Test_20261203_T001586_Rev0/Analysis_Rev1.json",
+    "bytes": 11751,
+    "lines": 542
+  },
+  {
+    "path": "docs/Production_Through_Test_20261203_T001586_Rev0/Manifest_Rev0.json",
+    "bytes": 520,
+    "lines": 13
+  },
+  {
+    "path": "docs/Production_Through_Test_20261203_T001586_Rev0/Manifest_Rev1.json",
+    "bytes": 1230,
+    "lines": 21
+  },
+  {
+    "path": "docs/Production_Through_Test_20261203_T001586_Rev0/Observations_Rev0.json",
+    "bytes": 1594,
+    "lines": 60
+  },
+  {
+    "path": "docs/Production_Through_Test_20261203_T001586_Rev0/Review_Rev0.txt",
+    "bytes": 9759,
+    "lines": 114
+  },
+  {
+    "path": "docs/Production_Through_Test_20261203_T001586_Rev0/Review_Rev1.txt",
+    "bytes": 10418,
+    "lines": 119
+  },
+  {
+    "path": "docs/Production_Through_Test_20261203_T001586_Rev0/analyze_log_Rev0.py",
+    "bytes": 3594,
+    "lines": 49
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261205_Rev0/dmm_host/Report.md",
+    "bytes": 1258,
+    "lines": 21
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261205_Rev0/dmm_host/before_flash_2MB.bin",
+    "bytes": 2097152
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261205_Rev0/dmm_host/result.json",
+    "bytes": 1330,
+    "lines": 35
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261205_Rev0/qr_host/Report.md",
+    "bytes": 1175,
+    "lines": 23
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261205_Rev0/qr_host/before_flash_2MB.bin",
+    "bytes": 2097152
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261205_Rev0/qr_host/result.json",
+    "bytes": 1201,
+    "lines": 35
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261205_Rev0/qr_host/usb_submcu_host_probe.uf2",
+    "bytes": 86016
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/calibration_limits.py",
+    "bytes": 1874,
+    "lines": 40
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/main.py",
+    "bytes": 230,
+    "lines": 8
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/main_before_sd_idle.py",
+    "bytes": 21281,
+    "lines": 452
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/meter_config_before_replace_20261128.py",
+    "bytes": 3141,
+    "lines": 131
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/qr_config_before_20261128.py",
+    "bytes": 3142,
+    "lines": 131
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/sd_sink_before_bank_scan.py",
+    "bytes": 11837,
+    "lines": 307
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/src/__init__.py",
+    "bytes": 173,
+    "lines": 4
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/src/ate_server.py",
+    "bytes": 2729,
+    "lines": 68
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/src/ate_uart.py",
+    "bytes": 1542,
+    "lines": 54
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/src/cache_manager.py",
+    "bytes": 2456,
+    "lines": 84
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/src/calibration_acquisition.py",
+    "bytes": 12175,
+    "lines": 278
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/src/calibration_guard.py",
+    "bytes": 3090,
+    "lines": 73
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/src/calibration_measurement.py",
+    "bytes": 6238,
+    "lines": 152
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/src/calibration_write.py",
+    "bytes": 10627,
+    "lines": 224
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/src/command_dispatcher.py",
+    "bytes": 14890,
+    "lines": 281
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/src/command_parser.py",
+    "bytes": 8854,
+    "lines": 225
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/src/config.py",
+    "bytes": 3141,
+    "lines": 131
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/src/diagnostic.py",
+    "bytes": 3231,
+    "lines": 82
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/src/external_instrument_contract.py",
+    "bytes": 5302,
+    "lines": 130
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/src/external_instrument_link.py",
+    "bytes": 16918,
+    "lines": 383
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/src/external_instrument_pio.py",
+    "bytes": 3500,
+    "lines": 108
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/src/external_instrument_relay.py",
+    "bytes": 7360,
+    "lines": 179
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/src/frame.py",
+    "bytes": 2467,
+    "lines": 81
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/src/log_filename.py",
+    "bytes": 1028,
+    "lines": 29
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/src/logger.py",
+    "bytes": 18403,
+    "lines": 481
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/src/main.py",
+    "bytes": 25087,
+    "lines": 523
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/src/main_qr_init_before_20261130.py",
+    "bytes": 24428,
+    "lines": 512
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/src/mock_nf55g.py",
+    "bytes": 6911,
+    "lines": 233
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/src/models.py",
+    "bytes": 2512,
+    "lines": 91
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/src/nf55_command.py",
+    "bytes": 14156,
+    "lines": 319
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/src/nf55_decode.py",
+    "bytes": 12277,
+    "lines": 368
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/src/nf55_event.py",
+    "bytes": 916,
+    "lines": 26
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/src/nf55_protocol.py",
+    "bytes": 15843,
+    "lines": 408
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/src/nf55_uart.py",
+    "bytes": 1846,
+    "lines": 74
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/src/pico_clock.py",
+    "bytes": 956,
+    "lines": 29
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/src/qr_pio_rx.py",
+    "bytes": 4252,
+    "lines": 122
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/src/qr_reader.py",
+    "bytes": 5176,
+    "lines": 132
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/src/qr_write_session.py",
+    "bytes": 8011,
+    "lines": 208
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/src/repl_sink.py",
+    "bytes": 3660,
+    "lines": 108
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/src/rtc_driver.py",
+    "bytes": 6792,
+    "lines": 224
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/src/sd_card.py",
+    "bytes": 8607,
+    "lines": 227
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/src/sd_sink.py",
+    "bytes": 14013,
+    "lines": 357
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/deploy_connected_pico.py",
+    "bytes": 13512,
+    "lines": 274
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/inventory_before.json",
+    "bytes": 11428,
+    "lines": 438
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/inventory_connected_pico.py",
+    "bytes": 3619,
+    "lines": 84
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/manifest.json",
+    "bytes": 10765,
+    "lines": 271
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/operations.jsonl",
+    "bytes": 73389,
+    "lines": 83
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/calibration_limits.py",
+    "bytes": 1947,
+    "lines": 40
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/main.py",
+    "bytes": 230,
+    "lines": 8
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/__init__.py",
+    "bytes": 173,
+    "lines": 4
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/ate_server.py",
+    "bytes": 2729,
+    "lines": 68
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/ate_uart.py",
+    "bytes": 1542,
+    "lines": 54
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/cache_manager.py",
+    "bytes": 2456,
+    "lines": 84
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/calibration_acquisition.py",
+    "bytes": 12905,
+    "lines": 294
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/calibration_guard.py",
+    "bytes": 3090,
+    "lines": 73
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/calibration_measurement.py",
+    "bytes": 6238,
+    "lines": 152
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/calibration_write.py",
+    "bytes": 16005,
+    "lines": 327
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/command_dispatcher.py",
+    "bytes": 14890,
+    "lines": 281
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/command_parser.py",
+    "bytes": 9408,
+    "lines": 237
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/config.py",
+    "bytes": 3534,
+    "lines": 138
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/diagnostic.py",
+    "bytes": 3231,
+    "lines": 82
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/external_instrument_contract.py",
+    "bytes": 5404,
+    "lines": 131
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/external_instrument_link.py",
+    "bytes": 23383,
+    "lines": 514
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/external_instrument_pio.py",
+    "bytes": 3500,
+    "lines": 108
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/external_instrument_relay.py",
+    "bytes": 7360,
+    "lines": 179
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/frame.py",
+    "bytes": 2467,
+    "lines": 81
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/log_filename.py",
+    "bytes": 1028,
+    "lines": 29
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/logger.py",
+    "bytes": 18742,
+    "lines": 491
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/main.py",
+    "bytes": 25968,
+    "lines": 536
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/mock_nf55g.py",
+    "bytes": 6911,
+    "lines": 233
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/models.py",
+    "bytes": 2512,
+    "lines": 91
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/nf55_command.py",
+    "bytes": 14156,
+    "lines": 319
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/nf55_decode.py",
+    "bytes": 12295,
+    "lines": 368
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/nf55_event.py",
+    "bytes": 916,
+    "lines": 26
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/nf55_protocol.py",
+    "bytes": 15843,
+    "lines": 408
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/nf55_uart.py",
+    "bytes": 1846,
+    "lines": 74
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/numeric_response.py",
+    "bytes": 2339,
+    "lines": 64
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/pico_clock.py",
+    "bytes": 956,
+    "lines": 29
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/qr_pio_rx.py",
+    "bytes": 4252,
+    "lines": 122
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/qr_reader.py",
+    "bytes": 5176,
+    "lines": 132
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/qr_write_session.py",
+    "bytes": 9217,
+    "lines": 231
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/repl_sink.py",
+    "bytes": 3660,
+    "lines": 108
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/rtc_driver.py",
+    "bytes": 6792,
+    "lines": 224
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/sd_card.py",
+    "bytes": 8607,
+    "lines": 227
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/sd_sink.py",
+    "bytes": 14013,
+    "lines": 357
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/repair_operations.jsonl",
+    "bytes": 9330,
+    "lines": 6
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/repair_pico_config.py",
+    "bytes": 6496,
+    "lines": 117
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/settings_before.json",
+    "bytes": 2917,
+    "lines": 188
+  },
+  {
+    "path": "tmp/pico_host_hardware_route_check.py",
+    "bytes": 2848,
+    "lines": 65
+  },
+  {
+    "path": "tmp/pico_host_live_check.py",
+    "bytes": 1577,
+    "lines": 39
+  },
+  {
+    "path": "tmp/pico_host_route_check.py",
+    "bytes": 2071,
+    "lines": 34
+  }
+]

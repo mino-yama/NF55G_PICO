@@ -1,0 +1,438 @@
+{
+  "uid": "69f7d45962cfdfad",
+  "uname": "(sysname='rp2', nodename='rp2', release='1.27.0', version='v1.27.0 on 2025-12-09 (GNU 14.2.0 MinSizeRel)', machine='Raspberry Pi Pico2 with RP2350')",
+  "version": "3.4.0; MicroPython v1.27.0 on 2025-12-09",
+  "runtime": {
+    "app_present": true,
+    "ate_tx": 0,
+    "logger_active": false,
+    "test_running": false,
+    "logger_status": "MOUNT_ERR",
+    "comm_busy": false,
+    "ate_pending": 0,
+    "logger_queue": 0
+  },
+  "files": [
+    {
+      "sha256": "340bb0d3090032b64826aedf21cef2b9a7747b501a4bdc75f281a09ed665442b",
+      "path": "/calibration_limits.py",
+      "bytes": 1874
+    },
+    {
+      "sha256": "b0b2a60bdabebe7f7f576039755b6e135be3731f9a2470d991b95ca540a21b93",
+      "path": "/main.py",
+      "bytes": 230
+    },
+    {
+      "sha256": "25e7ad67cd0b9b99c1fcdb67709b7ec5f06dfbb7260fb9a7710fcd1b62fc5780",
+      "path": "/main_before_sd_idle.py",
+      "bytes": 21281
+    },
+    {
+      "sha256": "f7eb9a22239d4585e401dfb8ee57e491a41a04b1e2daa09b5cfbf7a3db77c338",
+      "path": "/meter_config_before_replace_20261128.py",
+      "bytes": 3141
+    },
+    {
+      "sha256": "07535ad9e571a1f9bdd69e2aac6f512b9f0680288e6b9f62e0186e9604bf11ad",
+      "path": "/qr_config_before_20261128.py",
+      "bytes": 3142
+    },
+    {
+      "sha256": "5f58adf307a4134da640c1273826e27e770665fc45105976040479b387de6eb5",
+      "path": "/sd_sink_before_bank_scan.py",
+      "bytes": 11837
+    },
+    {
+      "sha256": "e24338d23aacaf2264623fd733a269d8cfcf5b0cb3c0c20d44a27526b03565e3",
+      "path": "/src/__init__.py",
+      "bytes": 173
+    },
+    {
+      "sha256": "2baab034e84f39f1a4bdebf207545fd27659548098393d2060a0682b11646564",
+      "path": "/src/ate_server.py",
+      "bytes": 2729
+    },
+    {
+      "sha256": "06ff03efce6b4414b062390a05d890d1f9830e1fb72d5d0c623b58456bc970d9",
+      "path": "/src/ate_uart.py",
+      "bytes": 1542
+    },
+    {
+      "sha256": "316894ed9608d7c50625752b536db7c4c057d6330298ac457cd1c1a775da4cea",
+      "path": "/src/cache_manager.py",
+      "bytes": 2456
+    },
+    {
+      "sha256": "823d1fd365e2c2f72e73b20c9da8ef7b39caed144db71a6c57005c906a519cb9",
+      "path": "/src/calibration_acquisition.py",
+      "bytes": 12175
+    },
+    {
+      "sha256": "7241038651656a57c545c9a8d144183f7fe878ab95c3abfbd1be52da46ffa07e",
+      "path": "/src/calibration_guard.py",
+      "bytes": 3090
+    },
+    {
+      "sha256": "96c6fc6f5f427ad17d4ab648d35602962527580069aa3a3918686639b9da8728",
+      "path": "/src/calibration_measurement.py",
+      "bytes": 6238
+    },
+    {
+      "sha256": "ddfd4cf66904e0cccd4875b64aac7b423491dbd01df5305315c8917b7d3a5332",
+      "path": "/src/calibration_write.py",
+      "bytes": 10627
+    },
+    {
+      "sha256": "b76f66a52d98a9e1bd432079f2b8fa63987ac256beada8e58b7beff5dca80704",
+      "path": "/src/command_dispatcher.py",
+      "bytes": 14890
+    },
+    {
+      "sha256": "4b400146ddbb41c7fc081e11f9626c72f94977aff94f979e7f3b8f703c7932df",
+      "path": "/src/command_parser.py",
+      "bytes": 8854
+    },
+    {
+      "sha256": "2f130267ace958100ca5b3acbb4d10048b4ff858093ae8e78bb6ce379745c663",
+      "path": "/src/config.py",
+      "bytes": 3141
+    },
+    {
+      "sha256": "79f68255eb028de5505c066946a46c235851cd1612e70d3a9e1c93f1e27e01b6",
+      "path": "/src/diagnostic.py",
+      "bytes": 3231
+    },
+    {
+      "sha256": "13e449ab5a00190d4c2e36cd16eb2324d50f2f11547dc4a1fa364d921377b2ac",
+      "path": "/src/external_instrument_contract.py",
+      "bytes": 5302
+    },
+    {
+      "sha256": "1c04ac33ac9151e5878ea483533e16e88448eac20ecf54f840f50f594654cb21",
+      "path": "/src/external_instrument_link.py",
+      "bytes": 16918
+    },
+    {
+      "sha256": "dbb3e54e81d38177bd04052dde8f0633d530bfc42a4b1abc13487afe1ef4010d",
+      "path": "/src/external_instrument_pio.py",
+      "bytes": 3500
+    },
+    {
+      "sha256": "a1dcb864f87696847f48917cdbdf052cfcd4f53c765a095872b422143a285042",
+      "path": "/src/external_instrument_relay.py",
+      "bytes": 7360
+    },
+    {
+      "sha256": "1d5beff86867c79c8fffe6054f349ba471fab7474b7ea5cd4b8959e99792790a",
+      "path": "/src/frame.py",
+      "bytes": 2467
+    },
+    {
+      "sha256": "7f81072fed893463f32fd3a8f64e9af6b69842a875b6d41c8b23a290955673be",
+      "path": "/src/log_filename.py",
+      "bytes": 1028
+    },
+    {
+      "sha256": "3573a82ddf4ad19938f0d41c60ab7e4f26e3d0be56b508547d0ae68cfc541569",
+      "path": "/src/logger.py",
+      "bytes": 18403
+    },
+    {
+      "sha256": "ebfc03c1b61cacb90405ef5811770706c499779afec48c0bde18339b8e505417",
+      "path": "/src/main.py",
+      "bytes": 25087
+    },
+    {
+      "sha256": "fe3f2c9bc44b321e3531a7df40cc63d6160b02b592182283e97dccb9b4ebea7f",
+      "path": "/src/main_qr_init_before_20261130.py",
+      "bytes": 24428
+    },
+    {
+      "sha256": "8194d5580d93c7f67c8206fe9c684e7a2fd111da4294f1a093f25a719f50f5e5",
+      "path": "/src/mock_nf55g.py",
+      "bytes": 6911
+    },
+    {
+      "sha256": "abbc80b2cc065a3d96236e458b61e29bcbd7a732f3e2081dbc0bfb37a21a96b6",
+      "path": "/src/models.py",
+      "bytes": 2512
+    },
+    {
+      "sha256": "c46b352573f0efbe9a93fbe180031ecb459b9f1f3e43dbb0a43d0f5c406d7579",
+      "path": "/src/nf55_command.py",
+      "bytes": 14156
+    },
+    {
+      "sha256": "8509cc83b1d1df461ba50217d7210ae3b21ee6585162135b5cd2af45382e9740",
+      "path": "/src/nf55_decode.py",
+      "bytes": 12277
+    },
+    {
+      "sha256": "affc06a1f8ee27a9459f95cb25cf59ad4bb2b4aedd0481fda8bd113352bce3d0",
+      "path": "/src/nf55_event.py",
+      "bytes": 916
+    },
+    {
+      "sha256": "92f025976a0edbd6046f37be658c7fa24060b564a6cf4f18f6deac4332b7de1b",
+      "path": "/src/nf55_protocol.py",
+      "bytes": 15843
+    },
+    {
+      "sha256": "1aa7ece4beef1dae726b31ff000d0ad05680a6857732ebd9f0eee024b86f0b6b",
+      "path": "/src/nf55_uart.py",
+      "bytes": 1846
+    },
+    {
+      "sha256": "f8bc5096c18871d8e6a5ddffde8e8b27bd9a248f32b027438664737ee3c7278d",
+      "path": "/src/pico_clock.py",
+      "bytes": 956
+    },
+    {
+      "sha256": "e406026a591d9be4b85d63c2116205259c5539ccf922961df531f3e81aeffeba",
+      "path": "/src/qr_pio_rx.py",
+      "bytes": 4252
+    },
+    {
+      "sha256": "ccf7386376daf709589caa78a3c52f729ec72c7af47ed56ba72dd8c21c55693f",
+      "path": "/src/qr_reader.py",
+      "bytes": 5176
+    },
+    {
+      "sha256": "a29f8211c0c75663e3e8bec1a8a260729ad4ddfece7483730ca39a0434c6748a",
+      "path": "/src/qr_write_session.py",
+      "bytes": 8011
+    },
+    {
+      "sha256": "5908bfed7d78bf2bfd18cd59e96b53885a34b93e2c5730246eaed521ab29186d",
+      "path": "/src/repl_sink.py",
+      "bytes": 3660
+    },
+    {
+      "sha256": "7fe2ab36e054a07bb0ae5d77240d1810995c60accf328129f5e97ae6c6026254",
+      "path": "/src/rtc_driver.py",
+      "bytes": 6792
+    },
+    {
+      "sha256": "d2b87a15f89ca40c28de2ebf8cbcbae4a24a388671641d6b988aee94b1ce9f56",
+      "path": "/src/sd_card.py",
+      "bytes": 8607
+    },
+    {
+      "sha256": "73831a90e834d06a0ff3ab1fdf28ea8a4d7d0ff01311f830a0cb1ba2b382ed2c",
+      "path": "/src/sd_sink.py",
+      "bytes": 14013
+    }
+  ],
+  "root": [
+    "Calibration_AB_Pico_Deployment_20261127_Rev0_stage",
+    "Calibration_AB_Pico_Deployment_20261127_Rev1_before",
+    "Calibration_AB_Pico_Deployment_20261127_Rev1_stage",
+    "_qr_latest_before_20261130_123637",
+    "_qr_latest_stage_20261130_123637",
+    "cal_before_20261125_144228_568098",
+    "cal_before_20261125_171200_152678",
+    "cal_sample_before",
+    "cal_sample_stage",
+    "cal_stage_20261125_144102_965633",
+    "cal_stage_20261125_144228_568098",
+    "cal_stage_20261125_171200_152678",
+    "calibration_limits.py",
+    "main.py",
+    "main_before_sd_idle.py",
+    "meter_config_before_replace_20261128.py",
+    "qr_config_before_20261128.py",
+    "rtc_log_before_20261128_rev0",
+    "rtc_log_stage_20261128_rev0",
+    "sd_sink_before_bank_scan.py",
+    "src"
+  ],
+  "settings": {
+    "NAK": 21,
+    "ATE_STOP_BITS": 1,
+    "QR_HOST_ENABLED": true,
+    "NF55_PARITY": "even",
+    "ATE_BAUDRATE": 57600,
+    "ACK": 6,
+    "CALIBRATION_SAMPLE_ENABLED": true,
+    "T2_BC_MS": 6000,
+    "T2_D0_MS": 300,
+    "NF55_BITS": 8,
+    "STX": 2,
+    "T2_AR_MS": 100,
+    "ATE_BITS": 8,
+    "AMBIGUOUS_ERRORS": [
+      "ACK_TIMEOUT",
+      "RESP_TIMEOUT",
+      "FINAL_BCC_FRAME",
+      "UART",
+      "COMM",
+      "HWE"
+    ],
+    "NF55_STOP_BITS": 1,
+    "REPL_LOG_ENABLED": true,
+    "MAX_RESPONSE_RETRY": 1,
+    "NF55_ERROR_CODES": [
+      "CME",
+      "PME",
+      "SQE",
+      "HWE",
+      "MCM",
+      "FUE"
+    ],
+    "EXTERNAL_HOST_CHIPID": "73AD3A60D10514E9",
+    "ATE_PARITY": null,
+    "EXTERNAL_INSTRUMENT_ENABLED": true,
+    "OL_CACHE_NAMES": [
+      "OL_01",
+      "OL_09",
+      "OL_17",
+      "OL_25",
+      "OL_33",
+      "OL_41",
+      "OL_49",
+      "OL_57"
+    ],
+    "REFRESH_TARGETS": {
+      "D2_REFRESH": "D2",
+      "D4_MAINT_READ": "D4",
+      "AR_REFRESH": "AR",
+      "INFO_REFRESH": "INFO",
+      "D3_REFRESH": "D3",
+      "STATUS_REFRESH": "STATUS",
+      "DATA_REFRESH": "DATA"
+    },
+    "NF55_BAUDRATE": 38400,
+    "QR_HOST_ARM_ENABLED": true,
+    "T1_ACK_TIMEOUT_MS": 200,
+    "EL_CACHE_NAMES": [
+      "EL_01",
+      "EL_09",
+      "EL_17",
+      "EL_25"
+    ],
+    "SUCCESS_INVALIDATION": {
+      "BE": [
+        "DATA",
+        "STATUS"
+      ],
+      "SS": [
+        "DATA",
+        "INFO"
+      ],
+      "SP": [
+        "DATA",
+        "STATUS",
+        "INFO"
+      ],
+      "RP": [
+        "DATA",
+        "STATUS",
+        "INFO"
+      ],
+      "SL": [
+        "DATA"
+      ],
+      "CN": [
+        "DATA",
+        "STATUS"
+      ],
+      "BF": [
+        "DATA",
+        "STATUS"
+      ],
+      "OR": [
+        "DATA",
+        "STATUS"
+      ],
+      "D4": [
+        "DATA"
+      ],
+      "BC_START": [
+        "DATA",
+        "STATUS"
+      ],
+      "CD": [
+        "DATA",
+        "STATUS",
+        "BC"
+      ],
+      "CL": [
+        "EL_01",
+        "EL_09",
+        "EL_17",
+        "EL_25",
+        "OL_01",
+        "OL_09",
+        "OL_17",
+        "OL_25",
+        "OL_33",
+        "OL_41",
+        "OL_49",
+        "OL_57"
+      ],
+      "D3": [
+        "DATA"
+      ],
+      "D2": [
+        "DATA"
+      ],
+      "AD": [
+        "DATA",
+        "AR"
+      ],
+      "SE": [
+        "DATA",
+        "STATUS"
+      ],
+      "CF": [
+        "DATA",
+        "STATUS"
+      ],
+      "SC": [
+        "DATA",
+        "STATUS"
+      ],
+      "BC_STOP": [
+        "BC",
+        "DATA",
+        "STATUS"
+      ]
+    },
+    "T2_DEFAULT_MS": 100,
+    "MAX_COMMAND_RETRY": 1,
+    "NAK_RETRY_REASONS": [
+      "30",
+      "31",
+      "32",
+      "33",
+      "35",
+      "36"
+    ],
+    "ETX": 3,
+    "ATE_RESPONSE_TERMINATOR": "CR",
+    "CACHE_NAMES": [
+      "DATA",
+      "STATUS",
+      "INFO",
+      "BC",
+      "AR",
+      "D2",
+      "D3",
+      "D4",
+      "EL_01",
+      "EL_09",
+      "EL_17",
+      "EL_25",
+      "OL_01",
+      "OL_09",
+      "OL_17",
+      "OL_25",
+      "OL_33",
+      "OL_41",
+      "OL_49",
+      "OL_57",
+      "FD"
+    ]
+  }
+}

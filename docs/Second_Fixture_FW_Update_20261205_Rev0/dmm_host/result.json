@@ -1,0 +1,34 @@
+{
+  "status": "ALREADY_CURRENT_FULL_IMAGE_VERIFIED_NORMAL_BOOT_REQUESTED",
+  "uid": "73AD3A60D10514E9",
+  "version": "meter-host-relay-20261125.2",
+  "board": "RP2350 A4, 2 MiB Flash",
+  "flash_write_performed": false,
+  "dmm_commands_sent": false,
+  "product_commands_sent": false,
+  "parent_config_changed": false,
+  "backup": {
+    "file": "before_flash_2MB.bin",
+    "bytes": 2097152,
+    "sha256": "ebc2b613b960395c13226aa5d01c16cedee4a0468ab369f8d0798b8c73e2fbbe",
+    "save_verify": "OK",
+    "independent_verify": "OK"
+  },
+  "candidate": {
+    "file": "../../Second_Fixture_FW_Update_20261130_Rev0/dmm_host/usb_submcu_external_meter_relay.uf2",
+    "version": "meter-host-relay-20261125.2",
+    "bytes": 101376,
+    "sha256": "088e6e2a11b2ea333e9de66af34dfe2558ab5d2c7a9ffbc6368110329d7035e4",
+    "flash_verify": "OK"
+  },
+  "initial_info": {
+    "boot_type": "bootsel",
+    "chipid": "0x73ad3a60d10514e9",
+    "reported_version": "meter-host-relay-20261125.2",
+    "build_date": "Nov 25 2026"
+  },
+  "normal_boot_requested": true,
+  "bootsel_device_absent_after_boot": true,
+  "runtime_acceptance": "NOT_PERFORMED",
+  "post_reboot_observation": "picotool reported the target as an RP-series MicroPython device outside BOOTSEL; DMM UART READY and instrument response were not tested"
+}

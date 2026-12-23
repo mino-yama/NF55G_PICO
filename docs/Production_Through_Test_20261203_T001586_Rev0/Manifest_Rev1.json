@@ -1,0 +1,21 @@
+{
+  "status": "COMPLETE_RESENT_SOURCE_ARCHIVED",
+  "record_date": "2026-12-03",
+  "source": "C:\\Users\\m_yamada\\Downloads\\20261203_165312_T001586.csv",
+  "original_reference": "F:/BANK_A/20261203_165312_T001586.csv",
+  "source_sha256": "0791e05669d74530387812061f9ea6dab10d0d998cbb6bfee3998c7efba006b4",
+  "copy_sha256": "0791e05669d74530387812061f9ea6dab10d0d998cbb6bfee3998c7efba006b4",
+  "bytes": 22735,
+  "copy_verified_identical": true,
+  "original_f_drive_hash_available": false,
+  "analysis_assertions_passed": true,
+  "files": {
+    "20261203_165312_T001586.csv": "0791e05669d74530387812061f9ea6dab10d0d998cbb6bfee3998c7efba006b4",
+    "Analysis_Rev1.json": "7411fb937c7f608d65eca8791b2004078868df3b6a38f15321faaee19d384019",
+    "analyze_log_Rev0.py": "486a3dc4cc44fedd89e8d88d51bbfbbd9f1bbc70f9c22080ab5fd55c4db34bd8",
+    "Manifest_Rev0.json": "f1f6fafb303d86b4620a51136c62f2a550d51ebf9464aa60d549a4b54409e312",
+    "Observations_Rev0.json": "e1ab2eb6ab17f53bdffced5a15b8e546128127a55add89fb9f4ef86aecc546ef",
+    "Review_Rev0.txt": "cac4541487f5bb97b94009e363674de1d6c5ff39f18b28db338bf76ea37689f6",
+    "Review_Rev1.txt": "444e74a3fd3f4bcb5fbc2fd4fdd7d1609856291b406b3c6a30cc5faae5e41e8b"
+  }
+}

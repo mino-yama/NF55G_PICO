@@ -1,0 +1,51 @@
+{
+  "python": "3.12.3 (tags/v3.12.3:f6650f9, Apr  9 2024, 14:05:25) [MSC v.1938 64 bit (AMD64)]",
+  "interpreter": "C:\\Users\\m_yamada\\OneDrive - 三社電機グループ\\ドキュメント\\機種別_調査情報(資料保存)\\NF55G\\NF55G_Pico\\.venv\\Scripts\\python.exe",
+  "dependencies": {
+    "pyserial": "3.5",
+    "python-docx": "1.2.0",
+    "mpremote": "1.29.0"
+  },
+  "pip312": {
+    "exit": 0,
+    "stdout": "pip 24.0 from C:\\Users\\m_yamada\\OneDrive - 三社電機グループ\\ドキュメント\\機種別_調査情報(資料保存)\\NF55G\\NF55G_Pico\\.venv\\Lib\\site-packages\\pip (python 3.12)\r\r\n",
+    "stderr": ""
+  },
+  "pip": {
+    "exit": 0,
+    "stdout": "pip 24.0 from C:\\Users\\m_yamada\\OneDrive - 三社電機グループ\\ドキュメント\\機種別_調査情報(資料保存)\\NF55G\\NF55G_Pico\\.venv\\Lib\\site-packages\\pip (python 3.12)\r\r\n",
+    "stderr": ""
+  },
+  "mpremote": {
+    "exit": 0,
+    "stdout": "mpremote 1.29.0\r\n",
+    "stderr": ""
+  },
+  "cmake": {
+    "exit": 0,
+    "stdout": "cmake version 3.31.6\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).\n",
+    "stderr": ""
+  },
+  "ninja": {
+    "exit": 0,
+    "stdout": "1.11.1.git.kitware.jobserver-1\r\n",
+    "stderr": ""
+  },
+  "vscode_status": {
+    "exit": 0,
+    "stdout_bytes": 96,
+    "stderr": ""
+  },
+  "staged_final": {
+    "exit": 0,
+    "stdout_bytes": 7773,
+    "stderr": ""
+  },
+  "source_staged_final": {
+    "exit": 0,
+    "stdout_bytes": 0,
+    "stderr": ""
+  },
+  "source_changes_since_start": [],
+  "activation_old_path_remains": false
+}

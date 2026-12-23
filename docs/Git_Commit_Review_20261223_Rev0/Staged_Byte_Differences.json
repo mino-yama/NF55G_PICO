@@ -1,0 +1,188 @@
+[
+  {
+    "path": "docs/Production_Through_Test_20261203_T001586_Rev0/Analysis_Rev1.json",
+    "bytes": 11751,
+    "lfBytes": 11210,
+    "lfMatchesIndex": true
+  },
+  {
+    "path": "docs/Production_Through_Test_20261203_T001586_Rev0/Manifest_Rev0.json",
+    "bytes": 520,
+    "lfBytes": 508,
+    "lfMatchesIndex": true
+  },
+  {
+    "path": "docs/Production_Through_Test_20261203_T001586_Rev0/Manifest_Rev1.json",
+    "bytes": 1230,
+    "lfBytes": 1210,
+    "lfMatchesIndex": true
+  },
+  {
+    "path": "docs/Production_Through_Test_20261203_T001586_Rev0/Observations_Rev0.json",
+    "bytes": 1594,
+    "lfBytes": 1535,
+    "lfMatchesIndex": true
+  },
+  {
+    "path": "docs/Production_Through_Test_20261203_T001586_Rev0/Review_Rev1.txt",
+    "bytes": 10418,
+    "lfBytes": 10300,
+    "lfMatchesIndex": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261205_Rev0/dmm_host/Report.md",
+    "bytes": 1258,
+    "lfBytes": 1238,
+    "lfMatchesIndex": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261205_Rev0/dmm_host/result.json",
+    "bytes": 1330,
+    "lfBytes": 1296,
+    "lfMatchesIndex": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261205_Rev0/qr_host/Report.md",
+    "bytes": 1175,
+    "lfBytes": 1153,
+    "lfMatchesIndex": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261205_Rev0/qr_host/result.json",
+    "bytes": 1201,
+    "lfBytes": 1167,
+    "lfMatchesIndex": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/src/command_dispatcher.py",
+    "bytes": 14890,
+    "lfBytes": 14610,
+    "lfMatchesIndex": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/src/qr_pio_rx.py",
+    "bytes": 4252,
+    "lfBytes": 4131,
+    "lfMatchesIndex": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/src/qr_reader.py",
+    "bytes": 5176,
+    "lfBytes": 5049,
+    "lfMatchesIndex": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/src/repl_sink.py",
+    "bytes": 3660,
+    "lfBytes": 3553,
+    "lfMatchesIndex": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/backup/src/sd_card.py",
+    "bytes": 8607,
+    "lfBytes": 8381,
+    "lfMatchesIndex": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/deploy_connected_pico.py",
+    "bytes": 13512,
+    "lfBytes": 13239,
+    "lfMatchesIndex": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/inventory_before.json",
+    "bytes": 11428,
+    "lfBytes": 10991,
+    "lfMatchesIndex": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/inventory_connected_pico.py",
+    "bytes": 3619,
+    "lfBytes": 3536,
+    "lfMatchesIndex": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/manifest.json",
+    "bytes": 10765,
+    "lfBytes": 10495,
+    "lfMatchesIndex": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/operations.jsonl",
+    "bytes": 73389,
+    "lfBytes": 73307,
+    "lfMatchesIndex": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/command_dispatcher.py",
+    "bytes": 14890,
+    "lfBytes": 14610,
+    "lfMatchesIndex": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/numeric_response.py",
+    "bytes": 2339,
+    "lfBytes": 2276,
+    "lfMatchesIndex": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/qr_pio_rx.py",
+    "bytes": 4252,
+    "lfBytes": 4131,
+    "lfMatchesIndex": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/qr_reader.py",
+    "bytes": 5176,
+    "lfBytes": 5049,
+    "lfMatchesIndex": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/repl_sink.py",
+    "bytes": 3660,
+    "lfBytes": 3553,
+    "lfMatchesIndex": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/sd_card.py",
+    "bytes": 8607,
+    "lfBytes": 8381,
+    "lfMatchesIndex": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/repair_operations.jsonl",
+    "bytes": 9330,
+    "lfBytes": 9325,
+    "lfMatchesIndex": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/repair_pico_config.py",
+    "bytes": 6496,
+    "lfBytes": 6380,
+    "lfMatchesIndex": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/settings_before.json",
+    "bytes": 2917,
+    "lfBytes": 2730,
+    "lfMatchesIndex": true
+  },
+  {
+    "path": "tmp/pico_host_hardware_route_check.py",
+    "bytes": 2848,
+    "lfBytes": 2784,
+    "lfMatchesIndex": true
+  },
+  {
+    "path": "tmp/pico_host_live_check.py",
+    "bytes": 1577,
+    "lfBytes": 1539,
+    "lfMatchesIndex": true
+  },
+  {
+    "path": "tmp/pico_host_route_check.py",
+    "bytes": 2071,
+    "lfBytes": 2038,
+    "lfMatchesIndex": true
+  }
+]

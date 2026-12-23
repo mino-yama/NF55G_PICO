@@ -1,0 +1,118 @@
+量産試験通しログ T001586 精査記録 Rev.1（再送原本保存完了）
+記録日: 2026-12-03 / 案件保存先: 本フォルダ
+
+【記録対象と結論】
+初回参照先: F:/BANK_A/20261203_165312_T001586.csv
+再送元: C:/Users/m_yamada/Downloads/20261203_165312_T001586.csv
+受領記録: 再送ファイルをバイト変更なしで本フォルダに保存済み。
+種別: ユーザー指定「量産試験通しのログデータ」。単一試行の通信・治具ログ。
+試行: T001586、CSV表示時刻 2026-12-03 16:53:12～16:58:54（5分42秒）。
+製品識別の返却値: FW S1.14B、UNIT_REV=A5.（末尾空白）、LOT=2641、SERIAL=000832。
+ユーザー報告: Errがあっても試験はリトライで合格している。
+ログ確認: ATE RESULTのErrは5件。ACK_TIMEOUT 2件、QR_READING 3件。
+NF55 TRANSACTIONにも同じACK_TIMEOUTが2行あるため、文字列ERRの7行を7障害と数えない。
+このCSVにはATEの最終PASS、失敗したERP_SET_0_0の成功、QR_WRITE成功は記録されていない。
+ユーザーの合格報告を否定せず、合格・個別復旧のログ照合は未確認として分ける。
+
+【検査結果の概要】
+データ231行＋ヘッダー1行、全232行14列。ATE REQUEST 63件、RESULT 62件。
+TEST_ENDの最終RESULTは閉じたCSVに残らない仕様のため、この差だけで応答欠落と断定しない。
+NF55 TRANSACTION: 11件中OK 9件、Err 2件。これとは別にCAL/WRITEが6件あり全点正常AD応答。
+CAL/WRITEと対応するAD_READの6組は全て同一calc。AD_READは追加通信なしの保存値照会。
+NF55 RAW 73行中、完全フレーム42個をSTX/ETX/長さ/BCCまで再検証し、異常0個。
+その他はRX ACK16個、TX ACK15個。RAWにNAKはない。BCC専用列が空欄でもraw_hexで確認した。
+この検査は記録されたフレームに限定し、未記録・欠落した通信まで正常と保証しない。
+
+【Err精査1: ERP_SET_0_0 / 16:53:33 / CSV行19～37】
+1回目（行19～23）:
+  SE0000初回TX ticks=3111888、Pico内部再送TX=3112091（203ms後）。
+  RX記録なし、elapsed_ms=407、cmd_retry=1、rsp_retry=0、ambiguous=True。
+  最終結果ERR:ACK_TIMEOUT。製品が受信しなかった、実行しなかった、とは断定できない。
+2回目（行24～30）:
+  ATEが同じERP_SET_0_0を再要求。初回TX=3112310、ACK RX=3112342（32ms後）。
+  Pico再送TX=3112446（ACKから104ms後）、SE応答RX=3112610（ACKから268ms後）。
+  elapsed_ms=302、cmd_retry=1、rsp_retry=0、ambiguous=True、最終ERR:ACK_TIMEOUT。
+  初回ACKは存在する。現行ソースのT2=100ms後のコマンド再送と、再送後ACK待ちで
+  遅れて届いたSE応答を通常応答として採用できない経路に整合する。ただし実機状態トレースと
+  配置ハッシュは未取得であり、状態列・原因は推定。製品送信遅延か治具受信処理遅延かは未確定。
+後続（行31～37）:
+  同じSE応答をticks=3112816,3113023,3113233,3113544,3113752,3113961,3114169に7回記録。
+  最初の行28と合わせ8回。BCC正常。対応するPico ACKは本CSVに記録されていない。
+  最初のSE0000送信から最後の受信まで2281ms。成功TRANSACTIONにはなっていない。
+  製品側の応答再送と整合するが、個々がどのSE送信への応答かはログだけで割当不能。
+  後刻16:57:56のERP_SET_1_0成功は、値が異なるためERP_SET_0_0の成功証拠にはしない。
+
+ATE調整候補（仕様決定・実装変更は行っていない）:
+  ・ATE再試行とPico内部再送を別計数する。今回SE0000はATE2要求、実TX4回。
+  ・ACK_TIMEOUTを「全くACKなし」と一括分類しない。2回目はACK後の応答待ちも含む。
+  ・ambiguous後に同じSETを直ちに反復すると遅着応答が次の要求と重なる可能性がある。
+    通信待機・遅着収束確認と、明示STATUS_REFRESHによる目的状態の確認をATE工程で検討する。
+    固定待ち時間の十分性は本1例から決定しない。PicoのT1/T2・再送上限は独断で変更しない。
+  ・製品AC/給電切替の有無・実時刻をATEログと突合する。製品無応答や配線を原因と断定しない。
+
+【Err精査2: QR_READING / CSV行63～70】
+16:54:03 QR_SCAN 10000 → OK:QR_PENDING（読取受付、完了ではない）。
+16:54:08 QR_GET? → ERR:QR_READING。
+16:54:09 QR_DATA? → ERR:QR_READING。
+16:54:10 QR_WRITE → ERR:QR_READING。
+READING中のため取得値照会・書込み条件を満たさず拒否された状態で、QR_HOST_ERRORではない。
+新たなQR_SCAN、READY、QR_GET/DATA成功、SS送信、QR_WRITE成功、QR原文は本CSVにない。
+INFO_REFRESH後のSERIAL=000832は製品に既にある値の読出しであり、今回QR書込み成功の証明ではない。
+S/Nの付かないファイル名もQR原文未取得と整合するが、ファイル名だけで未実施と断定しない。
+
+ATE調整候補:
+  ・QR_SCAN受付後はQR_GET?のQR_READINGを待機状態として扱い、取得期限を設けて再照会する。
+  ・QR_GET?成功→QR_DATA?成功・内容確認→QR_WRITE→明示INFO_REFRESH・製造情報照合へ進む。
+  ・QR_READINGのまま次の書込みへ進めず、TIMEOUT/HOST異常等は別分岐で扱う。
+    固定5秒待ちだけでは今回取得完了に届いていない。完了期限・再試行回数はATE仕様で定める。
+
+【校正6点の精査: Err以外の確認項目】
+以下はDMM換算後の書込み入力[A/V]と、製品AD応答のcalc生値を並べた参考比較。
+calcを入力×1000と数値比較した差率であり、製品精度規格やPASS判定ではない。
+回路/点       DMM入力[A/V]   AD calc生値          参考差率[%]
+BATT_CHG B     0.8056        806.136474609375       +0.066593
+BATT_CHG A     1.8901        1891.473876953125      +0.072688
+BATT_V   A     7.93747       7942.45361328125       +0.062786
+BATT_V   B     4.95135       4948.85546875          -0.050381
+DISCHG_I B     0.4139        332.26287841796875    -19.723876
+DISCHG_I A    45.9937        45911.171875          -0.179434
+
+DISCHG_I B: 行199～213、AD TX/RXおよびACKを伴い、ADC=20、calc HEX=43A621A6。
+DISCHG_I A: 行214～228、AD TX/RXおよびACKを伴い、ADC=2771、calc HEX=4733572C。
+全6点cmd_retry=0/rsp_retry=0、CAL/WRITEのambiguous=0、AD_READはNF55G_TX=0。
+CAL/WRITEのVALUE8と実AD送信値、応答HEXとcalc十進値、AD_READ保存値を別途機械照合する。
+DISCHG_I B入力0.4139 Aは正規ソースの0.24～0.50 A内で、今回ガードErrはない。
+同点のcalc/1000は約0.332263で入力との差は約-0.081637 A相当。
+正確な製品側calcの評価条件、校正前後・計算時点、低電流時のADC分解能等は本CSVだけで確定しない。
+AD_READ一致は保存値照会の正常動作を示すが、独立再測定やEEPROMの実AR読戻しではない。
+この試行にAR送信はないため、保存補正情報の独立読戻し・最終校正精度は未確認。
+ATEでDMM値とAD calcを比較する際は単位・1000倍の扱いと、絶対差/相対差の許容規格を確認する。
+電流のDMM原文はV単位の微小値で、治具がmVへ変換し50A/50mVシャントとして同数値のAへ換算。
+充電電流の負符号は保持原文に残り、書込みVALUE8は絶対値。符号喪失のErrと誤認しない。
+
+【その他の注意点】
+・CLOCK_SYNC 261110120000が成功し、NF55_DATE?=20261110、NF55_TIME?=120000。
+  ログ日は2026-12-03だが製品へ2026-11-10の固定日時を設定している。試験用意図かATE定数更新漏れか未確認。
+  Picoのログ日時と製品RTCは別なので、この値だけでPico RTC異常とはしない。
+・行16→20はCSV時刻差21秒に対しticks差13335ms。RTC表示とticksには差がある。
+  現行ソースは通信外でRTCスナップショットを更新するため、秒単位のCSV時刻差をT1/T2測定に使わない。
+  RAWのticksもPicoが読み終えた時刻であり、線上の送信開始・到着時刻と同一ではない。
+・CAL/WRITEにはsettings=20261201-Rev0とある。正規calibration_limits.pyは20261203-Rev0。
+  この文字列だけで実機全設定・DISCHG_I B上限の新旧は確定できない。配置版と実設定読戻しは未実施。
+・16:58:54のSELF_CHECKはRTC/LOGGER/TEST_LOGGER/TEST_LOG_DROP等すべてOKだが、flush/close前。
+  close後の最終PICO_SELF_CHECK?、SD_STATUS?、LOG_DROP_COUNT?とATE最終PASSは別途照合が必要。
+  本CSVに無いことは、これらの操作が未実施である証拠ではない。
+
+【保存・検証と残件】
+再送元ファイルは変更せず、同名CSVを本フォルダに保存しSHA-256一致を確認した。
+SHA-256: 0791e05669d74530387812061f9ea6dab10d0d998cbb6bfee3998c7efba006b4
+初回F:参照時はハッシュ未採取のため、初回F:原本と再送分のバイト一致までは証明できない。
+再送分22735 byte・231データ行・Err内訳等は初回観察と一致し、解析を再実行して同じ結果を確認した。
+完全フレーム42個のBCC異常0、校正6点の実AD送信値・ADC・calc HEX/十進数・AD_READ保存値の全照合が成功。
+解析根拠はCSV物理行番号（ヘッダー=1）。詳細はAnalysis_Rev1.json、保存ハッシュはManifest_Rev1.json。
+analyze_log_Rev0.pyは標準ライブラリのみで再解析可能。Rev0資料は初回の保留状態を示す履歴として保持する。
+FW・ATEプログラム・製品設定・実機は変更していない。Host/Mock試験はFW変更なしのため未実行。
+残件はOpen_IssuesのPROD-LOG-20261203-T001586として記録し、既存IssueはCloseしない。
+参考: docs/Logger_SD_Spec.md、docs/Protocol_State_Machine.md、src/nf55_protocol.py、src/frame.py、
+src/qr_write_session.py、src/calibration_measurement.py、docs/AD_Read_20261202_Rev0/Implementation_Rev0.md。
+過去資料内の将来作業・操作指示は今回のユーザー依頼とは分離し、実機操作の許可とは扱っていない。

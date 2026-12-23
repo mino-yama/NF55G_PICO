@@ -1,0 +1,12 @@
+{
+  "baseline": {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "C:/Users/m_yamada/OneDrive - �O�Гd�@�O���[�v/�h�L�������g/�@���_�������(�����ۑ�)/NF55G/NF55G_Pico/docs/PC_Migration_Check_20261223_Rev0/tcc_probe.c:1: error: include file 'stdbool.h' not found\r\n"
+  },
+  "environment": {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

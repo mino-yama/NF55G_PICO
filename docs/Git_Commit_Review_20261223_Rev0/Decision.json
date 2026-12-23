@@ -1,0 +1,12 @@
+{
+  "lf_restored": 20,
+  "all_restored_match_git": true,
+  "staged_files": 107,
+  "recorded_hash_checks": 48,
+  "worktree_hash_mismatches": 0,
+  "staged_hash_mismatches": 10,
+  "repository_visibility": "public",
+  "recommendation": "HOLD bulk commit/push; preserve evidence bytes and confirm public scope",
+  "committed": false,
+  "pushed": false
+}

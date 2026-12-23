@@ -1,0 +1,49 @@
+{
+  "scripts_regenerated": [
+    "ccmake.exe",
+    "cmake.exe",
+    "cpack.exe",
+    "ctest.exe",
+    "mpremote.exe",
+    "f2py.exe",
+    "numpy-config.exe",
+    "onnxruntime_test.exe",
+    "pip.exe",
+    "pip3.exe",
+    "pip3.10.exe",
+    "pymupdf.exe",
+    "pymupdf-config.exe",
+    "pyserial-miniterm.exe",
+    "pyserial-ports.exe",
+    "qr.exe",
+    "tabulate.exe"
+  ],
+  "checks": {
+    "pip": {
+      "exit": 0,
+      "stdout": "pip 24.0 from C:\\Users\\m_yamada\\OneDrive - �O�Гd�@�O���[�v\\�h�L�������g\\�@���_�������(�����ۑ�)\\NF55G\\NF55G_Pico\\.venv\\Lib\\site-packages\\pip (python 3.12)\r\r\n",
+      "stderr": ""
+    },
+    "mpremote": {
+      "exit": 0,
+      "stdout": "mpremote 1.29.0\r\n",
+      "stderr": ""
+    },
+    "pyserial": {
+      "exit": 0,
+      "stdout": "usage: pyserial-ports [-h] [-v] [-q] [-n N] [-s] [regexp]\r\n\r\nSerial port enumeration\r\n\r\npositional arguments:\r\n  regexp               only show ports that match this regex\r\n\r\noptions:\r\n  -h, --help           show this help message and exit\r\n  -v, --verbose        show more messages\r\n  -q, --quiet          suppress all messages\r\n  -n N                 only output the N-th entry\r\n  -s, --include-links  include entries that are symlinks to real devices\r\n",
+      "stderr": ""
+    },
+    "cmake": {
+      "exit": 0,
+      "stdout": "cmake version 3.31.6\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).\n",
+      "stderr": ""
+    },
+    "ninja": {
+      "exit": 0,
+      "stdout": "1.11.1.git.kitware.jobserver-1\r\n",
+      "stderr": ""
+    }
+  },
+  "pip_launcher_adjustment": "pip3.12.exe regenerated from verified pip.exe; obsolete newly generated pip3.10.exe removed."
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "line": 19,
+    "source": "ATE_RESPONSE_TERMINATOR = \"CR\"",
+    "payload": "ATE_RESPONSE_TERMINATOR = 'CR'"
+  },
+  {
+    "line": 120,
+    "source": "EXTERNAL_INSTRUMENT_ENABLED = False",
+    "payload": "EXTERNAL_INSTRUMENT_ENABLED = True"
+  },
+  {
+    "line": 121,
+    "source": "EXTERNAL_HOST_CHIPID = \"BFCF2EDB84B0B37F\"",
+    "payload": "EXTERNAL_HOST_CHIPID = '73AD3A60D10514E9'"
+  },
+  {
+    "line": 124,
+    "source": "QR_HOST_ENABLED = False",
+    "payload": "QR_HOST_ENABLED = True"
+  },
+  {
+    "line": 126,
+    "source": "QR_HOST_ARM_ENABLED = False",
+    "payload": "QR_HOST_ARM_ENABLED = True"
+  },
+  {
+    "line": 130,
+    "source": "CALIBRATION_SAMPLE_ENABLED = False",
+    "payload": "CALIBRATION_SAMPLE_ENABLED = True"
+  }
+]

@@ -1,0 +1,5 @@
+
+# Preserve original deployment and investigation evidence bytes.
+/docs/Production_Through_Test_20261203_T001586_Rev0/** -text
+/docs/Second_Fixture_FW_Update_20261205_Rev0/** -text
+/docs/Second_Fixture_FW_Update_20261207_Rev0/** -text

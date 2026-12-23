@@ -1,0 +1,3170 @@
+[
+  {
+    "path": "src/.gitkeep",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "src/ate_server.py",
+    "sha256": "2baab034e84f39f1a4bdebf207545fd27659548098393d2060a0682b11646564"
+  },
+  {
+    "path": "src/ate_uart.py",
+    "sha256": "06ff03efce6b4414b062390a05d890d1f9830e1fb72d5d0c623b58456bc970d9"
+  },
+  {
+    "path": "src/cache_manager.py",
+    "sha256": "316894ed9608d7c50625752b536db7c4c057d6330298ac457cd1c1a775da4cea"
+  },
+  {
+    "path": "src/calibration_acquisition.py",
+    "sha256": "f33f21c050e9c4dab32cfb1d481017799953c25faacafa4e681702b7db67c55a"
+  },
+  {
+    "path": "src/calibration_guard.py",
+    "sha256": "7241038651656a57c545c9a8d144183f7fe878ab95c3abfbd1be52da46ffa07e"
+  },
+  {
+    "path": "src/calibration_measurement.py",
+    "sha256": "96c6fc6f5f427ad17d4ab648d35602962527580069aa3a3918686639b9da8728"
+  },
+  {
+    "path": "src/calibration_write.py",
+    "sha256": "50537234d2b29ab1b15cc06fd55baf96dbdbe3a75a36c11f7ef829708fe333bf"
+  },
+  {
+    "path": "src/command_dispatcher.py",
+    "sha256": "b76f66a52d98a9e1bd432079f2b8fa63987ac256beada8e58b7beff5dca80704"
+  },
+  {
+    "path": "src/command_parser.py",
+    "sha256": "43507f13b2e956199cedb266bdb494540737aa48958013db48ece860b0c61bd6"
+  },
+  {
+    "path": "src/config.py",
+    "sha256": "7ce080658bc7442e2fdbaa773d0f44efdd9edb2e1c32403b8f91af8866bc5ed5"
+  },
+  {
+    "path": "src/diagnostic.py",
+    "sha256": "79f68255eb028de5505c066946a46c235851cd1612e70d3a9e1c93f1e27e01b6"
+  },
+  {
+    "path": "src/external_instrument_contract.py",
+    "sha256": "5cfb3c80f086dce14676380ccc492eb3756c0a63a4b0cd053c18279575c99aa5"
+  },
+  {
+    "path": "src/external_instrument_link.py",
+    "sha256": "6b78139393a4baa883919c410e79024163191e8cb3d27990fe70c66097b80de0"
+  },
+  {
+    "path": "src/external_instrument_pio.py",
+    "sha256": "dbb3e54e81d38177bd04052dde8f0633d530bfc42a4b1abc13487afe1ef4010d"
+  },
+  {
+    "path": "src/external_instrument_relay.py",
+    "sha256": "a1dcb864f87696847f48917cdbdf052cfcd4f53c765a095872b422143a285042"
+  },
+  {
+    "path": "src/frame.py",
+    "sha256": "1d5beff86867c79c8fffe6054f349ba471fab7474b7ea5cd4b8959e99792790a"
+  },
+  {
+    "path": "src/logger.py",
+    "sha256": "5d517b604c3fe0ddf9d65ed023b42004bf889bdaa5f9454764542d3f168f910f"
+  },
+  {
+    "path": "src/log_filename.py",
+    "sha256": "7f81072fed893463f32fd3a8f64e9af6b69842a875b6d41c8b23a290955673be"
+  },
+  {
+    "path": "src/main.py",
+    "sha256": "bed3b35448db4f7182900b33e728c00f2f25c791e280a149544d59af984c46b0"
+  },
+  {
+    "path": "src/mock_nf55g.py",
+    "sha256": "8194d5580d93c7f67c8206fe9c684e7a2fd111da4294f1a093f25a719f50f5e5"
+  },
+  {
+    "path": "src/models.py",
+    "sha256": "abbc80b2cc065a3d96236e458b61e29bcbd7a732f3e2081dbc0bfb37a21a96b6"
+  },
+  {
+    "path": "src/nf55_command.py",
+    "sha256": "c46b352573f0efbe9a93fbe180031ecb459b9f1f3e43dbb0a43d0f5c406d7579"
+  },
+  {
+    "path": "src/nf55_decode.py",
+    "sha256": "44667f2a0639349c002ea5843db8c1ac846654d12cd0d9a8fd16b2be1e284cc2"
+  },
+  {
+    "path": "src/nf55_event.py",
+    "sha256": "affc06a1f8ee27a9459f95cb25cf59ad4bb2b4aedd0481fda8bd113352bce3d0"
+  },
+  {
+    "path": "src/nf55_protocol.py",
+    "sha256": "92f025976a0edbd6046f37be658c7fa24060b564a6cf4f18f6deac4332b7de1b"
+  },
+  {
+    "path": "src/nf55_uart.py",
+    "sha256": "1aa7ece4beef1dae726b31ff000d0ad05680a6857732ebd9f0eee024b86f0b6b"
+  },
+  {
+    "path": "src/numeric_response.py",
+    "sha256": "3365834d8422d0b4c72d93f4443b36160f3451e7e66dcfd456c772bc38926501"
+  },
+  {
+    "path": "src/pico_clock.py",
+    "sha256": "f8bc5096c18871d8e6a5ddffde8e8b27bd9a248f32b027438664737ee3c7278d"
+  },
+  {
+    "path": "src/qr_pio_rx.py",
+    "sha256": "e406026a591d9be4b85d63c2116205259c5539ccf922961df531f3e81aeffeba"
+  },
+  {
+    "path": "src/qr_reader.py",
+    "sha256": "ccf7386376daf709589caa78a3c52f729ec72c7af47ed56ba72dd8c21c55693f"
+  },
+  {
+    "path": "src/qr_write_session.py",
+    "sha256": "89de1aafd7b0a46bdff578a1c86fc1a1afcf01303caa59de75c98f55c43ab944"
+  },
+  {
+    "path": "src/repl_sink.py",
+    "sha256": "5908bfed7d78bf2bfd18cd59e96b53885a34b93e2c5730246eaed521ab29186d"
+  },
+  {
+    "path": "src/rtc_driver.py",
+    "sha256": "7fe2ab36e054a07bb0ae5d77240d1810995c60accf328129f5e97ae6c6026254"
+  },
+  {
+    "path": "src/sd_card.py",
+    "sha256": "d2b87a15f89ca40c28de2ebf8cbcbae4a24a388671641d6b988aee94b1ce9f56"
+  },
+  {
+    "path": "src/sd_sink.py",
+    "sha256": "73831a90e834d06a0ff3ab1fdf28ea8a4d7d0ff01311f830a0cb1ba2b382ed2c"
+  },
+  {
+    "path": "src/__init__.py",
+    "sha256": "e24338d23aacaf2264623fd733a269d8cfcf5b0cb3c0c20d44a27526b03565e3"
+  },
+  {
+    "path": "tests/.gitkeep",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "tests/test_ad_calc_numeric_response.py",
+    "sha256": "2635c27a815dea1a0575947f5d43da00046bed84caef76c251eddf6949b2f999"
+  },
+  {
+    "path": "tests/test_ad_read_calc.py",
+    "sha256": "db9cc36fb5ed52472b15c24531a6222b98a59a452c711148a979d724849fea25"
+  },
+  {
+    "path": "tests/test_ar_ate_uart_output.py",
+    "sha256": "79df6c8126de64b93e12d09fbfb933d42b9108005bcf0028669ab22113f4ebd4"
+  },
+  {
+    "path": "tests/test_ar_calc_reference.py",
+    "sha256": "fe783ae0d88b5ff6a95ed4853620764d861b423cc567eb3affcc1d488d8b18ba"
+  },
+  {
+    "path": "tests/test_ar_decimal_response.py",
+    "sha256": "8f9bf9b38a1f3de76696d3fac177b6c3d8e39e433052b69fb73b6f8c3e37d2fa"
+  },
+  {
+    "path": "tests/test_ar_timing.py",
+    "sha256": "9fe84fff31854da5139de001ed87e48cefdeba4dda0e316d3d97616e980833da"
+  },
+  {
+    "path": "tests/test_ate_line_endings.py",
+    "sha256": "9318b9b8ea1cb1f4be3cb851b3147f80a1e4be030e1090a9f1a4715584bf6f51"
+  },
+  {
+    "path": "tests/test_ate_response_terminator.py",
+    "sha256": "2e43a0ec426cb8cc02da3ea467d5be29b476b7845960efb3e69421618b42fa51"
+  },
+  {
+    "path": "tests/test_ate_unread_write_reply.py",
+    "sha256": "5664ad22f80773dc96af28551aa7fd71e47462d7ebf98fd17936d5a18084ceb9"
+  },
+  {
+    "path": "tests/test_battery_check_commands.py",
+    "sha256": "dc7c7bd8d8a6d0b717994ff2ade7ffe59a2f82d5824cbdc514c7a62f4b7c76c4"
+  },
+  {
+    "path": "tests/test_calibration_absolute_write.py",
+    "sha256": "30ff1527bfa0689f20219ddf9fa604504bf17e9a90c6a5c492bb326e7121b9fd"
+  },
+  {
+    "path": "tests/test_calibration_acquisition.py",
+    "sha256": "2a8dee6c6e7760dc8cc52d0aea4a828a481f670bf913f65d10e79f102d2d25ea"
+  },
+  {
+    "path": "tests/test_calibration_decimal_response.py",
+    "sha256": "a263ca1fb19d0a5ad394db7c4afb7cc5e5ac92e8d7cdaa49e9ea8fa70b1c0260"
+  },
+  {
+    "path": "tests/test_calibration_guard.py",
+    "sha256": "b5bd8a5b8deec7647806e34a394a6499149d0029f9e14f5b6db15439efd039a4"
+  },
+  {
+    "path": "tests/test_calibration_measurement.py",
+    "sha256": "8129ffc6e4bb803d776a47ed783fd3cf7936c53c72c82eca3feda1774ead8a5b"
+  },
+  {
+    "path": "tests/test_calibration_serial_gate.py",
+    "sha256": "b6702e23495e5e6cbdc0c51794b215cdef68d7f48efabb25d2d9c6892dd4e07a"
+  },
+  {
+    "path": "tests/test_calibration_write.py",
+    "sha256": "f6f7fd7bd827d5c2ca35a4442fc80e54cd33728724b78fa577169e123fe0d764"
+  },
+  {
+    "path": "tests/test_clear_commands.py",
+    "sha256": "7d592b5836acee1b0ee154f72b16d55eca6f6b8ac8ed5ed7bfa7e758d7bf7399"
+  },
+  {
+    "path": "tests/test_control_cache_integration.py",
+    "sha256": "210e98492b6fca3dc56c5a38f8ba56c31242550c40975962fd7015440c843bb0"
+  },
+  {
+    "path": "tests/test_decoder_complete.py",
+    "sha256": "229e0ad42d4bfd269234229e5e9b21d3a90f7564ba6e5cc630b5cd08e0f01d19"
+  },
+  {
+    "path": "tests/test_direct_ad.py",
+    "sha256": "43ba7b002dc8c1a51d258a0923e4be88e71b8c3140eefb5fc4184ad7b2d53970"
+  },
+  {
+    "path": "tests/test_erp_commands.py",
+    "sha256": "2d71c98ee872425da12e9eeba331178a55530e1320a0ff528338419d6a8efcdc"
+  },
+  {
+    "path": "tests/test_external_auto_recovery.py",
+    "sha256": "7680efa600f974ec243a68332d8ab3cd1605912337a436d95b54af9836fe9b9c"
+  },
+  {
+    "path": "tests/test_external_instrument_contract.py",
+    "sha256": "33957ca047ee49aee008ce1231df8bb17408972e78d19ba6e7d3491cad736a58"
+  },
+  {
+    "path": "tests/test_external_instrument_link.py",
+    "sha256": "61be561aac90b49b446a9cd0605704c67d1df66afd01ff93a46f6d40947d99b3"
+  },
+  {
+    "path": "tests/test_external_instrument_pio.py",
+    "sha256": "f711ab4988c7189163a266bb9ba3024da548dfa1e1ca58519ad494992732b66b"
+  },
+  {
+    "path": "tests/test_external_instrument_relay.py",
+    "sha256": "235f80f6bbdba9e1317720eff0f9e8b8580d78f371ba8b1296a4f79e80de4916"
+  },
+  {
+    "path": "tests/test_external_meter_cdc_fifo.py",
+    "sha256": "e86bfff9f3845f9e44542b29cf8bb4ea23f964f742362279b355a44f05ace09b"
+  },
+  {
+    "path": "tests/test_external_meter_rx_service.py",
+    "sha256": "53a6a82cb448dc7281dd13d00686581539134aa645104db793e8ba96d26ea348"
+  },
+  {
+    "path": "tests/test_external_meter_scpi_validation.py",
+    "sha256": "044c9b7736473f2137fad012f2fba61570e8afaa58c7143b591038565ac709cd"
+  },
+  {
+    "path": "tests/test_external_startup_recovery.py",
+    "sha256": "d02f0357680ecf7e0ddcfb851f3d6a7fc00f4d8470fc9595548381eaa3662ea3"
+  },
+  {
+    "path": "tests/test_frame_cache_decode.py",
+    "sha256": "f89870f95bd65c2aae09adbacd5d32d71742b9b55d9485ef8687550705425ede"
+  },
+  {
+    "path": "tests/test_hardware_layer.py",
+    "sha256": "8cb329ccd5defea46686a732884e22ca66abd9d4f3c45523acf186a88af9f511"
+  },
+  {
+    "path": "tests/test_life_set_commands.py",
+    "sha256": "236b7e319f9e8c0d13c9adbe30b596810dfa1d9b0f61d1b6bf0cbca1ce33acf8"
+  },
+  {
+    "path": "tests/test_logger_sd.py",
+    "sha256": "d1de18223820e3c4492799d5c9d0eb63957eef95bf5c2978e200df081bbfa7ff"
+  },
+  {
+    "path": "tests/test_log_fd_read_commands.py",
+    "sha256": "b3dd11696c3f267d0f8b50dc74400b6484691974b41fbf6efde51fe5345686e2"
+  },
+  {
+    "path": "tests/test_manufacturing_parameters.py",
+    "sha256": "cec068d7c707bbc9d81cf869f6c00fbc16eb84caa09ef4b25348525e5a8da508"
+  },
+  {
+    "path": "tests/test_mock_nf55g.py",
+    "sha256": "5963c77ad2c9f8838764e66d841c276d929319f2a2dd9a59774b1f3c8c86db38"
+  },
+  {
+    "path": "tests/test_nf55_protocol.py",
+    "sha256": "b755ad2594d4e94e3a5a5a0f822734c7ac7954ff8f94d0d4f03707e2bab1957f"
+  },
+  {
+    "path": "tests/test_parameter_item_commands.py",
+    "sha256": "187c9523c7e32d618b1ec9d8a26fb594ea3cae88bac2c9d91aaaa886828131db"
+  },
+  {
+    "path": "tests/test_qr_arm_ate.py",
+    "sha256": "6881d2fd95e77e9ef656fc7e164b5239dc6846a05310384332d62801a4f35a99"
+  },
+  {
+    "path": "tests/test_qr_error_detail.py",
+    "sha256": "2acf343ec5f497f2d89e13eb461b808b7fd3e3a41ef3355c672e1be295d88842"
+  },
+  {
+    "path": "tests/test_qr_integration_capture.py",
+    "sha256": "021fe5dd2ce294d23ea0317ea4da3bb8758d0652c879986bbd2eb63e6b170d35"
+  },
+  {
+    "path": "tests/test_qr_label_profile.py",
+    "sha256": "367bb80705e0075f4a3551a1c34a22abf5f7a2907d34f333685028c7eea9526c"
+  },
+  {
+    "path": "tests/test_qr_latest_ate.py",
+    "sha256": "c86799457240ade237cd3ded375131ca5a312123a8a958d609ae456a4594e06d"
+  },
+  {
+    "path": "tests/test_qr_pio_rx.py",
+    "sha256": "02d44c75d60f64d46d6573b143ff2a011ae906dd1f1a03f8b0d68541221a61ce"
+  },
+  {
+    "path": "tests/test_qr_reader.py",
+    "sha256": "d672eeb969dd0d21156cae529e94f000b41042cf2f3c7c8b7f01f000b6d417f9"
+  },
+  {
+    "path": "tests/test_qr_ss_workflow.py",
+    "sha256": "ff646a4731198438fd4f395a53c683f47303e7f8f97a4b5f34ca12186dbdca51"
+  },
+  {
+    "path": "tests/test_read_cache_integration.py",
+    "sha256": "fe921117e03948d978c7cf9fe7c6be2bd765eb44c7332464d0dd32a9f609a4ef"
+  },
+  {
+    "path": "tests/test_realtime_current_integer.py",
+    "sha256": "c3d8b48040d7da91c6801aacc06297933783d844e4715ba709119c475d46fb02"
+  },
+  {
+    "path": "tests/test_repl_sink.py",
+    "sha256": "47c005cfb327cd7660fb8d754e33f3e03f986f2df24c2916a39e5ebe046b2228"
+  },
+  {
+    "path": "tests/test_rtc_driver.py",
+    "sha256": "15f6277b2f0935275945022cb027a6176ea33ace3626e689fdf7447272905b87"
+  },
+  {
+    "path": "tests/test_rtc_fallback_logging.py",
+    "sha256": "0b1438a295595f4162eba8df855ae64f7b46b0fc102e02b7f08391c9c50d836c"
+  },
+  {
+    "path": "tests/test_runtime_integration.py",
+    "sha256": "71d13eeddcd5b83f0b471f3dcd3d5d7a0d60f6d8bd86ec83a8a409375726fb44"
+  },
+  {
+    "path": "tests/test_sd_cmd0_diagnostics.py",
+    "sha256": "8ad833cdac875a74f409d92eb0c2429b46c18b1141b52723bf9dea307298cc96"
+  },
+  {
+    "path": "tests/test_sd_startup_diagnostic.py",
+    "sha256": "133db684c82897911759c2e37aaded60b6e94729e6fb97e0bbd4a7c81805dd82"
+  },
+  {
+    "path": "tests/test_trial_restart.py",
+    "sha256": "b9fc71fed57c1ad680911f52c905bc3817d47e70dad5511e977455bcec7dda81"
+  },
+  {
+    "path": "tests/test_usb_submcu_probe_log.py",
+    "sha256": "6c05af1e97fbe914dd6602e382ea0304d39949d9c4c550ba3c31565037609ef1"
+  },
+  {
+    "path": "tests/test_usb_submcu_qr_alt_decoder.py",
+    "sha256": "365d6c386c4402207d88d42829574e59ba6a28d1a2e6c4b510a0d43bc311488c"
+  },
+  {
+    "path": "tests/test_usb_submcu_stream.py",
+    "sha256": "c9736e754d52ce6ed71735ee721b252cfb33e9664ddfbbefe4b1e138bb0a746e"
+  },
+  {
+    "path": "tests/fixtures/usb_submcu_qr_alt/manifest.json",
+    "sha256": "f15a615b1ca4818e0bb1891533f099e6a982e4ea821e28835cade1f273cba7a8"
+  },
+  {
+    "path": "tests/fixtures/usb_submcu_qr_alt/orientation_a.bin",
+    "sha256": "8961ff8435a6b19f766c5d6f4cb8d2818445ecde931d5ac4d7a87fb619fe6132"
+  },
+  {
+    "path": "tests/fixtures/usb_submcu_qr_alt/orientation_b.bin",
+    "sha256": "518ec0f585580ea40ffe952371c3cd4124f578d3d998be0884ae7494b77821b5"
+  },
+  {
+    "path": "firmware/usb_submcu_external_meter_host/build_manifest.json",
+    "sha256": "fa5523560775c3e5f290676220a3012802c023294f52a1793a9c786d5ed9e387"
+  },
+  {
+    "path": "firmware/usb_submcu_external_meter_host/CMakeLists.txt",
+    "sha256": "fe32c42ad925f73564bcd5b2e38ad243ee33244fdf69673b4a6088db838e2a9b"
+  },
+  {
+    "path": "firmware/usb_submcu_external_meter_host/main.c",
+    "sha256": "8bc6bbc29bc9d8fae3ac1b4aa1c25c3c50d30d5b823895997967c6aaf30c1798"
+  },
+  {
+    "path": "firmware/usb_submcu_external_meter_host/newlib_malloc_lock.c",
+    "sha256": "751082b4939b4ff4db0d8fcdc942b31775f78eb2bc6e554b21de7ca41997288c"
+  },
+  {
+    "path": "firmware/usb_submcu_external_meter_host/README.md",
+    "sha256": "34837a3d11487cef4d5424ee6889248a76dc480fdee836dbdcf41002d21a447e"
+  },
+  {
+    "path": "firmware/usb_submcu_external_meter_host/relay_cdc_guard.c",
+    "sha256": "2f9acc8fa072f25aea9882eb3d491dfc1f82711a71fbc3a6f6a514d682644097"
+  },
+  {
+    "path": "firmware/usb_submcu_external_meter_host/relay_cdc_guard.h",
+    "sha256": "78c0a5e9a1933668526489c688cf7739959c8132c464164253990e10494ee2c6"
+  },
+  {
+    "path": "firmware/usb_submcu_external_meter_host/relay_cdc_rx.c",
+    "sha256": "b828cde4f5e55122b20208f083950e781272a6ec71aca6528844979a64f607ae"
+  },
+  {
+    "path": "firmware/usb_submcu_external_meter_host/relay_cdc_rx.h",
+    "sha256": "c0dbc4a2f8ccdee4aa87d1a44dbb9c94bf2ff1e0683e65cfad116d52908df0bf"
+  },
+  {
+    "path": "firmware/usb_submcu_external_meter_host/relay_host.c",
+    "sha256": "2df51232feb4f7323124dc9e3e88a095fe7368e73136fa2fb68791240a6df56a"
+  },
+  {
+    "path": "firmware/usb_submcu_external_meter_host/relay_host.h",
+    "sha256": "1e5bf322ba1c9a786fb6f73e6717f67f4901f2a3d4f9f730ae5dee5876ca6c22"
+  },
+  {
+    "path": "firmware/usb_submcu_external_meter_host/relay_main.c",
+    "sha256": "03f280d99ec132f2c0fdc73be5fc660854e6a50746fb8f0cb8637bb9eed96acc"
+  },
+  {
+    "path": "firmware/usb_submcu_external_meter_host/relay_usb_diag.c",
+    "sha256": "5d21149150305af6e87755efb2c0f536a314cdb863f2e40559cdbe0220026253"
+  },
+  {
+    "path": "firmware/usb_submcu_external_meter_host/relay_usb_diag.h",
+    "sha256": "46cd2b83432798a170c129c97b4ebf2ccc9864432267d4031d37645c80db6500"
+  },
+  {
+    "path": "firmware/usb_submcu_external_meter_host/relay_wire.c",
+    "sha256": "ef58652a5f3092fd72d6cc775f7c2f918ccbef3c3a8bb0b9dfc8575f158ddccd"
+  },
+  {
+    "path": "firmware/usb_submcu_external_meter_host/relay_wire.h",
+    "sha256": "24fc47a59725d6b438676c1aaf98302e21958f41e50ce61d3870950cd1ef33ec"
+  },
+  {
+    "path": "firmware/usb_submcu_external_meter_host/scpi_response_validation.c",
+    "sha256": "5938aa82a87dfa31019e49437ce21e96123ce12010b793babfcfbe43fbe40b6a"
+  },
+  {
+    "path": "firmware/usb_submcu_external_meter_host/scpi_response_validation.h",
+    "sha256": "ebdb62c4647ba85b8a60ed6efcccb5c93773099f3c772ccd76eebe3179c27a0f"
+  },
+  {
+    "path": "firmware/usb_submcu_external_meter_host/tusb_config.h",
+    "sha256": "b1070a27ddba19d9daa35a3f7e1bae56c86917f3f903caaa1d5afa00f90ff59d"
+  },
+  {
+    "path": "firmware/usb_submcu_external_meter_host/boards/waveshare_rp2350_usb_a_host_eval.h",
+    "sha256": "317c7f4c936630be8081a4f208d6ceebec6be857c7e713d682eee269ac80ba1f"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/build_initial.log",
+    "sha256": "787f1e34fb7cd97b7accdf4b06d47e613b3741954e11b3b813ba713c0ac556dd"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/CMakeLists.txt",
+    "sha256": "a297558d3c5487011158be1da345ad8dc1a5f9240ed714dde33daa4b832ef6c6"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/main.c",
+    "sha256": "b3aef800b6843f80d7275b49a9868f9eb08444ecd76195467f6ac30033e2fb3b"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/newlib_malloc_lock.c",
+    "sha256": "fc63c9d4e9995a217842c2956db1fe0d72c45076a3e460c65e69a2fad00d1824"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/probe_stream.c",
+    "sha256": "a0d548be0822cc8ea2a207550befe891e9109fa02ac22c7c73e73cd197f41981"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/probe_stream.h",
+    "sha256": "3a5f6be9f7a6180d1469246fc9188d02e892e7d0c32f15c226db7de998b2d8ff"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/qr_alt_decoder.c",
+    "sha256": "a6ebc72979b57c0f615b9442fb371934a5bd5d7965d57f5ebe3a8eec113addc8"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/qr_alt_decoder.h",
+    "sha256": "1c8b74183dd4f1cddff8150e31d736547d91c21cdf2a23d0d17ecc9c7dbb7a8b"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/qr_arm_gate.c",
+    "sha256": "d6273edc0c03c1618d420762c447c89c757ecc3caeb5fc2e2f5dc78332b6ec47"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/qr_arm_gate.h",
+    "sha256": "523d6e70663f209cb60acad23ddc026024d3589d0f26e551fe4a30686c758f88"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/qr_error_detail.h",
+    "sha256": "dd366cf793162d47195ac978f1b1c74a4fa271001652d2a07f9de9925a8e6a42"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/README.md",
+    "sha256": "c9b4efd3ad43eeef673f8a74683f43f4770bf7d0ff8a7fb84dcefa4caf8770f2"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/tusb_config.h",
+    "sha256": "ddf00ab90af0bebd79649b5c0d5e3ac25d7080b3def98544387d204556dff474"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/boards/waveshare_rp2350_usb_c_acceptance.h",
+    "sha256": "5ea743ed06dc0f4b8f0b28efe7ab08b0ec9d4df7c288d247e8e5b3a3b2dc67d5"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/manifest.json",
+    "sha256": "6ce04a59c9ae12c1aa5c35f7da1f86cf575e01f29a0e707750b457f3a37cad14"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/usb_submcu_qr_uart_probe.bin",
+    "sha256": "0180a5d2e41d69162c4a8fcb62faf789e3864e6bb448886b4a89bae712b1575a"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/usb_submcu_qr_uart_probe.elf",
+    "sha256": "1e66525a05628560b8b1efbf98ef5e95733b8d06b3b69745198720e510aa216c"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/usb_submcu_qr_uart_probe.uf2",
+    "sha256": "da331d3f14725f666191c2cda6ce180a3c44bf3b53a1d41e657e6284fa304424"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/CMakeLists.txt",
+    "sha256": "ef4e46ed332d7ec0ad89518a885369f20721c2e1f9c2fc5578ccfd994f4f17a1"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/main.c",
+    "sha256": "9aa8b8187f4765cedacfd41e62881f99d2922a6d207d0507df30174a435ac3d7"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/newlib_malloc_lock.c",
+    "sha256": "fc63c9d4e9995a217842c2956db1fe0d72c45076a3e460c65e69a2fad00d1824"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/probe_stream.c",
+    "sha256": "a0d548be0822cc8ea2a207550befe891e9109fa02ac22c7c73e73cd197f41981"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/probe_stream.h",
+    "sha256": "3a5f6be9f7a6180d1469246fc9188d02e892e7d0c32f15c226db7de998b2d8ff"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/qr_alt_decoder.c",
+    "sha256": "d99d9de596b20d5f113f92ddde05cad0400ea3e20ba90846cdb4c35bcf7d27d9"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/qr_alt_decoder.h",
+    "sha256": "1c8b74183dd4f1cddff8150e31d736547d91c21cdf2a23d0d17ecc9c7dbb7a8b"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/README.md",
+    "sha256": "c9b4efd3ad43eeef673f8a74683f43f4770bf7d0ff8a7fb84dcefa4caf8770f2"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/tusb_config.h",
+    "sha256": "ddf00ab90af0bebd79649b5c0d5e3ac25d7080b3def98544387d204556dff474"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/boards/waveshare_rp2350_usb_c_acceptance.h",
+    "sha256": "5ea743ed06dc0f4b8f0b28efe7ab08b0ec9d4df7c288d247e8e5b3a3b2dc67d5"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/SDK_2_2_0_Compatibility.md",
+    "sha256": "ce093df41d7788d3241f6ab50d3ad38ba46470c8da73f3f95a7f8adccc515010"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/CMakeLists.txt",
+    "sha256": "fef6672def30614280baed069e4a4377c613aa6be83bf0468077ae7edbbf1d6e"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/LICENSE",
+    "sha256": "552320d7937c0ef4bde067b2905d6331e3dd9bba1ff726b2d34d8edcdc9dbc76"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/manifest.json",
+    "sha256": "97c479676d84a564cde2a106efe9f59435d386e94e32ea6be991ace0b2d5c3bd"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/README.md",
+    "sha256": "acc7316f710c91127c89da1572e691776d8fe9f5521979fbdef00b504519b997"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb.c",
+    "sha256": "29a1f890928f85c25beab644f55b2152bec53bb1d0cc12e1893fed45a6d364d6"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb.h",
+    "sha256": "8c1f21d2a81da8acfa4717ca6bb44be9d5e1c5d73285fa2cf6dc7a51a772ade8"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb_configuration.h",
+    "sha256": "6856bbeac5cdcabb66468b881fb8457974891ad58dd2ccfe2ed969c3d735664b"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb_device.c",
+    "sha256": "4298b8d434d2fa3b5c2a8fe698e8ff7f2ff58c32550d7862bbbd30d7421f5a0a"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb_host.c",
+    "sha256": "7220502f99ab2d255b576ffed2b66390388715dc9c3be93c7052a7ffa312e1b3"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb_ll.h",
+    "sha256": "b96c4a6d09bb615c48ed2adffbea026461f8b334321fc32b182ec198eec42d98"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/usb_crc.c",
+    "sha256": "a64362222038c41a6a54f5194ad95465a2ab98603c164ab6a5242cf022de09b3"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/usb_crc.h",
+    "sha256": "3d762983af3ea1a7d8b9e32c8524c03c1453336095b20e8a56ef69e9a82b9b33"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/usb_definitions.h",
+    "sha256": "1d043588d52c99711a2b60a4347adfcf8421988783d33a0c73b77190028d89f6"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/usb_rx.pio",
+    "sha256": "092adef4200e12f490020557ad0ec58ad040793b309119412730d7112a1f6644"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/usb_tx.pio",
+    "sha256": "802ab5a326108f029a7aa0145750d19bc036243a78c25d4b93567f962721c921"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/CMakeLists.txt",
+    "sha256": "fef6672def30614280baed069e4a4377c613aa6be83bf0468077ae7edbbf1d6e"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/LICENSE",
+    "sha256": "552320d7937c0ef4bde067b2905d6331e3dd9bba1ff726b2d34d8edcdc9dbc76"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/manifest.json",
+    "sha256": "d05eb4e255ee9641b304eb3456c6b0b8bafa0e5a3cb951595aec737b8d1b639e"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/README.md",
+    "sha256": "acc7316f710c91127c89da1572e691776d8fe9f5521979fbdef00b504519b997"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb.c",
+    "sha256": "29a1f890928f85c25beab644f55b2152bec53bb1d0cc12e1893fed45a6d364d6"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb.h",
+    "sha256": "8c1f21d2a81da8acfa4717ca6bb44be9d5e1c5d73285fa2cf6dc7a51a772ade8"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb_configuration.h",
+    "sha256": "6856bbeac5cdcabb66468b881fb8457974891ad58dd2ccfe2ed969c3d735664b"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb_device.c",
+    "sha256": "4298b8d434d2fa3b5c2a8fe698e8ff7f2ff58c32550d7862bbbd30d7421f5a0a"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb_host.c",
+    "sha256": "7220502f99ab2d255b576ffed2b66390388715dc9c3be93c7052a7ffa312e1b3"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb_ll.h",
+    "sha256": "b96c4a6d09bb615c48ed2adffbea026461f8b334321fc32b182ec198eec42d98"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/usb_crc.c",
+    "sha256": "a64362222038c41a6a54f5194ad95465a2ab98603c164ab6a5242cf022de09b3"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/usb_crc.h",
+    "sha256": "3d762983af3ea1a7d8b9e32c8524c03c1453336095b20e8a56ef69e9a82b9b33"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/usb_definitions.h",
+    "sha256": "1d043588d52c99711a2b60a4347adfcf8421988783d33a0c73b77190028d89f6"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/usb_rx.pio",
+    "sha256": "ce52be19f93eb73c6754743882cf324aa23a9f748519459a40d70e3f13a59c37"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/usb_tx.pio",
+    "sha256": "802ab5a326108f029a7aa0145750d19bc036243a78c25d4b93567f962721c921"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/scripts/build_usb_submcu_host_probe.ps1",
+    "sha256": "1d5f072079e9bc0c6056b22503ad76522736940b89277de8bed3ad6d8a8a137d"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/scripts/usb_submcu_probe_capture.py",
+    "sha256": "73f8859744b091f715aae574f8b95c06a58431d0e4fc0891d571467b34b88b61"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/scripts/usb_submcu_probe_log.py",
+    "sha256": "dff44fde47b0df126ae7d20906eb2bcf23b4fe3c9ed28b7a4ee89160b36fe494"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/tests/test_usb_submcu_probe_log.py",
+    "sha256": "6c05af1e97fbe914dd6602e382ea0304d39949d9c4c550ba3c31565037609ef1"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/tests/test_usb_submcu_qr_alt_decoder.py",
+    "sha256": "ecb0a2aba49f36395bc0e65c2a3bfb250c801d6336b5832bfcf1255eb1b90fce"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/tests/test_usb_submcu_stream.py",
+    "sha256": "c9736e754d52ce6ed71735ee721b252cfb33e9664ddfbbefe4b1e138bb0a746e"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/tests/fixtures/usb_submcu_qr_alt/manifest.json",
+    "sha256": "f15a615b1ca4818e0bb1891533f099e6a982e4ea821e28835cade1f273cba7a8"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/tests/fixtures/usb_submcu_qr_alt/orientation_a.bin",
+    "sha256": "8961ff8435a6b19f766c5d6f4cb8d2818445ecde931d5ac4d7a87fb619fe6132"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261114.1/source/tests/fixtures/usb_submcu_qr_alt/orientation_b.bin",
+    "sha256": "518ec0f585580ea40ffe952371c3cd4124f578d3d998be0884ae7494b77821b5"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/manifest.json",
+    "sha256": "b843f0551f168777cb09a231e6e9f9df0e5fdf008451f0a875d34aa72c80bd89"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/UF2_Info.txt",
+    "sha256": "34cd6247203e1d380aa36dfadd08ef9b4d09502bd9997c44dc47629f94898777"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/usb_submcu_qr_uart_probe.bin",
+    "sha256": "6d7d59e541cd7f27f9fc8f70076736d842e2c58eae6e48ee9e059f69ff7a95c9"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/usb_submcu_qr_uart_probe.elf",
+    "sha256": "3ce676d4a2937f741b1c565fde4129c89203bc5bf969ed481997976deafde5a2"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/usb_submcu_qr_uart_probe.uf2",
+    "sha256": "cadff2460cc7b1be3ca8c8882c4b120569178371d3092c1182c66eb01bae2b3e"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/CMakeLists.txt",
+    "sha256": "931f613d74d54be91d9df92016cfdd5661078660f1479dcf5dcc102d50e21ed0"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/main.c",
+    "sha256": "9aa8b8187f4765cedacfd41e62881f99d2922a6d207d0507df30174a435ac3d7"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/newlib_malloc_lock.c",
+    "sha256": "fc63c9d4e9995a217842c2956db1fe0d72c45076a3e460c65e69a2fad00d1824"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/probe_stream.c",
+    "sha256": "a0d548be0822cc8ea2a207550befe891e9109fa02ac22c7c73e73cd197f41981"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/probe_stream.h",
+    "sha256": "3a5f6be9f7a6180d1469246fc9188d02e892e7d0c32f15c226db7de998b2d8ff"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/qr_alt_decoder.c",
+    "sha256": "133b0bd084cb17a131e2775e1a28299b4e59aefba3e8d813ba87fc78bffa1ea0"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/qr_alt_decoder.h",
+    "sha256": "1c8b74183dd4f1cddff8150e31d736547d91c21cdf2a23d0d17ecc9c7dbb7a8b"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/tusb_config.h",
+    "sha256": "ddf00ab90af0bebd79649b5c0d5e3ac25d7080b3def98544387d204556dff474"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/boards/waveshare_rp2350_usb_c_acceptance.h",
+    "sha256": "5ea743ed06dc0f4b8f0b28efe7ab08b0ec9d4df7c288d247e8e5b3a3b2dc67d5"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/SDK_2_2_0_Compatibility.md",
+    "sha256": "ce093df41d7788d3241f6ab50d3ad38ba46470c8da73f3f95a7f8adccc515010"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/CMakeLists.txt",
+    "sha256": "fef6672def30614280baed069e4a4377c613aa6be83bf0468077ae7edbbf1d6e"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/LICENSE",
+    "sha256": "552320d7937c0ef4bde067b2905d6331e3dd9bba1ff726b2d34d8edcdc9dbc76"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/manifest.json",
+    "sha256": "97c479676d84a564cde2a106efe9f59435d386e94e32ea6be991ace0b2d5c3bd"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/README.md",
+    "sha256": "acc7316f710c91127c89da1572e691776d8fe9f5521979fbdef00b504519b997"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb.c",
+    "sha256": "29a1f890928f85c25beab644f55b2152bec53bb1d0cc12e1893fed45a6d364d6"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb.h",
+    "sha256": "8c1f21d2a81da8acfa4717ca6bb44be9d5e1c5d73285fa2cf6dc7a51a772ade8"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb_configuration.h",
+    "sha256": "6856bbeac5cdcabb66468b881fb8457974891ad58dd2ccfe2ed969c3d735664b"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb_device.c",
+    "sha256": "4298b8d434d2fa3b5c2a8fe698e8ff7f2ff58c32550d7862bbbd30d7421f5a0a"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb_host.c",
+    "sha256": "7220502f99ab2d255b576ffed2b66390388715dc9c3be93c7052a7ffa312e1b3"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb_ll.h",
+    "sha256": "b96c4a6d09bb615c48ed2adffbea026461f8b334321fc32b182ec198eec42d98"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/usb_crc.c",
+    "sha256": "a64362222038c41a6a54f5194ad95465a2ab98603c164ab6a5242cf022de09b3"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/usb_crc.h",
+    "sha256": "3d762983af3ea1a7d8b9e32c8524c03c1453336095b20e8a56ef69e9a82b9b33"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/usb_definitions.h",
+    "sha256": "1d043588d52c99711a2b60a4347adfcf8421988783d33a0c73b77190028d89f6"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/usb_rx.pio",
+    "sha256": "092adef4200e12f490020557ad0ec58ad040793b309119412730d7112a1f6644"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/usb_tx.pio",
+    "sha256": "802ab5a326108f029a7aa0145750d19bc036243a78c25d4b93567f962721c921"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/CMakeLists.txt",
+    "sha256": "fef6672def30614280baed069e4a4377c613aa6be83bf0468077ae7edbbf1d6e"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/LICENSE",
+    "sha256": "552320d7937c0ef4bde067b2905d6331e3dd9bba1ff726b2d34d8edcdc9dbc76"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/manifest.json",
+    "sha256": "d05eb4e255ee9641b304eb3456c6b0b8bafa0e5a3cb951595aec737b8d1b639e"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/README.md",
+    "sha256": "acc7316f710c91127c89da1572e691776d8fe9f5521979fbdef00b504519b997"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb.c",
+    "sha256": "29a1f890928f85c25beab644f55b2152bec53bb1d0cc12e1893fed45a6d364d6"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb.h",
+    "sha256": "8c1f21d2a81da8acfa4717ca6bb44be9d5e1c5d73285fa2cf6dc7a51a772ade8"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb_configuration.h",
+    "sha256": "6856bbeac5cdcabb66468b881fb8457974891ad58dd2ccfe2ed969c3d735664b"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb_device.c",
+    "sha256": "4298b8d434d2fa3b5c2a8fe698e8ff7f2ff58c32550d7862bbbd30d7421f5a0a"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb_host.c",
+    "sha256": "7220502f99ab2d255b576ffed2b66390388715dc9c3be93c7052a7ffa312e1b3"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb_ll.h",
+    "sha256": "b96c4a6d09bb615c48ed2adffbea026461f8b334321fc32b182ec198eec42d98"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/usb_crc.c",
+    "sha256": "a64362222038c41a6a54f5194ad95465a2ab98603c164ab6a5242cf022de09b3"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/usb_crc.h",
+    "sha256": "3d762983af3ea1a7d8b9e32c8524c03c1453336095b20e8a56ef69e9a82b9b33"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/usb_definitions.h",
+    "sha256": "1d043588d52c99711a2b60a4347adfcf8421988783d33a0c73b77190028d89f6"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/usb_rx.pio",
+    "sha256": "ce52be19f93eb73c6754743882cf324aa23a9f748519459a40d70e3f13a59c37"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/usb_tx.pio",
+    "sha256": "802ab5a326108f029a7aa0145750d19bc036243a78c25d4b93567f962721c921"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/scripts/build_usb_submcu_host_probe.ps1",
+    "sha256": "1d5f072079e9bc0c6056b22503ad76522736940b89277de8bed3ad6d8a8a137d"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/scripts/usb_submcu_probe_log.py",
+    "sha256": "eba1f4e4f2d4ea6ac46b2f31efe2ffc2e8c86cc1667f078ba1e65de651f91cea"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/src/qr_reader.py",
+    "sha256": "ccf7386376daf709589caa78a3c52f729ec72c7af47ed56ba72dd8c21c55693f"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/tests/test_qr_integration_capture.py",
+    "sha256": "021fe5dd2ce294d23ea0317ea4da3bb8758d0652c879986bbd2eb63e6b170d35"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/tests/test_qr_label_profile.py",
+    "sha256": "43deb82dc17117051837996787bc18a46ac1d065aca9d45233b09e5471a2ff1e"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-fixed-20261123.1/source/tests/test_usb_submcu_qr_alt_decoder.py",
+    "sha256": "78c66287f4d14422af0319dac2ed06e34cd9bbffd4b3b5c5fbb9a27fcfce776b"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/manifest.json",
+    "sha256": "7d76bde7d1ed6220ac8dc29131608447cd2bf95eba22e170756b9bfbbc762eca"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/usb_submcu_host_probe.bin",
+    "sha256": "af4d366d52f518c88211783563446f4f591e79e934e069804d11317cb9295b1e"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/usb_submcu_host_probe.elf",
+    "sha256": "b4c7b7afaadd8eae13d7c47c2feaafa052a15ef7ea97bd5cfe3379d402fc8e95"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/usb_submcu_host_probe.uf2",
+    "sha256": "5cc267ff10eea15a6c3507a5a74cf317ec44517e7ff304873f3ef91369da8018"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/build_usb_submcu_host_probe.ps1",
+    "sha256": "18cf8627b045964d508f6806cd9fece38fc1c8dea299f5fa7073e18b72aa3f03"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/CMakeLists.txt",
+    "sha256": "507e8aa138e11fb114bc4f75a7702f982e19c3a1e3b90ed10f5e7d60908623c0"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/main.c",
+    "sha256": "bc252dc0f3719de73b51b08825286fd818b457c516cab3843dabf93bad27664c"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/newlib_malloc_lock.c",
+    "sha256": "fc63c9d4e9995a217842c2956db1fe0d72c45076a3e460c65e69a2fad00d1824"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/README.md",
+    "sha256": "d63f22959d175a8fd6e5fac1b40b46a93a98b7960306a976ba3c7193ab4d9cb7"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/tusb_config.h",
+    "sha256": "ddf00ab90af0bebd79649b5c0d5e3ac25d7080b3def98544387d204556dff474"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/usb_submcu_probe_capture.py",
+    "sha256": "73f8859744b091f715aae574f8b95c06a58431d0e4fc0891d571467b34b88b61"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/usb_submcu_probe_log.py",
+    "sha256": "5a81f8ee431cb689cf84f1dcd1d15bbc5ba83d4fb6ea60358fb95a42f52ea8d7"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/boards/waveshare_rp2350_usb_c_acceptance.h",
+    "sha256": "5ea743ed06dc0f4b8f0b28efe7ab08b0ec9d4df7c288d247e8e5b3a3b2dc67d5"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/SDK_2_2_0_Compatibility.md",
+    "sha256": "ce093df41d7788d3241f6ab50d3ad38ba46470c8da73f3f95a7f8adccc515010"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/pico-pio-usb/CMakeLists.txt",
+    "sha256": "fef6672def30614280baed069e4a4377c613aa6be83bf0468077ae7edbbf1d6e"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/pico-pio-usb/LICENSE",
+    "sha256": "552320d7937c0ef4bde067b2905d6331e3dd9bba1ff726b2d34d8edcdc9dbc76"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/pico-pio-usb/manifest.json",
+    "sha256": "97c479676d84a564cde2a106efe9f59435d386e94e32ea6be991ace0b2d5c3bd"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/pico-pio-usb/README.md",
+    "sha256": "acc7316f710c91127c89da1572e691776d8fe9f5521979fbdef00b504519b997"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/pico-pio-usb/src/pio_usb.c",
+    "sha256": "29a1f890928f85c25beab644f55b2152bec53bb1d0cc12e1893fed45a6d364d6"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/pico-pio-usb/src/pio_usb.h",
+    "sha256": "8c1f21d2a81da8acfa4717ca6bb44be9d5e1c5d73285fa2cf6dc7a51a772ade8"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/pico-pio-usb/src/pio_usb_configuration.h",
+    "sha256": "6856bbeac5cdcabb66468b881fb8457974891ad58dd2ccfe2ed969c3d735664b"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/pico-pio-usb/src/pio_usb_device.c",
+    "sha256": "4298b8d434d2fa3b5c2a8fe698e8ff7f2ff58c32550d7862bbbd30d7421f5a0a"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/pico-pio-usb/src/pio_usb_host.c",
+    "sha256": "7220502f99ab2d255b576ffed2b66390388715dc9c3be93c7052a7ffa312e1b3"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/pico-pio-usb/src/pio_usb_ll.h",
+    "sha256": "b96c4a6d09bb615c48ed2adffbea026461f8b334321fc32b182ec198eec42d98"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/pico-pio-usb/src/usb_crc.c",
+    "sha256": "a64362222038c41a6a54f5194ad95465a2ab98603c164ab6a5242cf022de09b3"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/pico-pio-usb/src/usb_crc.h",
+    "sha256": "3d762983af3ea1a7d8b9e32c8524c03c1453336095b20e8a56ef69e9a82b9b33"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/pico-pio-usb/src/usb_definitions.h",
+    "sha256": "1d043588d52c99711a2b60a4347adfcf8421988783d33a0c73b77190028d89f6"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/pico-pio-usb/src/usb_rx.pio",
+    "sha256": "092adef4200e12f490020557ad0ec58ad040793b309119412730d7112a1f6644"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/pico-pio-usb/src/usb_tx.pio",
+    "sha256": "802ab5a326108f029a7aa0145750d19bc036243a78c25d4b93567f962721c921"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/upstream-774cbb1/CMakeLists.txt",
+    "sha256": "fef6672def30614280baed069e4a4377c613aa6be83bf0468077ae7edbbf1d6e"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/upstream-774cbb1/LICENSE",
+    "sha256": "552320d7937c0ef4bde067b2905d6331e3dd9bba1ff726b2d34d8edcdc9dbc76"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/upstream-774cbb1/manifest.json",
+    "sha256": "d05eb4e255ee9641b304eb3456c6b0b8bafa0e5a3cb951595aec737b8d1b639e"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/upstream-774cbb1/README.md",
+    "sha256": "acc7316f710c91127c89da1572e691776d8fe9f5521979fbdef00b504519b997"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/upstream-774cbb1/src/pio_usb.c",
+    "sha256": "29a1f890928f85c25beab644f55b2152bec53bb1d0cc12e1893fed45a6d364d6"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/upstream-774cbb1/src/pio_usb.h",
+    "sha256": "8c1f21d2a81da8acfa4717ca6bb44be9d5e1c5d73285fa2cf6dc7a51a772ade8"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/upstream-774cbb1/src/pio_usb_configuration.h",
+    "sha256": "6856bbeac5cdcabb66468b881fb8457974891ad58dd2ccfe2ed969c3d735664b"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/upstream-774cbb1/src/pio_usb_device.c",
+    "sha256": "4298b8d434d2fa3b5c2a8fe698e8ff7f2ff58c32550d7862bbbd30d7421f5a0a"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/upstream-774cbb1/src/pio_usb_host.c",
+    "sha256": "7220502f99ab2d255b576ffed2b66390388715dc9c3be93c7052a7ffa312e1b3"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/upstream-774cbb1/src/pio_usb_ll.h",
+    "sha256": "b96c4a6d09bb615c48ed2adffbea026461f8b334321fc32b182ec198eec42d98"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/upstream-774cbb1/src/usb_crc.c",
+    "sha256": "a64362222038c41a6a54f5194ad95465a2ab98603c164ab6a5242cf022de09b3"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/upstream-774cbb1/src/usb_crc.h",
+    "sha256": "3d762983af3ea1a7d8b9e32c8524c03c1453336095b20e8a56ef69e9a82b9b33"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/upstream-774cbb1/src/usb_definitions.h",
+    "sha256": "1d043588d52c99711a2b60a4347adfcf8421988783d33a0c73b77190028d89f6"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/upstream-774cbb1/src/usb_rx.pio",
+    "sha256": "ce52be19f93eb73c6754743882cf324aa23a9f748519459a40d70e3f13a59c37"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-probe-20261111.1-ram/source/vendor/upstream-774cbb1/src/usb_tx.pio",
+    "sha256": "802ab5a326108f029a7aa0145750d19bc036243a78c25d4b93567f962721c921"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/manifest.json",
+    "sha256": "d81516b6ce09f64cec7aa8375d8e136c770396d2431a5ca50ff2750612bc38ee"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/README.md",
+    "sha256": "74c7727167a3b847ad574ea2856a7648955feb5835a6ab55f7b3952bb5b95da9"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/usb_submcu_qr_uart_probe.bin",
+    "sha256": "e312e181feae9346b1ee2f6bd672a286caf7a6e5750720cd4bd254bbc3ba4b21"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/usb_submcu_qr_uart_probe.elf",
+    "sha256": "f963cb1e2e5238b3072a78eae6784f7aec7aff1fca8c324ea043299c7f636537"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/usb_submcu_qr_uart_probe.uf2",
+    "sha256": "31da5f6f743fe6447fa03c56d223ccd6f12ecb074a8cc92374867e1cee754a70"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/build_usb_submcu_host_probe.ps1",
+    "sha256": "0e4b1b290aeabe28ca0ef3ca8170e389cffd45cdffeb14133d6412d674d29a9c"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/CMakeLists.txt",
+    "sha256": "634c0b68db668db5dc0130bc925995659c3282392ad67c1c39c9cc973228d6c5"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/main.c",
+    "sha256": "3d4d25ad3d9bffb86e3c5d2b85500d76c6850437c2bfd8afa80dcbcf83b0b243"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/newlib_malloc_lock.c",
+    "sha256": "fc63c9d4e9995a217842c2956db1fe0d72c45076a3e460c65e69a2fad00d1824"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/README.md",
+    "sha256": "a1afd83c523d257b12ddc2a98f8ddd9c3d0c2f86088053243a796e1f21b2702f"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/test_usb_submcu_probe_log.py",
+    "sha256": "694400af5dc0b4fbd58282787dc3498fb11fae31cdc5f43b4330e26f4c7401b0"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/tusb_config.h",
+    "sha256": "ddf00ab90af0bebd79649b5c0d5e3ac25d7080b3def98544387d204556dff474"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/usb_submcu_probe_capture.py",
+    "sha256": "73f8859744b091f715aae574f8b95c06a58431d0e4fc0891d571467b34b88b61"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/usb_submcu_probe_log.py",
+    "sha256": "5a81f8ee431cb689cf84f1dcd1d15bbc5ba83d4fb6ea60358fb95a42f52ea8d7"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/boards/waveshare_rp2350_usb_c_acceptance.h",
+    "sha256": "5ea743ed06dc0f4b8f0b28efe7ab08b0ec9d4df7c288d247e8e5b3a3b2dc67d5"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/SDK_2_2_0_Compatibility.md",
+    "sha256": "ce093df41d7788d3241f6ab50d3ad38ba46470c8da73f3f95a7f8adccc515010"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/pico-pio-usb/CMakeLists.txt",
+    "sha256": "fef6672def30614280baed069e4a4377c613aa6be83bf0468077ae7edbbf1d6e"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/pico-pio-usb/LICENSE",
+    "sha256": "552320d7937c0ef4bde067b2905d6331e3dd9bba1ff726b2d34d8edcdc9dbc76"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/pico-pio-usb/manifest.json",
+    "sha256": "97c479676d84a564cde2a106efe9f59435d386e94e32ea6be991ace0b2d5c3bd"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/pico-pio-usb/README.md",
+    "sha256": "acc7316f710c91127c89da1572e691776d8fe9f5521979fbdef00b504519b997"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/pico-pio-usb/src/pio_usb.c",
+    "sha256": "29a1f890928f85c25beab644f55b2152bec53bb1d0cc12e1893fed45a6d364d6"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/pico-pio-usb/src/pio_usb.h",
+    "sha256": "8c1f21d2a81da8acfa4717ca6bb44be9d5e1c5d73285fa2cf6dc7a51a772ade8"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/pico-pio-usb/src/pio_usb_configuration.h",
+    "sha256": "6856bbeac5cdcabb66468b881fb8457974891ad58dd2ccfe2ed969c3d735664b"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/pico-pio-usb/src/pio_usb_device.c",
+    "sha256": "4298b8d434d2fa3b5c2a8fe698e8ff7f2ff58c32550d7862bbbd30d7421f5a0a"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/pico-pio-usb/src/pio_usb_host.c",
+    "sha256": "7220502f99ab2d255b576ffed2b66390388715dc9c3be93c7052a7ffa312e1b3"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/pico-pio-usb/src/pio_usb_ll.h",
+    "sha256": "b96c4a6d09bb615c48ed2adffbea026461f8b334321fc32b182ec198eec42d98"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/pico-pio-usb/src/usb_crc.c",
+    "sha256": "a64362222038c41a6a54f5194ad95465a2ab98603c164ab6a5242cf022de09b3"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/pico-pio-usb/src/usb_crc.h",
+    "sha256": "3d762983af3ea1a7d8b9e32c8524c03c1453336095b20e8a56ef69e9a82b9b33"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/pico-pio-usb/src/usb_definitions.h",
+    "sha256": "1d043588d52c99711a2b60a4347adfcf8421988783d33a0c73b77190028d89f6"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/pico-pio-usb/src/usb_rx.pio",
+    "sha256": "092adef4200e12f490020557ad0ec58ad040793b309119412730d7112a1f6644"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/pico-pio-usb/src/usb_tx.pio",
+    "sha256": "802ab5a326108f029a7aa0145750d19bc036243a78c25d4b93567f962721c921"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/upstream-774cbb1/CMakeLists.txt",
+    "sha256": "fef6672def30614280baed069e4a4377c613aa6be83bf0468077ae7edbbf1d6e"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/upstream-774cbb1/LICENSE",
+    "sha256": "552320d7937c0ef4bde067b2905d6331e3dd9bba1ff726b2d34d8edcdc9dbc76"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/upstream-774cbb1/manifest.json",
+    "sha256": "d05eb4e255ee9641b304eb3456c6b0b8bafa0e5a3cb951595aec737b8d1b639e"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/upstream-774cbb1/README.md",
+    "sha256": "acc7316f710c91127c89da1572e691776d8fe9f5521979fbdef00b504519b997"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/upstream-774cbb1/src/pio_usb.c",
+    "sha256": "29a1f890928f85c25beab644f55b2152bec53bb1d0cc12e1893fed45a6d364d6"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/upstream-774cbb1/src/pio_usb.h",
+    "sha256": "8c1f21d2a81da8acfa4717ca6bb44be9d5e1c5d73285fa2cf6dc7a51a772ade8"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/upstream-774cbb1/src/pio_usb_configuration.h",
+    "sha256": "6856bbeac5cdcabb66468b881fb8457974891ad58dd2ccfe2ed969c3d735664b"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/upstream-774cbb1/src/pio_usb_device.c",
+    "sha256": "4298b8d434d2fa3b5c2a8fe698e8ff7f2ff58c32550d7862bbbd30d7421f5a0a"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/upstream-774cbb1/src/pio_usb_host.c",
+    "sha256": "7220502f99ab2d255b576ffed2b66390388715dc9c3be93c7052a7ffa312e1b3"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/upstream-774cbb1/src/pio_usb_ll.h",
+    "sha256": "b96c4a6d09bb615c48ed2adffbea026461f8b334321fc32b182ec198eec42d98"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/upstream-774cbb1/src/usb_crc.c",
+    "sha256": "a64362222038c41a6a54f5194ad95465a2ab98603c164ab6a5242cf022de09b3"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/upstream-774cbb1/src/usb_crc.h",
+    "sha256": "3d762983af3ea1a7d8b9e32c8524c03c1453336095b20e8a56ef69e9a82b9b33"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/upstream-774cbb1/src/usb_definitions.h",
+    "sha256": "1d043588d52c99711a2b60a4347adfcf8421988783d33a0c73b77190028d89f6"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/upstream-774cbb1/src/usb_rx.pio",
+    "sha256": "ce52be19f93eb73c6754743882cf324aa23a9f748519459a40d70e3f13a59c37"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261111.1/source/vendor/upstream-774cbb1/src/usb_tx.pio",
+    "sha256": "802ab5a326108f029a7aa0145750d19bc036243a78c25d4b93567f962721c921"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/manifest.json",
+    "sha256": "e2f90120c49492f16f7204f2bc9825cce3d179bd4861bcff438ff1ca9ff278e3"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/usb_submcu_qr_uart_probe.bin",
+    "sha256": "b10c5f9dc60af539a2fb4ddd050628c59cacffab4ff242ac4b038b8d5910ed6a"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/usb_submcu_qr_uart_probe.elf",
+    "sha256": "aa74654062cf4950d2e699056637c9f58bb42b2fe33ac3f1e93e7c42bb29425d"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/usb_submcu_qr_uart_probe.uf2",
+    "sha256": "0ce5168e546f25431e51922fb6fd0728a38697efb65937b9532da9f9aece1b81"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/build_usb_submcu_host_probe.ps1",
+    "sha256": "0e4b1b290aeabe28ca0ef3ca8170e389cffd45cdffeb14133d6412d674d29a9c"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/CMakeLists.txt",
+    "sha256": "f4a3901a9e119d1d0e1357e9970201f572d8bf7e5543ee920f2abe10f413e607"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/main.c",
+    "sha256": "3e084068640ef5275af2fac82fabc9877764fb2c185c66d928e1a18df48532f8"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/newlib_malloc_lock.c",
+    "sha256": "fc63c9d4e9995a217842c2956db1fe0d72c45076a3e460c65e69a2fad00d1824"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/README.md",
+    "sha256": "346fa00bec16dc1db93ea64781bb8ad54b23bf3737a43ddebca196b44f0de611"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/test_usb_submcu_probe_log.py",
+    "sha256": "fc90b0d9e7d727ad34d72c92f1d9631387ed18b4af2bf49b97caa71215ff2158"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/tusb_config.h",
+    "sha256": "ddf00ab90af0bebd79649b5c0d5e3ac25d7080b3def98544387d204556dff474"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/usb_submcu_probe_capture.py",
+    "sha256": "73f8859744b091f715aae574f8b95c06a58431d0e4fc0891d571467b34b88b61"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/usb_submcu_probe_log.py",
+    "sha256": "fc491a104b464e02270ea6b33a95a6a1278f9459b27da53b66ca39c034f3ade3"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/boards/waveshare_rp2350_usb_c_acceptance.h",
+    "sha256": "5ea743ed06dc0f4b8f0b28efe7ab08b0ec9d4df7c288d247e8e5b3a3b2dc67d5"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/SDK_2_2_0_Compatibility.md",
+    "sha256": "ce093df41d7788d3241f6ab50d3ad38ba46470c8da73f3f95a7f8adccc515010"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/pico-pio-usb/CMakeLists.txt",
+    "sha256": "fef6672def30614280baed069e4a4377c613aa6be83bf0468077ae7edbbf1d6e"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/pico-pio-usb/LICENSE",
+    "sha256": "552320d7937c0ef4bde067b2905d6331e3dd9bba1ff726b2d34d8edcdc9dbc76"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/pico-pio-usb/manifest.json",
+    "sha256": "97c479676d84a564cde2a106efe9f59435d386e94e32ea6be991ace0b2d5c3bd"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/pico-pio-usb/README.md",
+    "sha256": "acc7316f710c91127c89da1572e691776d8fe9f5521979fbdef00b504519b997"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/pico-pio-usb/src/pio_usb.c",
+    "sha256": "29a1f890928f85c25beab644f55b2152bec53bb1d0cc12e1893fed45a6d364d6"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/pico-pio-usb/src/pio_usb.h",
+    "sha256": "8c1f21d2a81da8acfa4717ca6bb44be9d5e1c5d73285fa2cf6dc7a51a772ade8"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/pico-pio-usb/src/pio_usb_configuration.h",
+    "sha256": "6856bbeac5cdcabb66468b881fb8457974891ad58dd2ccfe2ed969c3d735664b"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/pico-pio-usb/src/pio_usb_device.c",
+    "sha256": "4298b8d434d2fa3b5c2a8fe698e8ff7f2ff58c32550d7862bbbd30d7421f5a0a"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/pico-pio-usb/src/pio_usb_host.c",
+    "sha256": "7220502f99ab2d255b576ffed2b66390388715dc9c3be93c7052a7ffa312e1b3"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/pico-pio-usb/src/pio_usb_ll.h",
+    "sha256": "b96c4a6d09bb615c48ed2adffbea026461f8b334321fc32b182ec198eec42d98"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/pico-pio-usb/src/usb_crc.c",
+    "sha256": "a64362222038c41a6a54f5194ad95465a2ab98603c164ab6a5242cf022de09b3"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/pico-pio-usb/src/usb_crc.h",
+    "sha256": "3d762983af3ea1a7d8b9e32c8524c03c1453336095b20e8a56ef69e9a82b9b33"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/pico-pio-usb/src/usb_definitions.h",
+    "sha256": "1d043588d52c99711a2b60a4347adfcf8421988783d33a0c73b77190028d89f6"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/pico-pio-usb/src/usb_rx.pio",
+    "sha256": "092adef4200e12f490020557ad0ec58ad040793b309119412730d7112a1f6644"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/pico-pio-usb/src/usb_tx.pio",
+    "sha256": "802ab5a326108f029a7aa0145750d19bc036243a78c25d4b93567f962721c921"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/upstream-774cbb1/CMakeLists.txt",
+    "sha256": "fef6672def30614280baed069e4a4377c613aa6be83bf0468077ae7edbbf1d6e"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/upstream-774cbb1/LICENSE",
+    "sha256": "552320d7937c0ef4bde067b2905d6331e3dd9bba1ff726b2d34d8edcdc9dbc76"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/upstream-774cbb1/manifest.json",
+    "sha256": "d05eb4e255ee9641b304eb3456c6b0b8bafa0e5a3cb951595aec737b8d1b639e"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/upstream-774cbb1/README.md",
+    "sha256": "acc7316f710c91127c89da1572e691776d8fe9f5521979fbdef00b504519b997"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/upstream-774cbb1/src/pio_usb.c",
+    "sha256": "29a1f890928f85c25beab644f55b2152bec53bb1d0cc12e1893fed45a6d364d6"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/upstream-774cbb1/src/pio_usb.h",
+    "sha256": "8c1f21d2a81da8acfa4717ca6bb44be9d5e1c5d73285fa2cf6dc7a51a772ade8"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/upstream-774cbb1/src/pio_usb_configuration.h",
+    "sha256": "6856bbeac5cdcabb66468b881fb8457974891ad58dd2ccfe2ed969c3d735664b"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/upstream-774cbb1/src/pio_usb_device.c",
+    "sha256": "4298b8d434d2fa3b5c2a8fe698e8ff7f2ff58c32550d7862bbbd30d7421f5a0a"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/upstream-774cbb1/src/pio_usb_host.c",
+    "sha256": "7220502f99ab2d255b576ffed2b66390388715dc9c3be93c7052a7ffa312e1b3"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/upstream-774cbb1/src/pio_usb_ll.h",
+    "sha256": "b96c4a6d09bb615c48ed2adffbea026461f8b334321fc32b182ec198eec42d98"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/upstream-774cbb1/src/usb_crc.c",
+    "sha256": "a64362222038c41a6a54f5194ad95465a2ab98603c164ab6a5242cf022de09b3"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/upstream-774cbb1/src/usb_crc.h",
+    "sha256": "3d762983af3ea1a7d8b9e32c8524c03c1453336095b20e8a56ef69e9a82b9b33"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/upstream-774cbb1/src/usb_definitions.h",
+    "sha256": "1d043588d52c99711a2b60a4347adfcf8421988783d33a0c73b77190028d89f6"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/upstream-774cbb1/src/usb_rx.pio",
+    "sha256": "ce52be19f93eb73c6754743882cf324aa23a9f748519459a40d70e3f13a59c37"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.1/source/vendor/upstream-774cbb1/src/usb_tx.pio",
+    "sha256": "802ab5a326108f029a7aa0145750d19bc036243a78c25d4b93567f962721c921"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/manifest.json",
+    "sha256": "4c19bbfe4bc5bf616c93f79b6bc75a6c04aeedd289a82b5dd5338bda82a4bec7"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/usb_submcu_qr_uart_probe.bin",
+    "sha256": "f5d205152ae0ac5b50baa6290b4362f2f74036bf8abf3954aa50e81e572823a5"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/usb_submcu_qr_uart_probe.elf",
+    "sha256": "19b9c0f1bd1db5f4fbb8942a2e1fe75b9a977698d7dbff157d27924b1487e862"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/usb_submcu_qr_uart_probe.uf2",
+    "sha256": "419fadbc4d7e79704ff8703574d59524e4bea5262991f10eef71a2c5441d61f3"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/CMakeLists.txt",
+    "sha256": "49e768ee943498fc6a231461019331a3137f22cde608dc5de04a72fc16a1dd00"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/main.c",
+    "sha256": "f443b8ec28b1e2688e4b945086abba3fbf94df167109d6642ed94b53f7e579c2"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/newlib_malloc_lock.c",
+    "sha256": "fc63c9d4e9995a217842c2956db1fe0d72c45076a3e460c65e69a2fad00d1824"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/qr_alt_decoder.c",
+    "sha256": "d99d9de596b20d5f113f92ddde05cad0400ea3e20ba90846cdb4c35bcf7d27d9"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/qr_alt_decoder.h",
+    "sha256": "1c8b74183dd4f1cddff8150e31d736547d91c21cdf2a23d0d17ecc9c7dbb7a8b"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/README.md",
+    "sha256": "5451d2a8d2b7231fe2797d48565561221c2d98947f58ba12113aa003776a9043"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/tusb_config.h",
+    "sha256": "ddf00ab90af0bebd79649b5c0d5e3ac25d7080b3def98544387d204556dff474"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/boards/waveshare_rp2350_usb_c_acceptance.h",
+    "sha256": "5ea743ed06dc0f4b8f0b28efe7ab08b0ec9d4df7c288d247e8e5b3a3b2dc67d5"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/SDK_2_2_0_Compatibility.md",
+    "sha256": "ce093df41d7788d3241f6ab50d3ad38ba46470c8da73f3f95a7f8adccc515010"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/CMakeLists.txt",
+    "sha256": "fef6672def30614280baed069e4a4377c613aa6be83bf0468077ae7edbbf1d6e"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/LICENSE",
+    "sha256": "552320d7937c0ef4bde067b2905d6331e3dd9bba1ff726b2d34d8edcdc9dbc76"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/manifest.json",
+    "sha256": "97c479676d84a564cde2a106efe9f59435d386e94e32ea6be991ace0b2d5c3bd"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/README.md",
+    "sha256": "acc7316f710c91127c89da1572e691776d8fe9f5521979fbdef00b504519b997"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb.c",
+    "sha256": "29a1f890928f85c25beab644f55b2152bec53bb1d0cc12e1893fed45a6d364d6"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb.h",
+    "sha256": "8c1f21d2a81da8acfa4717ca6bb44be9d5e1c5d73285fa2cf6dc7a51a772ade8"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb_configuration.h",
+    "sha256": "6856bbeac5cdcabb66468b881fb8457974891ad58dd2ccfe2ed969c3d735664b"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb_device.c",
+    "sha256": "4298b8d434d2fa3b5c2a8fe698e8ff7f2ff58c32550d7862bbbd30d7421f5a0a"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb_host.c",
+    "sha256": "7220502f99ab2d255b576ffed2b66390388715dc9c3be93c7052a7ffa312e1b3"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb_ll.h",
+    "sha256": "b96c4a6d09bb615c48ed2adffbea026461f8b334321fc32b182ec198eec42d98"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/usb_crc.c",
+    "sha256": "a64362222038c41a6a54f5194ad95465a2ab98603c164ab6a5242cf022de09b3"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/usb_crc.h",
+    "sha256": "3d762983af3ea1a7d8b9e32c8524c03c1453336095b20e8a56ef69e9a82b9b33"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/usb_definitions.h",
+    "sha256": "1d043588d52c99711a2b60a4347adfcf8421988783d33a0c73b77190028d89f6"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/usb_rx.pio",
+    "sha256": "092adef4200e12f490020557ad0ec58ad040793b309119412730d7112a1f6644"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/usb_tx.pio",
+    "sha256": "802ab5a326108f029a7aa0145750d19bc036243a78c25d4b93567f962721c921"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/CMakeLists.txt",
+    "sha256": "fef6672def30614280baed069e4a4377c613aa6be83bf0468077ae7edbbf1d6e"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/LICENSE",
+    "sha256": "552320d7937c0ef4bde067b2905d6331e3dd9bba1ff726b2d34d8edcdc9dbc76"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/manifest.json",
+    "sha256": "d05eb4e255ee9641b304eb3456c6b0b8bafa0e5a3cb951595aec737b8d1b639e"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/README.md",
+    "sha256": "acc7316f710c91127c89da1572e691776d8fe9f5521979fbdef00b504519b997"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb.c",
+    "sha256": "29a1f890928f85c25beab644f55b2152bec53bb1d0cc12e1893fed45a6d364d6"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb.h",
+    "sha256": "8c1f21d2a81da8acfa4717ca6bb44be9d5e1c5d73285fa2cf6dc7a51a772ade8"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb_configuration.h",
+    "sha256": "6856bbeac5cdcabb66468b881fb8457974891ad58dd2ccfe2ed969c3d735664b"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb_device.c",
+    "sha256": "4298b8d434d2fa3b5c2a8fe698e8ff7f2ff58c32550d7862bbbd30d7421f5a0a"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb_host.c",
+    "sha256": "7220502f99ab2d255b576ffed2b66390388715dc9c3be93c7052a7ffa312e1b3"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb_ll.h",
+    "sha256": "b96c4a6d09bb615c48ed2adffbea026461f8b334321fc32b182ec198eec42d98"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/usb_crc.c",
+    "sha256": "a64362222038c41a6a54f5194ad95465a2ab98603c164ab6a5242cf022de09b3"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/usb_crc.h",
+    "sha256": "3d762983af3ea1a7d8b9e32c8524c03c1453336095b20e8a56ef69e9a82b9b33"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/usb_definitions.h",
+    "sha256": "1d043588d52c99711a2b60a4347adfcf8421988783d33a0c73b77190028d89f6"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/usb_rx.pio",
+    "sha256": "ce52be19f93eb73c6754743882cf324aa23a9f748519459a40d70e3f13a59c37"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/usb_tx.pio",
+    "sha256": "802ab5a326108f029a7aa0145750d19bc036243a78c25d4b93567f962721c921"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/scripts/build_usb_submcu_host_probe.ps1",
+    "sha256": "0e4b1b290aeabe28ca0ef3ca8170e389cffd45cdffeb14133d6412d674d29a9c"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/scripts/usb_submcu_probe_capture.py",
+    "sha256": "73f8859744b091f715aae574f8b95c06a58431d0e4fc0891d571467b34b88b61"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/scripts/usb_submcu_probe_log.py",
+    "sha256": "2955474c48fe03b0977d2c7a6bdbc5278093d9a92b0018fc0e945ecb33708170"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/tests/test_usb_submcu_probe_log.py",
+    "sha256": "3c04522e9cae979d130b0d6b56000c6c31c394892ad46b2ac8e87b3ab637a366"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/tests/test_usb_submcu_qr_alt_decoder.py",
+    "sha256": "ecb0a2aba49f36395bc0e65c2a3bfb250c801d6336b5832bfcf1255eb1b90fce"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/tests/fixtures/usb_submcu_qr_alt/manifest.json",
+    "sha256": "f15a615b1ca4818e0bb1891533f099e6a982e4ea821e28835cade1f273cba7a8"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/tests/fixtures/usb_submcu_qr_alt/orientation_a.bin",
+    "sha256": "8961ff8435a6b19f766c5d6f4cb8d2818445ecde931d5ac4d7a87fb619fe6132"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/releases/qr-uart-20261114.2/source/tests/fixtures/usb_submcu_qr_alt/orientation_b.bin",
+    "sha256": "518ec0f585580ea40ffe952371c3cd4124f578d3d998be0884ae7494b77821b5"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/SDK_2_2_0_Compatibility.md",
+    "sha256": "ce093df41d7788d3241f6ab50d3ad38ba46470c8da73f3f95a7f8adccc515010"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/pico-pio-usb/CMakeLists.txt",
+    "sha256": "fef6672def30614280baed069e4a4377c613aa6be83bf0468077ae7edbbf1d6e"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/pico-pio-usb/LICENSE",
+    "sha256": "552320d7937c0ef4bde067b2905d6331e3dd9bba1ff726b2d34d8edcdc9dbc76"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/pico-pio-usb/manifest.json",
+    "sha256": "97c479676d84a564cde2a106efe9f59435d386e94e32ea6be991ace0b2d5c3bd"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/pico-pio-usb/README.md",
+    "sha256": "acc7316f710c91127c89da1572e691776d8fe9f5521979fbdef00b504519b997"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb.c",
+    "sha256": "29a1f890928f85c25beab644f55b2152bec53bb1d0cc12e1893fed45a6d364d6"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb.h",
+    "sha256": "8c1f21d2a81da8acfa4717ca6bb44be9d5e1c5d73285fa2cf6dc7a51a772ade8"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb_configuration.h",
+    "sha256": "6856bbeac5cdcabb66468b881fb8457974891ad58dd2ccfe2ed969c3d735664b"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb_device.c",
+    "sha256": "4298b8d434d2fa3b5c2a8fe698e8ff7f2ff58c32550d7862bbbd30d7421f5a0a"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb_host.c",
+    "sha256": "7220502f99ab2d255b576ffed2b66390388715dc9c3be93c7052a7ffa312e1b3"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/pio_usb_ll.h",
+    "sha256": "b96c4a6d09bb615c48ed2adffbea026461f8b334321fc32b182ec198eec42d98"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/usb_crc.c",
+    "sha256": "a64362222038c41a6a54f5194ad95465a2ab98603c164ab6a5242cf022de09b3"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/usb_crc.h",
+    "sha256": "3d762983af3ea1a7d8b9e32c8524c03c1453336095b20e8a56ef69e9a82b9b33"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/usb_definitions.h",
+    "sha256": "1d043588d52c99711a2b60a4347adfcf8421988783d33a0c73b77190028d89f6"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/usb_rx.pio",
+    "sha256": "092adef4200e12f490020557ad0ec58ad040793b309119412730d7112a1f6644"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/pico-pio-usb/src/usb_tx.pio",
+    "sha256": "802ab5a326108f029a7aa0145750d19bc036243a78c25d4b93567f962721c921"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/CMakeLists.txt",
+    "sha256": "fef6672def30614280baed069e4a4377c613aa6be83bf0468077ae7edbbf1d6e"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/LICENSE",
+    "sha256": "552320d7937c0ef4bde067b2905d6331e3dd9bba1ff726b2d34d8edcdc9dbc76"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/manifest.json",
+    "sha256": "d05eb4e255ee9641b304eb3456c6b0b8bafa0e5a3cb951595aec737b8d1b639e"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/README.md",
+    "sha256": "acc7316f710c91127c89da1572e691776d8fe9f5521979fbdef00b504519b997"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb.c",
+    "sha256": "29a1f890928f85c25beab644f55b2152bec53bb1d0cc12e1893fed45a6d364d6"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb.h",
+    "sha256": "8c1f21d2a81da8acfa4717ca6bb44be9d5e1c5d73285fa2cf6dc7a51a772ade8"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb_configuration.h",
+    "sha256": "6856bbeac5cdcabb66468b881fb8457974891ad58dd2ccfe2ed969c3d735664b"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb_device.c",
+    "sha256": "4298b8d434d2fa3b5c2a8fe698e8ff7f2ff58c32550d7862bbbd30d7421f5a0a"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb_host.c",
+    "sha256": "7220502f99ab2d255b576ffed2b66390388715dc9c3be93c7052a7ffa312e1b3"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/pio_usb_ll.h",
+    "sha256": "b96c4a6d09bb615c48ed2adffbea026461f8b334321fc32b182ec198eec42d98"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/usb_crc.c",
+    "sha256": "a64362222038c41a6a54f5194ad95465a2ab98603c164ab6a5242cf022de09b3"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/usb_crc.h",
+    "sha256": "3d762983af3ea1a7d8b9e32c8524c03c1453336095b20e8a56ef69e9a82b9b33"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/usb_definitions.h",
+    "sha256": "1d043588d52c99711a2b60a4347adfcf8421988783d33a0c73b77190028d89f6"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/usb_rx.pio",
+    "sha256": "ce52be19f93eb73c6754743882cf324aa23a9f748519459a40d70e3f13a59c37"
+  },
+  {
+    "path": "firmware/usb_submcu_host_probe/vendor/upstream-774cbb1/src/usb_tx.pio",
+    "sha256": "802ab5a326108f029a7aa0145750d19bc036243a78c25d4b93567f962721c921"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/i386-win32-tcc.exe",
+    "sha256": "fec8d9e6ff9430f6a58b8dbf3dd5c320501275cd999ebd47cb92021653565bed"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/libtcc.dll",
+    "sha256": "e08569d34baf5c546c9a19c5e6d0b5993f196f41e5eaebb10e54c71b591092bc"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/tcc.exe",
+    "sha256": "e9cb3e89e20a9efead83cc9e6b100314275634c2f705056da71f424ea9b0cdf0"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/doc/tcc-doc.html",
+    "sha256": "d8a97395daffebbebbb4cfb82567878e66b1e9dba275f675fcf0af5ce21ca7f3"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/doc/tcc-win32.txt",
+    "sha256": "659f80c30b6c499e3bf3242f14290efaafcd06a3573b3e2f24fe05033a29dbf3"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/examples/dll.c",
+    "sha256": "9987f002545ef3e8a6127a017684c1d3eca5da614c19732658e7bf75e42fdbf8"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/examples/fib.c",
+    "sha256": "4cc3af8e2ccb0b213bcb1002d950fd2598843d09cbbe81b97adbc98bdf5525d7"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/examples/hello_dll.c",
+    "sha256": "3e1d68de653673794bc6ab7df5215c8e73111f82691e320cfbdf382de7158301"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/examples/hello_win.c",
+    "sha256": "dd82dad8ce14a83c853a7c4553f6f44f9bed7bfd47950836fd7871c419b6fc8c"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/examples/libtcc_test.c",
+    "sha256": "d8ec2d712ba9282bf7233a1cb8cb9b7166a3acf31076f9f4c3536f2841bf1038"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/assert.h",
+    "sha256": "3ab7edec5e55840c35be252bad52236955c3b4f9143810cdb1f09c34510eb8c4"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/conio.h",
+    "sha256": "de7161f85835d98b38fe6a19ef8973dcaf58ec237b1c91cf05ac535b2ff3845f"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/ctype.h",
+    "sha256": "4cfaaa43b3f7414984126e8b1cdf65f9dac0ef68d9a3396be0b8828376a74a6b"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/dir.h",
+    "sha256": "84064b17e501d691c43d47e45b112c2884db467417910b5fa1482b72342badfb"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/direct.h",
+    "sha256": "179c3204312d7cf8032102773629bcb3e5fff792d1d808931cb6619a431d2435"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/dirent.h",
+    "sha256": "88c1f767fdcd6d51b991ee3234792da48c8576f5f8816f17a42344f9c8bbb1c1"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/dos.h",
+    "sha256": "3afea4ae85c68987fe59f40592ac5ea3ef1049b4fb72612bb185358d628e2dec"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/errno.h",
+    "sha256": "7c8494fe57d944773861c4c1cc1f2b46b3111144a24bf505b3d47b32f0ac1e8a"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/excpt.h",
+    "sha256": "0098e51602c94f8a9702f4b776d3630f56eec27ed67b9fc36d9204933b58ac4d"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/fcntl.h",
+    "sha256": "fbd94f945a57165ac897bdbacd2a861b1351e7850fa76752703c0a622e0646fa"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/fenv.h",
+    "sha256": "67a827acf4e09653afb5d18f2ecaa5fcdfb7471d8a5b8197c2f33d06e8462f84"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/float.h",
+    "sha256": "c9baaa478e3ba85897b781f7065b9e144faacc8e81cafa5a642b5d49c78434eb"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/inttypes.h",
+    "sha256": "4194c0408cdba330b7cfa1d2091d72a0cfbf2077ff1feb19f436f3f3aa2adf18"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/io.h",
+    "sha256": "5da97c850e8e2ab608c42947a33411f556f6d75b8264e1e5cf29ca7ba7b96256"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/limits.h",
+    "sha256": "39c0761f0e43d7b936b9b81c85673dd82896ebfa66e9f1b9a19b45f34e4cd52a"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/locale.h",
+    "sha256": "882626fa25dbc1b5903e6fd98cc8516f1e54c4e06945026653f05b38125dff2c"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/malloc.h",
+    "sha256": "7307ff330b8d7954d548e19e45887ed64de36da5bee1fda2cc021f0c1c1892bd"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/math.h",
+    "sha256": "ea41fd69cf8271b4853199ca834e06c9445de1fb0314b72a61ce7d4ea759b0c7"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/mem.h",
+    "sha256": "43956946aefee50e01fdd4d54a6c597418abcb02251f9d7695ed7039fd7a5ff6"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/memory.h",
+    "sha256": "b4341e188913a819fa3bf101078a95ca077780219373f424c39ad86c94e04b6f"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/process.h",
+    "sha256": "6947c954f2af676e66cc38d64b1a165428734000e2e272f883c2d74a85b82020"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/setjmp.h",
+    "sha256": "b6164eb7fae4a12163251492f7f4e56cc50d146ec7a2f5640d86eca4d095046f"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/share.h",
+    "sha256": "6de922c1bd7eedc33308304785c212945064d763eedfb373c09cbbb5cb933dde"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/signal.h",
+    "sha256": "045a031b376733ed7a685bc01709f5281403729ff7c601b913b2aca2fe1493bb"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/stdarg.h",
+    "sha256": "116504a7c3feabbc4551e9db0bec957170647ef2067eb46a4304bcbfddce5a30"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/stdbool.h",
+    "sha256": "5252824225ddc486b0460677f765e4157af5d3ed7acd65b310a4045eafb56af7"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/stddef.h",
+    "sha256": "c91ffaaef5231c6d7e744e0700f1f429c9cfad88a4112fdd5ababb701f3b5a4b"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/stdint.h",
+    "sha256": "33c6c8da7d564b5702af8c6ff45c00a16842ba3ffe3f95f7f6232752f63c5afd"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/stdio.h",
+    "sha256": "749059834143bcd5bdcea13fc863c8b6587a89d6dfc84cd5017a98df190defbd"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/stdlib.h",
+    "sha256": "5bba095a2d22a6bc0670f73bfebba63cfec65f8b7c248e84e36b3d7ede0a4f3c"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/string.h",
+    "sha256": "d5c02c22653784792eeff04cc453467ba22c214d9ace876127eab5fcccbca762"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/tcclib.h",
+    "sha256": "151f3f7c86576bd492d254f840e234d97993c46d4d9a82614d7d0953c00575e1"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/tchar.h",
+    "sha256": "7fe5fde028ff8f69d2bda910664e2c169e7b92c6e7f2cf7915eb72054a9746ff"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/time.h",
+    "sha256": "453793a2d6c6fc772d1cdd60e701fb3d393d752937c1d6b2ca64d5f1cec9fd36"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/vadefs.h",
+    "sha256": "2e6ab359559319a11a80f8f52aa0472cd0b141137f3a1eaa18c40d8827dc51d4"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/values.h",
+    "sha256": "fa3758847b33f59abe99b023be00d8a027c391ecd0580a1fe755497c11e0c723"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/varargs.h",
+    "sha256": "07858857f4eed0a61df94beb1a9d678b53fc3d67a0b0e8936155f85ddbcd1dcc"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/wchar.h",
+    "sha256": "c9bf12e02a2ab0783ed1c66dfe43de43c402b33906cada9b1157502a82c7c3e4"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/wctype.h",
+    "sha256": "e12d9c5bcbe4dfb96ea6c75410ea287917b3c24bff9cd2e716d35e00c1d4906c"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/_mingw.h",
+    "sha256": "ab4be7d34e7fa0e722f0948e0c90ad4d95b8a1ec649c2f186dfa387b57be7833"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/sec_api/conio_s.h",
+    "sha256": "f7375e816739491fbab39531c1d60a77b78ff9a162aba17f817c773bf75f6508"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/sec_api/crtdbg_s.h",
+    "sha256": "03630ee83e7c921446a0790853fcadeb5a308553dd3c4ecddd568cda3167c0f1"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/sec_api/io_s.h",
+    "sha256": "6e02f4ae50d30629af7df34785b6c32642b12d94addd56606f6fc4ab668250ff"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/sec_api/mbstring_s.h",
+    "sha256": "d962ab8070958953f48b24c9ea068b345b158237826fb71b9a76d36cf2e8a32b"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/sec_api/search_s.h",
+    "sha256": "96174e09f1c573c7faea85a6d568225a1b946e133c6c04a7bd6aa865c58896a2"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/sec_api/stdio_s.h",
+    "sha256": "5107bed740c6274ffc767ad42ded6ce5a8f51cb0c73239d04d5a647d62edf2f1"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/sec_api/stdlib_s.h",
+    "sha256": "8650e34be241c7d837433126878eb6a30ee71c0b759c23671fd8f0715c7cde65"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/sec_api/stralign_s.h",
+    "sha256": "b23f0cf79d5455e232d92792e2b2be38125a02808bc005049367bab68da1300b"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/sec_api/string_s.h",
+    "sha256": "eef32fb505b98a3610923e8ddb3de724c55b44389d25cef7cf50ee3cd14f5d68"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/sec_api/tchar_s.h",
+    "sha256": "a5318cceb241962769169c32a3ce5bfb9a075a52edbac31aad33b0d7b897b544"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/sec_api/time_s.h",
+    "sha256": "9ae9cb7a3164ad0093e3887b0ca09bb67498da51bb44e9be500b60e72a385dc0"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/sec_api/wchar_s.h",
+    "sha256": "5a470ac358b2d951202182f9ec1f945331c23a8d79629ad4edb08b7d73cfaee4"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/sec_api/sys/timeb_s.h",
+    "sha256": "d153417ec64eb7b1504749bca6477efd51b4b22de670518f4fdc2701080145c0"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/sys/fcntl.h",
+    "sha256": "2b4f660ffd8994afa0387407051e3ca7ecc8fe44beb2add2d431cd52ce8ad9c4"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/sys/file.h",
+    "sha256": "b6e779c53140c117bc36bd335c64bfcb13ae4c2c486b94783b32149a6eb2d320"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/sys/locking.h",
+    "sha256": "29786145e9af34a1f96e7368855b19e8879fc80d35a172d9ba97d3c7fc2f6311"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/sys/stat.h",
+    "sha256": "4dc126ab4b3177da85e40ed56a7d4516105e436a4624272992816b23e03915b5"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/sys/time.h",
+    "sha256": "518741f286545434df676572e53bf8553b0496a7138942dc6b20ff252b4293e4"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/sys/timeb.h",
+    "sha256": "ef43f9f51660ab8282707f7169cc3d977878e623743d23ec565663fe2b4e9782"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/sys/types.h",
+    "sha256": "f1c3f9e5c811a63bebae5229042c09cb5e057f4117fd31b45aacbb4c3a626df8"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/sys/unistd.h",
+    "sha256": "1f595a85caeeef7385a0bda94af51896b214ee26056484af50353e9393de1929"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/sys/utime.h",
+    "sha256": "524312e3e8a325f7d5afc21ddb8fcbceb85d451175e07ef1beadb7f82fa368b3"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/tcc/tcc_libm.h",
+    "sha256": "758e0585edfbce44bf27e0bb44d9b22af53b86c9c265e4303df9b270194ed4ff"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/winapi/basetsd.h",
+    "sha256": "5c9cbaa16abf57400ed31b49aab7ee015788dbe7d3b58f3d53c86db3807dd6f0"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/winapi/basetyps.h",
+    "sha256": "34842ee3389cb13a72a2b87ec930aadbffce8906eb31480180cff541c7f44134"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/winapi/guiddef.h",
+    "sha256": "7db1b1fe46513f578a3c777c3ce300d8403d31fbfb6d00eacff93286d2ed1293"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/winapi/poppack.h",
+    "sha256": "81c951e1fb87aa8f6e8871a073277f1cd1ccb9b66f6efa92aff35bcd00a60726"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/winapi/pshpack1.h",
+    "sha256": "8eb67dd233d5a387d6dc1814cb6eb6c6de9a123438faefca7b442691caf23049"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/winapi/pshpack2.h",
+    "sha256": "d459cbd546929fd44980d32c1680a8f176d717ce9df162f5c5c443dfdccc9e42"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/winapi/pshpack4.h",
+    "sha256": "cd3ba1258a5dd9c714879d3e499b021c85ee9827c06bac2fc2c1e677b5909531"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/winapi/pshpack8.h",
+    "sha256": "32fe7b5ff2387c916ad134ef5b5b0ac67447da0e0dccf405c31562aac718d6d8"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/winapi/winbase.h",
+    "sha256": "47effba4d4bb7dfbe373f1156285a170042fe1a3552bcbbee460e5db68e1ff2d"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/winapi/wincon.h",
+    "sha256": "c965b8839e100e9aacad333b373218f962a15840583231f968076441e781538b"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/winapi/windef.h",
+    "sha256": "137e9a43a136e4ae19b3a4c844023c6a1611b23685000364f6be3143db1a4c75"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/winapi/windows.h",
+    "sha256": "3b0d80e4b27e099c8af543d6d9cca295c68e115a0fba7cd79cc0e76d1c3a5c11"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/winapi/winerror.h",
+    "sha256": "590134000b1b5c4fb7afbcc54a445a42228d74164a9e8b24434d1a993f76852e"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/winapi/wingdi.h",
+    "sha256": "df5937ac1805b27abba03277d2c34caee8cb4387edb894adcd73e6172a9fbd94"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/winapi/winnt.h",
+    "sha256": "b78944bdba18b314bc4a20d581dd0858fd8b775a492edbea2d1a7c2afc418e1b"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/winapi/winreg.h",
+    "sha256": "6dbb969dc21e90d9044dabcd190268c1bb33e445862ce2a4a536e9a7134fa4eb"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/winapi/winuser.h",
+    "sha256": "4356bfcdf5209c4ec58de486e2173ce4b17e0ce75a422b226fdddd18597c9905"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/include/winapi/winver.h",
+    "sha256": "7d846678ec2a8c70f86308cf6be585d760924c620dfcfb4b048f60d88577b69d"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/lib/gdi32.def",
+    "sha256": "35f18d006b6841a3ae06e85e1b49afe00aa58a7bd89bd68f35b4b270250fe740"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/lib/kernel32.def",
+    "sha256": "6a79364250adb300f8e124a11c85fed2fa9de57408eabd1ebbb1cedcfb33b8ce"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/lib/libtcc1-32.a",
+    "sha256": "a9be65d7ac4c6584969febe869fedd893ded66ddfa9a56df7744bf0da78c2ae1"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/lib/libtcc1-64.a",
+    "sha256": "86e592aa356e3f5159700a3e16aa7992204d545961b27ea8cb626fcb34b1594b"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/lib/msvcrt.def",
+    "sha256": "a01dc9294574204e3bc3a47b6ca1449c895f79ff9215e582e2383a83e61483b8"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/lib/user32.def",
+    "sha256": "11c628872c83826cfd7cb068391fafb332de276624054a0d1af4a7b97ae4ba6d"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/libtcc/libtcc.def",
+    "sha256": "52d0826f409aea5d95bbb37ece66bf585d540e7e05141276274e7230902e34f7"
+  },
+  {
+    "path": "tools/usb_submcu/host-test-tcc/tcc/libtcc/libtcc.h",
+    "sha256": "1ef8ea92c3a88955d290a95af4966be3f3cb322ea46e44e002b085bd395acf33"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/CMakeLists.txt",
+    "sha256": "1ff83a4171f3558509edc76ce754f75caf8f5821518299458608e589ce257337"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/tinyusb.mk",
+    "sha256": "55f1574b7f81393fd0984cc966308bbb8dfec6f068f559e4813929070dfc895a"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/tusb.c",
+    "sha256": "fdb77970d8833e41862934370c3fd08f388e0f2495fc702142a83ad4d5ee13be"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/tusb.h",
+    "sha256": "7f620b2c823197316fac91606200f5b9278f2c34af36833dd86103e7c26575d0"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/tusb_option.h",
+    "sha256": "7a100a8acfc6c75f6ebf8d925d6713d38ad08e760db78b846e65a81d3ebfad79"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/audio/audio.h",
+    "sha256": "b870d499f5bf1efda2336a854bfb7b78003546422cb50bfcc2d3cf40b12c50f4"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/audio/audio_device.c",
+    "sha256": "413137c1cf3be7d63f675f187bfff70b5ee0c4dc856889f58498fcdf21800613"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/audio/audio_device.h",
+    "sha256": "f5ebfe55a141e9048fcbf751d69f7f6dc508569cbf69d2fb0a27f5a79158ccd3"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/bth/bth_device.c",
+    "sha256": "1d120060c94bd641fe5b72c3b41df8c3a34ece896e033bdf9242d352ad765134"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/bth/bth_device.h",
+    "sha256": "287520b98f2272b24dc28bb5f1a13e55581a30fe80759d04a7efe554e40dfb68"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/cdc/cdc.h",
+    "sha256": "73b361175a2a558bae2f801d6a3e5d53c2f6b04a40d9581d662672b27d86754c"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/cdc/cdc_device.c",
+    "sha256": "0ea559f19ca88e039e088f1b365ae3fb5d76a9841ee98b490edf77170d7990c8"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/cdc/cdc_device.h",
+    "sha256": "b544fdb8127b5033a58030380b3efa9b2c6a059387ec34c25403b296953d01e6"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/cdc/cdc_host.c",
+    "sha256": "9ff2f87befbaae485114b394b46a915c1f1c7c9fe1ce5b9a510d7c7ecefac886"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/cdc/cdc_host.h",
+    "sha256": "4324c1edd7ee77c4ef6f4d47419542ce8836b3adfc3559bbba6615db362413f1"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/cdc/cdc_rndis.h",
+    "sha256": "3f62f2156a1f957204a7cf2cf4a6c3a98e8eb83f2eff3cc957931b000669c938"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/cdc/cdc_rndis_host.c",
+    "sha256": "3911d5ca827da43aa7105b587d5c8c6ffa0f8c190a9d30cfde7f0677c1e2bf71"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/cdc/cdc_rndis_host.h",
+    "sha256": "f9463224576fc39edfcc59e5027759d333ce7dda4479e1b1b8d43d2c5ec40830"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/cdc/serial/ch34x.h",
+    "sha256": "ee9a1f28d5f6e3abbffc42cf6e7b5c89fcc11bd673fd3c2718ba3a4148db3966"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/cdc/serial/cp210x.h",
+    "sha256": "471eff4a177e1943a476eb72de36bfc41ec725e33a00f70967e4457dc0bdbeb5"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/cdc/serial/ftdi_sio.h",
+    "sha256": "499673ed570e2442a33f8fa7a129ae3a326327890d651bc77db75cb9f5be29da"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/dfu/dfu.h",
+    "sha256": "a8dc317b043d0def9eb16d009c65ed458ac976a08796025c4d2e3b117094b8c7"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/dfu/dfu_device.c",
+    "sha256": "57f98ec846faac7d8ec16f721d5df6866175f6e7f8b90a52152cffc1e6f2b617"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/dfu/dfu_device.h",
+    "sha256": "ff0e0604b14e4b8a229ddc1a436c088bc4f61ebb503a2efb74a98b72047da68c"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/dfu/dfu_rt_device.c",
+    "sha256": "378bbb45b8b835b60db796add541b783dfb14456d8813a6d077052f284c40232"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/dfu/dfu_rt_device.h",
+    "sha256": "4422c00c8f0f453857fba9ed3b75358ae5b03ebec7e26014c968e2a47ed49de2"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/hid/hid.h",
+    "sha256": "2b7e4def299d047ecc03661fb20a7fa1350fac8e0877e7290caaf82d99963578"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/hid/hid_device.c",
+    "sha256": "d722635badd46309903dcc4ec5ac0ef581853943d6bb1535885ed84c1140afa7"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/hid/hid_device.h",
+    "sha256": "9dd1392bb1816e5d8413f17810b033cf554023ff387bc800ccf6134ddef71756"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/hid/hid_host.c",
+    "sha256": "30b56e8f9ee9503940b6023ce2cb556e572779f72d26b0601b47e0fc5b9add4c"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/hid/hid_host.h",
+    "sha256": "2f72778e17bcd0e3b3eb744bd4f363744e122dbd466bf2025c47d731e23e5dc9"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/midi/midi.h",
+    "sha256": "2f7b6c7fccb3d8d9b6175b3986b446f045e480631e010c86d6774477faeea223"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/midi/midi_device.c",
+    "sha256": "f5f2d8e9ec0fabe534de01f51b3e7eb2c2a1dcb121d50c2694b92525d0b4f5a1"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/midi/midi_device.h",
+    "sha256": "b11d1f69ccf7a9973d6b5dfd6892365ef6209603b822f793d258e9c42f5c6497"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/msc/msc.h",
+    "sha256": "3d959e4e6af1d3013d99ece172d0edf2847dee1cf18efab703098f5371b5c1e9"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/msc/msc_device.c",
+    "sha256": "408250f8159f4885e8d0b15b780a4fbbd16df3edef21ad92e56987e8024d4b07"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/msc/msc_device.h",
+    "sha256": "fbcb69a8329aa0e9a147aebec8b8a17ea84b32a3e2a8be15cfd44ddcd6c23305"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/msc/msc_host.c",
+    "sha256": "7cac44b79d24b5bb365d72861cb49179ef9187f9a4aefa7aa854d856369f7708"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/msc/msc_host.h",
+    "sha256": "f675a3abd9703681f1d7c546bcce8f7e1761637964b0eb961ff849d46974d17a"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/net/ecm_rndis_device.c",
+    "sha256": "5a63daee19f5b41f921d6cdfcccdc68691f427552747a7993f1d0e7a65849a38"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/net/ncm.h",
+    "sha256": "4e1f73ae930b03ca77a8fbf64060df316e17b9e60e0af862e1a453118bc2790e"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/net/ncm_device.c",
+    "sha256": "04fcd71cdc9fea4e949cc45d7688acf2c5b2e96b374aef8069b234e80aee3d64"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/net/net_device.h",
+    "sha256": "ad805988c137aa3b2fcd2d7b9d72b52dea1b55aa5f9c4e419ddb1fc6b1a219b3"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/usbtmc/usbtmc.h",
+    "sha256": "29de57a6bdc55c5a979889e07ec1e4230b2aa8322c792c9ef1654ad71237c3e8"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/usbtmc/usbtmc_device.c",
+    "sha256": "cb31167a879a114298dc292f140feee7884f8f4db9ebd380a4a2e4821879c282"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/usbtmc/usbtmc_device.h",
+    "sha256": "3401a6cb9a0b8fca56113168cedb2b3b509359ef4882a8a0b4ab109c71c42db4"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/vendor/vendor_device.c",
+    "sha256": "dcbc5406b59508e70e264f98c9e784b621517592c7d4e2a29445532831ffd579"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/vendor/vendor_device.h",
+    "sha256": "d52bbae72c1f5af942dbe42664ac17129ab1649a9cfd1e309a51dfa41918a88c"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/vendor/vendor_host.c",
+    "sha256": "502b5726eaff512f1bfeb2502ab3b935f94b41cb8317e3f4b7fbd499707834a7"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/vendor/vendor_host.h",
+    "sha256": "1170ba73d1d6f1842038f60aa3af39e5495306bef2e8e8e55e6f1a18b1757fed"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/video/video.h",
+    "sha256": "c88f2559188c3a9f36f66e34f693b743bfac9e76365f4a5da014d4dba908fd3f"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/video/video_device.c",
+    "sha256": "2edbce7f7f469a09cec40e55fd0f7ffec23e808b836a06617a6ea0e798bf746c"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/class/video/video_device.h",
+    "sha256": "9ffc46d12ec8adbddbbf94bffabc2a864f8e2206f3e2ba7110024fb0148abc9e"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/common/tusb_common.h",
+    "sha256": "b9031dccb7436a69e89fb2a705f7c9ba364bc324dfaf883d72e49902d1fcac56"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/common/tusb_compiler.h",
+    "sha256": "49603a56ca07d7d5c4eb10bffa18c374e804db7d0922c9532272c7f9d1d4a3d3"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/common/tusb_debug.h",
+    "sha256": "1230a6c412e3ba4d566b4f2cb3694731f6ed4cd392e81ebf81ed31b5b023ffd9"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/common/tusb_fifo.c",
+    "sha256": "4014db5fcbad7fcd26a682b079ce0c0c5fb9683ee7623bcec8b6fd214d4362b8"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/common/tusb_fifo.h",
+    "sha256": "148c4335b3b0d13ced724802b892fa7b9f01259aee36320801431876633ccdc6"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/common/tusb_mcu.h",
+    "sha256": "7514cfaa4176b5d24535221faece3005d740cf29fae89321bfb2819d316e9264"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/common/tusb_private.h",
+    "sha256": "546c1f0815d9d59055c22ca4f175413d3f98cf3232de4111009afb6f39882363"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/common/tusb_types.h",
+    "sha256": "e4589bc54c5e1ec231dff47f8b9d3a2cae2ca7b930b1a212645e11a8424a0373"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/common/tusb_verify.h",
+    "sha256": "f32f4fa9df8f1a0b421ff3041b12ce32329643be6911277f4364cff8d6533f56"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/device/dcd.h",
+    "sha256": "f462f1d9c41d04519ba3fd993c1b0c74006726f52b778f5caef5a1ded765d194"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/device/usbd.c",
+    "sha256": "d198d57e626db62c2ac42fe9c26c815403984d92cedecd5414a9b38d3836a95d"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/device/usbd.h",
+    "sha256": "29b1056a43df0420408b1145952df54c368981cab754d49c3d2f5f1e4c3ecb19"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/device/usbd_control.c",
+    "sha256": "e77a97b7d53d67f228666c080c3dea6267d0ebe0414586a9897c43ff1c95c9fd"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/device/usbd_pvt.h",
+    "sha256": "0387df37ef39812e9d02f5955196a9d6b8026085efc7bed4c4682961efef72b7"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/host/hcd.h",
+    "sha256": "4c6fe56c9d17d3805af5d0c7f16b141be45f58017b1fc8e9fd780e4e6af0fe4f"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/host/hub.c",
+    "sha256": "4b80ace4ed0aacee91316c5f7b617c15ddb9b956a25258178aed9475c6d61713"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/host/hub.h",
+    "sha256": "0e0a164f8f660b2c360d69c4f175cd74fa368c68b91cc0e77cdec44fc0d30e1a"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/host/usbh.c",
+    "sha256": "79403ed03e1e60f0bfda8708096b56b6ec313d3a237e62d1e210f4ef571963d7"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/host/usbh.h",
+    "sha256": "38b767a8e0e0665a9afbdcff87182cd26b4ecae128bb43380a094f7cc0a18619"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/host/usbh_pvt.h",
+    "sha256": "64ec8112fba5d3b769395e91f8227ff273537c12c65fe55e592d6a6902b15a5b"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/osal/osal.h",
+    "sha256": "331ea9d4e8233f710939adb3276417d30a5790945c0a2dbc8a9c21a5c3e3348a"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/osal/osal_freertos.h",
+    "sha256": "578fcb7eb15a43ed3d3a35848834d9e0a97fe121548d25af98190310e08ae85f"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/osal/osal_mynewt.h",
+    "sha256": "05453b5d359f48e79996066c7f998f3f52646d2cf4d338302d50a469a92b41ca"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/osal/osal_none.h",
+    "sha256": "c0f24a186f2a70c1e93c5980c7909497f0868699bc23d17ee2c59d2120702824"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/osal/osal_pico.h",
+    "sha256": "8b38d96509fd252c6e0d053cad1a0d1807b9a324a7dc9f692d33b7dbcd70444a"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/osal/osal_rtthread.h",
+    "sha256": "c9348be8da62350b1f8e0d4e4dd71af614c401a824a7f5e592e5e8f2e06209c4"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/osal/osal_rtx4.h",
+    "sha256": "86612a170d58c498c001facfe8baf4ee5ec84e10afcd021de2522f3c6866877b"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/analog/max3421/hcd_max3421.c",
+    "sha256": "b1b084e6ada037285806e2c29ed0da5266272ed3baa2752553c28028a4558169"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/bridgetek/ft9xx/dcd_ft9xx.c",
+    "sha256": "32e1b0edac62a2d6818a3a886b63c2cc37d7ba3fd846464bde8e5a518a9de58e"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/chipidea/ci_fs/ci_fs_kinetis.h",
+    "sha256": "062d70b7f7a3eea87a52653ba68d24fee25a424ad4feeffa89272c810eb16d9e"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/chipidea/ci_fs/ci_fs_mcx.h",
+    "sha256": "4634af9934275b9a6e1d3eb05e103dce210e089961cc72e316d699e104a58014"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/chipidea/ci_fs/ci_fs_type.h",
+    "sha256": "d939e41d0b7111aa1ec43f4d5d7de1730591c61337c985bf4c43e5cb85b41fef"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/chipidea/ci_fs/dcd_ci_fs.c",
+    "sha256": "973e3bb9305ed1f0e602b65f658817129ba3d8aad32da5d33712f55092e7dc90"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/chipidea/ci_hs/ci_hs_imxrt.h",
+    "sha256": "377a244cf2aa3b439f9ab21a7ee384c3e45630104bd5d7c037b1a9ddb47d8d21"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/chipidea/ci_hs/ci_hs_lpc18_43.h",
+    "sha256": "2ca9b5a8f83edabda0442eb0a5f32f37d5e87849eca6d0629cddd0f90ebf6cf2"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/chipidea/ci_hs/ci_hs_mcx.h",
+    "sha256": "4b9b4aa477afbc0623d484a162c3060ddbdcfa514456f3290e73e2d07691d580"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/chipidea/ci_hs/ci_hs_type.h",
+    "sha256": "7a4f4dbff39843cf64bde8e1564b5c44b3dc7cfc85ef8ff5179f0861b1754835"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/chipidea/ci_hs/dcd_ci_hs.c",
+    "sha256": "108158d99d5556d3c93486f9ce7bd026c4f7eec573dab919d46e58876e0bec06"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/chipidea/ci_hs/hcd_ci_hs.c",
+    "sha256": "e0fe4e3ede727bb23b9750b848d8787822318d7f2fdcad385f78e11bd070d080"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/dialog/da146xx/dcd_da146xx.c",
+    "sha256": "c0d8d44380c09279ebb5fb5d999fdf74fb62c7fab07fc8bc8bcbde62f355534b"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/ehci/ehci.c",
+    "sha256": "66ce7a3adb6898b355599fdd72d0644b9d303d59efbb41c1d8a1fb2db108f620"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/ehci/ehci.h",
+    "sha256": "a93ba62b59254b7bb36896b320cc69041a74f600213194f73d574eb8a1ee89e4"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/ehci/ehci_api.h",
+    "sha256": "727db6678e29417d73d4cb84a0c4d5a5cdb4c7c05af667eded6da938bd6cd06c"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/espressif/esp32sx/dcd_esp32sx.c",
+    "sha256": "787422f386f9855525eea94719d17840b70e03b8a89ac6639d0894568b57dd19"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/mentor/musb/dcd_musb.c",
+    "sha256": "ff8d81886cee26f250aeaaa9f42a52e79f53ab28f31d2a905b774fa74e631db1"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/mentor/musb/hcd_musb.c",
+    "sha256": "b18d352c1e525c9214c1e37b723b0be0a6e04946db7a5e6128bf5f6c07966072"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/mentor/musb/musb_max32.h",
+    "sha256": "23aface59918c44d344e772b4e285bef75f1fb824573ea17c72c9b999d0848e0"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/mentor/musb/musb_ti.h",
+    "sha256": "9efd0cc027d89b57e577655ba60ac36f0f1290f94247a5d92a9f4689f3ba1dea"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/mentor/musb/musb_type.h",
+    "sha256": "1e497730c939dc462a861ecfb7ceaf088c3f73fa79f3162ae714cb9c6b76297e"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/microchip/pic/dcd_pic.c",
+    "sha256": "22a61fd6fdb4f391aa13104dcae9bd9e9be556d18c18f236635e38541077d116"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/microchip/pic32mz/dcd_pic32mz.c",
+    "sha256": "f5daa740d088fc7718fabf4abf5f3715762a90504cd6a68c86eee834594349ac"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/microchip/pic32mz/usbhs_registers.h",
+    "sha256": "1379f0126b3e12bca0678eced1061c76faf9a408a9ac7979381f6d1a4b4c745e"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/microchip/samd/dcd_samd.c",
+    "sha256": "633d2561ae2d3987439d93cbdfd6813f28b53c5cb314044df000c0ed108e57f6"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/microchip/samg/dcd_samg.c",
+    "sha256": "383bc8710c9189d1e58ae60b59183b08ff2ee6cc04e1fc4b19da860542610555"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/microchip/samx7x/common_usb_regs.h",
+    "sha256": "e256cbcadc5351b810bd6d6dcf877e05d20025d74c30d7a7fd3c41ea3f31b371"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/microchip/samx7x/dcd_samx7x.c",
+    "sha256": "c230e1f1e6e0bd85dc537a4aeadeeda74760ec8e899fafa7de74797d8b5563ed"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/mindmotion/mm32/dcd_mm32f327x_otg.c",
+    "sha256": "525a542fd86d0a349330fdb3cf486810ecd679bbc0d3bd43308301e412454ba1"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/nordic/nrf5x/dcd_nrf5x.c",
+    "sha256": "4fbcaa62008d885c51ce912405cf17c13855a47adfaf74f80ff6384ecd28e305"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/nuvoton/nuc120/dcd_nuc120.c",
+    "sha256": "60660603ecf4f5695f0cc55212815ccd8bd86f9dac1127d95f1aa60cb90f195c"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/nuvoton/nuc121/dcd_nuc121.c",
+    "sha256": "83f900dc946e9202b788c80b3bfeff4329d9a0106a1b7477745df0df06cd6bbb"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/nuvoton/nuc505/dcd_nuc505.c",
+    "sha256": "776af8588e0d32525128ffb582beb22844e00425ec0385e80172d9a1e759682e"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/nxp/khci/dcd_khci.c",
+    "sha256": "e8e3f57a17dd17083cea57f43ebc8a8ebee37d82471d5a05ad90686ac9875fe1"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/nxp/khci/hcd_khci.c",
+    "sha256": "5b20a9bc8033d66c1e9490fa7fc8192d5c7220b807db792175b70ea3d0441dcc"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/nxp/lpc17_40/dcd_lpc17_40.c",
+    "sha256": "6a501663a188fa38304e69e2afe5f01df6dae13e3f4756f87681d59367f6625b"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/nxp/lpc17_40/dcd_lpc17_40.h",
+    "sha256": "6d57ae0a9799790b48090118a64323fff4922a49e9e799f78d0e8a0ee7b73e6d"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/nxp/lpc17_40/hcd_lpc17_40.c",
+    "sha256": "c97ffbcd289c9cb13493591f5fd76539cac59af2fa5919f308f0bfd30c5a979e"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/nxp/lpc_ip3511/dcd_lpc_ip3511.c",
+    "sha256": "638eb0691a309982d0d0377d5dbe63f2a46b04288e08e66b18f6d1893f31e379"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/ohci/ohci.c",
+    "sha256": "ff6a65e7190c4daef908bb7ba98dd650346cd4a0d3fb80273877c649d3eb1381"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/ohci/ohci.h",
+    "sha256": "b6143f1c2e89554706ecdded8f9ffd4b140e9b07182ea0223e9cbc710186472d"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/raspberrypi/pio_usb/dcd_pio_usb.c",
+    "sha256": "99e3f996879df07c9ce566a9413129ba5e3240274ef5acbf59e9c68e67f2ad1b"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/raspberrypi/pio_usb/hcd_pio_usb.c",
+    "sha256": "e4b6982c2fcf4a92f2cf6f0123bf97129102bf3fb95f87777c93e6b823ce7f9c"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/raspberrypi/rp2040/dcd_rp2040.c",
+    "sha256": "e25dd235086552943a43a68bed881bdec6274d8212a21c0755334a612f6327ad"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/raspberrypi/rp2040/hcd_rp2040.c",
+    "sha256": "223006fd3f11f2f692ec2a23f683d89d13b2cfed9f00dc1c83459fb3736185e9"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/raspberrypi/rp2040/rp2040_usb.c",
+    "sha256": "248e1f01bfffeaa1261f9226a64cc4a69a2d0de7498de7915b66e968fc6409f2"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/raspberrypi/rp2040/rp2040_usb.h",
+    "sha256": "5f215d092223581d9de4dd0542aa4cc587d280b7cc85978571621cfb54125524"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/renesas/rusb2/dcd_rusb2.c",
+    "sha256": "7bc2ae1f586fd62e4e4c941073ad71fab27dae69d184eabaa50c175c70eff002"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/renesas/rusb2/hcd_rusb2.c",
+    "sha256": "4e1dbe245eb3c3352497a537879403b5e2ba4c40aa8acecae61bd67008b955dd"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/renesas/rusb2/rusb2_common.c",
+    "sha256": "abff7436ef4d12c00ab2c9da91391840409e9d6bb618cbe0ab0f6d73ad0fb74d"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/renesas/rusb2/rusb2_ra.h",
+    "sha256": "0b8694f8951aa357dc9c0fa7aeaf4afb058664a74974f26cea45e8ea1258781d"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/renesas/rusb2/rusb2_rx.h",
+    "sha256": "43ad78604662203cef48db5e771e99e79ca63e255c21cf2e029807b6c0d3a971"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/renesas/rusb2/rusb2_type.h",
+    "sha256": "5685e5a9c917d498b39c4515175c56b3a6e8f6baccb4da56c45b1493a7d2eef9"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/sony/cxd56/dcd_cxd56.c",
+    "sha256": "7df95bd3e9ec74f9a389705c6ba6fe2271284ea8f1a6fe6a1e956e3283e2454a"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/st/stm32_fsdev/dcd_stm32_fsdev.c",
+    "sha256": "d12ef261f7ecdc94bad8a62e35b89ac9d3cc95082be7eb2f8e7b81e757f174ab"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/st/stm32_fsdev/fsdev_ch32.h",
+    "sha256": "f180a47ee0cc67fb1a9a72857633a41dac5f48dfa39bedf3af4e8b3695ef5b75"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/st/stm32_fsdev/fsdev_stm32.h",
+    "sha256": "ef2f013138ee12d1330db3ac9692a63cc5c26e2e801300892d4aaa37997dc6cc"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/st/stm32_fsdev/fsdev_type.h",
+    "sha256": "6bacc3176eb60b3851965464d3a721006c01941f36a8aa9888d4203a3eb3d62b"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/st/typec/typec_stm32.c",
+    "sha256": "325d3a06ac21c8887e19d246e63d0860fae4b1bb8ce37fb793ed689f445a1c8f"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/sunxi/dcd_sunxi_musb.c",
+    "sha256": "aea7441743d0ef7abe4390504fc63737cded3b3d1fe713aafffc4d6c0a5833bb"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/sunxi/musb_def.h",
+    "sha256": "68a06c7f82632db7a7d19672be49fe3ad26cca0d6f3f3af36e3e25571cbc985f"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/synopsys/dwc2/dcd_dwc2.c",
+    "sha256": "f6a3ed42dd71fbe1f82eba36f2fc76d3e8ef1a0e64ddce6253667888b8ff1703"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/synopsys/dwc2/dwc2_bcm.h",
+    "sha256": "2cf4fdcb754b1f9b97f0e1507a943fdf48c485f7609b0694699cca8111c86f51"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/synopsys/dwc2/dwc2_common.c",
+    "sha256": "9f259fafb6b020f5bef336a543533e5e0f677346051473a30e94ccb071bb229e"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/synopsys/dwc2/dwc2_common.h",
+    "sha256": "90ff70749e32b906d6eefaca34873b6517b49f15c88ca6bd6168a4a531e6f9a5"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/synopsys/dwc2/dwc2_efm32.h",
+    "sha256": "3d030dd516e1646267328e986ea02ea5f60f1a688a9a608bdfb46ff7c5bd170d"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/synopsys/dwc2/dwc2_esp32.h",
+    "sha256": "ba1220943a2d6eae092cc3d73050513fac018196049bd748020546eae5e36809"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/synopsys/dwc2/dwc2_gd32.h",
+    "sha256": "9ec578416c35a5ba3ed7f0ee9ecab5c8a81ae7e73c6db0f9768fe02f0f4de012"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/synopsys/dwc2/dwc2_info.md",
+    "sha256": "40d9144cf1ff8c0a4a6c2f17cf1fd296ae8059731d4c17ef8f122fbf210e415d"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/synopsys/dwc2/dwc2_info.py",
+    "sha256": "68fc3c4e5d6f64cd6a73d1355dc69128810626a4f6b84073bfb097ba5afebcee"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/synopsys/dwc2/dwc2_stm32.h",
+    "sha256": "3cd94d630e0d4b1a1d1365f15a753da6bda7663e92b89de3b61ed5fa45b0577c"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/synopsys/dwc2/dwc2_type.h",
+    "sha256": "b511380560c3c933af107700d9aab246e279bd800b3ab0ef7ac7da3e49d5d31f"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/synopsys/dwc2/dwc2_xmc.h",
+    "sha256": "0138e80f9e2419f43686e1ac5cac5ffad13893d768c578fa95e3c717d493342f"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/synopsys/dwc2/hcd_dwc2.c",
+    "sha256": "397e07fd34cfd506c18bf74fb239c061dcb30fc7d4f23c6188ff56c6c4977442"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/template/dcd_template.c",
+    "sha256": "a9ee3b4c5f4793afe0bb149a4467341b23926e345063f0097189ab4f5c82542c"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/template/hcd_template.c",
+    "sha256": "624e0a6740a753eb79e66ef60b74347a91618756303e9ba51788d213e480616c"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/ti/msp430x5xx/dcd_msp430x5xx.c",
+    "sha256": "7651dde69b1a1f8399c8089ed268239226383d6b4e9ccd4d3e6ee55a60517159"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/valentyusb/eptri/dcd_eptri.c",
+    "sha256": "857823f1d498f1c716311b9312f47f172fd45639dc6cdf7d297cd29bea200eb8"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/valentyusb/eptri/dcd_eptri.h",
+    "sha256": "876c905fbef684b5ee98bce44703c21189c36f3882d275f4935bc4fdbd3ea7ef"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/wch/ch32_usbfs_reg.h",
+    "sha256": "937f69fe800bfb1bebe602459c21813f2c9201312ec1e6fa7da5e81fe1bc8af8"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/wch/ch32_usbhs_reg.h",
+    "sha256": "207f8b9678f5b1eb4ca1cba81b2a872a54c02c418d2b27efedf2f8dbfaeb7ba5"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/wch/dcd_ch32_usbfs.c",
+    "sha256": "59a82d6f447d92974caa408b127963e4d468982609d7b9858a4a3e9d31f8cbc3"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/portable/wch/dcd_ch32_usbhs.c",
+    "sha256": "8f8b16e6ecf6dacc45aeeffda399c6e150844c38a5ed53e3be4229830572f012"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/typec/pd_types.h",
+    "sha256": "937f84b3b6e44d155ac946738e201a2ffda1e5c22ab156ade3c5477a74571efb"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/typec/tcd.h",
+    "sha256": "6543dec31c7908d6beb0643f0ae3dbc9f74980a498d365164f291c4b6de5fbd9"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/typec/usbc.c",
+    "sha256": "4d89a132e70ac3c1ea353aa78e1341ae05a1d034dc2a2faf0a0dc058b81672aa"
+  },
+  {
+    "path": "tools/usb_submcu/pico-sdk-2.2.0/lib/tinyusb/src/typec/usbc.h",
+    "sha256": "865900a78cbf078791c9067cdfdba11dd57c07dfda9144ab6e1d06eea8fc2746"
+  },
+  {
+    "path": "calibration_limits.py",
+    "sha256": "007560072291adbdb94c4f9536fd7720b522ef2c13d7f657681829818f1cc5e6"
+  },
+  {
+    "path": "manufacturing_parameters.py",
+    "sha256": "8ed832160e8b47927a555556f41dfb13f2b4159153dc8e09359c8ef377e34644"
+  },
+  {
+    "path": "docs/USB_SubMCU_Host_Preparation_20261111/DMM_CDC_Preparation_20261114/Relay_Development_20261120_Rev0/Link_Implementation_Rev0/rp2_v1_27_0.py",
+    "sha256": "095e1e4e44f02510bebd53e7e485a7368d726ced869e593985abfa08bc659f1b"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/apply_parent_ss.py",
+    "sha256": "1bf904e8500bbc32f4f6b1336ecb1829c1370c0ffbc28651078cb06294687d31"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/audit_ss_records.py",
+    "sha256": "ad17fefafd7739b792f978a0a9648ee6a90c289c6f3ad1161da4650ae04e2dbf"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/capture_and_inspect.py",
+    "sha256": "b824cfd1fad028e91cec914a5a922b1c84f22f58072340d8d874d6662797108a"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/capture_parent.py",
+    "sha256": "bab7c22224d268246cf26c9ea96d87edd4a3db83f799b31e154fdee5a950d5f7"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/deploy_revision_period.py",
+    "sha256": "28bea65de05d41b9569e4ca2c2348e1e5e724dc544eb778144d48c9f59d48eb9"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/export_ss_hil_csv.py",
+    "sha256": "1b1dbfb2a29873616c78ecf29d75df4a441b49206376581283d303dd44cdddce"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/generate_normal_samples.py",
+    "sha256": "817b94cbffd84e70b329d2016e1237b19ac106cc824d10686d7f99b5e2788407"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/inspect_startup.py",
+    "sha256": "c5bc05cce355ed7245b747090e899a81ed9594fd5f38b69ba68b5ed95a95d0c1"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/package_revision_period.py",
+    "sha256": "b893204ede6a38289101d3efea761bf1a96029fda03ebb9641fc2635c914a8e0"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/prepare_parent_ss.py",
+    "sha256": "87c9d58d4149c8c1e5c9c54785602d683b833652e165e25470a81ad4f122a00b"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/prepare_revision_period.py",
+    "sha256": "068ded192925e3afcf6dbb172381fa77d26a8ef386782d9ae75253efbaedd908"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/QR_Read_20261125_163639_985313.json",
+    "sha256": "9a563cdc9faa0fd9779778c5cdafe1a4c3fc091fbaebfb4cce7fc3e169259a48"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/QR_Read_20261125_163701_630341.json",
+    "sha256": "421b7317630efa3c66d909a661899b29e1da8024a6038707c167fc0fd29fa69a"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/Record_Audit_20261123_Rev0.json",
+    "sha256": "f28394ef3731e27dd753829dc2c368790dbdb3e63c2479d4a4283d315c879a66"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/recover_capture.py",
+    "sha256": "d65b6876c96d675e0e0818c46d7160145a571ed5a2eb725545e1533c61e2b843"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/review_label_drawing.py",
+    "sha256": "93d506ab81891adcd0200de98699a69312d1a9c9ead37851b2edc8b2da756427"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/run_ss_hil.py",
+    "sha256": "0eaeda7dc0503c77dd43c75727bc170baa3a19fca1c76a11f322d199836a7d53"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/ss_hil_parent.py",
+    "sha256": "80f7dad552590b42dc6bc9f1660c2b83f2ad18a09b3fa2196ccd4aa7e320c818"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/ss_precheck_parent.py",
+    "sha256": "fea0c3091b978f3065126289bc4e5d3ccde1f376e9c6336986952e36172276dd"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/verify_ss_readback.py",
+    "sha256": "44321c4ff8edeaaf0b189e0d58f7b3c1c02269716f1ce481808f5a8da9fedaa0"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/Deployment_01/result.json",
+    "sha256": "fd05e0b5bd449f76d1c84b14cd79d0f752f84c90c66c15fc4cd7db1b1f32944e"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/Drawing_Evidence/manifest.json",
+    "sha256": "278b7441f6e4234cd33160d3abde2eb03bc84e51f1b8f6ce2b043c5088be3cf3"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/Production_Label_Retest_20261125/ATE_QR_Read_20261125_183449_436048.json",
+    "sha256": "fc27c5a8735d84f08bff67cf66d1fb7ec72a4acbdb2e8802d2d39bee9ed8f887"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/Production_Label_Retest_20261125/ATE_QR_Read_20261125_183930_166984.json",
+    "sha256": "785a6e38c0059afd66fe126d9ef817c30c63cb3b14a9765fb379573656e35d64"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/Production_Label_Retest_20261125/ATE_QR_Read_20261125_184755_179807.json",
+    "sha256": "8f352f0e04a5f65a1ab3e976ada485cc9677acec735138ca75ab8005e5cbff7d"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/Production_Label_Retest_20261125/Cold_Start_QR_Health_Rev0.json",
+    "sha256": "bfcf4ccecdd4a38ba714a655b881d9ddb15577e4afe9cea103652e1a8681e52a"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/Production_Label_Retest_20261125/expected.json",
+    "sha256": "2e6d8eb0626fb53d0d269a337683d5c9c46c5d4701216dc6bd0a5d68fda8daeb"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/Production_Label_Retest_20261125/QR_Delayed_Frame_Replay_Rev0.json",
+    "sha256": "691aaa63472084845099d2bfb09872f0df3cef6c43b8b2e57b6c76f79e3bf5b2"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/Production_Label_Retest_20261125/qr_hid_boundary_parent.py",
+    "sha256": "1eff04ed886fb9586edc34056e5fc67b1e0d0a69d919e269f6a697ec75301c84"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/Production_Label_Retest_20261125/run_label_read.py",
+    "sha256": "fa5fbbb48fca980ac3de58edd9a4f959ef1c1b364cde2994e50e242d5ac00033"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/Run_01/result.json",
+    "sha256": "07ee3d07db2f4ba9b185694e2d95726891ca853f652bd0597aaecc177dccf1cc"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/Run_02/result.json",
+    "sha256": "453c11d5293c889b71999ea054aabeaf6ca5c18ae95e8b021124c16d4e136d8c"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/Run_03/capture_program.py",
+    "sha256": "9e84fa2fb8d05a454fe97c31e11823a32296d4cb30946bf2a343db470b844b25"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/Run_03/result.json",
+    "sha256": "e374c748630b07895aa25e9be48bfe0336efa428d303cc87a8100079cba6d87d"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/Run_03/startup_segments.json",
+    "sha256": "9cb40d00e5c64376247c33106c731a9167eb67cfc2aa6e1d6a97773cb5bb2f19"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/Run_04/capture_program.py",
+    "sha256": "9e84fa2fb8d05a454fe97c31e11823a32296d4cb30946bf2a343db470b844b25"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/Run_05/capture_program.py",
+    "sha256": "9669fe03dce3e576cde3ddd149bc6ebc4e9807f5c9c15c609740816df7cf9b3d"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/Run_05/result.json",
+    "sha256": "c4693b40880403df7bcfcdf96733826c436adc5fa464433c348164987e14c790"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/Run_06/capture_program.py",
+    "sha256": "2209ae747162bd20a15f3da1eb2e8d4c60a3857def8377021070fbb400fd1201"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/Run_06/result.json",
+    "sha256": "651dc5a681d1ae40caa1d300b772cb444e6272ab2c3c62ec0c63087a6300ab83"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/Run_07/capture_program.py",
+    "sha256": "3a3273ea39d8acdc3764cd70e8c8a6347fa6862ae348de0f549e87e4d4722047"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/Run_07/result.json",
+    "sha256": "47b515ecb56058c131ac858fc92b9fd365dbd7c340ebc19839ac9c9f2a780bcb"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/Samples_Rev0/normal_samples.json",
+    "sha256": "5101b0cf9229ddc6b36ff82465f09ef4d4266073b775addf69b20c2b3dd995aa"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/Samples_Rev1/normal_samples.json",
+    "sha256": "af0d7ab9f2f746aba67f4ccde2d4eb2fc9138b299a7cda246d8848ab1ec8c93f"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/SS_HIL_01/readback_comparison.json",
+    "sha256": "d229be410bdb033e542c42c9fb4987f0037881ef667da397c6179dc5b428adf9"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/SS_HIL_01/result.json",
+    "sha256": "02b14cc7bf3b705e976d7ce0e2ae33a2fe3135bef97ff9d3b9df63aa805cdcfc"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/SS_HIL_01/result_before_csv.json",
+    "sha256": "e380495a19d74de62e11bcf1f660296e4eb202619fb5c73a73c2cec5679ac09d"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/SS_Parent_Deployment_01/deployed_hashes.json",
+    "sha256": "da8c3acdb915bcc126a7b76ed56aa8a7ddb691ad4ff41b1f10f21f2efd3518e8"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/SS_Parent_Deployment_01/manifest.json",
+    "sha256": "e06f1fb0c2bdb0b2a81abd26459016316035d012647d6b5c3b1052fe39c85411"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/Production_Label_Retest_20261125/QR_Power_Cycle_184302_250631/events.json",
+    "sha256": "dd1c6da1f56d64f55dbce2d716cdb4922fbb59e63ad0999bf566bcb3ca8ab681"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/Production_Label_Retest_20261125/QR_Power_Cycle_184743_318914/events.json",
+    "sha256": "75281810584a005d077b01636750429705d0df3c7100d08ce7a826421fe09b1c"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/SS_Parent_Deployment_01/before/main.py",
+    "sha256": "b0b2a60bdabebe7f7f576039755b6e135be3731f9a2470d991b95ca540a21b93"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/SS_Parent_Deployment_01/before/src/command_dispatcher.py",
+    "sha256": "09da9ea2be4af0fe708814de3e93760ff6e920fa2038d95211f073cc11dcc5e9"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/SS_Parent_Deployment_01/before/src/command_parser.py",
+    "sha256": "f3d84bee13a4345ebbd9a066c0be901872c4222897a51c3e1451b411b72ca188"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/SS_Parent_Deployment_01/before/src/config.py",
+    "sha256": "34ed863d111a4edbe7d527e34fcb92d417e141f5fb067ed78a4755374471a801"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/SS_Parent_Deployment_01/before/src/main.py",
+    "sha256": "ce9544829d0ae1e4dce481eb0bc0ac34ed2b8ca09dbacdea3e102f9574473eb9"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/SS_Parent_Deployment_01/before/src/nf55_command.py",
+    "sha256": "f900d3a11bb0e540faecb46cfb96e5d1104d3024f605e787c32bd742a42059eb"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/SS_Parent_Deployment_01/before/src/qr_reader.py",
+    "sha256": "9129adfbb657f83e1317a08209b5d6d1b3dc8a5188915964397053afbb1fd906"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/SS_Parent_Deployment_01/candidate/src/command_dispatcher.py",
+    "sha256": "b76f66a52d98a9e1bd432079f2b8fa63987ac256beada8e58b7beff5dca80704"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/SS_Parent_Deployment_01/candidate/src/command_parser.py",
+    "sha256": "3350b882b0e16393743e6f8912f4a9490124a9239b07f458615b88a979ab3f78"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/SS_Parent_Deployment_01/candidate/src/config.py",
+    "sha256": "3b536c87066a904b572ef9269b83b2779df25411bf754c2a2f3d504a52a3db60"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/SS_Parent_Deployment_01/candidate/src/main.py",
+    "sha256": "25e7ad67cd0b9b99c1fcdb67709b7ec5f06dfbb7260fb9a7710fcd1b62fc5780"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/SS_Parent_Deployment_01/candidate/src/nf55_command.py",
+    "sha256": "c46b352573f0efbe9a93fbe180031ecb459b9f1f3e43dbb0a43d0f5c406d7579"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/SS_Parent_Deployment_01/candidate/src/qr_reader.py",
+    "sha256": "ccf7386376daf709589caa78a3c52f729ec72c7af47ed56ba72dd8c21c55693f"
+  },
+  {
+    "path": "docs/QR_Hardware_Integration_20261123_01/SS_Parent_Deployment_01/candidate/src/qr_write_session.py",
+    "sha256": "e4cc7a3bb9e671bffdef70605afa0fd498ee59150560ca40008ded60f5465b2d"
+  }
+]

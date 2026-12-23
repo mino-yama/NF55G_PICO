@@ -1,0 +1,60 @@
+{
+  "record_date": "2026-12-03",
+  "trial_id": "T001586",
+  "source": "F:/BANK_A/20261203_165312_T001586.csv",
+  "source_bytes_observed": 22735,
+  "source_copy_status": "PENDING_SOURCE_DRIVE_RECONNECTION",
+  "validation_completed_before_disconnect": {
+    "data_rows": 231,
+    "header_rows": 1,
+    "all_rows_field_count": 14,
+    "ate_requests": 63,
+    "ate_results": 62,
+    "nf55_raw_rows": 73,
+    "complete_frames": 42,
+    "invalid_frames": 0,
+    "rx_ack": 16,
+    "tx_ack": 15,
+    "cal_write_count": 6,
+    "cal_write_all_cmd_retry": 0,
+    "cal_write_all_rsp_retry": 0
+  },
+  "ate_errors": [
+    {
+      "line": 23,
+      "request": "ERP_SET_0_0",
+      "error": "ACK_TIMEOUT",
+      "transaction_line": 22,
+      "elapsed_ms": 407,
+      "cmd_retry": 1,
+      "rsp_retry": 0,
+      "ambiguous": true
+    },
+    {
+      "line": 30,
+      "request": "ERP_SET_0_0",
+      "error": "ACK_TIMEOUT",
+      "transaction_line": 29,
+      "elapsed_ms": 302,
+      "cmd_retry": 1,
+      "rsp_retry": 0,
+      "ambiguous": true
+    },
+    {
+      "line": 66,
+      "request": "QR_GET?",
+      "error": "QR_READING"
+    },
+    {
+      "line": 68,
+      "request": "QR_DATA?",
+      "error": "QR_READING"
+    },
+    {
+      "line": 70,
+      "request": "QR_WRITE",
+      "error": "QR_READING"
+    }
+  ],
+  "qualification": "User reports final PASS after retry. This CSV does not independently demonstrate final PASS or successful recovery of the failed ERP_SET_0_0/QR_WRITE. No source hash was captured before the drive disconnected."
+}

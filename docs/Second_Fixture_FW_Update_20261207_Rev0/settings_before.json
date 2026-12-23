@@ -1,0 +1,188 @@
+{
+  "NAK": 21,
+  "ATE_STOP_BITS": 1,
+  "QR_HOST_ENABLED": true,
+  "NF55_PARITY": "even",
+  "ATE_BAUDRATE": 57600,
+  "ACK": 6,
+  "CALIBRATION_SAMPLE_ENABLED": true,
+  "T2_BC_MS": 6000,
+  "T2_D0_MS": 300,
+  "NF55_BITS": 8,
+  "STX": 2,
+  "T2_AR_MS": 100,
+  "ATE_BITS": 8,
+  "AMBIGUOUS_ERRORS": [
+    "ACK_TIMEOUT",
+    "RESP_TIMEOUT",
+    "FINAL_BCC_FRAME",
+    "UART",
+    "COMM",
+    "HWE"
+  ],
+  "NF55_STOP_BITS": 1,
+  "REPL_LOG_ENABLED": true,
+  "MAX_RESPONSE_RETRY": 1,
+  "NF55_ERROR_CODES": [
+    "CME",
+    "PME",
+    "SQE",
+    "HWE",
+    "MCM",
+    "FUE"
+  ],
+  "EXTERNAL_HOST_CHIPID": "73AD3A60D10514E9",
+  "ATE_PARITY": null,
+  "EXTERNAL_INSTRUMENT_ENABLED": true,
+  "OL_CACHE_NAMES": [
+    "OL_01",
+    "OL_09",
+    "OL_17",
+    "OL_25",
+    "OL_33",
+    "OL_41",
+    "OL_49",
+    "OL_57"
+  ],
+  "REFRESH_TARGETS": {
+    "D2_REFRESH": "D2",
+    "D4_MAINT_READ": "D4",
+    "AR_REFRESH": "AR",
+    "INFO_REFRESH": "INFO",
+    "D3_REFRESH": "D3",
+    "STATUS_REFRESH": "STATUS",
+    "DATA_REFRESH": "DATA"
+  },
+  "NF55_BAUDRATE": 38400,
+  "QR_HOST_ARM_ENABLED": true,
+  "T1_ACK_TIMEOUT_MS": 200,
+  "EL_CACHE_NAMES": [
+    "EL_01",
+    "EL_09",
+    "EL_17",
+    "EL_25"
+  ],
+  "SUCCESS_INVALIDATION": {
+    "BE": [
+      "DATA",
+      "STATUS"
+    ],
+    "SS": [
+      "DATA",
+      "INFO"
+    ],
+    "SP": [
+      "DATA",
+      "STATUS",
+      "INFO"
+    ],
+    "RP": [
+      "DATA",
+      "STATUS",
+      "INFO"
+    ],
+    "SL": [
+      "DATA"
+    ],
+    "CN": [
+      "DATA",
+      "STATUS"
+    ],
+    "BF": [
+      "DATA",
+      "STATUS"
+    ],
+    "OR": [
+      "DATA",
+      "STATUS"
+    ],
+    "D4": [
+      "DATA"
+    ],
+    "BC_START": [
+      "DATA",
+      "STATUS"
+    ],
+    "CD": [
+      "DATA",
+      "STATUS",
+      "BC"
+    ],
+    "CL": [
+      "EL_01",
+      "EL_09",
+      "EL_17",
+      "EL_25",
+      "OL_01",
+      "OL_09",
+      "OL_17",
+      "OL_25",
+      "OL_33",
+      "OL_41",
+      "OL_49",
+      "OL_57"
+    ],
+    "D3": [
+      "DATA"
+    ],
+    "D2": [
+      "DATA"
+    ],
+    "AD": [
+      "DATA",
+      "AR"
+    ],
+    "SE": [
+      "DATA",
+      "STATUS"
+    ],
+    "CF": [
+      "DATA",
+      "STATUS"
+    ],
+    "SC": [
+      "DATA",
+      "STATUS"
+    ],
+    "BC_STOP": [
+      "BC",
+      "DATA",
+      "STATUS"
+    ]
+  },
+  "T2_DEFAULT_MS": 100,
+  "MAX_COMMAND_RETRY": 1,
+  "NAK_RETRY_REASONS": [
+    "30",
+    "31",
+    "32",
+    "33",
+    "35",
+    "36"
+  ],
+  "ETX": 3,
+  "ATE_RESPONSE_TERMINATOR": "CR",
+  "CACHE_NAMES": [
+    "DATA",
+    "STATUS",
+    "INFO",
+    "BC",
+    "AR",
+    "D2",
+    "D3",
+    "D4",
+    "EL_01",
+    "EL_09",
+    "EL_17",
+    "EL_25",
+    "OL_01",
+    "OL_09",
+    "OL_17",
+    "OL_25",
+    "OL_33",
+    "OL_41",
+    "OL_49",
+    "OL_57",
+    "FD"
+  ]
+}

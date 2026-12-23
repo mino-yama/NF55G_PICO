@@ -1,0 +1,8 @@
+{
+  "repository": "mino-yama/NF55G_PICO",
+  "visibility": "public",
+  "default_branch": "main",
+  "push_permission": true,
+  "source": "Connected GitHub get_repo API",
+  "checked_jst": "2026-12-23"
+}

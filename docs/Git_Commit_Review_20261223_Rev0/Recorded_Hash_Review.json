@@ -1,0 +1,386 @@
+[
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/calibration_limits.py",
+    "expected": "007560072291adbdb94c4f9536fd7720b522ef2c13d7f657681829818f1cc5e6",
+    "worktree_sha256": "007560072291adbdb94c4f9536fd7720b522ef2c13d7f657681829818f1cc5e6",
+    "staged_sha256": "007560072291adbdb94c4f9536fd7720b522ef2c13d7f657681829818f1cc5e6",
+    "worktree_match": true,
+    "staged_match": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/main.py",
+    "expected": "b0b2a60bdabebe7f7f576039755b6e135be3731f9a2470d991b95ca540a21b93",
+    "worktree_sha256": "b0b2a60bdabebe7f7f576039755b6e135be3731f9a2470d991b95ca540a21b93",
+    "staged_sha256": "b0b2a60bdabebe7f7f576039755b6e135be3731f9a2470d991b95ca540a21b93",
+    "worktree_match": true,
+    "staged_match": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/__init__.py",
+    "expected": "e24338d23aacaf2264623fd733a269d8cfcf5b0cb3c0c20d44a27526b03565e3",
+    "worktree_sha256": "e24338d23aacaf2264623fd733a269d8cfcf5b0cb3c0c20d44a27526b03565e3",
+    "staged_sha256": "e24338d23aacaf2264623fd733a269d8cfcf5b0cb3c0c20d44a27526b03565e3",
+    "worktree_match": true,
+    "staged_match": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/ate_server.py",
+    "expected": "2baab034e84f39f1a4bdebf207545fd27659548098393d2060a0682b11646564",
+    "worktree_sha256": "2baab034e84f39f1a4bdebf207545fd27659548098393d2060a0682b11646564",
+    "staged_sha256": "2baab034e84f39f1a4bdebf207545fd27659548098393d2060a0682b11646564",
+    "worktree_match": true,
+    "staged_match": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/ate_uart.py",
+    "expected": "06ff03efce6b4414b062390a05d890d1f9830e1fb72d5d0c623b58456bc970d9",
+    "worktree_sha256": "06ff03efce6b4414b062390a05d890d1f9830e1fb72d5d0c623b58456bc970d9",
+    "staged_sha256": "06ff03efce6b4414b062390a05d890d1f9830e1fb72d5d0c623b58456bc970d9",
+    "worktree_match": true,
+    "staged_match": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/cache_manager.py",
+    "expected": "316894ed9608d7c50625752b536db7c4c057d6330298ac457cd1c1a775da4cea",
+    "worktree_sha256": "316894ed9608d7c50625752b536db7c4c057d6330298ac457cd1c1a775da4cea",
+    "staged_sha256": "316894ed9608d7c50625752b536db7c4c057d6330298ac457cd1c1a775da4cea",
+    "worktree_match": true,
+    "staged_match": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/calibration_acquisition.py",
+    "expected": "f33f21c050e9c4dab32cfb1d481017799953c25faacafa4e681702b7db67c55a",
+    "worktree_sha256": "f33f21c050e9c4dab32cfb1d481017799953c25faacafa4e681702b7db67c55a",
+    "staged_sha256": "f33f21c050e9c4dab32cfb1d481017799953c25faacafa4e681702b7db67c55a",
+    "worktree_match": true,
+    "staged_match": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/calibration_guard.py",
+    "expected": "7241038651656a57c545c9a8d144183f7fe878ab95c3abfbd1be52da46ffa07e",
+    "worktree_sha256": "7241038651656a57c545c9a8d144183f7fe878ab95c3abfbd1be52da46ffa07e",
+    "staged_sha256": "7241038651656a57c545c9a8d144183f7fe878ab95c3abfbd1be52da46ffa07e",
+    "worktree_match": true,
+    "staged_match": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/calibration_measurement.py",
+    "expected": "96c6fc6f5f427ad17d4ab648d35602962527580069aa3a3918686639b9da8728",
+    "worktree_sha256": "96c6fc6f5f427ad17d4ab648d35602962527580069aa3a3918686639b9da8728",
+    "staged_sha256": "96c6fc6f5f427ad17d4ab648d35602962527580069aa3a3918686639b9da8728",
+    "worktree_match": true,
+    "staged_match": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/calibration_write.py",
+    "expected": "50537234d2b29ab1b15cc06fd55baf96dbdbe3a75a36c11f7ef829708fe333bf",
+    "worktree_sha256": "50537234d2b29ab1b15cc06fd55baf96dbdbe3a75a36c11f7ef829708fe333bf",
+    "staged_sha256": "50537234d2b29ab1b15cc06fd55baf96dbdbe3a75a36c11f7ef829708fe333bf",
+    "worktree_match": true,
+    "staged_match": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/command_dispatcher.py",
+    "expected": "b76f66a52d98a9e1bd432079f2b8fa63987ac256beada8e58b7beff5dca80704",
+    "worktree_sha256": "b76f66a52d98a9e1bd432079f2b8fa63987ac256beada8e58b7beff5dca80704",
+    "staged_sha256": "e0d975605b1b8c84c8ef2b2afea66326a8624f1021f9aa6a8e4a5f4d5449c039",
+    "worktree_match": true,
+    "staged_match": false
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/command_parser.py",
+    "expected": "43507f13b2e956199cedb266bdb494540737aa48958013db48ece860b0c61bd6",
+    "worktree_sha256": "43507f13b2e956199cedb266bdb494540737aa48958013db48ece860b0c61bd6",
+    "staged_sha256": "43507f13b2e956199cedb266bdb494540737aa48958013db48ece860b0c61bd6",
+    "worktree_match": true,
+    "staged_match": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/config.py",
+    "expected": "dc50751007e1f4cc161f37843da32f4396e145d907ab85a0d919c33ba0bb4c2f",
+    "worktree_sha256": "dc50751007e1f4cc161f37843da32f4396e145d907ab85a0d919c33ba0bb4c2f",
+    "staged_sha256": "dc50751007e1f4cc161f37843da32f4396e145d907ab85a0d919c33ba0bb4c2f",
+    "worktree_match": true,
+    "staged_match": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/diagnostic.py",
+    "expected": "79f68255eb028de5505c066946a46c235851cd1612e70d3a9e1c93f1e27e01b6",
+    "worktree_sha256": "79f68255eb028de5505c066946a46c235851cd1612e70d3a9e1c93f1e27e01b6",
+    "staged_sha256": "79f68255eb028de5505c066946a46c235851cd1612e70d3a9e1c93f1e27e01b6",
+    "worktree_match": true,
+    "staged_match": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/external_instrument_contract.py",
+    "expected": "5cfb3c80f086dce14676380ccc492eb3756c0a63a4b0cd053c18279575c99aa5",
+    "worktree_sha256": "5cfb3c80f086dce14676380ccc492eb3756c0a63a4b0cd053c18279575c99aa5",
+    "staged_sha256": "5cfb3c80f086dce14676380ccc492eb3756c0a63a4b0cd053c18279575c99aa5",
+    "worktree_match": true,
+    "staged_match": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/external_instrument_link.py",
+    "expected": "6b78139393a4baa883919c410e79024163191e8cb3d27990fe70c66097b80de0",
+    "worktree_sha256": "6b78139393a4baa883919c410e79024163191e8cb3d27990fe70c66097b80de0",
+    "staged_sha256": "6b78139393a4baa883919c410e79024163191e8cb3d27990fe70c66097b80de0",
+    "worktree_match": true,
+    "staged_match": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/external_instrument_pio.py",
+    "expected": "dbb3e54e81d38177bd04052dde8f0633d530bfc42a4b1abc13487afe1ef4010d",
+    "worktree_sha256": "dbb3e54e81d38177bd04052dde8f0633d530bfc42a4b1abc13487afe1ef4010d",
+    "staged_sha256": "dbb3e54e81d38177bd04052dde8f0633d530bfc42a4b1abc13487afe1ef4010d",
+    "worktree_match": true,
+    "staged_match": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/external_instrument_relay.py",
+    "expected": "a1dcb864f87696847f48917cdbdf052cfcd4f53c765a095872b422143a285042",
+    "worktree_sha256": "a1dcb864f87696847f48917cdbdf052cfcd4f53c765a095872b422143a285042",
+    "staged_sha256": "a1dcb864f87696847f48917cdbdf052cfcd4f53c765a095872b422143a285042",
+    "worktree_match": true,
+    "staged_match": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/frame.py",
+    "expected": "1d5beff86867c79c8fffe6054f349ba471fab7474b7ea5cd4b8959e99792790a",
+    "worktree_sha256": "1d5beff86867c79c8fffe6054f349ba471fab7474b7ea5cd4b8959e99792790a",
+    "staged_sha256": "1d5beff86867c79c8fffe6054f349ba471fab7474b7ea5cd4b8959e99792790a",
+    "worktree_match": true,
+    "staged_match": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/log_filename.py",
+    "expected": "7f81072fed893463f32fd3a8f64e9af6b69842a875b6d41c8b23a290955673be",
+    "worktree_sha256": "7f81072fed893463f32fd3a8f64e9af6b69842a875b6d41c8b23a290955673be",
+    "staged_sha256": "7f81072fed893463f32fd3a8f64e9af6b69842a875b6d41c8b23a290955673be",
+    "worktree_match": true,
+    "staged_match": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/logger.py",
+    "expected": "5d517b604c3fe0ddf9d65ed023b42004bf889bdaa5f9454764542d3f168f910f",
+    "worktree_sha256": "5d517b604c3fe0ddf9d65ed023b42004bf889bdaa5f9454764542d3f168f910f",
+    "staged_sha256": "5d517b604c3fe0ddf9d65ed023b42004bf889bdaa5f9454764542d3f168f910f",
+    "worktree_match": true,
+    "staged_match": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/main.py",
+    "expected": "bed3b35448db4f7182900b33e728c00f2f25c791e280a149544d59af984c46b0",
+    "worktree_sha256": "bed3b35448db4f7182900b33e728c00f2f25c791e280a149544d59af984c46b0",
+    "staged_sha256": "bed3b35448db4f7182900b33e728c00f2f25c791e280a149544d59af984c46b0",
+    "worktree_match": true,
+    "staged_match": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/mock_nf55g.py",
+    "expected": "8194d5580d93c7f67c8206fe9c684e7a2fd111da4294f1a093f25a719f50f5e5",
+    "worktree_sha256": "8194d5580d93c7f67c8206fe9c684e7a2fd111da4294f1a093f25a719f50f5e5",
+    "staged_sha256": "8194d5580d93c7f67c8206fe9c684e7a2fd111da4294f1a093f25a719f50f5e5",
+    "worktree_match": true,
+    "staged_match": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/models.py",
+    "expected": "abbc80b2cc065a3d96236e458b61e29bcbd7a732f3e2081dbc0bfb37a21a96b6",
+    "worktree_sha256": "abbc80b2cc065a3d96236e458b61e29bcbd7a732f3e2081dbc0bfb37a21a96b6",
+    "staged_sha256": "abbc80b2cc065a3d96236e458b61e29bcbd7a732f3e2081dbc0bfb37a21a96b6",
+    "worktree_match": true,
+    "staged_match": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/nf55_command.py",
+    "expected": "c46b352573f0efbe9a93fbe180031ecb459b9f1f3e43dbb0a43d0f5c406d7579",
+    "worktree_sha256": "c46b352573f0efbe9a93fbe180031ecb459b9f1f3e43dbb0a43d0f5c406d7579",
+    "staged_sha256": "c46b352573f0efbe9a93fbe180031ecb459b9f1f3e43dbb0a43d0f5c406d7579",
+    "worktree_match": true,
+    "staged_match": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/nf55_decode.py",
+    "expected": "44667f2a0639349c002ea5843db8c1ac846654d12cd0d9a8fd16b2be1e284cc2",
+    "worktree_sha256": "44667f2a0639349c002ea5843db8c1ac846654d12cd0d9a8fd16b2be1e284cc2",
+    "staged_sha256": "44667f2a0639349c002ea5843db8c1ac846654d12cd0d9a8fd16b2be1e284cc2",
+    "worktree_match": true,
+    "staged_match": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/nf55_event.py",
+    "expected": "affc06a1f8ee27a9459f95cb25cf59ad4bb2b4aedd0481fda8bd113352bce3d0",
+    "worktree_sha256": "affc06a1f8ee27a9459f95cb25cf59ad4bb2b4aedd0481fda8bd113352bce3d0",
+    "staged_sha256": "affc06a1f8ee27a9459f95cb25cf59ad4bb2b4aedd0481fda8bd113352bce3d0",
+    "worktree_match": true,
+    "staged_match": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/nf55_protocol.py",
+    "expected": "92f025976a0edbd6046f37be658c7fa24060b564a6cf4f18f6deac4332b7de1b",
+    "worktree_sha256": "92f025976a0edbd6046f37be658c7fa24060b564a6cf4f18f6deac4332b7de1b",
+    "staged_sha256": "92f025976a0edbd6046f37be658c7fa24060b564a6cf4f18f6deac4332b7de1b",
+    "worktree_match": true,
+    "staged_match": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/nf55_uart.py",
+    "expected": "1aa7ece4beef1dae726b31ff000d0ad05680a6857732ebd9f0eee024b86f0b6b",
+    "worktree_sha256": "1aa7ece4beef1dae726b31ff000d0ad05680a6857732ebd9f0eee024b86f0b6b",
+    "staged_sha256": "1aa7ece4beef1dae726b31ff000d0ad05680a6857732ebd9f0eee024b86f0b6b",
+    "worktree_match": true,
+    "staged_match": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/numeric_response.py",
+    "expected": "3365834d8422d0b4c72d93f4443b36160f3451e7e66dcfd456c772bc38926501",
+    "worktree_sha256": "3365834d8422d0b4c72d93f4443b36160f3451e7e66dcfd456c772bc38926501",
+    "staged_sha256": "bab7a17742c790459ea7f20f25dd268e14786a0c92edf88c6b96243e950ce302",
+    "worktree_match": true,
+    "staged_match": false
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/pico_clock.py",
+    "expected": "f8bc5096c18871d8e6a5ddffde8e8b27bd9a248f32b027438664737ee3c7278d",
+    "worktree_sha256": "f8bc5096c18871d8e6a5ddffde8e8b27bd9a248f32b027438664737ee3c7278d",
+    "staged_sha256": "f8bc5096c18871d8e6a5ddffde8e8b27bd9a248f32b027438664737ee3c7278d",
+    "worktree_match": true,
+    "staged_match": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/qr_pio_rx.py",
+    "expected": "e406026a591d9be4b85d63c2116205259c5539ccf922961df531f3e81aeffeba",
+    "worktree_sha256": "e406026a591d9be4b85d63c2116205259c5539ccf922961df531f3e81aeffeba",
+    "staged_sha256": "82bdcf017318e84ed76ab52e1237bdb7d6bcac872b9dab6e7439e5dc6dcd4466",
+    "worktree_match": true,
+    "staged_match": false
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/qr_reader.py",
+    "expected": "ccf7386376daf709589caa78a3c52f729ec72c7af47ed56ba72dd8c21c55693f",
+    "worktree_sha256": "ccf7386376daf709589caa78a3c52f729ec72c7af47ed56ba72dd8c21c55693f",
+    "staged_sha256": "528577a32a38696b28507228a947307c251e3bdd3327655ef007242ce978ae20",
+    "worktree_match": true,
+    "staged_match": false
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/qr_write_session.py",
+    "expected": "89de1aafd7b0a46bdff578a1c86fc1a1afcf01303caa59de75c98f55c43ab944",
+    "worktree_sha256": "89de1aafd7b0a46bdff578a1c86fc1a1afcf01303caa59de75c98f55c43ab944",
+    "staged_sha256": "89de1aafd7b0a46bdff578a1c86fc1a1afcf01303caa59de75c98f55c43ab944",
+    "worktree_match": true,
+    "staged_match": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/repl_sink.py",
+    "expected": "5908bfed7d78bf2bfd18cd59e96b53885a34b93e2c5730246eaed521ab29186d",
+    "worktree_sha256": "5908bfed7d78bf2bfd18cd59e96b53885a34b93e2c5730246eaed521ab29186d",
+    "staged_sha256": "1cf2be7097ff28f2d7fc27dd6caf77aecabf45abada8090596b0539e6d64dfe8",
+    "worktree_match": true,
+    "staged_match": false
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/rtc_driver.py",
+    "expected": "7fe2ab36e054a07bb0ae5d77240d1810995c60accf328129f5e97ae6c6026254",
+    "worktree_sha256": "7fe2ab36e054a07bb0ae5d77240d1810995c60accf328129f5e97ae6c6026254",
+    "staged_sha256": "7fe2ab36e054a07bb0ae5d77240d1810995c60accf328129f5e97ae6c6026254",
+    "worktree_match": true,
+    "staged_match": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/sd_card.py",
+    "expected": "d2b87a15f89ca40c28de2ebf8cbcbae4a24a388671641d6b988aee94b1ce9f56",
+    "worktree_sha256": "d2b87a15f89ca40c28de2ebf8cbcbae4a24a388671641d6b988aee94b1ce9f56",
+    "staged_sha256": "a604485ea9735240a48843968b507d6e3bd2b9d3d39283424b318a53f3b5aa43",
+    "worktree_match": true,
+    "staged_match": false
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/payload/src/sd_sink.py",
+    "expected": "73831a90e834d06a0ff3ab1fdf28ea8a4d7d0ff01311f830a0cb1ba2b382ed2c",
+    "worktree_sha256": "73831a90e834d06a0ff3ab1fdf28ea8a4d7d0ff01311f830a0cb1ba2b382ed2c",
+    "staged_sha256": "73831a90e834d06a0ff3ab1fdf28ea8a4d7d0ff01311f830a0cb1ba2b382ed2c",
+    "worktree_match": true,
+    "staged_match": true
+  },
+  {
+    "path": "docs/Production_Through_Test_20261203_T001586_Rev0/20261203_165312_T001586.csv",
+    "expected": "0791e05669d74530387812061f9ea6dab10d0d998cbb6bfee3998c7efba006b4",
+    "worktree_sha256": "0791e05669d74530387812061f9ea6dab10d0d998cbb6bfee3998c7efba006b4",
+    "staged_sha256": "0791e05669d74530387812061f9ea6dab10d0d998cbb6bfee3998c7efba006b4",
+    "worktree_match": true,
+    "staged_match": true
+  },
+  {
+    "path": "docs/Production_Through_Test_20261203_T001586_Rev0/Analysis_Rev1.json",
+    "expected": "7411fb937c7f608d65eca8791b2004078868df3b6a38f15321faaee19d384019",
+    "worktree_sha256": "7411fb937c7f608d65eca8791b2004078868df3b6a38f15321faaee19d384019",
+    "staged_sha256": "12df7d2abc2868d0b100d420facf185d41c6ff7ca8d86e765626c52e52e0f834",
+    "worktree_match": true,
+    "staged_match": false
+  },
+  {
+    "path": "docs/Production_Through_Test_20261203_T001586_Rev0/analyze_log_Rev0.py",
+    "expected": "486a3dc4cc44fedd89e8d88d51bbfbbd9f1bbc70f9c22080ab5fd55c4db34bd8",
+    "worktree_sha256": "486a3dc4cc44fedd89e8d88d51bbfbbd9f1bbc70f9c22080ab5fd55c4db34bd8",
+    "staged_sha256": "486a3dc4cc44fedd89e8d88d51bbfbbd9f1bbc70f9c22080ab5fd55c4db34bd8",
+    "worktree_match": true,
+    "staged_match": true
+  },
+  {
+    "path": "docs/Production_Through_Test_20261203_T001586_Rev0/Manifest_Rev0.json",
+    "expected": "f1f6fafb303d86b4620a51136c62f2a550d51ebf9464aa60d549a4b54409e312",
+    "worktree_sha256": "f1f6fafb303d86b4620a51136c62f2a550d51ebf9464aa60d549a4b54409e312",
+    "staged_sha256": "970ef0be5badd4a764210bd0ac88140542bb51cffc6eee2ad705b6ca125215b7",
+    "worktree_match": true,
+    "staged_match": false
+  },
+  {
+    "path": "docs/Production_Through_Test_20261203_T001586_Rev0/Observations_Rev0.json",
+    "expected": "e1ab2eb6ab17f53bdffced5a15b8e546128127a55add89fb9f4ef86aecc546ef",
+    "worktree_sha256": "e1ab2eb6ab17f53bdffced5a15b8e546128127a55add89fb9f4ef86aecc546ef",
+    "staged_sha256": "1c41063c7064b546e26343ff332b15ae1ba543ba4b0d2542acc5bde44b2c59c4",
+    "worktree_match": true,
+    "staged_match": false
+  },
+  {
+    "path": "docs/Production_Through_Test_20261203_T001586_Rev0/Review_Rev0.txt",
+    "expected": "cac4541487f5bb97b94009e363674de1d6c5ff39f18b28db338bf76ea37689f6",
+    "worktree_sha256": "cac4541487f5bb97b94009e363674de1d6c5ff39f18b28db338bf76ea37689f6",
+    "staged_sha256": "cac4541487f5bb97b94009e363674de1d6c5ff39f18b28db338bf76ea37689f6",
+    "worktree_match": true,
+    "staged_match": true
+  },
+  {
+    "path": "docs/Production_Through_Test_20261203_T001586_Rev0/Review_Rev1.txt",
+    "expected": "444e74a3fd3f4bcb5fbc2fd4fdd7d1609856291b406b3c6a30cc5faae5e41e8b",
+    "worktree_sha256": "444e74a3fd3f4bcb5fbc2fd4fdd7d1609856291b406b3c6a30cc5faae5e41e8b",
+    "staged_sha256": "07739ff729af141c31ae4425662fb208f46e0e4a6b705d94554dabf3e00a2f7b",
+    "worktree_match": true,
+    "staged_match": false
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261205_Rev0/dmm_host/before_flash_2MB.bin",
+    "expected": "ebc2b613b960395c13226aa5d01c16cedee4a0468ab369f8d0798b8c73e2fbbe",
+    "worktree_sha256": "ebc2b613b960395c13226aa5d01c16cedee4a0468ab369f8d0798b8c73e2fbbe",
+    "staged_sha256": "ebc2b613b960395c13226aa5d01c16cedee4a0468ab369f8d0798b8c73e2fbbe",
+    "worktree_match": true,
+    "staged_match": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261205_Rev0/qr_host/before_flash_2MB.bin",
+    "expected": "5e12b27fcdd9d3cc9c4569a19db553d52f76d3c3a47c12e70888b48ecb0073d9",
+    "worktree_sha256": "5e12b27fcdd9d3cc9c4569a19db553d52f76d3c3a47c12e70888b48ecb0073d9",
+    "staged_sha256": "5e12b27fcdd9d3cc9c4569a19db553d52f76d3c3a47c12e70888b48ecb0073d9",
+    "worktree_match": true,
+    "staged_match": true
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261205_Rev0/qr_host/usb_submcu_host_probe.uf2",
+    "expected": "6c3ffd0bd2fc5788c616ff4096df41dc2fb6c6ec7cfcb9a684ddb63d21d5c07c",
+    "worktree_sha256": "6c3ffd0bd2fc5788c616ff4096df41dc2fb6c6ec7cfcb9a684ddb63d21d5c07c",
+    "staged_sha256": "6c3ffd0bd2fc5788c616ff4096df41dc2fb6c6ec7cfcb9a684ddb63d21d5c07c",
+    "worktree_match": true,
+    "staged_match": true
+  }
+]

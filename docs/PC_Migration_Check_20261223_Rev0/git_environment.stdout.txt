@@ -1,0 +1,3 @@
+file:C:/Users/m_yamada/AppData/Local/Programs/Git/etc/gitconfig	core.autocrlf true
+file:.git/config	core.longpaths true
+command line:	core.safecrlf false

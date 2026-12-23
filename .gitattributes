@@ -34,3 +34,11 @@
 # Exclude regenerated synchronization-conflict copies from distribution archives.
 *-U23002-B55* export-ignore
 /docs/EXT_Query_Value_Deployment_20261202_Rev0/** -text
+
+# Preserve deployment, investigation, and PC migration evidence bytes.
+/docs/Production_Through_Test_20261203_T001586_Rev0/** -text
+/docs/Second_Fixture_FW_Update_20261205_Rev0/** -text
+/docs/Second_Fixture_FW_Update_20261207_Rev0/** -text
+/docs/Production_Release_Check_20261207_Rev0/** -text
+/docs/PC_Migration_Check_20261223_Rev0/** -text
+/docs/Git_Commit_Review_20261223_Rev0/** -text

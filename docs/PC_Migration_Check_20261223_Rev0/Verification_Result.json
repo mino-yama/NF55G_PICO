@@ -1,0 +1,42 @@
+{
+  "tests": {
+    "run": 582,
+    "failures": 0,
+    "errors": 9,
+    "skipped": 0,
+    "success": false
+  },
+  "git_status": {
+    "error": "Command '['git', '-c', 'core.safecrlf=false', '--no-optional-locks', 'status', '--porcelain=v1', '-uall']' timed out after 180 seconds"
+  },
+  "staged": {
+    "exit": 0,
+    "stdout_bytes": 7773,
+    "stderr_bytes": 0
+  },
+  "source_staged": {
+    "exit": 0,
+    "stdout_bytes": 0,
+    "stderr_bytes": 0
+  },
+  "head": {
+    "exit": 0,
+    "stdout_bytes": 106,
+    "stderr_bytes": 0
+  },
+  "remote_comparison": {
+    "exit": 0,
+    "stdout_bytes": 4,
+    "stderr_bytes": 0
+  },
+  "git_environment": {
+    "exit": 0,
+    "stdout_bytes": 154,
+    "stderr_bytes": 0
+  },
+  "historical_ignore_cr": {
+    "exit": 0,
+    "stdout_bytes": 0,
+    "stderr_bytes": 0
+  }
+}

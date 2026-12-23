@@ -1,0 +1,47 @@
+[
+  {
+    "path": "AGENTS.md",
+    "bytes": 5283,
+    "sha256": "9b9d9eb2b20189e92bda4cf41a8b37b21feae5c0230772454d1fa899e22069e4"
+  },
+  {
+    "path": "docs/Open_Issues.md",
+    "bytes": 236841,
+    "sha256": "6b05f37d51370eeb4a55c8e48e8bbc258dc9fa464f9e7de6772e099746a91906"
+  },
+  {
+    "path": "docs/Test_Specification.md",
+    "bytes": 127755,
+    "sha256": "f0b6ec01115ac42888d49b824a6bef0e5c7f2885ea303339ac259da5f681f6cb"
+  },
+  {
+    "path": "docs/FW_Release_Version_Register_Rev0_20261111.md",
+    "bytes": 23985,
+    "sha256": "caa04d52ac62e3f9285726f95a2b7af7f9a5072b079ddb5b6159d43e463ac680"
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/Report.md",
+    "bytes": 2527,
+    "sha256": "587bc26b28c420c75b453c8c0780bcf5b08c944d90bcb71e44f997f1e13e9bc2"
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261207_Rev0/Communication_Route_Check_20261207.md",
+    "bytes": 1828,
+    "sha256": "9015e728ba0f5b1e58b6e6ed8ffc39f2751cd781007c14284f2d91a8d625a264"
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261205_Rev0/qr_host/Report.md",
+    "bytes": 1175,
+    "sha256": "0efb2b8acbc36fbf01d91ee3531f9489ecd2df13303ae126f8d2ddd6257f00f3"
+  },
+  {
+    "path": "docs/Second_Fixture_FW_Update_20261205_Rev0/dmm_host/Report.md",
+    "bytes": 1258,
+    "sha256": "c12f754a815fc976541c58e6a48735f87dc88d58b3a66cad4d36d1446b83d3d3"
+  },
+  {
+    "path": "docs/Production_Through_Test_20261203_T001586_Rev0/Review_Rev1.txt",
+    "bytes": 10418,
+    "sha256": "444e74a3fd3f4bcb5fbc2fd4fdd7d1609856291b406b3c6a30cc5faae5e41e8b"
+  }
+]

@@ -1,0 +1,1 @@
+56c0116a9e83a69b289e87ca3e1f43ffa9225578 2026-12-07 docs: record fixture Pico and host route verification

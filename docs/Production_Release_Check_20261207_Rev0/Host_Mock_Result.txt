@@ -1,0 +1,7 @@
+実行日 JST: 2026-12-07
+対象: 現行リポジトリソース（実機payload設定での試験ではない）
+Command: .\.venv\Scripts\python.exe -m unittest discover -s tests
+Ran 724 tests in 23.195s
+OK
+Process exit_code: 0
+備考: PowerShellのファイルリダイレクト付き起動は環境のpipeアクセス拒否で失敗。リダイレクトなしの実行は成功。本ファイルは実行結果の転記であり全標準出力原本ではない。

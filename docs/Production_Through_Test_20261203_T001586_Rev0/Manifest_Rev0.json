@@ -1,0 +1,13 @@
+{
+  "status": "INCOMPLETE_SOURCE_COPY_PENDING",
+  "date": "2026-12-03",
+  "source": "F:/BANK_A/20261203_165312_T001586.csv",
+  "source_sha256": null,
+  "copy_sha256": null,
+  "source_bytes_observed": 22735,
+  "files": {
+    "analyze_log_Rev0.py": "486a3dc4cc44fedd89e8d88d51bbfbbd9f1bbc70f9c22080ab5fd55c4db34bd8",
+    "Observations_Rev0.json": "e1ab2eb6ab17f53bdffced5a15b8e546128127a55add89fb9f4ef86aecc546ef",
+    "Review_Rev0.txt": "cac4541487f5bb97b94009e363674de1d6c5ff39f18b28db338bf76ea37689f6"
+  }
+}

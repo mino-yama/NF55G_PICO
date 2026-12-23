@@ -1,0 +1,374 @@
+[
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/ASCII_Run_Rev0/Copied_File_Manifest.json",
+    "bytes": 149381
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/ASCII_Run_Rev0/Host_Mock_Tests.log",
+    "bytes": 112530
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/ASCII_Run_Rev0/Result.json",
+    "bytes": 375
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/ASCII_Run_Rev1/Copied_File_Manifest.json",
+    "bytes": 161772
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/ASCII_Run_Rev1/Host_Mock_Tests.log",
+    "bytes": 114762
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/ASCII_Run_Rev1/Result.json",
+    "bytes": 375
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/Comparison_Summary.json",
+    "bytes": 1731
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/final_checks.py",
+    "bytes": 2213
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/Final_Environment_Check.json",
+    "bytes": 1646
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/Final_Test_Result.json",
+    "bytes": 200
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/git_config_after.txt",
+    "bytes": 395
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/git_config_before.txt",
+    "bytes": 377
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/git_environment.stderr.txt",
+    "bytes": 0
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/git_environment.stdout.txt",
+    "bytes": 154
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/head.stderr.txt",
+    "bytes": 0
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/head.stdout.txt",
+    "bytes": 106
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/historical_crlf_before/docs/USB_SubMCU_Host_Preparation_20261111/build_ram.txt",
+    "bytes": 49015
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/historical_crlf_before/docs/USB_SubMCU_Host_Preparation_20261111/build_ram_compat_failure.txt",
+    "bytes": 49015
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/historical_crlf_before/docs/USB_SubMCU_Host_Preparation_20261111/build_ram_final.txt",
+    "bytes": 9206
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/historical_crlf_before/docs/USB_SubMCU_Host_Preparation_20261111/build_ram_newlib_failure.txt",
+    "bytes": 9206
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/historical_crlf_before/docs/USB_SubMCU_Host_Preparation_20261111/build_ram_verified.txt",
+    "bytes": 1039
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/historical_crlf_before/docs/USB_SubMCU_Host_Preparation_20261111/ELF_Symbols.txt",
+    "bytes": 19387
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/historical_crlf_before/docs/USB_SubMCU_Host_Preparation_20261111/Host_Mock.txt",
+    "bytes": 43657
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/historical_crlf_before/docs/USB_SubMCU_Host_Preparation_20261111/main_compile_command.txt",
+    "bytes": 17172
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/historical_crlf_before/docs/USB_SubMCU_Host_Preparation_20261111/Probe_Log_Tests_Final.txt",
+    "bytes": 1418
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/historical_crlf_before/docs/USB_SubMCU_Host_Preparation_20261111/SH_U05A_Loopback_20261111/run01/Loopback_Result.json",
+    "bytes": 869
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/historical_crlf_before/docs/USB_SubMCU_Host_Preparation_20261111/SH_U05A_Loopback_20261111/run02/Loopback_Result.json",
+    "bytes": 41934
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/historical_crlf_before/docs/USB_SubMCU_Host_Preparation_20261111/SH_U05A_Single_Check_20261111/COM22_Open_Check.json",
+    "bytes": 725
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/historical_crlf_before/docs/USB_SubMCU_Host_Preparation_20261111/SH_U05A_Single_Check_20261111/Final_Device_Status.json",
+    "bytes": 871
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/historical_crlf_before/docs/USB_SubMCU_Host_Preparation_20261111/UART_FW_20261111/Build.txt",
+    "bytes": 15514
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/historical_crlf_before/docs/USB_SubMCU_Host_Preparation_20261111/UART_FW_20261111/ELF_Symbols.txt",
+    "bytes": 19798
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/historical_crlf_before/docs/USB_SubMCU_Host_Preparation_20261111/UART_FW_20261111/Host_Mock.txt",
+    "bytes": 43766
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/historical_crlf_before/docs/USB_SubMCU_Host_Preparation_20261111/UART_FW_20261111/Main_Disassembly.txt",
+    "bytes": 5632
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/historical_crlf_before/docs/USB_SubMCU_Host_Preparation_20261111/UART_FW_20261111/UF2_Info.txt",
+    "bytes": 1051
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/historical_crlf_before/docs/USB_SubMCU_Host_Preparation_20261111/UART_Syntax_Check.txt",
+    "bytes": 33
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/historical_crlf_before/docs/USB_SubMCU_Host_Preparation_20261111/UF2_Info.txt",
+    "bytes": 916
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/historical_diff_ignore_cr.txt",
+    "bytes": 0
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/Historical_Document_Comparison.json",
+    "bytes": 6425
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/historical_ignore_cr.stderr.txt",
+    "bytes": 0
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/historical_ignore_cr.stdout.txt",
+    "bytes": 0
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/Host_Mock_Tests.log",
+    "bytes": 106760
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/Host_Mock_Tests_Final.log",
+    "bytes": 117286
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/LF_Restoration_Result.json",
+    "bytes": 4665
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/Previous_20261207_Source_Comparison.json",
+    "bytes": 9286
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/probe_tcc.py",
+    "bytes": 963
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/pyvenv_before.cfg",
+    "bytes": 355
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/remote_comparison.stderr.txt",
+    "bytes": 0
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/remote_comparison.stdout.txt",
+    "bytes": 4
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/repair_venv_paths.py",
+    "bytes": 1545
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/Report_Rev0.md",
+    "bytes": 5829
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/run_host_tests.py",
+    "bytes": 1167
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/Source_Index_Comparison.json",
+    "bytes": 150169
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/source_staged.stderr.txt",
+    "bytes": 0
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/source_staged.stdout.txt",
+    "bytes": 0
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/source_staged_final.txt",
+    "bytes": 0
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/Source_Unchanged_After_Setup.json",
+    "bytes": 75536
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/staged.stderr.txt",
+    "bytes": 0
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/staged.stdout.txt",
+    "bytes": 7773
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/staged_final.txt",
+    "bytes": 7773
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/staged_name_status.txt",
+    "bytes": 0
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/tcc_probe.c",
+    "bytes": 104
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/tcc_probe_environment.exe",
+    "bytes": 2048
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/TCC_Probe_Result.json",
+    "bytes": 424
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/Venv_Repair_Result.json",
+    "bytes": 1779
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/venv_scripts_before/activate",
+    "bytes": 2116
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/venv_scripts_before/activate.bat",
+    "bytes": 1032
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/venv_scripts_before/Activate.ps1",
+    "bytes": 26199
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/venv_scripts_before/ccmake.exe",
+    "bytes": 108428
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/venv_scripts_before/cmake.exe",
+    "bytes": 108426
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/venv_scripts_before/cpack.exe",
+    "bytes": 108426
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/venv_scripts_before/ctest.exe",
+    "bytes": 108426
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/venv_scripts_before/deactivate.bat",
+    "bytes": 393
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/venv_scripts_before/f2py.exe",
+    "bytes": 108436
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/venv_scripts_before/mpremote.exe",
+    "bytes": 108432
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/venv_scripts_before/ninja.exe",
+    "bytes": 564736
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/venv_scripts_before/numpy-config.exe",
+    "bytes": 108436
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/venv_scripts_before/onnxruntime_test.exe",
+    "bytes": 108453
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/venv_scripts_before/pip.exe",
+    "bytes": 108441
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/venv_scripts_before/pip3.12.exe",
+    "bytes": 108441
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/venv_scripts_before/pip3.exe",
+    "bytes": 108441
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/venv_scripts_before/pymupdf-config.exe",
+    "bytes": 108444
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/venv_scripts_before/pymupdf.exe",
+    "bytes": 108435
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/venv_scripts_before/pyserial-miniterm.exe",
+    "bytes": 108440
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/venv_scripts_before/pyserial-ports.exe",
+    "bytes": 108442
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/venv_scripts_before/python.exe",
+    "bytes": 274712
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/venv_scripts_before/pythonw.exe",
+    "bytes": 263448
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/venv_scripts_before/qr.exe",
+    "bytes": 108441
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/venv_scripts_before/tabulate.exe",
+    "bytes": 108429
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/Verification_Result.json",
+    "bytes": 845
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/verify_environment.py",
+    "bytes": 1958
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/vscode_settings_before.json",
+    "bytes": 793
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/vscode_status.txt",
+    "bytes": 96
+  },
+  {
+    "path": "docs/PC_Migration_Check_20261223_Rev0/vscode_tasks_before.json",
+    "bytes": 655
+  }
+]
