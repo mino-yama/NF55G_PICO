@@ -3354,3 +3354,8 @@ V3は正常1セット後、2セット目送信前に負sleep例外で停止、AT
 
 
 
+
+
+## 2026-12-24 CAL-SD回帰試験
+
+tests/test_calibration_sd_independence.pyでOK/NO_CARD/MOUNT_ERR/WRITE_ERR/OPEN_ERR/FULLの開始状態を比較する。AD送信内容、AD_READ追加通信なし、実AR読出し2形式、SD異常表示・drop増加、終了後拒否を確認。途中write失敗、開始前・CONTのみの拒否、INFO欠落・範囲・BUSY保護、測定Cache経由の照会必須、再START時のAD保存値失効も検証する。Host/Mock結果と実機未確認事項は[今回の記録](../Calibration_SD_Independence_20261224_Rev0/Result.md)を参照。

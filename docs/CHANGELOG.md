@@ -7034,3 +7034,11 @@ qr-arm-detail-20261201.1をオプションPROBE_QR_ERROR_DETAIL（既定OFF）�
 
 
 
+
+
+## 2026-12-24 SD異常時のAD／AR継続
+
+AD書込み（直接指定・測定Cache経由）、AD_READ、AR_READ、AR_NF_READの試行判定はlogger.test_runningだけを使用する。logger.active（SD記録開始可否）は実行条件に含めない。TEST_START前、TEST_END成立後、CONTのみの期間はERR:CAL_NO_ACTIVE_TRIAL。製品識別、範囲、照会済み測定値、BUSY、Cache失効、再送方針は既存条件を維持する。SD異常はSD_STATUS?・LOG_DROP_COUNT?・自己診断で報告し、保存成功や製品PASSを意味しない。実装・検証記録は[今回の記録](../Calibration_SD_Independence_20261224_Rev0/Result.md)を参照。実機未配置・実機受入未実施。
+
+
+2026-12-24 CAL-SD親Pico配置完了：COM14／2d35a1e11ac125e3、対象calibration_write.pyのみ1件、変更前53件退避・配置後および再起動後53件SHA一致。SD=OK、試験なし・通信idle、アプリ再開・ポート解放。製品コマンド送信なし。SDなし実製品AD／AR・ATE Timingは上記チェックリストで未確認継続。[配置結果](../Calibration_SD_Independence_20261224_Rev0/Deployment_Rev0/Deployment_Result.md)。

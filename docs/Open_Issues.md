@@ -4021,3 +4021,23 @@ COM14実機RAM診断で要求ID一致のkind16受付ACK後、READING中にkind13
 
 
 2026-12-03 PROD-LOG-20261203-T001586進捗: Downloadsから再送された同名CSVを指定案件フォルダに保存し、再送元と保存コピーのSHA-256一致を確認。22735 byte・231データ行、ATE Err5件（ACK_TIMEOUT2/QR_READING3）、完全フレーム42個のBCC正常、校正6点の送信値/ADC/calc/保存照会の機械照合成功。原本コピー保留は解消。初回F:側のハッシュは未取得で再送前後のバイト一致までは証明せず。調整・精度・最終PASS照合等はOpen継続。[再送保存・再検証記録Rev1](Production_Through_Test_20261203_T001586_Rev0/Review_Rev1.txt)。
+
+
+## CAL-SD-20261224（Open：実機受入待ち）
+
+SDログ開始失敗時、calibration_writeのactive条件によりAD／ARがCAL_NO_ACTIVE_TRIALで拒否される実装不整合をHost/Mockで確認。2026-12-24ユーザー指示によりtest_runningのみの判定へ修正。SD異常でも試験継続という既存仕様に合わせたもので、設計回答の推測・既存IssueのCloseは行わない。実機FWとの照合、配置、SDなしでのATE実線AD／AR受入、量産Timingの確認は未実施。Host/Mock記録は[今回の記録](../Calibration_SD_Independence_20261224_Rev0/Result.md)。
+
+
+### CAL-SD-20261224 実機チェックリスト（2026-12-24配置指示）
+
+- [ ] SD未挿入でTEST_START=OK、INFO_REFRESH成功を確認。
+- [ ] 承認された製品・点・入力値でAD書込み、AD_READの保存calc一致と追加通信なしを確認。
+- [ ] AR_READ／AR_NF_READの実製品読出しを確認。
+- [ ] SD_STATUS?の異常表示、LOG_DROP_COUNT?増加、最終自己診断を確認。
+- [ ] TEST_END後のAD／AR拒否と、再START後の旧AD保存値失効を確認。
+- [ ] 量産ATE実線・複合負荷Timingを確認。
+
+上記は配置作業と分けて未確認課題として保持する。今回の実機配置では製品AD／ARは送らない。
+
+
+2026-12-24 CAL-SD親Pico配置完了：COM14／2d35a1e11ac125e3、対象calibration_write.pyのみ1件、変更前53件退避・配置後および再起動後53件SHA一致。SD=OK、試験なし・通信idle、アプリ再開・ポート解放。製品コマンド送信なし。SDなし実製品AD／AR・ATE Timingは上記チェックリストで未確認継続。[配置結果](../Calibration_SD_Independence_20261224_Rev0/Deployment_Rev0/Deployment_Result.md)。

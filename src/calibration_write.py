@@ -142,7 +142,8 @@ class SampleCalibrationWrite:
                 or serial == '000001')
 
     def execute(self, name, payload):
-        if not self.logger.test_running or not self.logger.active:
+        # SD保存可否ではなく試験期間で判定し、保存障害でも校正処理を継続する。
+        if not self.logger.test_running:
             self.calculated.clear()
             return 'ERR:CAL_NO_ACTIVE_TRIAL'
         if not self._identity_allowed():
@@ -259,7 +260,8 @@ class SampleCalibrationWrite:
     def read_calculated(self, target, point):
         # NF55Gにcalc専用読出しはないため、正常AD応答の保存値を表示する。
         # 再書込み・再測定・再計算やARによる代用を行わない。
-        if not self.logger.test_running or not self.logger.active:
+        # SD保存可否ではなく試験期間で判定し、保存障害でも校正処理を継続する。
+        if not self.logger.test_running:
             self.calculated.clear()
             return 'ERR:CAL_NO_ACTIVE_TRIAL'
         if not self._identity_allowed():
@@ -286,7 +288,8 @@ class SampleCalibrationWrite:
 
     def readback_nf55(self, target, point, command='AR_NF_READ', decimal=False):
         # 共通の実AR読出し。旧診断名AR_NF_READは従来の整数書式を互換維持する。
-        if not self.logger.test_running or not self.logger.active:
+        # SD保存可否ではなく試験期間で判定し、保存障害でも校正処理を継続する。
+        if not self.logger.test_running:
             self.calculated.clear()
             return 'ERR:CAL_NO_ACTIVE_TRIAL'
         if not self._identity_allowed():

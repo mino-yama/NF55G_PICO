@@ -1,0 +1,10 @@
+test_sd_failure_allows_queried_measurement_write (tests.test_calibration_sd_independence.CalibrationSDIndependenceTests.test_sd_failure_allows_queried_measurement_write) ... ok
+test_sd_failure_preserves_identity_range_busy_and_trial_reset (tests.test_calibration_sd_independence.CalibrationSDIndependenceTests.test_sd_failure_preserves_identity_range_busy_and_trial_reset) ... ok
+test_sd_start_failures_do_not_block_calibration (tests.test_calibration_sd_independence.CalibrationSDIndependenceTests.test_sd_start_failures_do_not_block_calibration) ... ok
+test_trial_boundary_and_continuous_logging_do_not_allow_calibration (tests.test_calibration_sd_independence.CalibrationSDIndependenceTests.test_trial_boundary_and_continuous_logging_do_not_allow_calibration) ... ok
+test_write_failure_mid_trial_preserves_calibration (tests.test_calibration_sd_independence.CalibrationSDIndependenceTests.test_write_failure_mid_trial_preserves_calibration) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.031s
+
+OK

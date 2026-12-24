@@ -1,0 +1,13 @@
+{
+  "state": {
+    "uid": "2d35a1e11ac125e3",
+    "active": false,
+    "calibration_enabled": true,
+    "busy": false,
+    "sd": "OK",
+    "recovery": false,
+    "test_running": false
+  },
+  "all_hashes_matched": 53,
+  "product_commands_sent": false
+}

@@ -1,0 +1,90 @@
+test_sd_failure_preserves_identity_range_busy_and_trial_reset (tests.test_calibration_sd_independence.CalibrationSDIndependenceTests.test_sd_failure_preserves_identity_range_busy_and_trial_reset) ... FAIL
+test_sd_start_failures_do_not_block_calibration (tests.test_calibration_sd_independence.CalibrationSDIndependenceTests.test_sd_start_failures_do_not_block_calibration) ... 
+  test_sd_start_failures_do_not_block_calibration (tests.test_calibration_sd_independence.CalibrationSDIndependenceTests.test_sd_start_failures_do_not_block_calibration) (status='NO_CARD') ... FAIL
+  test_sd_start_failures_do_not_block_calibration (tests.test_calibration_sd_independence.CalibrationSDIndependenceTests.test_sd_start_failures_do_not_block_calibration) (status='MOUNT_ERR') ... FAIL
+  test_sd_start_failures_do_not_block_calibration (tests.test_calibration_sd_independence.CalibrationSDIndependenceTests.test_sd_start_failures_do_not_block_calibration) (status='WRITE_ERR') ... FAIL
+  test_sd_start_failures_do_not_block_calibration (tests.test_calibration_sd_independence.CalibrationSDIndependenceTests.test_sd_start_failures_do_not_block_calibration) (status='OPEN_ERR') ... FAIL
+  test_sd_start_failures_do_not_block_calibration (tests.test_calibration_sd_independence.CalibrationSDIndependenceTests.test_sd_start_failures_do_not_block_calibration) (status='FULL') ... FAIL
+test_trial_boundary_and_continuous_logging_do_not_allow_calibration (tests.test_calibration_sd_independence.CalibrationSDIndependenceTests.test_trial_boundary_and_continuous_logging_do_not_allow_calibration) ... ok
+test_write_failure_mid_trial_preserves_calibration (tests.test_calibration_sd_independence.CalibrationSDIndependenceTests.test_write_failure_mid_trial_preserves_calibration) ... ok
+
+======================================================================
+FAIL: test_sd_failure_preserves_identity_range_busy_and_trial_reset (tests.test_calibration_sd_independence.CalibrationSDIndependenceTests.test_sd_failure_preserves_identity_range_busy_and_trial_reset)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\m_yamada\OneDrive - 三社電機グループ\ドキュメント\機種別_調査情報(資料保存)\NF55G\NF55G_Pico\tests\test_calibration_sd_independence.py", line 85, in test_sd_failure_preserves_identity_range_busy_and_trial_reset
+    self.assertEqual(ate(command), 'ERR:CAL_SAMPLE_IDENTITY')
+AssertionError: 'ERR:CAL_NO_ACTIVE_TRIAL' != 'ERR:CAL_SAMPLE_IDENTITY'
+- ERR:CAL_NO_ACTIVE_TRIAL
++ ERR:CAL_SAMPLE_IDENTITY
+
+
+======================================================================
+FAIL: test_sd_start_failures_do_not_block_calibration (tests.test_calibration_sd_independence.CalibrationSDIndependenceTests.test_sd_start_failures_do_not_block_calibration) (status='NO_CARD')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\m_yamada\OneDrive - 三社電機グループ\ドキュメント\機種別_調査情報(資料保存)\NF55G\NF55G_Pico\tests\test_calibration_sd_independence.py", line 45, in test_sd_start_failures_do_not_block_calibration
+    self.assert_calibration(app, uart, scenario)
+  File "C:\Users\m_yamada\OneDrive - 三社電機グループ\ドキュメント\機種別_調査情報(資料保存)\NF55G\NF55G_Pico\tests\test_calibration_sd_independence.py", line 21, in assert_calibration
+    self.assertEqual(ate('AD_4_A_1.85'), '1347.300048828125')
+AssertionError: 'ERR:CAL_NO_ACTIVE_TRIAL' != '1347.300048828125'
+- ERR:CAL_NO_ACTIVE_TRIAL
++ 1347.300048828125
+
+
+======================================================================
+FAIL: test_sd_start_failures_do_not_block_calibration (tests.test_calibration_sd_independence.CalibrationSDIndependenceTests.test_sd_start_failures_do_not_block_calibration) (status='MOUNT_ERR')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\m_yamada\OneDrive - 三社電機グループ\ドキュメント\機種別_調査情報(資料保存)\NF55G\NF55G_Pico\tests\test_calibration_sd_independence.py", line 45, in test_sd_start_failures_do_not_block_calibration
+    self.assert_calibration(app, uart, scenario)
+  File "C:\Users\m_yamada\OneDrive - 三社電機グループ\ドキュメント\機種別_調査情報(資料保存)\NF55G\NF55G_Pico\tests\test_calibration_sd_independence.py", line 21, in assert_calibration
+    self.assertEqual(ate('AD_4_A_1.85'), '1347.300048828125')
+AssertionError: 'ERR:CAL_NO_ACTIVE_TRIAL' != '1347.300048828125'
+- ERR:CAL_NO_ACTIVE_TRIAL
++ 1347.300048828125
+
+
+======================================================================
+FAIL: test_sd_start_failures_do_not_block_calibration (tests.test_calibration_sd_independence.CalibrationSDIndependenceTests.test_sd_start_failures_do_not_block_calibration) (status='WRITE_ERR')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\m_yamada\OneDrive - 三社電機グループ\ドキュメント\機種別_調査情報(資料保存)\NF55G\NF55G_Pico\tests\test_calibration_sd_independence.py", line 45, in test_sd_start_failures_do_not_block_calibration
+    self.assert_calibration(app, uart, scenario)
+  File "C:\Users\m_yamada\OneDrive - 三社電機グループ\ドキュメント\機種別_調査情報(資料保存)\NF55G\NF55G_Pico\tests\test_calibration_sd_independence.py", line 21, in assert_calibration
+    self.assertEqual(ate('AD_4_A_1.85'), '1347.300048828125')
+AssertionError: 'ERR:CAL_NO_ACTIVE_TRIAL' != '1347.300048828125'
+- ERR:CAL_NO_ACTIVE_TRIAL
++ 1347.300048828125
+
+
+======================================================================
+FAIL: test_sd_start_failures_do_not_block_calibration (tests.test_calibration_sd_independence.CalibrationSDIndependenceTests.test_sd_start_failures_do_not_block_calibration) (status='OPEN_ERR')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\m_yamada\OneDrive - 三社電機グループ\ドキュメント\機種別_調査情報(資料保存)\NF55G\NF55G_Pico\tests\test_calibration_sd_independence.py", line 45, in test_sd_start_failures_do_not_block_calibration
+    self.assert_calibration(app, uart, scenario)
+  File "C:\Users\m_yamada\OneDrive - 三社電機グループ\ドキュメント\機種別_調査情報(資料保存)\NF55G\NF55G_Pico\tests\test_calibration_sd_independence.py", line 21, in assert_calibration
+    self.assertEqual(ate('AD_4_A_1.85'), '1347.300048828125')
+AssertionError: 'ERR:CAL_NO_ACTIVE_TRIAL' != '1347.300048828125'
+- ERR:CAL_NO_ACTIVE_TRIAL
++ 1347.300048828125
+
+
+======================================================================
+FAIL: test_sd_start_failures_do_not_block_calibration (tests.test_calibration_sd_independence.CalibrationSDIndependenceTests.test_sd_start_failures_do_not_block_calibration) (status='FULL')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\m_yamada\OneDrive - 三社電機グループ\ドキュメント\機種別_調査情報(資料保存)\NF55G\NF55G_Pico\tests\test_calibration_sd_independence.py", line 45, in test_sd_start_failures_do_not_block_calibration
+    self.assert_calibration(app, uart, scenario)
+  File "C:\Users\m_yamada\OneDrive - 三社電機グループ\ドキュメント\機種別_調査情報(資料保存)\NF55G\NF55G_Pico\tests\test_calibration_sd_independence.py", line 21, in assert_calibration
+    self.assertEqual(ate('AD_4_A_1.85'), '1347.300048828125')
+AssertionError: 'ERR:CAL_NO_ACTIVE_TRIAL' != '1347.300048828125'
+- ERR:CAL_NO_ACTIVE_TRIAL
++ 1347.300048828125
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.030s
+
+FAILED (failures=6)

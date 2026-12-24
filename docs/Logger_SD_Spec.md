@@ -275,3 +275,8 @@ QR原文・解析値・NF55G書込み結果をCSVへ記録する。異常停止�
 - logger.snapshot_time()は正常な暦・時刻だけをtimestamp_snapshotへ保持し、異常時は空欄へ戻す。RTC状態はrtc_filename_statusにOK/NO_RTC/READ_ERROR/INVALIDを保持。CSVは既存14列、ATE指令・応答は追加しない。実時刻・OSF・電池保持の判定まで暦検証だけで保証しない。
 - RTC途中復帰だけで開いたファイルを改名しない。CONT分割も共通採番経路を使用する。SD未確認時の初期値採番、試験中の再マウント、通信中のSD I/Oは追加しない。
 - 残存ログとの重複防止を対象とし、削除済みログ・交換済みSDまで含む永久欠番やFAT破損修復は保証しない。実機・運用受入はRTC-LOG-01～04で継続する。
+
+
+## 2026-12-24 SD異常時のAD／AR継続
+
+AD書込み（直接指定・測定Cache経由）、AD_READ、AR_READ、AR_NF_READの試行判定はlogger.test_runningだけを使用する。logger.active（SD記録開始可否）は実行条件に含めない。TEST_START前、TEST_END成立後、CONTのみの期間はERR:CAL_NO_ACTIVE_TRIAL。製品識別、範囲、照会済み測定値、BUSY、Cache失効、再送方針は既存条件を維持する。SD異常はSD_STATUS?・LOG_DROP_COUNT?・自己診断で報告し、保存成功や製品PASSを意味しない。実装・検証記録は[今回の記録](../Calibration_SD_Independence_20261224_Rev0/Result.md)を参照。実機未配置・実機受入未実施。

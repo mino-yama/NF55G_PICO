@@ -1,0 +1,99 @@
+diff --git a/docs/ATE_Command_Master.md b/docs/ATE_Command_Master.md
+index 3789e05..10cb05a 100644
+--- a/docs/ATE_Command_Master.md
++++ b/docs/ATE_Command_Master.md
+@@ -2152,3 +2152,8 @@ EXT_QUERY/EXT_SENDの初回session未確立時だけH識別待ちを要求期限
+ 
+ 
+ 
++
++
++## 2026-12-24 SD異常時のAD／AR継続
++
++AD書込み（直接指定・測定Cache経由）、AD_READ、AR_READ、AR_NF_READの試行判定はlogger.test_runningだけを使用する。logger.active（SD記録開始可否）は実行条件に含めない。TEST_START前、TEST_END成立後、CONTのみの期間はERR:CAL_NO_ACTIVE_TRIAL。製品識別、範囲、照会済み測定値、BUSY、Cache失効、再送方針は既存条件を維持する。SD異常はSD_STATUS?・LOG_DROP_COUNT?・自己診断で報告し、保存成功や製品PASSを意味しない。実装・検証記録は[今回の記録](../Calibration_SD_Independence_20261224_Rev0/Result.md)を参照。実機未配置・実機受入未実施。
+diff --git a/docs/CHANGELOG.md b/docs/CHANGELOG.md
+index 5c3c7e9..0c43fb8 100644
+--- a/docs/CHANGELOG.md
++++ b/docs/CHANGELOG.md
+@@ -7034,3 +7034,8 @@ qr-arm-detail-20261201.1をオプションPROBE_QR_ERROR_DETAIL（既定OFF）
+ 
+ 
+ 
++
++
++## 2026-12-24 SD異常時のAD／AR継続
++
++AD書込み（直接指定・測定Cache経由）、AD_READ、AR_READ、AR_NF_READの試行判定はlogger.test_runningだけを使用する。logger.active（SD記録開始可否）は実行条件に含めない。TEST_START前、TEST_END成立後、CONTのみの期間はERR:CAL_NO_ACTIVE_TRIAL。製品識別、範囲、照会済み測定値、BUSY、Cache失効、再送方針は既存条件を維持する。SD異常はSD_STATUS?・LOG_DROP_COUNT?・自己診断で報告し、保存成功や製品PASSを意味しない。実装・検証記録は[今回の記録](../Calibration_SD_Independence_20261224_Rev0/Result.md)を参照。実機未配置・実機受入未実施。
+diff --git a/docs/Logger_SD_Spec.md b/docs/Logger_SD_Spec.md
+index 8f9d069..48c7b75 100644
+--- a/docs/Logger_SD_Spec.md
++++ b/docs/Logger_SD_Spec.md
+@@ -275,3 +275,8 @@ QR原文・解析値・NF55G書込み結果をCSVへ記録する。異常停止
+ - logger.snapshot_time()は正常な暦・時刻だけをtimestamp_snapshotへ保持し、異常時は空欄へ戻す。RTC状態はrtc_filename_statusにOK/NO_RTC/READ_ERROR/INVALIDを保持。CSVは既存14列、ATE指令・応答は追加しない。実時刻・OSF・電池保持の判定まで暦検証だけで保証しない。
+ - RTC途中復帰だけで開いたファイルを改名しない。CONT分割も共通採番経路を使用する。SD未確認時の初期値採番、試験中の再マウント、通信中のSD I/Oは追加しない。
+ - 残存ログとの重複防止を対象とし、削除済みログ・交換済みSDまで含む永久欠番やFAT破損修復は保証しない。実機・運用受入はRTC-LOG-01～04で継続する。
++
++
++## 2026-12-24 SD異常時のAD／AR継続
++
++AD書込み（直接指定・測定Cache経由）、AD_READ、AR_READ、AR_NF_READの試行判定はlogger.test_runningだけを使用する。logger.active（SD記録開始可否）は実行条件に含めない。TEST_START前、TEST_END成立後、CONTのみの期間はERR:CAL_NO_ACTIVE_TRIAL。製品識別、範囲、照会済み測定値、BUSY、Cache失効、再送方針は既存条件を維持する。SD異常はSD_STATUS?・LOG_DROP_COUNT?・自己診断で報告し、保存成功や製品PASSを意味しない。実装・検証記録は[今回の記録](../Calibration_SD_Independence_20261224_Rev0/Result.md)を参照。実機未配置・実機受入未実施。
+diff --git a/docs/Open_Issues.md b/docs/Open_Issues.md
+index 2a94ce2..001a948 100644
+--- a/docs/Open_Issues.md
++++ b/docs/Open_Issues.md
+@@ -4021,3 +4021,8 @@ COM14実機RAM診断で要求ID一致のkind16受付ACK後、READING中にkind13
+ 
+ 
+ 2026-12-03 PROD-LOG-20261203-T001586進捗: Downloadsから再送された同名CSVを指定案件フォルダに保存し、再送元と保存コピーのSHA-256一致を確認。22735 byte・231データ行、ATE Err5件（ACK_TIMEOUT2/QR_READING3）、完全フレーム42個のBCC正常、校正6点の送信値/ADC/calc/保存照会の機械照合成功。原本コピー保留は解消。初回F:側のハッシュは未取得で再送前後のバイト一致までは証明せず。調整・精度・最終PASS照合等はOpen継続。[再送保存・再検証記録Rev1](Production_Through_Test_20261203_T001586_Rev0/Review_Rev1.txt)。
++
++
++## CAL-SD-20261224（Open：実機受入待ち）
++
++SDログ開始失敗時、calibration_writeのactive条件によりAD／ARがCAL_NO_ACTIVE_TRIALで拒否される実装不整合をHost/Mockで確認。2026-12-24ユーザー指示によりtest_runningのみの判定へ修正。SD異常でも試験継続という既存仕様に合わせたもので、設計回答の推測・既存IssueのCloseは行わない。実機FWとの照合、配置、SDなしでのATE実線AD／AR受入、量産Timingの確認は未実施。Host/Mock記録は[今回の記録](../Calibration_SD_Independence_20261224_Rev0/Result.md)。
+diff --git a/docs/Test_Specification.md b/docs/Test_Specification.md
+index fdcd0fc..ad074fa 100644
+--- a/docs/Test_Specification.md
++++ b/docs/Test_Specification.md
+@@ -3354,3 +3354,8 @@ V3は正常1セット後、2セット目送信前に負sleep例外で停止、AT
+ 
+ 
+ 
++
++
++## 2026-12-24 CAL-SD回帰試験
++
++tests/test_calibration_sd_independence.pyでOK/NO_CARD/MOUNT_ERR/WRITE_ERR/OPEN_ERR/FULLの開始状態を比較する。AD送信内容、AD_READ追加通信なし、実AR読出し2形式、SD異常表示・drop増加、終了後拒否を確認。途中write失敗、開始前・CONTのみの拒否、INFO欠落・範囲・BUSY保護、測定Cache経由の照会必須、再START時のAD保存値失効も検証する。Host/Mock結果と実機未確認事項は[今回の記録](../Calibration_SD_Independence_20261224_Rev0/Result.md)を参照。
+diff --git a/src/calibration_write.py b/src/calibration_write.py
+index 0621d49..d7d6196 100644
+--- a/src/calibration_write.py
++++ b/src/calibration_write.py
+@@ -142,7 +142,8 @@ class SampleCalibrationWrite:
+                 or serial == '000001')
+ 
+     def execute(self, name, payload):
+-        if not self.logger.test_running or not self.logger.active:
++        # SD保存可否ではなく試験期間で判定し、保存障害でも校正処理を継続する。
++        if not self.logger.test_running:
+             self.calculated.clear()
+             return 'ERR:CAL_NO_ACTIVE_TRIAL'
+         if not self._identity_allowed():
+@@ -259,7 +260,8 @@ class SampleCalibrationWrite:
+     def read_calculated(self, target, point):
+         # NF55Gにcalc専用読出しはないため、正常AD応答の保存値を表示する。
+         # 再書込み・再測定・再計算やARによる代用を行わない。
+-        if not self.logger.test_running or not self.logger.active:
++        # SD保存可否ではなく試験期間で判定し、保存障害でも校正処理を継続する。
++        if not self.logger.test_running:
+             self.calculated.clear()
+             return 'ERR:CAL_NO_ACTIVE_TRIAL'
+         if not self._identity_allowed():
+@@ -286,7 +288,8 @@ class SampleCalibrationWrite:
+ 
+     def readback_nf55(self, target, point, command='AR_NF_READ', decimal=False):
+         # 共通の実AR読出し。旧診断名AR_NF_READは従来の整数書式を互換維持する。
+-        if not self.logger.test_running or not self.logger.active:
++        # SD保存可否ではなく試験期間で判定し、保存障害でも校正処理を継続する。
++        if not self.logger.test_running:
+             self.calculated.clear()
+             return 'ERR:CAL_NO_ACTIVE_TRIAL'
+         if not self._identity_allowed():
