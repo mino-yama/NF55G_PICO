@@ -4041,3 +4041,9 @@ SDログ開始失敗時、calibration_writeのactive条件によりAD／ARがCAL
 
 
 2026-12-24 CAL-SD親Pico配置完了：COM14／2d35a1e11ac125e3、対象calibration_write.pyのみ1件、変更前53件退避・配置後および再起動後53件SHA一致。SD=OK、試験なし・通信idle、アプリ再開・ポート解放。製品コマンド送信なし。SDなし実製品AD／AR・ATE Timingは上記チェックリストで未確認継続。[配置結果](../Calibration_SD_Independence_20261224_Rev0/Deployment_Rev0/Deployment_Result.md)。
+
+
+2026-12-24 2台目親Pico COM6／69f7d45962cfdfadをcommit 982ab7b相当へ更新（個体config保持）。差分calibration_write.pyのみ1件、42件退避・配置直後および再起動後42件SHA照合、payload関連Host/Mock175件成功。通常アプリ再開・ポート解放。SD=MOUNT_ERR。初回再起動直後active_appなし、main.py明示実行で起動したため、次回電源投入での自動起動確認とSD原因確認を未確認課題として継続。製品送信なし。[2台目配置結果](../Calibration_SD_Independence_20261224_Rev0/Second_Pico_Deployment_Rev0/Result.md)。
+## HOST-BUILD-20261224（Open：ARMビルド確認継続）
+
+2026-12-24 日本語パス起因のQR／DMM native試験コンパイルエラーを修正し、全Host/Mock729件成功。TCCの自動標準ヘッダー探索パス破損は-B指定、生成ヘッダーのUTF-8絶対includeは正規設定のバイト同一コピーを相対includeすることで解消した。実機用QR ARM/detail・DMM relay構成はともにCMake compiler ABI確認で60秒進まず、短いASCII一時buildパスでも再現。ARM GCCのCortex-M33向け最小C直接コンパイルは成功、Ninja経由のABIターゲット実行は停滞。CMake／Ninja側の原因は未確定。native成功をARMリンク・UF2生成成功とは扱わず、検査を強制成功にする設定も追加していない。実機FWは今回変更・配置しない。[調査記録](../HOST_QR_DMM_Build_Fix_20261224_Rev0/Result.md)。

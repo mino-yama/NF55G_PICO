@@ -7042,3 +7042,9 @@ AD書込み（直接指定・測定Cache経由）、AD_READ、AR_READ、AR_NF_RE
 
 
 2026-12-24 CAL-SD親Pico配置完了：COM14／2d35a1e11ac125e3、対象calibration_write.pyのみ1件、変更前53件退避・配置後および再起動後53件SHA一致。SD=OK、試験なし・通信idle、アプリ再開・ポート解放。製品コマンド送信なし。SDなし実製品AD／AR・ATE Timingは上記チェックリストで未確認継続。[配置結果](../Calibration_SD_Independence_20261224_Rev0/Deployment_Rev0/Deployment_Result.md)。
+
+
+2026-12-24 2台目親Pico COM6／69f7d45962cfdfadをcommit 982ab7b相当へ更新（個体config保持）。差分calibration_write.pyのみ1件、42件退避・配置直後および再起動後42件SHA照合、payload関連Host/Mock175件成功。通常アプリ再開・ポート解放。SD=MOUNT_ERR。初回再起動直後active_appなし、main.py明示実行で起動したため、次回電源投入での自動起動確認とSD原因確認を未確認課題として継続。製品送信なし。[2台目配置結果](../Calibration_SD_Independence_20261224_Rev0/Second_Pico_Deployment_Rev0/Result.md)。
+## 2026-12-24 QR／DMM HOST nativeコンパイル環境修正
+
+日本語パス配下でTCCの標準ヘッダー自動検出が失敗するため、native試験7モジュールで共通の-B指定を追加。CDC2試験は生成ヘッダーの日本語絶対includeを正規設定のバイト同一コピーへの相対includeへ変更し、診断出力のdecode失敗も防止。全Host/Mock729件成功。製品FW動作の変更・実機配置は行わない。[調査・検証](../HOST_QR_DMM_Build_Fix_20261224_Rev0/Result.md)。

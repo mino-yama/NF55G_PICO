@@ -1,0 +1,25 @@
+Exception in thread Thread-2 (_readerthread):
+Traceback (most recent call last):
+  File "C:\Users\m_yamada\AppData\Local\Programs\Python\Python312\Lib\threading.py", line 1073, in _bootstrap_inner
+    self.run()
+  File "C:\Users\m_yamada\AppData\Local\Programs\Python\Python312\Lib\threading.py", line 1010, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\m_yamada\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 1599, in _readerthread
+    buffer.append(fh.read())
+                  ^^^^^^^^^
+UnicodeDecodeError: 'cp932' codec can't decode byte 0x97 in position 926: illegal multibyte sequence
+setUpClass (tests.test_external_meter_cdc_fifo.MeterCdcFifoTests) ... ERROR
+
+======================================================================
+ERROR: setUpClass (tests.test_external_meter_cdc_fifo.MeterCdcFifoTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\m_yamada\OneDrive - 三社電機グループ\ドキュメント\機種別_調査情報(資料保存)\NF55G\NF55G_Pico\tests\test_external_meter_cdc_fifo.py", line 87, in setUpClass
+    raise RuntimeError(proc.stdout + proc.stderr)
+                       ~~~~~~~~~~~~^~~~~~~~~~~~~
+TypeError: can only concatenate str (not "NoneType") to str
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.659s
+
+FAILED (errors=1)

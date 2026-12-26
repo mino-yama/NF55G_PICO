@@ -1,0 +1,168 @@
+diff --git a/tests/test_external_instrument_link.py b/tests/test_external_instrument_link.py
+index 69aea6b..46c6e36 100644
+--- a/tests/test_external_instrument_link.py
++++ b/tests/test_external_instrument_link.py
+@@ -7,6 +7,7 @@ import struct
+ import subprocess
+ import tempfile
+ import unittest
++from tests.native_build import compiler_support_args
+ 
+ from src.calibration_acquisition import acquisition_id
+ from src.external_instrument_contract import encode_frame, decode_frame, parse_monitor_request
+@@ -196,6 +197,7 @@ class NativeRelayLinkTests(unittest.TestCase):
+                 str(SOURCE/'relay_wire.c'), str(SOURCE/'relay_cdc_guard.c'), str(SOURCE/'relay_usb_diag.c'), str(wrapper), '-o', str(library)]
+         if os.name != 'nt':
+             args.insert(2, '-fPIC')
++        args[1:1] = compiler_support_args(compiler)
+         subprocess.run(args, check=True, capture_output=True, text=True)
+         cls.lib = ctypes.CDLL(str(library))
+         cls.lib.test_size.restype = ctypes.c_size_t
+diff --git a/tests/test_external_meter_cdc_fifo.py b/tests/test_external_meter_cdc_fifo.py
+index d23a124..8005d73 100644
+--- a/tests/test_external_meter_cdc_fifo.py
++++ b/tests/test_external_meter_cdc_fifo.py
+@@ -7,6 +7,7 @@ import shutil
+ import subprocess
+ import tempfile
+ import unittest
++from tests.native_build import compiler_support_args
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+ SOURCE = ROOT / 'firmware/usb_submcu_external_meter_host'
+@@ -28,7 +29,9 @@ class MeterCdcFifoTests(unittest.TestCase):
+         cls.temp = tempfile.TemporaryDirectory(prefix='nf55g_cdc_fifo_')
+         directory = Path(cls.temp.name)
+         # 実製品の容量設定を使い、OS/MCUだけnative向けへ置換。SDK sourceは変更しない。
+-        config = '#include "' + (SOURCE / 'tusb_config.h').as_posix() + '"\n'
++        # include文字列へ日本語の絶対パスを埋めず、正規設定をバイト同一で退避する。
++        (directory / 'product_tusb_config.h').write_bytes((SOURCE / 'tusb_config.h').read_bytes())
++        config = '#include "product_tusb_config.h"\n'
+         config += '''
+ #undef CFG_TUSB_OS
+ #define CFG_TUSB_OS OPT_OS_NONE
+@@ -80,7 +83,8 @@ API int test_guard(void) {
+                             '-D__BYTE_ORDER__=1234', '-D__ORDER_LITTLE_ENDIAN__=1234']
+         if os.name != 'nt':
+             command.insert(2, '-fPIC')
+-        proc = subprocess.run(command, capture_output=True, text=True)
++        command[1:1] = compiler_support_args(compiler)
++        proc = subprocess.run(command, capture_output=True, text=True, errors="replace")
+         if proc.returncode:
+             raise RuntimeError(proc.stdout + proc.stderr)
+         cls.lib = ctypes.CDLL(str(library))
+diff --git a/tests/test_external_meter_rx_service.py b/tests/test_external_meter_rx_service.py
+index 74dc33e..b4b2a0b 100644
+--- a/tests/test_external_meter_rx_service.py
++++ b/tests/test_external_meter_rx_service.py
+@@ -6,6 +6,7 @@ import shutil
+ import subprocess
+ import tempfile
+ import unittest
++from tests.native_build import compiler_support_args
+ 
+ from src.external_instrument_contract import encode_frame, decode_frame
+ 
+@@ -77,8 +78,10 @@ class MeterRxServiceTests(unittest.TestCase):
+         cls.temp = tempfile.TemporaryDirectory(prefix='nf55g_rx_service_')
+         folder = Path(cls.temp.name)
+         # 実容量設定を使い、USB APIだけ決定的な既着FIFOへ置き換える。
++        # 正規設定のコピーを相対includeし、日本語パスの文字コード依存を避ける。
++        (folder / 'product_tusb_config.h').write_bytes((SOURCE / 'tusb_config.h').read_bytes())
+         (folder / 'tusb.h').write_text(
+-            '#include <stdint.h>\n#include "' + (SOURCE / 'tusb_config.h').as_posix() + '"\n'
++            '#include <stdint.h>\n#include "product_tusb_config.h"\n'
+             'uint32_t tuh_cdc_read_available(uint8_t);\n'
+             'uint32_t tuh_cdc_read(uint8_t, void *, uint32_t);\n', encoding='utf8')
+         wrapper = folder / 'wrapper.c'
+@@ -89,7 +92,8 @@ class MeterRxServiceTests(unittest.TestCase):
+                 str(SOURCE / 'relay_wire.c'), str(wrapper), '-o', str(library)]
+         if os.name != 'nt':
+             args.insert(2, '-fPIC')
+-        subprocess.run(args, check=True, capture_output=True, text=True)
++        args[1:1] = compiler_support_args(compiler)
++        subprocess.run(args, check=True, capture_output=True, text=True, errors="replace")
+         cls.lib = ctypes.CDLL(str(library))
+         cls.lib.request.argtypes = [ctypes.c_void_p, ctypes.c_size_t]
+         cls.lib.feed.argtypes = [ctypes.c_void_p, ctypes.c_uint32]
+diff --git a/tests/test_external_meter_scpi_validation.py b/tests/test_external_meter_scpi_validation.py
+index 59efa02..2a7425e 100644
+--- a/tests/test_external_meter_scpi_validation.py
++++ b/tests/test_external_meter_scpi_validation.py
+@@ -6,6 +6,7 @@ import shutil
+ import subprocess
+ import tempfile
+ import unittest
++from tests.native_build import compiler_support_args
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+ SOURCE = ROOT / 'firmware/usb_submcu_external_meter_host'
+@@ -39,6 +40,7 @@ API int test_range(const unsigned char *b, size_t n) {
+                    str(SOURCE / 'scpi_response_validation.c'), str(wrapper), '-o', str(library)]
+         if os.name != 'nt':
+             command[2:2] = ['-fPIC']
++        command[1:1] = compiler_support_args(compiler)
+         subprocess.run(command, check=True, capture_output=True, text=True)
+         cls.lib = ctypes.CDLL(str(library))
+         cls.lib.test_number.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.POINTER(ctypes.c_double)]
+diff --git a/tests/test_qr_error_detail.py b/tests/test_qr_error_detail.py
+index d8cac43..d605cbf 100644
+--- a/tests/test_qr_error_detail.py
++++ b/tests/test_qr_error_detail.py
+@@ -7,6 +7,7 @@ import struct
+ import subprocess
+ import tempfile
+ import unittest
++from tests.native_build import compiler_support_args
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+ 
+@@ -35,6 +36,7 @@ void pack(unsigned char *out, unsigned char digits, unsigned value,
+         library = path/('detail.dll' if os.name == 'nt' else 'detail.so')
+         args = [compiler, '-shared', '-I', str(ROOT/'firmware/usb_submcu_host_probe'), str(wrapper), '-o', str(library)]
+         if os.name != 'nt': args.insert(2, '-fPIC')
++        args[1:1] = compiler_support_args(compiler)
+         subprocess.run(args, check=True, capture_output=True)
+         cls.lib = ctypes.CDLL(str(library))
+         cls.lib.pack.argtypes = [ctypes.c_void_p, ctypes.c_ubyte, ctypes.c_uint, ctypes.c_void_p, ctypes.c_ushort]
+diff --git a/tests/test_usb_submcu_qr_alt_decoder.py b/tests/test_usb_submcu_qr_alt_decoder.py
+index 8dafca7..ddded0c 100644
+--- a/tests/test_usb_submcu_qr_alt_decoder.py
++++ b/tests/test_usb_submcu_qr_alt_decoder.py
+@@ -8,6 +8,7 @@ import struct
+ import subprocess
+ import tempfile
+ import unittest
++from tests.native_build import compiler_support_args
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+ FIXTURES = ROOT/'tests/fixtures/usb_submcu_qr_alt'
+@@ -65,6 +66,7 @@ TEST_API void qr_test_gate_expire(qr_arm_gate_t *g, uint32_t now) { qr_arm_gate_
+         command=[compiler,'-shared','-DQR_ALT_TEST_DLL','-I',str(source),str(source/'qr_alt_decoder.c'),
+                  str(source/'qr_arm_gate.c'),str(wrapper),'-o',str(library)]
+         if os.name!='nt':command.insert(2,'-fPIC')
++        command[1:1] = compiler_support_args(compiler)
+         subprocess.run(command,check=True,capture_output=True,text=True)
+         cls.lib=ctypes.CDLL(str(library))
+         cls.lib.qr_test_size.restype=ctypes.c_size_t
+diff --git a/tests/test_usb_submcu_stream.py b/tests/test_usb_submcu_stream.py
+index f8d1009..8440b69 100644
+--- a/tests/test_usb_submcu_stream.py
++++ b/tests/test_usb_submcu_stream.py
+@@ -5,6 +5,7 @@ import shutil
+ import subprocess
+ import tempfile
+ import unittest
++from tests.native_build import compiler_support_args
+ 
+ ROOT=Path(__file__).resolve().parents[1]
+ HARNESS=r'''
+@@ -74,7 +75,7 @@ class NativeStreamTests(unittest.TestCase):
+         p=Path(cls.temp.name); (p/'main.c').write_text(HARNESS,encoding='ascii')
+         cls.exe=p/('check.exe' if os.name=='nt' else 'check')
+         src=ROOT/'firmware/usb_submcu_host_probe'
+-        result=subprocess.run([compiler,'-I',str(src),str(p/'main.c'),str(src/'probe_stream.c'),str(src/'qr_alt_decoder.c'),'-o',str(cls.exe)],capture_output=True,text=True)
++        result=subprocess.run([compiler,*compiler_support_args(compiler),'-I',str(src),str(p/'main.c'),str(src/'probe_stream.c'),str(src/'qr_alt_decoder.c'),'-o',str(cls.exe)],capture_output=True,text=True)
+         if result.returncode:
+             cls.temp.cleanup()
+             raise RuntimeError(result.stdout+result.stderr)

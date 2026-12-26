@@ -1,0 +1,44 @@
+{
+  "qr": {
+    "configure": "TIMEOUT_60S",
+    "command": [
+      "C:\\Users\\m_yamada\\OneDrive - \u4e09\u793e\u96fb\u6a5f\u30b0\u30eb\u30fc\u30d7\\\u30c9\u30ad\u30e5\u30e1\u30f3\u30c8\\\u6a5f\u7a2e\u5225_\u8abf\u67fb\u60c5\u5831(\u8cc7\u6599\u4fdd\u5b58)\\NF55G\\NF55G_Pico\\.venv\\Lib\\site-packages\\cmake\\data\\bin\\cmake.exe",
+      "-S",
+      "C:\\Users\\m_yamada\\OneDrive - \u4e09\u793e\u96fb\u6a5f\u30b0\u30eb\u30fc\u30d7\\\u30c9\u30ad\u30e5\u30e1\u30f3\u30c8\\\u6a5f\u7a2e\u5225_\u8abf\u67fb\u60c5\u5831(\u8cc7\u6599\u4fdd\u5b58)\\NF55G\\NF55G_Pico\\firmware\\usb_submcu_host_probe",
+      "-B",
+      "C:\\Users\\m_yamada\\AppData\\Local\\Temp\\nf55g_arm_qr_v08s0nhh",
+      "-G",
+      "Ninja",
+      "-DPICO_SDK_PATH=C:\\Users\\m_yamada\\OneDrive - \u4e09\u793e\u96fb\u6a5f\u30b0\u30eb\u30fc\u30d7\\\u30c9\u30ad\u30e5\u30e1\u30f3\u30c8\\\u6a5f\u7a2e\u5225_\u8abf\u67fb\u60c5\u5831(\u8cc7\u6599\u4fdd\u5b58)\\NF55G\\NF55G_Pico\\tools\\usb_submcu\\pico-sdk-2.2.0",
+      "-DPICO_TOOLCHAIN_PATH=C:\\Users\\m_yamada\\AppData\\Local\\Arduino15\\packages\\rp2040\\tools\\pqt-gcc\\4.1.0-1aec55e",
+      "-Dpioasm_DIR=C:\\Users\\m_yamada\\OneDrive - \u4e09\u793e\u96fb\u6a5f\u30b0\u30eb\u30fc\u30d7\\\u30c9\u30ad\u30e5\u30e1\u30f3\u30c8\\\u6a5f\u7a2e\u5225_\u8abf\u67fb\u60c5\u5831(\u8cc7\u6599\u4fdd\u5b58)\\NF55G\\NF55G_Pico\\tools\\usb_submcu\\sdk-tools-2.2.0\\pioasm",
+      "-Dpicotool_DIR=C:\\Users\\m_yamada\\OneDrive - \u4e09\u793e\u96fb\u6a5f\u30b0\u30eb\u30fc\u30d7\\\u30c9\u30ad\u30e5\u30e1\u30f3\u30c8\\\u6a5f\u7a2e\u5225_\u8abf\u67fb\u60c5\u5831(\u8cc7\u6599\u4fdd\u5b58)\\NF55G\\NF55G_Pico\\tools\\usb_submcu\\picotool-2.2.0\\picotool",
+      "-DCMAKE_MAKE_PROGRAM=C:\\Users\\m_yamada\\OneDrive - \u4e09\u793e\u96fb\u6a5f\u30b0\u30eb\u30fc\u30d7\\\u30c9\u30ad\u30e5\u30e1\u30f3\u30c8\\\u6a5f\u7a2e\u5225_\u8abf\u67fb\u60c5\u5831(\u8cc7\u6599\u4fdd\u5b58)\\NF55G\\NF55G_Pico\\.venv\\Scripts\\ninja.exe",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DPROBE_UART_TX_PIN=0",
+      "-DPROBE_CONTINUOUS=ON",
+      "-DPROBE_QR_ARM=ON",
+      "-DPROBE_QR_ERROR_DETAIL=ON"
+    ],
+    "build_dir": "C:\\Users\\m_yamada\\AppData\\Local\\Temp\\nf55g_arm_qr_v08s0nhh"
+  },
+  "dmm": {
+    "configure": "TIMEOUT_60S",
+    "command": [
+      "C:\\Users\\m_yamada\\OneDrive - \u4e09\u793e\u96fb\u6a5f\u30b0\u30eb\u30fc\u30d7\\\u30c9\u30ad\u30e5\u30e1\u30f3\u30c8\\\u6a5f\u7a2e\u5225_\u8abf\u67fb\u60c5\u5831(\u8cc7\u6599\u4fdd\u5b58)\\NF55G\\NF55G_Pico\\.venv\\Lib\\site-packages\\cmake\\data\\bin\\cmake.exe",
+      "-S",
+      "C:\\Users\\m_yamada\\OneDrive - \u4e09\u793e\u96fb\u6a5f\u30b0\u30eb\u30fc\u30d7\\\u30c9\u30ad\u30e5\u30e1\u30f3\u30c8\\\u6a5f\u7a2e\u5225_\u8abf\u67fb\u60c5\u5831(\u8cc7\u6599\u4fdd\u5b58)\\NF55G\\NF55G_Pico\\firmware\\usb_submcu_external_meter_host",
+      "-B",
+      "C:\\Users\\m_yamada\\AppData\\Local\\Temp\\nf55g_arm_dmm_s6eo5y75",
+      "-G",
+      "Ninja",
+      "-DPICO_SDK_PATH=C:\\Users\\m_yamada\\OneDrive - \u4e09\u793e\u96fb\u6a5f\u30b0\u30eb\u30fc\u30d7\\\u30c9\u30ad\u30e5\u30e1\u30f3\u30c8\\\u6a5f\u7a2e\u5225_\u8abf\u67fb\u60c5\u5831(\u8cc7\u6599\u4fdd\u5b58)\\NF55G\\NF55G_Pico\\tools\\usb_submcu\\pico-sdk-2.2.0",
+      "-DPICO_TOOLCHAIN_PATH=C:\\Users\\m_yamada\\AppData\\Local\\Arduino15\\packages\\rp2040\\tools\\pqt-gcc\\4.1.0-1aec55e",
+      "-Dpioasm_DIR=C:\\Users\\m_yamada\\OneDrive - \u4e09\u793e\u96fb\u6a5f\u30b0\u30eb\u30fc\u30d7\\\u30c9\u30ad\u30e5\u30e1\u30f3\u30c8\\\u6a5f\u7a2e\u5225_\u8abf\u67fb\u60c5\u5831(\u8cc7\u6599\u4fdd\u5b58)\\NF55G\\NF55G_Pico\\tools\\usb_submcu\\sdk-tools-2.2.0\\pioasm",
+      "-Dpicotool_DIR=C:\\Users\\m_yamada\\OneDrive - \u4e09\u793e\u96fb\u6a5f\u30b0\u30eb\u30fc\u30d7\\\u30c9\u30ad\u30e5\u30e1\u30f3\u30c8\\\u6a5f\u7a2e\u5225_\u8abf\u67fb\u60c5\u5831(\u8cc7\u6599\u4fdd\u5b58)\\NF55G\\NF55G_Pico\\tools\\usb_submcu\\picotool-2.2.0\\picotool",
+      "-DCMAKE_MAKE_PROGRAM=C:\\Users\\m_yamada\\OneDrive - \u4e09\u793e\u96fb\u6a5f\u30b0\u30eb\u30fc\u30d7\\\u30c9\u30ad\u30e5\u30e1\u30f3\u30c8\\\u6a5f\u7a2e\u5225_\u8abf\u67fb\u60c5\u5831(\u8cc7\u6599\u4fdd\u5b58)\\NF55G\\NF55G_Pico\\.venv\\Scripts\\ninja.exe",
+      "-DCMAKE_BUILD_TYPE=Release"
+    ],
+    "build_dir": "C:\\Users\\m_yamada\\AppData\\Local\\Temp\\nf55g_arm_dmm_s6eo5y75"
+  }
+}

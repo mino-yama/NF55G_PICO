@@ -6,6 +6,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from tests.native_build import compiler_support_args
 
 from src.external_instrument_contract import encode_frame, decode_frame
 
@@ -77,8 +78,10 @@ class MeterRxServiceTests(unittest.TestCase):
         cls.temp = tempfile.TemporaryDirectory(prefix='nf55g_rx_service_')
         folder = Path(cls.temp.name)
         # 実容量設定を使い、USB APIだけ決定的な既着FIFOへ置き換える。
+        # 正規設定のコピーを相対includeし、日本語パスの文字コード依存を避ける。
+        (folder / 'product_tusb_config.h').write_bytes((SOURCE / 'tusb_config.h').read_bytes())
         (folder / 'tusb.h').write_text(
-            '#include <stdint.h>\n#include "' + (SOURCE / 'tusb_config.h').as_posix() + '"\n'
+            '#include <stdint.h>\n#include "product_tusb_config.h"\n'
             'uint32_t tuh_cdc_read_available(uint8_t);\n'
             'uint32_t tuh_cdc_read(uint8_t, void *, uint32_t);\n', encoding='utf8')
         wrapper = folder / 'wrapper.c'
@@ -89,7 +92,8 @@ class MeterRxServiceTests(unittest.TestCase):
                 str(SOURCE / 'relay_wire.c'), str(wrapper), '-o', str(library)]
         if os.name != 'nt':
             args.insert(2, '-fPIC')
-        subprocess.run(args, check=True, capture_output=True, text=True)
+        args[1:1] = compiler_support_args(compiler)
+        subprocess.run(args, check=True, capture_output=True, text=True, errors="replace")
         cls.lib = ctypes.CDLL(str(library))
         cls.lib.request.argtypes = [ctypes.c_void_p, ctypes.c_size_t]
         cls.lib.feed.argtypes = [ctypes.c_void_p, ctypes.c_uint32]

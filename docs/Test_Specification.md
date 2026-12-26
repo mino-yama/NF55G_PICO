@@ -1,5 +1,7 @@
 # Test Specification / Mock NF55G Specification
 
+2026-12-24 Windowsの日本語配置パスでQR/DMM native C試験のビルドを修正。TCCはtests/native_build.pyで-Bにツール配置先を明示する。CDC試験の生成ヘッダーは正規tusb_config.hのバイト同一コピーを相対includeし、Cソース内へUTF-8絶対パスを埋め込まない。全Host/Mock729件成功。試験対象のFWロジック・判定条件は変更なし。[調査・検証](../HOST_QR_DMM_Build_Fix_20261224_Rev0/Result.md)。
+
 2026-12-03 山田実機確認報告：実機・治具で改善し、DMMから読み取る電流値とも合致したとの報告を受領。原因は製品特性に対して測定値のガード範囲設定が合っていなかったとの山田判断。ATEログを再取得して証跡化する予定であり、点別AD成功と後続ARの対応付けはログ受領後に確認する。AR受信だけを直前AD成功の根拠にしない。過去の実機再試験未実施記載は各記録時点の履歴とする。次回FW配置前に実機設定を読戻し・退避する。[ユーザー報告と未確認事項](Calibration_DISCHG_I_B_Recovery_20261203_Rev0/Hardware_User_Report_20261203_Rev0.txt)。
 
 2026-12-03 競合資料分離：移動前後の5件SHA256一致、元パスの消滅、正規FWソースのSHA256不変、配布収集対象への混入なし、Git archiveで調査フォルダ全体が除外されることを検証する。FW実行コードの変更・実機操作は行わない。結果は[分離記録](Calibration_DISCHG_I_B_Recovery_20261203_Rev0/Isolation_Result_Rev0.json)を参照。

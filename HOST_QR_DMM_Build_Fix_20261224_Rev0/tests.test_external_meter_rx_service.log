@@ -1,0 +1,26 @@
+Exception in thread Thread-2 (_readerthread):
+Traceback (most recent call last):
+  File "C:\Users\m_yamada\AppData\Local\Programs\Python\Python312\Lib\threading.py", line 1073, in _bootstrap_inner
+    self.run()
+  File "C:\Users\m_yamada\AppData\Local\Programs\Python\Python312\Lib\threading.py", line 1010, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\m_yamada\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 1599, in _readerthread
+    buffer.append(fh.read())
+                  ^^^^^^^^^
+UnicodeDecodeError: 'cp932' codec can't decode byte 0x97 in position 329: illegal multibyte sequence
+setUpClass (tests.test_external_meter_rx_service.MeterRxServiceTests) ... ERROR
+
+======================================================================
+ERROR: setUpClass (tests.test_external_meter_rx_service.MeterRxServiceTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\m_yamada\OneDrive - 三社電機グループ\ドキュメント\機種別_調査情報(資料保存)\NF55G\NF55G_Pico\tests\test_external_meter_rx_service.py", line 94, in setUpClass
+    subprocess.run(args, check=True, capture_output=True, text=True)
+  File "C:\Users\m_yamada\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['C:\\Users\\m_yamada\\OneDrive - 三社電機グループ\\ドキュメント\\機種別_調査情報(資料保存)\\NF55G\\NF55G_Pico\\tools\\usb_submcu\\host-test-tcc\\tcc\\tcc.exe', '-BC:\\Users\\m_yamada\\OneDrive - 三社電機グループ\\ドキュメント\\機種別_調査情報(資料保存)\\NF55G\\NF55G_Pico\\tools\\usb_submcu\\host-test-tcc\\tcc', '-shared', '-I', 'C:\\Users\\m_yamada\\AppData\\Local\\Temp\\nf55g_rx_service_rjjm2zxk', '-I', 'C:\\Users\\m_yamada\\OneDrive - 三社電機グループ\\ドキュメント\\機種別_調査情報(資料保存)\\NF55G\\NF55G_Pico\\firmware\\usb_submcu_external_meter_host', 'C:\\Users\\m_yamada\\OneDrive - 三社電機グループ\\ドキュメント\\機種別_調査情報(資料保存)\\NF55G\\NF55G_Pico\\firmware\\usb_submcu_external_meter_host\\relay_cdc_rx.c', 'C:\\Users\\m_yamada\\OneDrive - 三社電機グループ\\ドキュメント\\機種別_調査情報(資料保存)\\NF55G\\NF55G_Pico\\firmware\\usb_submcu_external_meter_host\\relay_host.c', 'C:\\Users\\m_yamada\\OneDrive - 三社電機グループ\\ドキュメント\\機種別_調査情報(資料保存)\\NF55G\\NF55G_Pico\\firmware\\usb_submcu_external_meter_host\\relay_wire.c', 'C:\\Users\\m_yamada\\AppData\\Local\\Temp\\nf55g_rx_service_rjjm2zxk\\wrapper.c', '-o', 'C:\\Users\\m_yamada\\AppData\\Local\\Temp\\nf55g_rx_service_rjjm2zxk\\rx.dll']' returned non-zero exit status 1.
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.283s
+
+FAILED (errors=1)

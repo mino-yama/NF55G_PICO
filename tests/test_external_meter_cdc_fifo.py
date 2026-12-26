@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from tests.native_build import compiler_support_args
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'firmware/usb_submcu_external_meter_host'
@@ -28,7 +29,9 @@ class MeterCdcFifoTests(unittest.TestCase):
         cls.temp = tempfile.TemporaryDirectory(prefix='nf55g_cdc_fifo_')
         directory = Path(cls.temp.name)
         # 実製品の容量設定を使い、OS/MCUだけnative向けへ置換。SDK sourceは変更しない。
-        config = '#include "' + (SOURCE / 'tusb_config.h').as_posix() + '"\n'
+        # include文字列へ日本語の絶対パスを埋めず、正規設定をバイト同一で退避する。
+        (directory / 'product_tusb_config.h').write_bytes((SOURCE / 'tusb_config.h').read_bytes())
+        config = '#include "product_tusb_config.h"\n'
         config += '''
 #undef CFG_TUSB_OS
 #define CFG_TUSB_OS OPT_OS_NONE
@@ -80,7 +83,8 @@ API int test_guard(void) {
                             '-D__BYTE_ORDER__=1234', '-D__ORDER_LITTLE_ENDIAN__=1234']
         if os.name != 'nt':
             command.insert(2, '-fPIC')
-        proc = subprocess.run(command, capture_output=True, text=True)
+        command[1:1] = compiler_support_args(compiler)
+        proc = subprocess.run(command, capture_output=True, text=True, errors="replace")
         if proc.returncode:
             raise RuntimeError(proc.stdout + proc.stderr)
         cls.lib = ctypes.CDLL(str(library))

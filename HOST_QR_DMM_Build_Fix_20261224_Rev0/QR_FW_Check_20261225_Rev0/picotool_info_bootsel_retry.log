@@ -1,0 +1,9 @@
+No accessible RP-series devices in
+BOOTSEL mode were found.
+
+but:
+
+RP-series device at bus 1, address 8
+    appears to be an RP-series
+    MicroPython device not in BOOTSEL
+    mode.

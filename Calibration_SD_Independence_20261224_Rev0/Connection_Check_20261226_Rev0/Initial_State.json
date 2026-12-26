@@ -1,0 +1,10 @@
+{
+  "busy": false,
+  "active": false,
+  "sd": "MOUNT_ERR",
+  "test_running": false,
+  "calibration_enabled": true,
+  "uid": "69f7d45962cfdfad",
+  "qr_active": false,
+  "qr_state": "IDLE"
+}

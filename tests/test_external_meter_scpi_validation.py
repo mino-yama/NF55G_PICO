@@ -6,6 +6,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from tests.native_build import compiler_support_args
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'firmware/usb_submcu_external_meter_host'
@@ -39,6 +40,7 @@ API int test_range(const unsigned char *b, size_t n) {
                    str(SOURCE / 'scpi_response_validation.c'), str(wrapper), '-o', str(library)]
         if os.name != 'nt':
             command[2:2] = ['-fPIC']
+        command[1:1] = compiler_support_args(compiler)
         subprocess.run(command, check=True, capture_output=True, text=True)
         cls.lib = ctypes.CDLL(str(library))
         cls.lib.test_number.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.POINTER(ctypes.c_double)]

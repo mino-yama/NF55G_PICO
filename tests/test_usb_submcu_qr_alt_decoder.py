@@ -8,6 +8,7 @@ import struct
 import subprocess
 import tempfile
 import unittest
+from tests.native_build import compiler_support_args
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = ROOT/'tests/fixtures/usb_submcu_qr_alt'
@@ -65,6 +66,7 @@ TEST_API void qr_test_gate_expire(qr_arm_gate_t *g, uint32_t now) { qr_arm_gate_
         command=[compiler,'-shared','-DQR_ALT_TEST_DLL','-I',str(source),str(source/'qr_alt_decoder.c'),
                  str(source/'qr_arm_gate.c'),str(wrapper),'-o',str(library)]
         if os.name!='nt':command.insert(2,'-fPIC')
+        command[1:1] = compiler_support_args(compiler)
         subprocess.run(command,check=True,capture_output=True,text=True)
         cls.lib=ctypes.CDLL(str(library))
         cls.lib.qr_test_size.restype=ctypes.c_size_t

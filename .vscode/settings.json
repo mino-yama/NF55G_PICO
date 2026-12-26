@@ -22,5 +22,6 @@
   },
   "cmake.sourceDirectory": "${workspaceFolder}/reference/RP2350_USB_A_research_20261014/THLN33",
   "cmake.autoDetectSourceDirectory": false,
-  "python.envFile": "${workspaceFolder}/.vscode/test.env"
+  "python.envFile": "${workspaceFolder}/.vscode/test.env",
+  "python-envs.defaultEnvManager": "ms-python.python:venv"
 }

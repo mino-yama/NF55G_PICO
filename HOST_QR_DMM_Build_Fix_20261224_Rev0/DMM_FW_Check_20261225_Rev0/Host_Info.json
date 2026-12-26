@@ -1,0 +1,10 @@
+{
+  "host_info": [
+    "73AD3A60D10514E9",
+    "meter-host-relay-20261125.2",
+    "NOT_READY"
+  ],
+  "expected_chipid": "73AD3A60D10514E9",
+  "elapsed_ms": 94,
+  "reply": "OK:HOST_INFO:73AD3A60D10514E9:meter-host-relay-20261125.2:09AFBCA22F5E587E:NOT_READY"
+}

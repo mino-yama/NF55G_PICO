@@ -1,0 +1,4 @@
+{
+  "out": "{\"final_test_running\": false, \"state\": \"READING\", \"drained_bytes\": 0, \"arm_discarded\": 0, \"seq\": 467, \"final_busy\": false, \"elapsed_ms\": 25, \"initial_uart_error\": null, \"error\": null}\r\n",
+  "err": ""
+}

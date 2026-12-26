@@ -7,6 +7,7 @@ import struct
 import subprocess
 import tempfile
 import unittest
+from tests.native_build import compiler_support_args
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -35,6 +36,7 @@ void pack(unsigned char *out, unsigned char digits, unsigned value,
         library = path/('detail.dll' if os.name == 'nt' else 'detail.so')
         args = [compiler, '-shared', '-I', str(ROOT/'firmware/usb_submcu_host_probe'), str(wrapper), '-o', str(library)]
         if os.name != 'nt': args.insert(2, '-fPIC')
+        args[1:1] = compiler_support_args(compiler)
         subprocess.run(args, check=True, capture_output=True)
         cls.lib = ctypes.CDLL(str(library))
         cls.lib.pack.argtypes = [ctypes.c_void_p, ctypes.c_ubyte, ctypes.c_uint, ctypes.c_void_p, ctypes.c_ushort]

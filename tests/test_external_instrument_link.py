@@ -7,6 +7,7 @@ import struct
 import subprocess
 import tempfile
 import unittest
+from tests.native_build import compiler_support_args
 
 from src.calibration_acquisition import acquisition_id
 from src.external_instrument_contract import encode_frame, decode_frame, parse_monitor_request
@@ -196,6 +197,7 @@ class NativeRelayLinkTests(unittest.TestCase):
                 str(SOURCE/'relay_wire.c'), str(SOURCE/'relay_cdc_guard.c'), str(SOURCE/'relay_usb_diag.c'), str(wrapper), '-o', str(library)]
         if os.name != 'nt':
             args.insert(2, '-fPIC')
+        args[1:1] = compiler_support_args(compiler)
         subprocess.run(args, check=True, capture_output=True, text=True)
         cls.lib = ctypes.CDLL(str(library))
         cls.lib.test_size.restype = ctypes.c_size_t

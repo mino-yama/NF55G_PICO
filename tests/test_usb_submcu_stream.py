@@ -5,6 +5,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from tests.native_build import compiler_support_args
 
 ROOT=Path(__file__).resolve().parents[1]
 HARNESS=r'''
@@ -74,7 +75,7 @@ class NativeStreamTests(unittest.TestCase):
         p=Path(cls.temp.name); (p/'main.c').write_text(HARNESS,encoding='ascii')
         cls.exe=p/('check.exe' if os.name=='nt' else 'check')
         src=ROOT/'firmware/usb_submcu_host_probe'
-        result=subprocess.run([compiler,'-I',str(src),str(p/'main.c'),str(src/'probe_stream.c'),str(src/'qr_alt_decoder.c'),'-o',str(cls.exe)],capture_output=True,text=True)
+        result=subprocess.run([compiler,*compiler_support_args(compiler),'-I',str(src),str(p/'main.c'),str(src/'probe_stream.c'),str(src/'qr_alt_decoder.c'),'-o',str(cls.exe)],capture_output=True,text=True)
         if result.returncode:
             cls.temp.cleanup()
             raise RuntimeError(result.stdout+result.stderr)

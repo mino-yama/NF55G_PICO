@@ -1,0 +1,8 @@
+{
+  "uid": "69f7d45962cfdfad",
+  "changed_files": [
+    "/src/calibration_write.py"
+  ],
+  "all_hashes_matched": 42,
+  "micropython_compile": true
+}
